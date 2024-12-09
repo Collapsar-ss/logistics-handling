@@ -1,7 +1,8 @@
 import time
 import serial
 import struct
-
+from Cameracontrol import Cameracontrol
+import threading
 
 class Uart:
     def __init__(self, serial_port, baudrate):
@@ -11,8 +12,10 @@ class Uart:
         参数:
             serial_port (str): 串口设备名，例如'/dev/ttyAMA0'
             baudrate (int): 串口通信的波特率，需和与之通信的设备（如STM32）设置相同，默认为115200。
-       """        
-    
+       """    
+        self.page = None    
+        self.update_thread = None  # 用于记录当前开启的线程对象
+        self.stop_event = None  # 用于控制线程停止的事件对象
         self.uart = serial.Serial(serial_port, baudrate, timeout=0.01)
         if not self.uart.isOpen():
             print("无法打开串口")
@@ -25,6 +28,10 @@ class Uart:
         self.uart_send_command(task_id=99, param1=0, param2=0, wait=wait, timeout=99999)
         print(f"stm32 is ready")
     def send_order(self,order):
+        """
+        参数
+        order(str)
+        """
         num1 = int(order[0:3])
         num2 = int(order[4:7])
         identifier = bytes([0x01])
@@ -54,48 +61,90 @@ class Uart:
         time.sleep(0.1)  # 避免单片机清零不及时
         # if wait is True:
         #     self.wait_for_32_ack(timeout, task_id)
+    def update_color_center2stm(self, task_id, color_id, cam:Cameracontrol):
+        while True:
+            if self.stop_event and self.stop_event.is_set():  # 检查停止事件是否被设置
+                break
+            try:
+                x, y = cam.update_color_center(color_id)
+                # self.send_cmd(x, y, 0, task_id, 0)
+
+                self.send_cmd2screen(x,y,0,task_id,0)
+                # time.sleep(0.5)
+            except Exception as e:
+                print(f"更新坐标线程发生错误: {e}")
+                continue
+
+    def start_update(self, task_id, color_id, cam:Cameracontrol):
+        """
+        开启一个线程不断获取指定颜色的坐标并发给stm32(根据taskid不同发送的taskid也不同)
+        参数：
+            当下任务，目标颜色
+        """
+        if self.update_thread and self.update_thread.is_alive():
+            self.stop_update()  # 如果已有线程在运行且未结束，先停止它
+
+        self.stop_event = threading.Event()  # 创建停止事件对象
+        update_thread = threading.Thread(target=self.update_color_center2stm, args=(task_id, color_id, cam))
+        update_thread.start()
+        self.update_thread = update_thread  # 记录当前开启的线程
+    def stop_update(self):
+        """
+        停止当前开启的线程
+        """
+        if self.stop_event:
+            self.stop_event.set()  # 设置停止事件，让线程内循环结束
+        if self.update_thread and self.update_thread.is_alive():
+            self.update_thread.join()  # 等待线程结束
+            self.update_thread = None  # 重置线程记录
+            self.stop_event = None  # 重置停止事件对象
+
     def send_order2screen(self,order):
         """
         发送任务顺序到串口屏
         参数：
             字符串任务顺序如“123+321"
         """
-        page0 = "page 0"
-        self.uart.write(page0.encode('utf-8'))
-        self.ser.write(bytes.fromhex('ff ff ff'))
+        if(self.page!="page 0"):
+            self.page ="page 0"
+            self.uart.write(self.page.encode('utf-8'))
+            self.uart.write(bytes.fromhex('ff ff ff'))
+
         order_to_send = "page0.t0.txt=" + "\"" + order + "\""
         self.uart.write(order_to_send.encode('utf-8'))
-        self.ser.write(bytes.fromhex('ff ff ff'))    
-
+        self.uart.write(bytes.fromhex('ff ff ff'))    
 
     def send_cmd2screen(self, x, y, z, taskid, state):
         """
         发送任务状态到串口屏
         xyz均为三位小数
         """
-        page1 ="page 1"
-        self.uart.write(page1.encode('utf-8'))
-        self.ser.write(bytes.fromhex('ff ff ff'))
+        x = round(x, 3)
+        y = round(y, 3)
+        if(self.page!="page 1"):
+            self.page ="page 1"
+            self.uart.write(self.page.encode('utf-8'))
+            self.uart.write(bytes.fromhex('ff ff ff'))
 
         x_to_send = "page1.t1.txt="+ "\"" +str(x)+ "\""
-        self.ser.write(x_to_send.encode('utf-8'))
-        self.ser.write(bytes.fromhex('ff ff ff'))
+        self.uart.write(x_to_send.encode('utf-8'))
+        self.uart.write(bytes.fromhex('ff ff ff'))
 
         y_to_send = "page1.t3.txt="+ "\"" +str(y)+ "\""
-        self.ser.write(y_to_send.encode('utf-8'))
-        self.ser.write(bytes.fromhex('ff ff ff'))
+        self.uart.write(y_to_send.encode('utf-8'))
+        self.uart.write(bytes.fromhex('ff ff ff'))
 
         z_to_send = "page1.t5.txt="+ "\"" +str(z)+ "\""
-        self.ser.write(z_to_send.encode('utf-8'))
-        self.ser.write(bytes.fromhex('ff ff ff'))
+        self.uart.write(z_to_send.encode('utf-8'))
+        self.uart.write(bytes.fromhex('ff ff ff'))
 
         taskid_to_send = "page1.t7.txt="+ "\"" +str(taskid)+ "\""
-        self.ser.write(taskid_to_send.encode('utf-8'))
-        self.ser.write(bytes.fromhex('ff ff ff'))
+        self.uart.write(taskid_to_send.encode('utf-8'))
+        self.uart.write(bytes.fromhex('ff ff ff'))
 
         state_to_send = "page1.t9.txt="+ "\"" +str(state)+ "\""
-        self.ser.write(state_to_send.encode('utf-8'))
-        self.ser.write(bytes.fromhex('ff ff ff'))
+        self.uart.write(state_to_send.encode('utf-8'))
+        self.uart.write(bytes.fromhex('ff ff ff'))
 
     
     def wait_for_32_ack(self, timeout=10, *args, **kwargs):

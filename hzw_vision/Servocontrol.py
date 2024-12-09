@@ -106,5 +106,5 @@ class Servocontrol:
         self.UARTServo(2,)
         self.UARTServo(3,70)
         self.UARTServo(2,105)
-        self.usual_arm()                                                                
+        self.initialize_arm()                                                                
 
