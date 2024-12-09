@@ -6,68 +6,55 @@ import struct
 from pyzbar.pyzbar import decode
 from collections import Counter
 import threading
+# from picamera2 import Picamera2
 
 
 class Cameracontrol:
-    def __init__(self, cam_index):
+    def __init__(self,cam_mode):
         """
         初始化Cameracontrol类的实例。
 
         参数:
-            cam_index (int): 摄像头的设备号，用于指定要打开的摄像头设备。
+            cam_mode (int): 摄像头类型，0为颜色摄像头，1为扫码摄像头。
 
        """
-        self.cam_device = cam_index
-        # 打开摄像头
-        self.cap = cv2.VideoCapture(self.cam_device)
-        if not self.cap.isOpened():
-            raise ValueError("无法打开指定的摄像头设备")
+        if(cam_mode ==0):  
+        # 打开color摄像头
+            self.cap = cv2.VideoCapture(0)
+            if not self.cap.isOpened():
+                raise ValueError("无法打开指定的摄像头设备")
+        # elif(cam_mode ==1):
+        # #打开二维码摄像头
+        #     self.Csi_cam = Picamera2()
+        #     camera_config = self.Csi_cam.create_preview_configuration()
+        #     self.Csi_cam.configure(camera_config)
 
         self.last_theta = 0
+        # self.current_x = None
+        # self.current_y = None
+        # self.still_flag = None
+        # self.current_color_id = None
 
-
-        self.current_x = None
-        self.current_y = None
-        self.still_flag = None
-        self.current_color_id = None
-
-        self._stop_event = threading.Event()  # 用于控制线程停止的事件对象
     def release_resources(self):
         """
         释放摄像头资源，并关闭相关的图像显示窗口。
         """
         self.cap.release()
         cv2.destroyAllWindows()
-    def update(self):
+    def update_color_center(self,color):
         """
-        在一个线程中持续获取坐标信息并发送给stm32,同时更新可实时读取的相关属性。
+        更新目标颜色中心的坐标。
+        参数：
+            color(int)
+        返回值：(x,y)
         """
-        while not self._stop_event.is_set():
-            still_coords_dict, frame, flag = self.get_dim_blog_center()
-            if flag == 1:
-                for color, coord in still_coords_dict.items():
-                    x, y = coord
-                    if color == "red":
-                        color_id = 1
-                    elif color == "green":
-                        color_id = 2
-                    elif color == "blue":
-                        color_id = 3
-
-                    # 更新实时可读取的属性
-                    self.current_x = x
-                    self.current_y = y
-                    self.still_flag = flag
-                    self.current_color_id = color_id
-                    time.sleep(0.1)  # 适当延时，避免过于频繁的操作
-            else:
-                time.sleep(0.1)  # 若未检测到静止物块也适当延时后继续循环检测
-    def stop_update(self):
-        """
-        用于停止update函数所在线程的运行。
-        """
-        self._stop_event.set()
-    def non_max_suppression(boxes, scores, threshold):
+        color_coords, found_flag, _ = self.get_color_center(color)
+        if(found_flag):
+            #更新颜色坐标
+            return color_coords 
+        else:
+            return None,None
+    def non_max_suppression(slef,boxes, scores, threshold):
         """
         非极大值抑制函数
 
@@ -149,42 +136,34 @@ class Cameracontrol:
         # cv2.imshow("line", gray)  # 显示处理后的图像
         # cv2.waitKey(1)
         return (averageTheta / np.pi) * 180 - 90  # 返回角度，转换为度并调整偏移量
-    def get_Qr(self):
-        """
-        使用类中初始化的摄像头开启扫码，返回识别到的二维码字符串数据。
+    # def get_Qr(self):
+    #     """
+    #     使用类中初始化的摄像头开启扫码，返回识别到的二维码字符串数据。
 
-        返回:
-            str: 识别到的二维码字符串数据，如果未识别到则返回None。
-        """
-        if not self.cap.isOpened():
-            print("无法打开摄像头")
-            return None
+    #     返回:
+    #         str: 识别到的二维码字符串数据，如果未识别到则返回None。
+    #     """   
+    #     self.Csi_cam.start()
+    #     while True:
+    #         image_array = self.Csi_cam.capture_array()
+    #         if len(image_array.shape) != 3:
+    #             print("CSI摄像头开启失败")
+    #             time.sleep(0.01)
+    #             continue    
+    #         frame = cv2.cvtColor(image_array, cv2.COLOR_RGB2BGR)
+    #         frame = cv2.flip(frame, 0)
+    #         # 使用pyzbar库解码图像中的条码信息            
+    #         decoded_objects = decode(frame)
+    #         # 遍历解码得到的条码对象            
+    #         for obj in decoded_objects:
+    #             data = obj.data.decode('utf-8')
+    #             self.Csi_cam.stop()
+    #             # 如果成功解码到条码，则返回识别到的字符串数据
+    #             return data
+    #         # 查看扫码时的实时画面
+    #         cv2.imshow('Camera Feed', frame)
 
-        while True:
-            ret, frame = self.cap.read()
-            if not ret:
-                print("无法读取摄像头图像")
-                time.sleep(0.01)
-                continue
-
-            # 使用pyzbar库解码图像中的条码信息
-            decoded_objects = decode(frame)
-            # 遍历解码得到的条码对象
-            for obj in decoded_objects:
-                data = obj.data.decode('utf-8')
-                data_to_send = "page0.t0.txt=" + "\"" + obj.data.decode('utf-8') + "\""
-                # 此处可以根据需求决定是否要发送数据到串口，比如取消下面两行的注释就会发送数据
-                self.ser.write(data_to_send.encode('utf-8'))
-                self.ser.write(bytes.fromhex('ff ff ff'))
-                # 如果成功解码到条码，则返回识别到的字符串数据
-                return data
-
-            if cv2.waitKey(10) & 0xFF == ord('q'):
-                break
-            # 查看扫码时的实时画面
-            cv2.imshow('Camera Feed', frame)
-
-        return None
+    #     return None
     def get_center(self, duration=0.5, still_threshold=2, MIN_AREA=16000, MAX_AREA=36000):
         """
         得到颜色块的坐标和静止状态
