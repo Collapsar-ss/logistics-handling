@@ -36,6 +36,11 @@ class Uart:
         self.uart.write(order_to_send)
 
     def send_cmd(self, x, y, z, taskid, state, wait=True, timeout=10):
+        x_rounded = round(x, 3)
+        y_rounded = round(y, 3)
+        # 再乘以1000
+        x = int(x_rounded * 1000)
+        y = int(y_rounded * 1000)        
         identifier = bytes([0x01])
         end_indentifier = bytes([0xFF])
         packed_x = struct.pack('<H', x)
