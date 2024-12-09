@@ -18,10 +18,27 @@ color_id =None
 
 #实例化
 # stm_serial = Uart('/dev/ttyAMA2',115200)
-screen_serial = Uart('com4',9600)
-# servocontrol = Servocontrol()
+screen_serial = Uart('/dev/ttyUSB0',9600)
+servocontrol = Servocontrol()
 color_cam = Cameracontrol(0)
-# Qr_cam = Cameracontrol(0)
+Qr_cam = Cameracontrol(1)
+# for target_color_id in color_id[0]:
+target_color_id =None
+order = Qr_cam.get_Qr()   #没识别到二维码会一直阻塞
+            
+digits = [int(char) for char in order if char.isdigit()]
+color_id = [digits[i:i + 3] for i in range(0, len(digits), 3)] #得到一个颜色序号的二维数组
+
+
+screen_serial.send_order2screen(order)
+for target_color_id in color_id[0]:
+    while(True):
+        current_color_id, _, _, still_flag= color_cam.get_closest_center((0.49,0.42))    
+        if(target_color_id ==current_color_id):
+            servocontrol.grab_1(target_color_id)
+            break
+
+
 # while(True):
 
 #     x,y=color_cam.update_color_center(2)
