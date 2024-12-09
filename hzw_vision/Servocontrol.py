@@ -52,59 +52,61 @@ class Servocontrol:
       #  完成机械臂的初始化操作，设置各个舵机到初始角度    
         self.UARTServo(1, 127)
         self.UARTServo(3, 70)
+        self.UARTServo(2, 102)
+        time.sleep(0.1)
         self.UARTServo(2, 105)
     def usual_arm(self):
-        self.UARTServo(2,20)
+        self.UARTServo(2,21)
         time.sleep(0.5)
-        self.UARTServo(2,22)
-        self.UARTServo(1, 127)
-        self.UARTServo(3,53)
+        self.UARTServo(2,24)
+        self.UARTServo(3,60)
+        self.UARTServo(1, 47)
     def grab_1(self, color_id):
         if color_id == 1:          #对应红号色储物盘
-            self.UARTServo(9, 39)
-            time.sleep(0.5)
+            self.UARTServo(9, 36)
+            # time.sleep(0.5)
         elif color_id == 2:        #对应绿号色储物盘
-            self.UARTServo(9, 109)
-            time.sleep(0.5)
+            self.UARTServo(9, 106)
+            # time.sleep(0.5)
         elif color_id == 3:         #对应蓝色储物盘
-            self.UARTServo(9, 180)
-            time.sleep(0.5)
+            self.UARTServo(9, 178)
+            # time.sleep(0.5)
         # 从转盘抓取物料到车上          
         self.UARTServo(3, 42.5)    
-        time.sleep(1)
-        self.UARTServo(2, 32)
-        self.UARTServo(1, 45.5)
-        time.sleep(0.5)
-        self.UARTServo(2, 35)
-        time.sleep(0.5)
+        self.UARTServo(2, 26)
+        time.sleep(0.2)
+        self.UARTServo(2, 30)
+        self.UARTServo(1, 45)
         time.sleep(0.5)
         self.UARTServo(3, 53)
+        self.UARTServo(2, 17)
         self.UARTServo(2, 20)
-        time.sleep(0.5)
-        self.UARTServo(2, 23)
         self.UARTServo(1, 127)
         time.sleep(0.8)
         self.UARTServo(3, 70)
         self.UARTServo(2, 105)
-        print("grab color{color_id} over")
+        print("grab color",color_id ,"over")
     def put_1(self,color_id):
         if color_id == 1:          #对应红号色储物盘
-            self.UARTServo(9, 42)
+            self.UARTServo(9, 36)
             time.sleep(0.5)
         elif color_id == 2:        #对应绿号色储物盘
-            self.UARTServo(9, 112)
+            self.UARTServo(9, 106)
             time.sleep(0.5)
         elif color_id == 3:         #对应蓝色储物盘
             self.UARTServo(9, 180)
             time.sleep(0.5)
-        self.UARTServo(2,)
+        self.usual_arm()
+        self.UARTServo(2,48)
         self.UARTServo(3,42.5)
-        self.UARTServo(2,)
+        self.UARTServo(2,27)
         time.sleep(0.5)
-        self.UARTServo(2,)
+        self.UARTServo(2,30)
         self.UARTServo(1,127)
-        self.UARTServo(2,)
-        self.UARTServo(3,70)
-        self.UARTServo(2,105)
+        self.UARTServo(2,174)
         self.initialize_arm()                                                                
+
+
+
+
 
