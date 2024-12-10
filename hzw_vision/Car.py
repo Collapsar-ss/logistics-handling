@@ -32,13 +32,12 @@ while(True):
         break
     time.sleep(1)
 while(True):
-    if(stm_serial.uart.in_waiting >0):
-        get_from_stm = stm_serial.uart.read(stm_serial.uart.in_waiting)
+    if(stm_serial.uart.in_waiting >=2):
+        get_from_stm = stm_serial.uart.read(2)
         taskid = get_from_stm[0]
         state = get_from_stm[1]
         print(f"taskid的值为: {taskid}")
         print(f"state的值为: {state}")
-
         if(taskid == 1):
             if(order ==None):   
                 order = Qr_cam.get_Qr()   #没识别到二维码会一直阻塞
@@ -92,6 +91,7 @@ while(True):
                 servocontrol.put_1(color_id[0][0])
                 stm_serial.send_cmd(0,0,0,4,color_id[0][0])
             elif(state ==color_id[0][1]):
+                print("1")
                 #------------------
                 #开启高频发送中心的线程
                 #--------------------    (x,z,z,4,0)                
@@ -102,3 +102,5 @@ while(True):
             #     print("已到达粗加工区")
             #     time.sleep(2)
             #     stm_serial.send_cmd(0,0,0,5,0)
+    else:
+        time.sleep(0.1)

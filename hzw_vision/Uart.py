@@ -36,10 +36,10 @@ class Uart:
         num2 = int(order[4:7])
         identifier = bytes([0x01])
         end_indentifier = bytes([0xFF])     
-        packed_num1 = struct.pack('<H', num1)
-        packed_num2 = struct.pack('<H', num2)
-        order_to_send = (identifier+ packed_num1+ packed_num2+ end_indentifier).hex()  #比如123+321对应017b004101ff
-        print("order_to_send:",order_to_send)      #打印要发送的任务顺序
+        packed_num1 = struct.pack('>H', num1)
+        packed_num2 = struct.pack('>H', num2)
+        order_to_send = identifier+ packed_num1+ packed_num2+ end_indentifier  #比如123+321对应017b004101ff
+        print("order_to_send:",order_to_send.hex())      #打印要发送的任务顺序
         self.uart.write(order_to_send)
 
     def send_cmd(self, x, y, z, taskid, state, wait=True, timeout=10):
@@ -48,15 +48,15 @@ class Uart:
         # 再乘以1000
         x = int(x_rounded * 1000)
         y = int(y_rounded * 1000)        
-        identifier = bytes([0x01])
+        identifier = bytes([0x02])
         end_indentifier = bytes([0xFF])
-        packed_x = struct.pack('<H', x)
-        packed_y = struct.pack('<H', y)
-        packed_z = struct.pack('<H', z)        
-        packed_taskid = struct.pack('<H', taskid)
-        packed_state = struct.pack('<H', state)
-        cmd_to_send = (identifier+ packed_x+ packed_y+ packed_z+ packed_taskid+ packed_state+ end_indentifier).hex()       
-        print("cmd_to_send:",cmd_to_send)   #打印要发送的指令
+        packed_x = struct.pack('>H', x)
+        packed_y = struct.pack('>H', y)
+        packed_z = struct.pack('>H', z)        
+        packed_taskid = struct.pack('>B', taskid)
+        packed_state = struct.pack('>B', state)
+        cmd_to_send = identifier+ packed_x+ packed_y+ packed_z+ packed_taskid+ packed_state+ end_indentifier       
+        print("cmd_to_send:",cmd_to_send.hex())   #打印要发送的指令
         self.uart.write(cmd_to_send)    
         time.sleep(0.1)  # 避免单片机清零不及时
         # if wait is True:
@@ -224,3 +224,6 @@ class Uart:
     #     self.uart_send_command(task_id=8, param1=task0, param2=task1, wait=wait)
 
 #
+
+
+

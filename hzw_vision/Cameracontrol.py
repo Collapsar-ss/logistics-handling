@@ -3,10 +3,10 @@ import numpy as np
 import serial
 import time
 import struct
-from pyzbar.pyzbar import decode
+# from pyzbar.pyzbar import decode
 from collections import Counter
 import threading
-from picamera2 import Picamera2
+# from picamera2 import Picamera2
 
 
 class Cameracontrol:
@@ -20,7 +20,7 @@ class Cameracontrol:
        """
         if(cam_mode ==0):  
         # 打开color摄像头
-            self.cap = cv2.VideoCapture(8)
+            self.cap = cv2.VideoCapture(0)
             if not self.cap.isOpened():
                 raise ValueError("无法打开指定的摄像头设备")
         elif(cam_mode ==1):
