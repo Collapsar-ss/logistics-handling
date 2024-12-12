@@ -4,7 +4,6 @@ import cv2
 import numpy as np
 import serial
 import time
-from pyzbar.pyzbar import decode
 from collections import Counter
 import threading
 from Cameracontrol import Cameracontrol
@@ -21,12 +20,19 @@ stm_serial = Uart('/dev/ttyAMA2',115200)
 # screen_serial = Uart('/dev/ttyUSB0',9600)
 # servocontrol = Servocontrol()
 color_cam = Cameracontrol(0)
+# while(True):
+    # z=color_cam.get_angle()
+
+    # print(z)
+# order = color_cam.get_Qr()
+# print(order)
 # Qr_cam = Cameracontrol(1)
 # for target_color_id in color_id[0]:
-target_color_id =None
-stm_serial.start_update(4,2,color_cam)
-time.sleep(20)
+# target_color_id =None
+stm_serial.start_update(4,1,color_cam)
+time.sleep(2000)
 stm_serial.stop_update()
+color_cam.release_resources()
 # order = Qr_cam.get_Qr()   #没识别到二维码会一直阻塞
             
 # digits = [int(char) for char in order if char.isdigit()]

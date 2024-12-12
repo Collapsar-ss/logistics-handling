@@ -45,9 +45,17 @@ class Uart:
     def send_cmd(self, x, y, z, taskid, state, wait=True, timeout=10):
         x_rounded = round(x, 3)
         y_rounded = round(y, 3)
+        z_rounded = round(z, 3)
+
         # 再乘以1000
         x = int(x_rounded * 1000)
-        y = int(y_rounded * 1000)        
+        y = int(y_rounded * 1000) 
+        z = int(z_rounded * 1000)
+        z =z+26946       
+        if(z<=0):
+            z = 0
+        if(z>=65535):
+            z=65535
         identifier = bytes([0x02])
         end_indentifier = bytes([0xFF])
         packed_x = struct.pack('>H', x)
@@ -58,7 +66,7 @@ class Uart:
         cmd_to_send = identifier+ packed_x+ packed_y+ packed_z+ packed_taskid+ packed_state+ end_indentifier       
         print("cmd_to_send:",cmd_to_send.hex())   #打印要发送的指令
         self.uart.write(cmd_to_send)    
-        time.sleep(0.1)  # 避免单片机清零不及时
+        # time.sleep(0.05)  # 避免单片机清零不及时
         # if wait is True:
         #     self.wait_for_32_ack(timeout, task_id)
     def update_color_center2stm(self, task_id, color_id, cam:Cameracontrol):
@@ -66,10 +74,14 @@ class Uart:
             if self.stop_event and self.stop_event.is_set():  # 检查停止事件是否被设置
                 break
             try:
-                x, y = cam.update_color_center(color_id)
-                # self.send_cmd(x, y, 0, task_id, 0)
+                x, y= cam.update_color_center(color_id)
+                z = cam.get_angle()
 
-                self.send_cmd2screen(x,y,0,task_id,0)
+                if((x!=None)&(z!=None)):
+                    print(z)
+                    self.send_cmd(x, y, z, task_id, 0)
+
+                # self.send_cmd2screen(x,y,0,task_id,0)
                 # time.sleep(0.5)
             except Exception as e:
                 print(f"更新坐标线程发生错误: {e}")

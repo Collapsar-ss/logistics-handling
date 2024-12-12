@@ -3,10 +3,10 @@ import numpy as np
 import serial
 import time
 import struct
-# from pyzbar.pyzbar import decode
+from pyzbar.pyzbar import decode
 from collections import Counter
 import threading
-# from picamera2 import Picamera2
+from picamera2 import Picamera2
 
 
 class Cameracontrol:
@@ -18,9 +18,10 @@ class Cameracontrol:
             cam_mode (int): 摄像头类型，0为颜色摄像头，1为扫码摄像头。
 
        """
+        self.frame=None
         if(cam_mode ==0):  
         # 打开color摄像头
-            self.cap = cv2.VideoCapture(0)
+            self.cap = cv2.VideoCapture(1)
             if not self.cap.isOpened():
                 raise ValueError("无法打开指定的摄像头设备")
         elif(cam_mode ==1):
@@ -51,7 +52,7 @@ class Cameracontrol:
         color_coords, found_flag, _ = self.get_color_center(color)
         if(found_flag):
             #更新颜色坐标
-            return color_coords 
+            return color_coords
         else:
             return None,None
     def non_max_suppression(slef,boxes, scores, threshold):
@@ -105,8 +106,9 @@ class Cameracontrol:
         """
         ret, frame = self.cap.read()
         ret, frame = self.cap.read()  # 读取两次确保获取到最新的一帧
+
         cnt_line = 0
-        gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+        gray = cv2.cvtColor( frame, cv2.COLOR_BGR2GRAY)
         edges = cv2.Canny(gray, 50, 150, apertureSize=3)
         lines = cv2.HoughLines(edges, 1, np.pi / 180, threshold=150)  # 获取图中的直线
         cnt = 0
@@ -153,7 +155,12 @@ class Cameracontrol:
                 continue    
             frame = cv2.cvtColor(image_array, cv2.COLOR_RGB2BGR)
             frame = cv2.flip(frame, 0)
-            # 使用pyzbar库解码图像中的条码信息            
+            # 使用pyzbar库解码图像中的条码信息    
+            # ret, frame = self.cap.read()
+            # if not ret or frame is None:
+            #     print("Failed to grab frame")
+            #     return None, None, None, 0 
+                 
             decoded_objects = decode(frame)
             # 遍历解码得到的条码对象            
             for obj in decoded_objects:
@@ -163,6 +170,8 @@ class Cameracontrol:
                 return data
             # 查看扫码时的实时画面
             cv2.imshow('Camera Feed', frame)
+            if cv2.waitKey(1) & 0xFF == ord('q'):
+                break
 
         return None
     def get_center(self, duration=0.5, still_threshold=2, MIN_AREA=16000, MAX_AREA=36000):
