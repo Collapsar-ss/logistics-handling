@@ -6,7 +6,7 @@ import struct
 from pyzbar.pyzbar import decode
 from collections import Counter
 import threading
-from picamera2 import Picamera2
+# from picamera2 import Picamera2
 
 
 class Cameracontrol:
@@ -20,10 +20,17 @@ class Cameracontrol:
        """
         self.frame=None
         if(cam_mode ==0):  
-        # 打开color摄像头
-            self.cap = cv2.VideoCapture(1)
-            if not self.cap.isOpened():
-                raise ValueError("无法打开指定的摄像头设备")
+        # 从序号0开始尝试，最大尝试到9）
+            for camera_index in range(10):
+                self.cap = cv2.VideoCapture(camera_index)
+                if self.cap.isOpened():
+                    print(f"成功打开color摄像头,序号为: {camera_index}")
+                    break
+                else:
+                    self.cap.release()
+            else:
+                raise ValueError("没有找到可以打开的摄像头设备")
+            
         elif(cam_mode ==1):
         #打开二维码摄像头
             self.Csi_cam = Picamera2()
@@ -49,7 +56,7 @@ class Cameracontrol:
             color(int)
         返回值：(x,y)
         """
-        color_coords, found_flag, _ = self.get_color_center(color)
+        color_coords, found_flag, _ = self.get_color_center(color,MIN_AREA=10000,MAX_AREA=28000)
         if(found_flag):
             #更新颜色坐标
             return color_coords
@@ -185,7 +192,7 @@ class Cameracontrol:
         dim_red_max = [13, 255, 255]
         dim_red_min1 = [160, 50, 50]
         dim_red_max1 = [180, 255, 255]
-        dim_green_min = [45, 60, 60]
+        dim_green_min = [45, 40, 55]
         dim_green_max = [95, 255, 250]
         dim_blue_min = [100, 60, 60]
         dim_blue_max = [124, 255, 255]
@@ -225,6 +232,8 @@ class Cameracontrol:
             red_scores = []
             for cnt in red_contours:
                 area = cv2.contourArea(cnt)
+                # print("red_area:",area)
+
                 if MIN_AREA < area < MAX_AREA:  # 过滤小和大的轮廓
                     x, y, w, h = cv2.boundingRect(cnt)
                     x_center = (x + w / 2) / 640
@@ -250,14 +259,19 @@ class Cameracontrol:
 
             # 创建颜色掩膜并处理绿色物块
             green_mask = cv2.inRange(hsv, np.array(dim_green_min), np.array(dim_green_max))
-
             # 应用高斯滤波
-            green_blurred = cv2.GaussianBlur(green_mask, (5, 5), 0)
-
+            # green_blurred = cv2.GaussianBlur(green_mask, (5, 5), 0)
+            #双边滤波
+            bilateral_filtered_img = cv2.bilateralFilter(green_mask, 5, 20, 75)
+            kernel = np.array([[-1, -1, -1], [-1, 9, -1], [-1, -1, -1]])
+            sharpened_image = cv2.filter2D(bilateral_filtered_img, -1, kernel)
             # 应用形态学操作增强
-            green_kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (3, 3))
-            green_opened = cv2.morphologyEx(green_blurred, cv2.MORPH_OPEN, green_kernel)
-            green_closed = (cv2.morphologyEx(green_opened, cv2.MORPH_CLOSE, green_kernel))
+            green_kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (2, 2))
+            # green_kernel_2 = cv2.getStructuringElement(cv2.MORPH_RECT, (4, 4))
+
+            # green_opened = cv2.morphologyEx(sharpened_image, cv2.MORPH_OPEN, green_kernel)
+            green_closed = (cv2.morphologyEx(sharpened_image, cv2.MORPH_CLOSE, green_kernel))
+            # green_closed = (cv2.morphologyEx(green_closed, cv2.MORPH_CLOSE, green_kernel_2))
             # 查找绿色物块轮廓
             green_contours, _ = cv2.findContours(green_closed, method=cv2.RETR_TREE, mode=cv2.CHAIN_APPROX_SIMPLE)
 
@@ -265,6 +279,7 @@ class Cameracontrol:
             green_scores = []
             for cnt in green_contours:
                 area = cv2.contourArea(cnt)
+                # print("green_area:",area)
                 if MIN_AREA < area < MAX_AREA:  # 过滤小和大的轮廓
                     x, y, w, h = cv2.boundingRect(cnt)
                     x_center = (x + w / 2) / 640
@@ -300,13 +315,15 @@ class Cameracontrol:
             blue_closed = (cv2.morphologyEx(blue_opened, cv2.MORPH_CLOSE, blue_kernel))
             # cv2.imshow("blue", blue_closed)
             # cv2.imshow("red", red_closed)
-            # cv2.imshow("green", green_closed)
+            cv2.imshow("green", green_closed)
             # 查找蓝色物块轮廓
             blue_contours, _ = cv2.findContours(blue_closed, method=cv2.RETR_TREE, mode=cv2.CHAIN_APPROX_SIMPLE)
             blue_boxes = []
             blue_scores = []
             for cnt in blue_contours:
                 area = cv2.contourArea(cnt)
+                # print("blue_area:",area)
+
                 if MIN_AREA < area < MAX_AREA:  # 过滤小和大的轮廓
                     x, y, w, h = cv2.boundingRect(cnt)
                     x_center = (x + w / 2) / 640
@@ -422,3 +439,9 @@ class Cameracontrol:
             else:
                 found_flag = 0
         return target_coords, found_flag, still_flag
+    
+# color_cam =Cameracontrol(0)
+# while(True):
+
+#     color_cam.get_center()
+
