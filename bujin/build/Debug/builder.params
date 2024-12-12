@@ -7,7 +7,7 @@
     "buildMode": "fast|multhread",
     "showRepathOnLog": true,
     "threadNum": 12,
-    "rootDir": "c:\\Users\\liyiqun\\Desktop\\bujin",
+    "rootDir": "c:\\Users\\liyiqun\\Desktop\\logistics-handling\\bujin",
     "dumpPath": "build\\Debug",
     "outDir": "build\\Debug",
     "incDirs": [
@@ -16,9 +16,9 @@
         "Drivers/STM32F4xx_HAL_Driver/Inc/Legacy",
         "Drivers/CMSIS/Device/ST/STM32F4xx/Include",
         "Drivers/CMSIS/Include",
-        "Core/Src",
         "Core/BSP",
         "Core/APP",
+        "Core/Src",
         "Drivers/STM32F4xx_HAL_Driver/Src"
     ],
     "libDirs": [],
@@ -32,7 +32,6 @@
         "Core/BSP/bsp.c",
         "Core/BSP/delay.c",
         "Core/BSP/fifo.c",
-        "Core/Src/dma.c",
         "Core/Src/gpio.c",
         "Core/Src/main.c",
         "Core/Src/stm32f4xx_hal_msp.c",
@@ -93,20 +92,20 @@
             "LIB_FLAGS": "-lm",
             "$toolName": "gcc",
             "link-scatter": [
-                "\"c:/Users/liyiqun/Desktop/bujin/STM32F407VETx_FLASH.ld\""
+                "\"c:/Users/liyiqun/Desktop/logistics-handling/bujin/STM32F407VETx_FLASH.ld\""
             ]
         }
     },
     "env": {
-        "workspaceFolder": "c:\\Users\\liyiqun\\Desktop\\bujin",
+        "workspaceFolder": "c:\\Users\\liyiqun\\Desktop\\logistics-handling\\bujin",
         "workspaceFolderBasename": "bujin",
-        "OutDir": "c:\\Users\\liyiqun\\Desktop\\bujin\\build\\Debug",
+        "OutDir": "c:\\Users\\liyiqun\\Desktop\\logistics-handling\\bujin\\build\\Debug",
         "OutDirRoot": "build",
         "OutDirBase": "build\\Debug",
         "ProjectName": "bujin",
         "ConfigName": "Debug",
-        "ProjectRoot": "c:\\Users\\liyiqun\\Desktop\\bujin",
-        "ExecutableName": "c:\\Users\\liyiqun\\Desktop\\bujin\\build\\Debug\\bujin",
+        "ProjectRoot": "c:\\Users\\liyiqun\\Desktop\\logistics-handling\\bujin",
+        "ExecutableName": "c:\\Users\\liyiqun\\Desktop\\logistics-handling\\bujin\\build\\Debug\\bujin",
         "ChipPackDir": "",
         "ChipName": "",
         "SYS_Platform": "win32",
@@ -133,6 +132,6 @@
         "global": "195cf06e5e5fdeaf185421dc9c5836b0",
         "c/cpp-compiler": "292b10e2fef533def4cb15297b4e0391",
         "asm-compiler": "dd2e48fddd09233278cb37447cf1e693",
-        "linker": "b3b795244e18686667c105fd79114708"
+        "linker": "10eb3b17bb6f9761f7c6a82bed15530e"
     }
 }

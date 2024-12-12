@@ -75,7 +75,7 @@
         "OpenOCD": {
           "bin": "",
           "target": "stm32f4x",
-          "interface": "cmsis-dap",
+          "interface": "cmsis-dap-v1",
           "baseAddr": "0x08000000"
         },
         "pyOCD": {

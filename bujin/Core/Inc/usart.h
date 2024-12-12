@@ -36,6 +36,8 @@ extern UART_HandleTypeDef huart1;
 
 extern UART_HandleTypeDef huart2;
 
+extern UART_HandleTypeDef huart3;
+
 /* USER CODE BEGIN Private defines */
 extern __IO bool rxFrameFlag;
 extern __IO uint8_t rxCmd[FIFO_SIZE];
@@ -48,6 +50,7 @@ void usart_SendByte(uint8_t data);///这里试着改成uint8，因为好像其�
 
 void MX_USART1_UART_Init(void);
 void MX_USART2_UART_Init(void);
+void MX_USART3_UART_Init(void);
 
 /* USER CODE BEGIN Prototypes */
 
