@@ -1,25 +1,40 @@
-    #底盘：中心127，放置45.5，编号1
-    #升降：0-180，编号2         物料转盘抓取高度：105     抓取物料后抬升高度：35 （先缓慢到32，再到35）      物料盘放置抬起高度：51   地面放置高度：180   码垛高度：115
-    #夹爪：最大70，闭合42.5，半闭合53 编号3
-    #物料盘：第一个42,第二个112，第三个180
-
-
 import serial
 import time
+
+
+#旋转轴-----舵机1---------------------------- 
+ANGLE_CENTER=127 #正对前方
+ANLGE_STORE=47 #正对储物盘
+#升降----舵机2----从最低到最高对应180-0----------
+HEIGHT_1=175 #物料放地面高度
+HEIGHT_2=111 #码垛高度
+HEIGHT_3= 102 #物料盘抓取高度(伸出时高度)
+HEIGHT_4=30 #抓取物料后抬升高度
+HEIGHT_5=20 #物料储存后抬升高度(折叠时高度)
+HEIGHT_6=48 #抓取储存的物料高度
+#夹爪-----舵机3---------------------------
+OPEN=70 #夹爪完全打开
+HALF=60 #夹爪半张开
+HOLD=42.5 #夹爪闭合
+#储物盘-----舵机9--------------------
+STORE_1=36 #红色盘
+STORE_2=106 #绿色盘
+STORE_3=172 #蓝色盘
+
 class Servocontrol:
     def __init__(self):
         # 配置串口
-        self.ser = serial.Serial("/dev/ttyAMA0", 9600)
+        self.ser = serial.Serial("com3", 9600)#/dev/ttyAMA0
         # 用于记录每个舵机上一次设置的角度，初始化为None
         self.last_angle_dict = {}
         self.step_size_dict = {
-            1: 1,
+            1: 1.5,
             2: 0.75,
             3: 5,
-            9: 0.5
+            9: 0.2
         }
         # 进行机械臂初始化操作
-        self.initialize_arm()
+        self.extend_arm()
     def UARTServo(self, servonum, target_angle):
         if servonum < 1 or servonum > 16:
             raise ValueError("servonum_error")
@@ -40,71 +55,106 @@ class Servocontrol:
             date3 = int(current_angle % 10 + 48)
             cmd = bytearray([36, servonum, date1, date2, date3, 35])
             self.ser.write(cmd)
-            time.sleep(0.008)  # 适当缩短每次步进的间隔时间，可调整
+            # time.sleep(0.005)  # 适当缩短每次步进的间隔时间，可调整
         # 最后再设置一次目标角度，确保最终能准确到达
         date1 = int(target_angle / 100 + 48)
         date2 = int((target_angle % 100) / 10 + 48)
         date3 = int(target_angle % 10 + 48)
         cmd = bytearray([36, servonum, date1, date2, date3, 35])
         self.ser.write(cmd)
-        time.sleep(0.05)
-    def initialize_arm(self):     
+        # time.sleep(0.05)
+    def turn_storage(self,color_id):
+        if color_id == 1:          #对应红号色储物盘
+            self.UARTServo(9, STORE_1)
+            time.sleep(0.5)
+        elif color_id == 2:        #对应绿号色储物盘
+            self.UARTServo(9, STORE_2)
+            time.sleep(0.5)
+        elif color_id == 3:         #对应蓝色储物盘
+            self.UARTServo(9, STORE_3)
+            time.sleep(0.5) 
+
+    def extend_arm(self):     
       #  完成机械臂的初始化操作，设置各个舵机到初始角度    
-        self.UARTServo(1, 127)
-        self.UARTServo(3, 70)
-        self.UARTServo(2, 102)
-        time.sleep(0.1)
-        self.UARTServo(2, 105)
-    def usual_arm(self):
-        self.UARTServo(2,21)
-        time.sleep(0.5)
-        self.UARTServo(2,24)
-        self.UARTServo(3,60)
-        self.UARTServo(1, 47)
-    def grab_1(self, color_id):
-        if color_id == 1:          #对应红号色储物盘
-            self.UARTServo(9, 36)
-            # time.sleep(0.5)
-        elif color_id == 2:        #对应绿号色储物盘
-            self.UARTServo(9, 106)
-            # time.sleep(0.5)
-        elif color_id == 3:         #对应蓝色储物盘
-            self.UARTServo(9, 178)
-            # time.sleep(0.5)
-        # 从转盘抓取物料到车上          
-        self.UARTServo(3, 42.5)    
-        self.UARTServo(2, 26)
+        self.UARTServo(1, ANGLE_CENTER)
+        self.UARTServo(3, OPEN)
+        self.UARTServo(2, HEIGHT_3-3)
         time.sleep(0.2)
-        self.UARTServo(2, 30)
-        self.UARTServo(1, 45)
+        self.UARTServo(2, HEIGHT_3)
+    def fold_arm(self):
+        self.UARTServo(2,HEIGHT_5-2)
+        time.sleep(0.1)
+        self.UARTServo(2,HEIGHT_5)
+        self.UARTServo(3,HALF)
+        self.UARTServo(1, ANLGE_STORE)
+
+    def grab_1(self, color_id):
+        """
+        从物料盘抓取指定颜色(数字序号)物料
+        """
+        self.turn_storage(color_id)#转动储物盘
+        
+        # 从转盘抓取物料到车上
+        self.extend_arm()         
+        self.UARTServo(3, HOLD)    
+        self.UARTServo(2, HEIGHT_4-3)
+        time.sleep(0.15)
+        self.UARTServo(2, HEIGHT_4)
+        self.UARTServo(1, ANLGE_STORE)
+        time.sleep(0.25)
+        self.UARTServo(3, HALF)
+        self.UARTServo(2, HEIGHT_5-2)
+        time.sleep(0.1)
+        self.UARTServo(2, HEIGHT_5)
+        self.UARTServo(1, ANGLE_CENTER)
         time.sleep(0.5)
-        self.UARTServo(3, 53)
-        self.UARTServo(2, 17)
-        self.UARTServo(2, 20)
-        self.UARTServo(1, 127)
-        time.sleep(0.8)
-        self.UARTServo(3, 70)
-        self.UARTServo(2, 105)
+        self.UARTServo(3, OPEN)
+        self.UARTServo(2, HEIGHT_3)
+        self.extend_arm()
         print("grab color",color_id ,"over")
-    def put_1(self,color_id):
-        if color_id == 1:          #对应红号色储物盘
-            self.UARTServo(9, 36)
-            time.sleep(0.5)
-        elif color_id == 2:        #对应绿号色储物盘
-            self.UARTServo(9, 106)
-            time.sleep(0.5)
-        elif color_id == 3:         #对应蓝色储物盘
-            self.UARTServo(9, 180)
-            time.sleep(0.5)
-        self.usual_arm()
-        self.UARTServo(2,48)
-        self.UARTServo(3,42.5)
-        self.UARTServo(2,27)
+    def grab_2(self,color_id):
+        self.turn_storage(color_id)#转动储物盘
+        self.extend_arm()
+        self.UARTServo(2,HEIGHT_1)
+        self.UARTServo(3,HOLD)
+        self.UARTServo(2, HEIGHT_4-3)
+        time.sleep(0.15)
+        self.UARTServo(2, HEIGHT_4)
+        self.UARTServo(1, ANLGE_STORE)
         time.sleep(0.5)
-        self.UARTServo(2,30)
-        self.UARTServo(1,127)
-        self.UARTServo(2,174)
-        self.initialize_arm()                                                                
+        self.UARTServo(3, OPEN)
+        self.UARTServo(2, HEIGHT_5)
+        self.extend_arm()
+
+    def put_1(self,color_id):
+        self.turn_storage(color_id)
+        self.fold_arm()
+        self.UARTServo(2,HEIGHT_6)#抓取物料高度 
+        self.UARTServo(3,HOLD)
+        self.UARTServo(2,HEIGHT_4-2)
+        time.sleep(0.1)
+        self.UARTServo(2,HEIGHT_4)
+        self.UARTServo(1,ANGLE_CENTER)
+        self.UARTServo(2,HEIGHT_1)
+        time.sleep(0.3)
+        self.UARTServo(3,OPEN)
+        self.extend_arm() 
+    def put_2(self,color_id):
+        self.turn_storage(color_id)
+        self.fold_arm()
+        self.UARTServo(2,HEIGHT_6)#抓取物料高度 
+        self.UARTServo(3,HOLD)
+        self.UARTServo(2,HEIGHT_4-2)
+        time.sleep(0.1)
+        self.UARTServo(2,HEIGHT_4)
+        self.UARTServo(1,ANGLE_CENTER)
+        self.UARTServo(2,HEIGHT_2)
+        time.sleep(0.3)
+        self.UARTServo(3,OPEN)
+        self.extend_arm() 
+
+
+
 
 
 
