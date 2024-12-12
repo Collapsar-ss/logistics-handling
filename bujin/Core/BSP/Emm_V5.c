@@ -381,6 +381,25 @@ void Emm_V5_Vel_Control_Self(uint8_t addr, int16_t vel, uint8_t acc, bool snF)//
 {
      uint8_t dir=0;
      uint16_t vel2=0;//因为格式问题进行的转换
+     if (addr == 0)
+     {
+      Emm_V5_Vel_Control_Self( 1 , vel, acc , 1);//多级同步信号设置成1，再统一修改
+      HAL_Delay(1);
+      Emm_V5_Vel_Control_Self( 2 , vel, acc , 1);//多级同步信号设置成1，再统一修改
+      HAL_Delay(1);
+      Emm_V5_Vel_Control_Self( 3 , vel, acc , 1);//多级同步信号设置成1，再统一修改
+      HAL_Delay(1);
+      Emm_V5_Vel_Control_Self( 4 , vel, acc , 1);//多级同步信号设置成1，再统一修改
+      HAL_Delay(1);
+
+      Emm_V5_Synchronous_motion(0); // tongbu
+      HAL_Delay(1);
+      return 0;
+
+      
+     }
+     
+
      if(addr==1||addr==3)//这里先根据位号确定正方向
      {
           dir=0;//0，cw
@@ -447,3 +466,17 @@ void Emm_V5_Change_Subdivision_Down(void)
   usart_SendCmd(cmd, 6);
 }
 
+
+void Emm_V5_Solve_Stop(void)
+{
+  uint8_t cmd[16] = {0};
+
+  cmd[0]  =  0x00;                      // 地址(全部修改)
+  cmd[1]  =  0x0E;                      // 功能码
+  cmd[2]  =  0x52;                       // 说明书上这么写的
+  cmd[3]  =  0x6B;                       // 保存设置//注意0X00是256细分
+ 
+  usart_SendCmd(cmd, 4);
+
+
+}

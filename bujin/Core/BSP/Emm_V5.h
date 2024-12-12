@@ -63,6 +63,7 @@ void Emm_V5_Vel_Control_Self(uint8_t addr, int16_t vel, uint8_t acc, bool snF);
 void Emm_V5_Change_Subdivision_Up(void);
 //修改细分为16，大范围位移使用
 void Emm_V5_Change_Subdivision_Up(void);
+void Emm_V5_Solve_Stop(void);
 
 
 
