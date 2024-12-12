@@ -12,6 +12,7 @@ HEIGHT_3= 102 #物料盘抓取高度(伸出时高度)
 HEIGHT_4=30 #抓取物料后抬升高度
 HEIGHT_5=20 #物料储存后抬升高度(折叠时高度)
 HEIGHT_6=48 #抓取储存的物料高度
+HEIGHT_7=143  #识别圆环高度
 #夹爪-----舵机3---------------------------
 OPEN=70 #夹爪完全打开
 HALF=60 #夹爪半张开
@@ -81,6 +82,10 @@ class Servocontrol:
         self.UARTServo(2, HEIGHT_3-3)
         time.sleep(0.2)
         self.UARTServo(2, HEIGHT_3)
+    def detect_ring(self):
+        self.UARTServo(1, ANGLE_CENTER)
+        self.UARTServo(3, OPEN)
+        self.UARTServo(2, HEIGHT_7)
     def fold_arm(self):
         self.UARTServo(2,HEIGHT_5-2)
         time.sleep(0.1)
@@ -152,8 +157,6 @@ class Servocontrol:
         time.sleep(0.3)
         self.UARTServo(3,OPEN)
         self.extend_arm() 
-
-
 
 
 
