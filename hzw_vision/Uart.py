@@ -46,6 +46,7 @@ class Uart:
         x_rounded = round(x, 3)
         y_rounded = round(y, 3)
         z_rounded = round(z, 3)
+        print("x: ",x_rounded," y: ",y_rounded," z: ",z_rounded)
 
         # 再乘以1000
         x = int(x_rounded * 1000)
@@ -78,7 +79,6 @@ class Uart:
                 z = cam.get_angle()
 
                 if((x!=None)&(z!=None)):
-                    print(z)
                     self.send_cmd(x, y, z, task_id, 0)
 
                 # self.send_cmd2screen(x,y,0,task_id,0)
