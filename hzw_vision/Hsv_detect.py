@@ -2,7 +2,7 @@ import cv2
 
 
 # 打开默认摄像头
-cap = cv2.VideoCapture(1)
+cap = cv2.VideoCapture(0)
 
 while True:
     ret, frame = cap.read()
