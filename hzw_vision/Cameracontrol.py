@@ -56,7 +56,7 @@ class Cameracontrol:
             color(int)
         返回值：(x,y)
         """
-        color_coords, found_flag, _ = self.get_color_center(color,MIN_AREA=10000,MAX_AREA=28000)
+        color_coords, found_flag, _ = self.get_color_center(color,MIN_AREA=10000,MAX_AREA=30000)
         if(found_flag):
             #更新颜色坐标
             return color_coords
@@ -315,7 +315,7 @@ class Cameracontrol:
             blue_closed = (cv2.morphologyEx(blue_opened, cv2.MORPH_CLOSE, blue_kernel))
             # cv2.imshow("blue", blue_closed)
             # cv2.imshow("red", red_closed)
-            cv2.imshow("green", green_closed)
+            # cv2.imshow("green", green_closed)
             # 查找蓝色物块轮廓
             blue_contours, _ = cv2.findContours(blue_closed, method=cv2.RETR_TREE, mode=cv2.CHAIN_APPROX_SIMPLE)
             blue_boxes = []
@@ -443,5 +443,5 @@ class Cameracontrol:
 # color_cam =Cameracontrol(0)
 # while(True):
 
-#     color_cam.get_center()
+#     color_cam.get_center(MIN_AREA=10000,MAX_AREA=30000)
 
