@@ -101,12 +101,13 @@ class Uart:
         self.stop_event = threading.Event()  # 创建停止事件对象
         update_thread = threading.Thread(target=self.update_color_center2stm, args=(task_id, color_id, cam))
         update_thread.start()
+        print("线程开启")
         self.update_thread = update_thread  # 记录当前开启的线程
-    def stop_update(self,cam:Cameracontrol):
+    def stop_update(self):
         """
         停止当前开启的线程
         """
-        cam.close_windows()
+        print("线程结束")
         if self.stop_event:
             self.stop_event.set()  # 设置停止事件，让线程内循环结束
         if self.update_thread and self.update_thread.is_alive():
