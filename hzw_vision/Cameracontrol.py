@@ -21,7 +21,7 @@ class Cameracontrol:
         self.frame=None
         if(cam_mode ==0):  
         # 从序号0开始尝试，最大尝试到9）
-            self.cap = cv2.VideoCapture(9,cv2.CAP_V4L2)#
+            self.cap = cv2.VideoCapture(9,cv2.CAP_V4L2)#,cv2.CAP_V4L2
             self.cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc('M', 'J', 'P', 'G'))
             # for camera_index in range(1,10):
             #     self.cap = cv2.VideoCapture(camera_index,cv2.CAP_V4L2)
@@ -406,6 +406,7 @@ class Cameracontrol:
         color_coords_dict, frame, found_flag, still_flag = self.get_center(duration, still_threshold, MIN_AREA, MAX_AREA)
         closest_color = None
         cv2.imshow("cloest",frame)
+        cv2.waitKey(1)
         closest_distance = float('inf')
         if found_flag:
             for color, coord in color_coords_dict.items():
@@ -414,7 +415,7 @@ class Cameracontrol:
                     closest_distance = distance
                     closest_color = color
             if closest_color:
-                self.close_windows()
+                # self.close_windows()
                 return color_mapping.get(closest_color), color_coords_dict[closest_color], found_flag, still_flag
                 
         else:
@@ -434,6 +435,7 @@ class Cameracontrol:
         """
         color_coords_dict, frame, found_flag, still_flag = self.get_center(duration, still_threshold, MIN_AREA, MAX_AREA)
         cv2.imshow("colorcenter",frame)
+        cv2.waitKey(1)
         color_mapping = {
             1: "red",
             2: "green",
