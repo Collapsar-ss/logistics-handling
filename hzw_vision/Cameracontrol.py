@@ -6,7 +6,7 @@ import struct
 from pyzbar.pyzbar import decode
 from collections import Counter
 import threading
-# from picamera2 import Picamera2
+from picamera2 import Picamera2
 
 
 class Cameracontrol:
@@ -21,15 +21,19 @@ class Cameracontrol:
         self.frame=None
         if(cam_mode ==0):  
         # 从序号0开始尝试，最大尝试到9）
-            for camera_index in range(10):
-                self.cap = cv2.VideoCapture(camera_index)
-                if self.cap.isOpened():
-                    print(f"成功打开color摄像头,序号为: {camera_index}")
-                    break
-                else:
-                    self.cap.release()
-            else:
-                raise ValueError("没有找到可以打开的摄像头设备")
+            self.cap = cv2.VideoCapture(9,cv2.CAP_V4L2)#,cv2.CAP_V4L2
+            self.cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc('M', 'J', 'P', 'G'))
+            # for camera_index in range(1,10):
+            #     self.cap = cv2.VideoCapture(camera_index,cv2.CAP_V4L2)
+            #     self.cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc('M', 'J', 'P', 'G'))
+
+            #     if self.cap.isOpened():
+            #         print(f"成功打开color摄像头,序号为: {camera_index}")
+            #         break
+            #     else:
+            #         self.cap.release()
+            # else:
+            #     raise ValueError("没有找到可以打开的摄像头设备")
             
         elif(cam_mode ==1):
         #打开二维码摄像头
@@ -42,12 +46,12 @@ class Cameracontrol:
         # self.current_y = None
         # self.still_flag = None
         # self.current_color_id = None
-
-    def release_resources(self):
+    def close_cam(self):
+        self.cap.release()
+    def close_windows(self):
         """
         释放摄像头资源，并关闭相关的图像显示窗口。
         """
-        self.cap.release()
         cv2.destroyAllWindows()
     def update_color_center(self,color):
         """
@@ -56,7 +60,7 @@ class Cameracontrol:
             color(int)
         返回值：(x,y)
         """
-        color_coords, found_flag, _ = self.get_color_center(color,MIN_AREA=10000,MAX_AREA=30000)
+        color_coords, found_flag, _ = self.get_color_center(color,MIN_AREA=10000,MAX_AREA=30000)#30000
         if(found_flag):
             #更新颜色坐标
             return color_coords
@@ -173,6 +177,8 @@ class Cameracontrol:
             for obj in decoded_objects:
                 data = obj.data.decode('utf-8')
                 self.Csi_cam.stop()
+                self.Csi_cam.close()
+                cv2.destroyAllWindows()
                 # 如果成功解码到条码，则返回识别到的字符串数据
                 return data
             # 查看扫码时的实时画面
@@ -181,7 +187,7 @@ class Cameracontrol:
                 break
 
         return None
-    def get_center(self, duration=0.5, still_threshold=2, MIN_AREA=16000, MAX_AREA=36000):
+    def get_center(self, duration=0.5, still_threshold=2, MIN_AREA=16000, MAX_AREA=38000):
         """
         得到颜色块的坐标和静止状态
         返回：
@@ -347,7 +353,7 @@ class Cameracontrol:
                 cv2.line(frame, (int(x_center), int(y_center - cross_length)),
                          (int(x_center), int(y_center + cross_length)), (0, 0, 255), 1)
 
-            cv2.imshow("Processed Frame", frame)
+            # cv2.imshow("Processed Frame", frame)
             if cv2.waitKey(1) & 0xFF == ord('q'):
                 break
 
@@ -399,6 +405,8 @@ class Cameracontrol:
         }
         color_coords_dict, frame, found_flag, still_flag = self.get_center(duration, still_threshold, MIN_AREA, MAX_AREA)
         closest_color = None
+        cv2.imshow("cloest",frame)
+        cv2.waitKey(1)
         closest_distance = float('inf')
         if found_flag:
             for color, coord in color_coords_dict.items():
@@ -407,11 +415,13 @@ class Cameracontrol:
                     closest_distance = distance
                     closest_color = color
             if closest_color:
+                # self.close_windows()
                 return color_mapping.get(closest_color), color_coords_dict[closest_color], found_flag, still_flag
+                
         else:
             return None, None, found_flag, still_flag
 
-    def get_color_center(self, color_id, duration=0.5, still_threshold=2, MIN_AREA=16000, MAX_AREA=36000):
+    def get_color_center(self, color_id, duration=0.5, still_threshold=2, MIN_AREA=16000, MAX_AREA=38000):
         """
         获取指定颜色的中心坐标及相关标志
 
@@ -423,7 +433,9 @@ class Cameracontrol:
         返回:
         包含指定颜色的坐标列表（如果检测到指定颜色）、found_flag（是否检测到指定颜色）、still_flag（是否有静止物块）
         """
-        color_coords_dict, _, found_flag, still_flag = self.get_center(duration, still_threshold, MIN_AREA, MAX_AREA)
+        color_coords_dict, frame, found_flag, still_flag = self.get_center(duration, still_threshold, MIN_AREA, MAX_AREA)
+        cv2.imshow("colorcenter",frame)
+        cv2.waitKey(1)
         color_mapping = {
             1: "red",
             2: "green",
@@ -444,4 +456,5 @@ class Cameracontrol:
 # while(True):
 
 #     color_cam.get_center(MIN_AREA=10000,MAX_AREA=30000)
+
 

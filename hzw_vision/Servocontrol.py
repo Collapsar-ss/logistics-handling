@@ -25,17 +25,19 @@ STORE_3=172 #蓝色盘
 class Servocontrol:
     def __init__(self):
         # 配置串口
-        self.ser = serial.Serial("com3", 9600)#/dev/ttyAMA0
+        self.ser = serial.Serial("/dev/ttyAMA0", 9600)#/dev/ttyAMA0
+        self.cnt1 =0
+        self.cnt2 =0
         # 用于记录每个舵机上一次设置的角度，初始化为None
         self.last_angle_dict = {}
         self.step_size_dict = {
             1: 1.5,
             2: 0.75,
             3: 5,
-            9: 0.2
+            9: 0.6
         }
         # 进行机械臂初始化操作
-        self.extend_arm()
+        self.fold_arm()
     def UARTServo(self, servonum, target_angle):
         if servonum < 1 or servonum > 16:
             raise ValueError("servonum_error")
@@ -56,7 +58,7 @@ class Servocontrol:
             date3 = int(current_angle % 10 + 48)
             cmd = bytearray([36, servonum, date1, date2, date3, 35])
             self.ser.write(cmd)
-            # time.sleep(0.005)  # 适当缩短每次步进的间隔时间，可调整
+            time.sleep(0.008)  # 适当缩短每次步进的间隔时间，可调整
         # 最后再设置一次目标角度，确保最终能准确到达
         date1 = int(target_angle / 100 + 48)
         date2 = int((target_angle % 100) / 10 + 48)
@@ -97,11 +99,10 @@ class Servocontrol:
         """
         从物料盘抓取指定颜色(数字序号)物料
         """
-        self.turn_storage(color_id)#转动储物盘
-        
-        # 从转盘抓取物料到车上
-        self.extend_arm()         
         self.UARTServo(3, HOLD)    
+        self.turn_storage(color_id)#转动储物盘
+        self.cnt1+=1
+        # 从转盘抓取物料到车上         
         self.UARTServo(2, HEIGHT_4-3)
         time.sleep(0.15)
         self.UARTServo(2, HEIGHT_4)
@@ -111,26 +112,27 @@ class Servocontrol:
         self.UARTServo(2, HEIGHT_5-2)
         time.sleep(0.1)
         self.UARTServo(2, HEIGHT_5)
-        self.UARTServo(1, ANGLE_CENTER)
-        time.sleep(0.5)
-        self.UARTServo(3, OPEN)
-        self.UARTServo(2, HEIGHT_3)
-        self.extend_arm()
+        if(self.cnt1==3 or self.cnt1==6):
+            self.fold_arm()
+        else:
+            self.extend_arm()
         print("grab color",color_id ,"over")
     def grab_2(self,color_id):
         self.turn_storage(color_id)#转动储物盘
-        self.extend_arm()
+        self.cnt2+=1
         self.UARTServo(2,HEIGHT_1)
         self.UARTServo(3,HOLD)
         self.UARTServo(2, HEIGHT_4-3)
         time.sleep(0.15)
         self.UARTServo(2, HEIGHT_4)
         self.UARTServo(1, ANLGE_STORE)
-        time.sleep(0.5)
+        time.sleep(0.8)
         self.UARTServo(3, OPEN)
         self.UARTServo(2, HEIGHT_5)
-        self.extend_arm()
-
+        if(self.cnt2==3 or self.cnt2==6):
+            self.fold_arm()
+        else:
+            self.extend_arm()
     def put_1(self,color_id):
         self.turn_storage(color_id)
         self.fold_arm()
@@ -141,7 +143,7 @@ class Servocontrol:
         self.UARTServo(2,HEIGHT_4)
         self.UARTServo(1,ANGLE_CENTER)
         self.UARTServo(2,HEIGHT_1)
-        time.sleep(0.3)
+        time.sleep(0.8)
         self.UARTServo(3,OPEN)
         self.extend_arm() 
     def put_2(self,color_id):
@@ -154,7 +156,7 @@ class Servocontrol:
         self.UARTServo(2,HEIGHT_4)
         self.UARTServo(1,ANGLE_CENTER)
         self.UARTServo(2,HEIGHT_2)
-        time.sleep(0.3)
+        time.sleep(0.8)
         self.UARTServo(3,OPEN)
         self.extend_arm() 
 
