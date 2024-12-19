@@ -66,10 +66,11 @@ while(True):
                 #开始按顺序抓
                 for target_color_id in color_id[0]:
                     while(True):
-                        current_color_id, _, _, still_flag= color_cam.get_closest_center((0.49,0.42))    
-                        if(target_color_id ==current_color_id):
-                            servocontrol.grab_1(target_color_id)
-                            break
+                        current_color_id, _, _, still_flag= color_cam.get_closest_center((0.49,0.42))  
+                        if(still_flag):  
+                            if(target_color_id ==current_color_id):
+                                servocontrol.grab_1(target_color_id)
+                                break
                 print("抓取结束")
                 servocontrol.usual_arm()#收起机械臂
                 stm_serial.send_cmd(0,0,0,3,1)
