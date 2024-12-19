@@ -1,4 +1,4 @@
-[2024-12-12 03:08:17]	[info] incremental build: 28 source files changed
+[2024-12-13 18:45:59]	[info] incremental build: 29 source files changed
 These source files will be recompiled
 ---
 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': object (.o) file not exist
@@ -6,6 +6,7 @@ These source files will be recompiled
 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\bsp.c': object (.o) file not exist
 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\delay.c': object (.o) file not exist
 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\fifo.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\dma.c': object (.o) file not exist
 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\gpio.c': object (.o) file not exist
 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': object (.o) file not exist
 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c': object (.o) file not exist
@@ -30,480 +31,205 @@ These source files will be recompiled
 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_uart.c': object (.o) file not exist
 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\startup_stm32f407xx copy.s': object (.o) file not exist
 
-[2024-12-12 03:08:19]	[done]
+[2024-12-13 18:46:02]	[done]
 	build successfully !
 
-[2024-12-12 03:08:42]	[done]
-	build successfully !
-
-[2024-12-12 03:09:08]	[done]
-	build successfully !
-
-[2024-12-12 03:09:32]	[done]
-	build successfully !
-
-[2024-12-12 03:10:50]	[done]
-	build successfully !
-
-[2024-12-12 03:11:15]	[info] incremental build: 1 source files changed
-These source files will be recompiled
----
-'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
-
-[2024-12-12 03:11:15]	[done]
-	build successfully !
-
-[2024-12-12 03:14:10]	[info] incremental build: 1 source files changed
+[2024-12-13 18:47:54]	[info] incremental build: 1 source files changed
 These source files will be recompiled
 ---
 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
 
-[2024-12-12 03:14:11]	[done]
+[2024-12-13 18:47:55]	[done]
 	build successfully !
 
-[2024-12-12 03:14:34]	[info] incremental build: 1 source files changed
+[2024-12-13 18:55:11]	[info] incremental build: 1 source files changed
 These source files will be recompiled
 ---
 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
 
-[2024-12-12 03:14:35]	[done]
-	build successfully !
-
-[2024-12-12 03:15:02]	[info] incremental build: 1 source files changed
-These source files will be recompiled
----
-'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
-
-[2024-12-12 03:15:02]	[done]
-	build successfully !
-
-[2024-12-12 03:16:43]	[info] incremental build: 1 source files changed
-These source files will be recompiled
----
-'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
-
-[2024-12-12 03:16:43]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c", exit code: 1
+[2024-12-13 18:55:12]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c", exit code: 1
 command: 
   "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IDrivers/STM32F4xx_HAL_Driver/Src -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/Src/main.o -MMD ./Core/Src/main.c
    at unify_builder.Program.Main(String[] args_)
 ---
-./Core/Src/main.c: In function 'main':
-./Core/Src/main.c:299:29: error: 'packet_2' undeclared (first use in this function); did you mean 'packet2'?
-  299 |     Move_TransformXYZ_Micro(packet_2);
-      |                             ^~~~~~~~
-      |                             packet2
-./Core/Src/main.c:299:29: note: each undeclared identifier is reported only once for each function it appears in
+./Core/Src/main.c: In function 'HAL_UARTEx_RxEventCallback':
+./Core/Src/main.c:436:27: error: 'currentTime' undeclared (first use in this function)
+  436 |         lastReceiveTime = currentTime;
+      |                           ^~~~~~~~~~~
+./Core/Src/main.c:436:27: note: each undeclared identifier is reported only once for each function it appears in
 
-[2024-12-12 03:16:55]	[info] incremental build: 1 source files changed
+[2024-12-13 18:55:40]	[info] incremental build: 1 source files changed
 These source files will be recompiled
 ---
 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
 
-[2024-12-12 03:16:56]	[done]
+[2024-12-13 18:55:40]	[done]
 	build successfully !
 
-[2024-12-12 03:17:48]	[info] incremental build: 1 source files changed
+[2024-12-13 19:02:10]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-13 19:02:11]	[done]
+	build successfully !
+
+[2024-12-13 19:06:53]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-13 19:06:53]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IDrivers/STM32F4xx_HAL_Driver/Src -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/Src/main.o -MMD ./Core/Src/main.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/Src/main.c: In function 'HAL_UARTEx_RxEventCallback':
+./Core/Src/main.c:90:29: error: expected identifier or '(' before numeric constant
+   90 | #define RECEIVE_INTERVAL_MS 500  // 设定时间间隔阈值（毫秒）
+      |                             ^~~
+./Core/Src/main.c:417:20: note: in expansion of macro 'RECEIVE_INTERVAL_MS'
+  417 |     const uint32_t RECEIVE_INTERVAL_MS = 100; // 设定接收间隔，单位毫秒
+      |                    ^~~~~~~~~~~~~~~~~~~
+./Core/Src/main.c: At top level:
+./Core/Src/main.c:89:17: warning: 'lastReceiveTime' defined but not used [-Wunused-variable]
+   89 | static uint32_t lastReceiveTime = 0;
+      |                 ^~~~~~~~~~~~~~~
+
+[2024-12-13 19:07:23]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-13 19:07:23]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IDrivers/STM32F4xx_HAL_Driver/Src -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/Src/main.o -MMD ./Core/Src/main.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/Src/main.c: In function 'HAL_UARTEx_RxEventCallback':
+./Core/Src/main.c:90:30: error: expected identifier or '(' before numeric constant
+   90 | #define RECEIVE_INTERVAL_MS  500 ; // 设定时间间隔阈值（毫秒）
+      |                              ^~~
+./Core/Src/main.c:417:20: note: in expansion of macro 'RECEIVE_INTERVAL_MS'
+  417 |     const uint32_t RECEIVE_INTERVAL_MS = 100; // 设定接收间隔，单位毫秒
+      |                    ^~~~~~~~~~~~~~~~~~~
+./Core/Src/main.c:417:40: error: expected expression before '=' token
+  417 |     const uint32_t RECEIVE_INTERVAL_MS = 100; // 设定接收间隔，单位毫秒
+      |                                        ^
+./Core/Src/main.c:90:34: error: expected ')' before ';' token
+   90 | #define RECEIVE_INTERVAL_MS  500 ; // 设定时间间隔阈值（毫秒）
+      |                                  ^
+./Core/Src/main.c:424:48: note: in expansion of macro 'RECEIVE_INTERVAL_MS'
+  424 |         if ((currentTime - lastReceiveTime) >= RECEIVE_INTERVAL_MS)
+      |                                                ^~~~~~~~~~~~~~~~~~~
+./Core/Src/main.c:424:12: note: to match this '('
+  424 |         if ((currentTime - lastReceiveTime) >= RECEIVE_INTERVAL_MS)
+      |            ^
+./Core/Src/main.c: At top level:
+./Core/Src/main.c:89:17: warning: 'lastReceiveTime' defined but not used [-Wunused-variable]
+   89 | static uint32_t lastReceiveTime = 0;
+      |                 ^~~~~~~~~~~~~~~
+
+[2024-12-13 19:07:48]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-13 19:07:49]	[done]
+	build successfully !
+
+[2024-12-13 19:10:26]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-13 19:10:27]	[done]
+	build successfully !
+
+[2024-12-13 19:16:25]	[info] incremental build: 1 source files changed
 These source files will be recompiled
 ---
 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
 
-[2024-12-12 03:17:48]	[done]
+[2024-12-13 19:16:25]	[done]
 	build successfully !
 
-[2024-12-12 03:20:00]	[info] incremental build: 1 source files changed
+[2024-12-13 19:18:56]	[info] incremental build: 1 source files changed
 These source files will be recompiled
 ---
 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
 
-[2024-12-12 03:20:00]	[done]
+[2024-12-13 19:18:56]	[done]
 	build successfully !
 
-[2024-12-12 03:24:11]	[info] incremental build: 8 source files changed
+[2024-12-13 19:34:36]	[info] incremental build: 3 source files changed
 These source files will be recompiled
 ---
-'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
-'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': source file has been changed.
-'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\bsp.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
-'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\gpio.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
-'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
-'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
-'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_it.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
-'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\usart.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_it.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\usart.c': source file has been changed.
 
-[2024-12-12 03:24:12]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c", exit code: 1
-command: 
-  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IDrivers/STM32F4xx_HAL_Driver/Src -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/BSP/Emm_V5.o -MMD ./Core/BSP/Emm_V5.c
-   at unify_builder.Program.compileByMulThread(Int32 thrNum, CmdInfo[] cmds_, List`1 errLogs)
-   at unify_builder.Program.Main(String[] args_)
----
-./Core/BSP/Emm_V5.c: In function 'Emm_V5_Solve_Stop':
-./Core/BSP/Emm_V5.c:453:3: error: 'cmd' undeclared (first use in this function)
-  453 |   cmd[0]  =  0x00;                      // ��ַ(ȫ���޸�)
-      |   ^~~
-./Core/BSP/Emm_V5.c:453:3: note: each undeclared identifier is reported only once for each function it appears in
-
-[2024-12-12 03:24:52]	[info] incremental build: 6 source files changed
-These source files will be recompiled
----
-'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': source file has been changed.
-'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\gpio.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
-'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
-'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
-'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_it.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
-'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\usart.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
-
-[2024-12-12 03:24:52]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c", exit code: 1
-command: 
-  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IDrivers/STM32F4xx_HAL_Driver/Src -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/BSP/Emm_V5.o -MMD ./Core/BSP/Emm_V5.c
-   at unify_builder.Program.Main(String[] args_)
----
-./Core/BSP/Emm_V5.c: In function 'Emm_V5_Solve_Stop':
-./Core/BSP/Emm_V5.c:453:3: error: 'cmd' undeclared (first use in this function)
-  453 |   cmd[0]  =  0x00;                      // ��ַ(ȫ���޸�)
-      |   ^~~
-./Core/BSP/Emm_V5.c:453:3: note: each undeclared identifier is reported only once for each function it appears in
-
-[2024-12-12 03:25:32]	[info] incremental build: 6 source files changed
-These source files will be recompiled
----
-'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': source file has been changed.
-'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\gpio.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
-'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
-'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
-'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_it.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
-'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\usart.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
-
-[2024-12-12 03:25:33]	[done]
+[2024-12-13 19:34:37]	[done]
 	build successfully !
 
-[2024-12-12 03:26:11]	[info] incremental build: 1 source files changed
+[2024-12-13 19:44:52]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\usart.c': source file has been changed.
+
+[2024-12-13 19:44:53]	[done]
+	build successfully !
+
+[2024-12-13 19:45:08]	[done]
+	build successfully !
+
+[2024-12-13 19:48:30]	[done]
+	build successfully !
+
+[2024-12-13 19:51:14]	[done]
+	build successfully !
+
+[2024-12-13 19:52:09]	[done]
+	build successfully !
+
+[2024-12-13 19:55:35]	[info] incremental build: 1 source files changed
 These source files will be recompiled
 ---
 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
 
-[2024-12-12 03:26:12]	[done]
+[2024-12-13 19:55:36]	[done]
 	build successfully !
 
-[2024-12-12 03:26:43]	[info] incremental build: 1 source files changed
+[2024-12-13 20:41:13]	[info] incremental build: 1 source files changed
 These source files will be recompiled
 ---
 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
 
-[2024-12-12 03:26:43]	[done]
+[2024-12-13 20:41:14]	[done]
 	build successfully !
 
-[2024-12-12 03:27:12]	[info] incremental build: 1 source files changed
-These source files will be recompiled
----
-'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
-
-[2024-12-12 03:27:13]	[done]
+[2024-12-13 20:42:46]	[done]
 	build successfully !
 
-[2024-12-12 03:27:35]	[info] incremental build: 1 source files changed
-These source files will be recompiled
----
-'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
-
-[2024-12-12 03:27:36]	[done]
+[2024-12-13 20:45:18]	[done]
 	build successfully !
 
-[2024-12-12 03:28:21]	[info] incremental build: 1 source files changed
-These source files will be recompiled
----
-'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
-
-[2024-12-12 03:28:21]	[done]
+[2024-12-13 21:01:21]	[done]
 	build successfully !
 
-[2024-12-12 03:33:36]	[done]
-	build successfully !
-
-[2024-12-12 03:34:31]	[info] incremental build: 1 source files changed
-These source files will be recompiled
----
-'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
-
-[2024-12-12 03:34:32]	[done]
-	build successfully !
-
-[2024-12-12 03:35:52]	[info] incremental build: 1 source files changed
-These source files will be recompiled
----
-'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
-
-[2024-12-12 03:35:52]	[done]
-	build successfully !
-
-[2024-12-12 20:35:24]	[info] incremental build: 2 source files changed
-These source files will be recompiled
----
-'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': source file has been changed.
-'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
-
-[2024-12-12 20:35:25]	[done]
-	build successfully !
-
-[2024-12-12 21:24:51]	[info] incremental build: 2 source files changed
+[2024-12-13 21:09:50]	[info] incremental build: 5 source files changed
 These source files will be recompiled
 ---
 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\dma.c': source file has been changed.
 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_it.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\usart.c': source file has been changed.
 
-[2024-12-12 21:24:51]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c", exit code: 1
-command: 
-  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IDrivers/STM32F4xx_HAL_Driver/Src -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/app.o -MMD ./Core/APP/app.c
+[2024-12-13 21:09:52]	link failed !, exit code: 1
    at unify_builder.Program.Main(String[] args_)
 ---
-./Core/APP/app.c: In function 'Move_TransformXYZ_Micro':
-./Core/APP/app.c:395:10: warning: implicit declaration of function 'abs' [-Wimplicit-function-declaration]
-  395 |     if ((abs((int)ref_X) <= 100 && abs((int)ref_Y) <= 100 && abs((int)ref_Z)<= 5000))
-      |          ^~~
-./Core/APP/app.c:2:1: note: include '<stdlib.h>' or provide a declaration of 'abs'
-    1 | #include "app.h"
-  +++ |+#include <stdlib.h>
-    2 | //
-./Core/APP/app.c: In function 'Check_Position':
-./Core/APP/app.c:496:28: warning: statement with no effect [-Wunused-value]
-  496 |                 rxcmd_1[1] == 0x00 ;
-      |                 ~~~~~~~~~~~^~~~~~~
-./Core/APP/app.c:497:28: warning: statement with no effect [-Wunused-value]
-  497 |                 rxcmd_1[2] == 0x00 ;
-      |                 ~~~~~~~~~~~^~~~~~~
-./Core/APP/app.c: In function 'task_5':
-./Core/APP/app.c:1249:9: error: 'packet_2' undeclared (first use in this function); did you mean 'Packet2'?
- 1249 |     if (packet_2->order1[0] == RED)
-      |         ^~~~~~~~
-      |         Packet2
-./Core/APP/app.c:1249:9: note: each undeclared identifier is reported only once for each function it appears in
-./Core/APP/app.c: In function 'task_9':
-./Core/APP/app.c:1298:12: warning: passing argument 1 of 'task_2' from incompatible pointer type [-Wincompatible-pointer-types]
- 1298 |     task_2(rxcmd_1);
-      |            ^~~~~~~
-      |            |
-      |            uint8_t * {aka unsigned char *}
-./Core/APP/app.c:554:25: note: expected 'Packet2 *' but argument is of type 'uint8_t *' {aka 'unsigned char *'}
-  554 | uint8_t task_2(Packet2 *packet_2) // 好像这么编程确实比较麻烦，把uart写到结构体里面确实会轻松很多
-      |                ~~~~~~~~~^~~~~~~~
-./Core/APP/app.c: In function 'task_6':
-./Core/APP/app.c:1273:1: warning: control reaches end of non-void function [-Wreturn-type]
- 1273 | }
-      | ^
-./Core/APP/app.c: In function 'task_9':
-./Core/APP/app.c:1299:1: warning: control reaches end of non-void function [-Wreturn-type]
- 1299 | }
-      | ^
-./Core/APP/app.c: In function 'task_11':
-./Core/APP/app.c:1325:1: warning: control reaches end of non-void function [-Wreturn-type]
- 1325 | }
-      | ^
-./Core/APP/app.c: In function 'task_13':
-./Core/APP/app.c:1351:1: warning: control reaches end of non-void function [-Wreturn-type]
- 1351 | }
-      | ^
-
-[2024-12-12 23:39:14]	[info] incremental build: 2 source files changed
-These source files will be recompiled
----
-'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
-'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
-
-[2024-12-12 23:39:14]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c", exit code: 1
-command: 
-  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IDrivers/STM32F4xx_HAL_Driver/Src -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/app.o -MMD ./Core/APP/app.c
-   at unify_builder.Program.Main(String[] args_)
----
-./Core/APP/app.c: In function 'Move_TransformXYZ_Micro':
-./Core/APP/app.c:395:10: warning: implicit declaration of function 'abs' [-Wimplicit-function-declaration]
-  395 |     if ((abs((int)ref_X) <= 100 && abs((int)ref_Y) <= 100 && abs((int)ref_Z)<= 5000))
-      |          ^~~
-./Core/APP/app.c:2:1: note: include '<stdlib.h>' or provide a declaration of 'abs'
-    1 | #include "app.h"
-  +++ |+#include <stdlib.h>
-    2 | //
-./Core/APP/app.c: In function 'Check_Position':
-./Core/APP/app.c:496:28: warning: statement with no effect [-Wunused-value]
-  496 |                 rxcmd_1[1] == 0x00 ;
-      |                 ~~~~~~~~~~~^~~~~~~
-./Core/APP/app.c:497:28: warning: statement with no effect [-Wunused-value]
-  497 |                 rxcmd_1[2] == 0x00 ;
-      |                 ~~~~~~~~~~~^~~~~~~
-./Core/APP/app.c: In function 'task_4':
-./Core/APP/app.c:952:5: error: 'else' without a previous 'if'
-  952 |     else if (packet_2->order1[0] == RED && packet_2->order1[1] == GREEN && packet_2->order1[2] == BLUE)
-      |     ^~~~
-./Core/APP/app.c: At top level:
-./Core/APP/app.c:1245:9: error: conflicting types for 'task_5'; have 'uint8_t(uint8_t *, Packet2 *)' {aka 'unsigned char(unsigned char *, Packet2 *)'}
- 1245 | uint8_t task_5(uint8_t *rxcmd_1 ,Packet2 * packet_2) // 这个是任务5，就是把所有东西都写进去，然后直接返回
-      |         ^~~~~~
-In file included from ./Core/APP/app.c:1:
-./Core/APP/app.h:105:9: note: previous declaration of 'task_5' with type 'uint8_t(uint8_t *)' {aka 'unsigned char(unsigned char *)'}
-  105 | uint8_t task_5(uint8_t *rxcmd_1);
-      |         ^~~~~~
-./Core/APP/app.c: In function 'task_9':
-./Core/APP/app.c:1312:12: warning: passing argument 1 of 'task_2' from incompatible pointer type [-Wincompatible-pointer-types]
- 1312 |     task_2(rxcmd_1);
-      |            ^~~~~~~
-      |            |
-      |            uint8_t * {aka unsigned char *}
-./Core/APP/app.c:555:25: note: expected 'Packet2 *' but argument is of type 'uint8_t *' {aka 'unsigned char *'}
-  555 | uint8_t task_2(Packet2 *packet_2) // 好像这么编程确实比较麻烦，把uart写到结构体里面确实会轻松很多
-      |                ~~~~~~~~~^~~~~~~~
-./Core/APP/app.c: In function 'task_sum':
-./Core/APP/app.c:1449:22: error: too few arguments to function 'task_5'
- 1449 |         txcmd_2[1] = task_5(rxcmd_1); // 执行任务同时返回完成状态，但是这里没执行完成就不会返回
-      |                      ^~~~~~
-./Core/APP/app.c:1245:9: note: declared here
- 1245 | uint8_t task_5(uint8_t *rxcmd_1 ,Packet2 * packet_2) // 这个是任务5，就是把所有东西都写进去，然后直接返回
-      |         ^~~~~~
-./Core/APP/app.c: In function 'task_6':
-./Core/APP/app.c:1287:1: warning: control reaches end of non-void function [-Wreturn-type]
- 1287 | }
-      | ^
-./Core/APP/app.c: In function 'task_9':
-./Core/APP/app.c:1313:1: warning: control reaches end of non-void function [-Wreturn-type]
- 1313 | }
-      | ^
-./Core/APP/app.c: In function 'task_11':
-./Core/APP/app.c:1339:1: warning: control reaches end of non-void function [-Wreturn-type]
- 1339 | }
-      | ^
-./Core/APP/app.c: In function 'task_13':
-./Core/APP/app.c:1365:1: warning: control reaches end of non-void function [-Wreturn-type]
- 1365 | }
-      | ^
-
-[2024-12-12 23:39:38]	[info] incremental build: 2 source files changed
-These source files will be recompiled
----
-'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
-'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
-
-[2024-12-12 23:39:39]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c", exit code: 1
-command: 
-  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IDrivers/STM32F4xx_HAL_Driver/Src -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/app.o -MMD ./Core/APP/app.c
-   at unify_builder.Program.Main(String[] args_)
----
-./Core/APP/app.c: In function 'Move_TransformXYZ_Micro':
-./Core/APP/app.c:395:10: warning: implicit declaration of function 'abs' [-Wimplicit-function-declaration]
-  395 |     if ((abs((int)ref_X) <= 100 && abs((int)ref_Y) <= 100 && abs((int)ref_Z)<= 5000))
-      |          ^~~
-./Core/APP/app.c:2:1: note: include '<stdlib.h>' or provide a declaration of 'abs'
-    1 | #include "app.h"
-  +++ |+#include <stdlib.h>
-    2 | //
-./Core/APP/app.c: In function 'Check_Position':
-./Core/APP/app.c:496:28: warning: statement with no effect [-Wunused-value]
-  496 |                 rxcmd_1[1] == 0x00 ;
-      |                 ~~~~~~~~~~~^~~~~~~
-./Core/APP/app.c:497:28: warning: statement with no effect [-Wunused-value]
-  497 |                 rxcmd_1[2] == 0x00 ;
-      |                 ~~~~~~~~~~~^~~~~~~
-./Core/APP/app.c: In function 'task_4':
-./Core/APP/app.c:952:5: error: 'else' without a previous 'if'
-  952 |     else if (packet_2->order1[0] == RED && packet_2->order1[1] == GREEN && packet_2->order1[2] == BLUE)
-      |     ^~~~
-./Core/APP/app.c: At top level:
-./Core/APP/app.c:1245:9: error: conflicting types for 'task_5'; have 'uint8_t(uint8_t *, Packet2 *)' {aka 'unsigned char(unsigned char *, Packet2 *)'}
- 1245 | uint8_t task_5(uint8_t *rxcmd_1 ,Packet2 * packet_2) // 这个是任务5，就是把所有东西都写进去，然后直接返回
-      |         ^~~~~~
-In file included from ./Core/APP/app.c:1:
-./Core/APP/app.h:105:9: note: previous declaration of 'task_5' with type 'uint8_t(uint8_t *)' {aka 'unsigned char(unsigned char *)'}
-  105 | uint8_t task_5(uint8_t *rxcmd_1);
-      |         ^~~~~~
-./Core/APP/app.c: In function 'task_9':
-./Core/APP/app.c:1312:12: warning: passing argument 1 of 'task_2' from incompatible pointer type [-Wincompatible-pointer-types]
- 1312 |     task_2(rxcmd_1);
-      |            ^~~~~~~
-      |            |
-      |            uint8_t * {aka unsigned char *}
-./Core/APP/app.c:555:25: note: expected 'Packet2 *' but argument is of type 'uint8_t *' {aka 'unsigned char *'}
-  555 | uint8_t task_2(Packet2 *packet_2) // 好像这么编程确实比较麻烦，把uart写到结构体里面确实会轻松很多
-      |                ~~~~~~~~~^~~~~~~~
-./Core/APP/app.c: In function 'task_6':
-./Core/APP/app.c:1287:1: warning: control reaches end of non-void function [-Wreturn-type]
- 1287 | }
-      | ^
-./Core/APP/app.c: In function 'task_9':
-./Core/APP/app.c:1313:1: warning: control reaches end of non-void function [-Wreturn-type]
- 1313 | }
-      | ^
-./Core/APP/app.c: In function 'task_11':
-./Core/APP/app.c:1339:1: warning: control reaches end of non-void function [-Wreturn-type]
- 1339 | }
-      | ^
-./Core/APP/app.c: In function 'task_13':
-./Core/APP/app.c:1365:1: warning: control reaches end of non-void function [-Wreturn-type]
- 1365 | }
-      | ^
-
-[2024-12-12 23:40:31]	[info] incremental build: 2 source files changed
-These source files will be recompiled
----
-'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
-'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
-
-[2024-12-12 23:40:31]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c", exit code: 1
-command: 
-  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IDrivers/STM32F4xx_HAL_Driver/Src -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/app.o -MMD ./Core/APP/app.c
-   at unify_builder.Program.Main(String[] args_)
----
-./Core/APP/app.c: In function 'Move_TransformXYZ_Micro':
-./Core/APP/app.c:395:10: warning: implicit declaration of function 'abs' [-Wimplicit-function-declaration]
-  395 |     if ((abs((int)ref_X) <= 100 && abs((int)ref_Y) <= 100 && abs((int)ref_Z)<= 5000))
-      |          ^~~
-./Core/APP/app.c:2:1: note: include '<stdlib.h>' or provide a declaration of 'abs'
-    1 | #include "app.h"
-  +++ |+#include <stdlib.h>
-    2 | //
-./Core/APP/app.c: In function 'Check_Position':
-./Core/APP/app.c:496:28: warning: statement with no effect [-Wunused-value]
-  496 |                 rxcmd_1[1] == 0x00 ;
-      |                 ~~~~~~~~~~~^~~~~~~
-./Core/APP/app.c:497:28: warning: statement with no effect [-Wunused-value]
-  497 |                 rxcmd_1[2] == 0x00 ;
-      |                 ~~~~~~~~~~~^~~~~~~
-./Core/APP/app.c: In function 'task_4':
-./Core/APP/app.c:952:5: error: 'else' without a previous 'if'
-  952 |     else if (packet_2->order1[0] == RED && packet_2->order1[1] == GREEN && packet_2->order1[2] == BLUE)
-      |     ^~~~
-./Core/APP/app.c: In function 'task_9':
-./Core/APP/app.c:1312:12: warning: passing argument 1 of 'task_2' from incompatible pointer type [-Wincompatible-pointer-types]
- 1312 |     task_2(rxcmd_1);
-      |            ^~~~~~~
-      |            |
-      |            uint8_t * {aka unsigned char *}
-./Core/APP/app.c:555:25: note: expected 'Packet2 *' but argument is of type 'uint8_t *' {aka 'unsigned char *'}
-  555 | uint8_t task_2(Packet2 *packet_2) // 好像这么编程确实比较麻烦，把uart写到结构体里面确实会轻松很多
-      |                ~~~~~~~~~^~~~~~~~
-./Core/APP/app.c: In function 'task_6':
-./Core/APP/app.c:1287:1: warning: control reaches end of non-void function [-Wreturn-type]
- 1287 | }
-      | ^
-./Core/APP/app.c: In function 'task_9':
-./Core/APP/app.c:1313:1: warning: control reaches end of non-void function [-Wreturn-type]
- 1313 | }
-      | ^
-./Core/APP/app.c: In function 'task_11':
-./Core/APP/app.c:1339:1: warning: control reaches end of non-void function [-Wreturn-type]
- 1339 | }
-      | ^
-./Core/APP/app.c: In function 'task_13':
-./Core/APP/app.c:1365:1: warning: control reaches end of non-void function [-Wreturn-type]
- 1365 | }
-      | ^
-
-[2024-12-12 23:41:12]	[info] incremental build: 2 source files changed
-These source files will be recompiled
----
-'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
-'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
-
-[2024-12-12 23:41:13]	link failed !, exit code: 1
-   at unify_builder.Program.Main(String[] args_)
----
-C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/Core/Src/main.o: in function `fputc':
-c:\Users\liyiqun\Desktop\logistics-handling\bujin/Core/APP/app.h:16: multiple definition of `fputc'; ./build/Debug/.obj/Core/APP/app.o:c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.h:16: first defined here
 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-closer.o): in function `_close_r':
 closer.c:(.text._close_r+0xc): warning: _close is not implemented and will always fail
 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-lseekr.o): in function `_lseek_r':
@@ -513,24 +239,226 @@ readr.c:(.text._read_r+0x10): warning: _read is not implemented and will always 
 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-writer.o): in function `_write_r':
 writer.c:(.text._write_r+0x10): warning: _write is not implemented and will always fail
 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: warning: ./build/Debug/bujin.elf has a LOAD segment with RWX permissions
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/Core/Src/main.o: in function `HAL_UARTEx_RxEventCallback':
+c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/Src/main.c:446:(.text.HAL_UARTEx_RxEventCallback+0x24): undefined reference to `HAL_UART_ReceiveToIdle_DMA'
 Memory region         Used Size  Region Size  %age Used
-             RAM:        1904 B       128 KB      1.45%
+             RAM:        1968 B       128 KB      1.50%
           CCMRAM:          0 GB        64 KB      0.00%
-           FLASH:       11904 B       512 KB      2.27%
+           FLASH:       10624 B       512 KB      2.03%
 collect2.exe: error: ld returned 1 exit status
 
 
-[2024-12-12 23:42:11]	[info] incremental build: 2 source files changed
+[2024-12-13 21:11:37]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-13 21:11:38]	link failed !, exit code: 1
+   at unify_builder.Program.Main(String[] args_)
+---
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-closer.o): in function `_close_r':
+closer.c:(.text._close_r+0xc): warning: _close is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-lseekr.o): in function `_lseek_r':
+lseekr.c:(.text._lseek_r+0x10): warning: _lseek is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-readr.o): in function `_read_r':
+readr.c:(.text._read_r+0x10): warning: _read is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-writer.o): in function `_write_r':
+writer.c:(.text._write_r+0x10): warning: _write is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: warning: ./build/Debug/bujin.elf has a LOAD segment with RWX permissions
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/Core/Src/main.o: in function `HAL_UARTEx_RxEventCallback':
+c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/Src/main.c:447:(.text.HAL_UARTEx_RxEventCallback+0x14): undefined reference to `HAL_UART_ReceiveToIdle_DMA'
+Memory region         Used Size  Region Size  %age Used
+             RAM:        1968 B       128 KB      1.50%
+          CCMRAM:          0 GB        64 KB      0.00%
+           FLASH:       10584 B       512 KB      2.02%
+collect2.exe: error: ld returned 1 exit status
+
+
+[2024-12-13 21:12:21]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-13 21:12:23]	[done]
+	build successfully !
+
+[2024-12-13 21:13:31]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-13 21:13:33]	[done]
+	build successfully !
+
+[2024-12-13 21:17:15]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-13 21:17:18]	[done]
+	build successfully !
+
+[2024-12-13 21:20:20]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-13 21:20:21]	[done]
+	build successfully !
+
+[2024-12-13 21:21:42]	[info] incremental build: 2 source files changed
 These source files will be recompiled
 ---
 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.h' has been changed.
 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.h' has been changed.
 
-[2024-12-12 23:42:12]	link failed !, exit code: 1
+[2024-12-13 21:21:45]	[done]
+	build successfully !
+
+[2024-12-13 21:24:33]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-13 21:24:35]	[done]
+	build successfully !
+
+[2024-12-13 21:25:19]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-13 21:25:20]	[done]
+	build successfully !
+
+[2024-12-13 21:26:07]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-13 21:26:09]	[done]
+	build successfully !
+
+[2024-12-13 21:31:39]	[done]
+	build successfully !
+
+[2024-12-13 21:32:08]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-13 21:32:09]	[done]
+	build successfully !
+
+[2024-12-13 21:33:11]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-13 21:33:12]	[done]
+	build successfully !
+
+[2024-12-13 21:42:26]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-13 21:42:27]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/Src -ICore/BSP -ICore/APP -IDrivers/STM32F4xx_HAL_Driver/Src -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/BSP/Emm_V5.o -MMD ./Core/BSP/Emm_V5.c
    at unify_builder.Program.Main(String[] args_)
 ---
-C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/Core/Src/main.o: in function `fputc':
-c:\Users\liyiqun\Desktop\logistics-handling\bujin/Core/APP/app.h:16: multiple definition of `fputc'; ./build/Debug/.obj/Core/APP/app.o:c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.h:16: first defined here
+./Core/BSP/Emm_V5.c: In function 'Emm_V5_Vel_Control':
+./Core/BSP/Emm_V5.c:162:3: error: too few arguments to function 'HAL_UART_Transmit'
+  162 |   HAL_UART_Transmit(&huart3, cmd, 8);
+      |   ^~~~~~~~~~~~~~~~~
+In file included from Core/Inc/stm32f4xx_hal_conf.h:411,
+                 from Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:29,
+                 from Core/Inc/main.h:30,
+                 from Core/Inc/usart.h:29,
+                 from ./Core/BSP/Emm_V5.h:7,
+                 from ./Core/BSP/Emm_V5.c:1:
+Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h:722:19: note: declared here
+  722 | HAL_StatusTypeDef HAL_UART_Transmit(UART_HandleTypeDef *huart, const uint8_t *pData, uint16_t Size, uint32_t Timeout);
+      |                   ^~~~~~~~~~~~~~~~~
+
+[2024-12-13 21:42:50]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-13 21:42:53]	[done]
+	build successfully !
+
+[2024-12-13 21:43:49]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': source file has been changed.
+
+[2024-12-13 21:43:50]	[done]
+	build successfully !
+
+[2024-12-13 21:55:02]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-13 21:55:05]	[done]
+	build successfully !
+
+[2024-12-13 21:58:16]	[done]
+	build successfully !
+
+[2024-12-13 22:14:59]	[info] incremental build: 3 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_it.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\usart.c': source file has been changed.
+
+[2024-12-13 22:15:02]	[done]
+	build successfully !
+
+[2024-12-13 22:20:46]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-13 22:20:49]	[done]
+	build successfully !
+
+[2024-12-13 22:24:42]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': source file has been changed.
+
+[2024-12-13 22:24:45]	[done]
+	build successfully !
+
+[2024-12-13 22:27:17]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-13 22:27:19]	[done]
+	build successfully !
+
+[2024-12-13 22:28:37]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-13 22:28:38]	[done]
+	build successfully !
+
+[2024-12-13 22:31:54]	link failed !, exit code: 1
+   at unify_builder.Program.Main(String[] args_)
+---
 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-closer.o): in function `_close_r':
 closer.c:(.text._close_r+0xc): warning: _close is not implemented and will always fail
 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-lseekr.o): in function `_lseek_r':
@@ -540,27 +468,149 @@ readr.c:(.text._read_r+0x10): warning: _read is not implemented and will always 
 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-writer.o): in function `_write_r':
 writer.c:(.text._write_r+0x10): warning: _write is not implemented and will always fail
 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: warning: ./build/Debug/bujin.elf has a LOAD segment with RWX permissions
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/startup_stm32f407xx copy.o: in function `Reset_Handler':
+c:\Users\liyiqun\Desktop\logistics-handling\bujin/./startup_stm32f407xx copy.s:95:(.text.Reset_Handler+0x2a): undefined reference to `SystemInit'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: c:\Users\liyiqun\Desktop\logistics-handling\bujin/./startup_stm32f407xx copy.s:99:(.text.Reset_Handler+0x32): undefined reference to `main'
 Memory region         Used Size  Region Size  %age Used
-             RAM:        1904 B       128 KB      1.45%
+             RAM:        1568 B       128 KB      1.20%
           CCMRAM:          0 GB        64 KB      0.00%
-           FLASH:       11904 B       512 KB      2.27%
+           FLASH:         720 B       512 KB      0.14%
 collect2.exe: error: ld returned 1 exit status
 
 
-[2024-12-12 23:47:30]	[info] incremental build: 2 source files changed
-These source files will be recompiled
+[2024-12-13 22:32:10]	link failed !, exit code: 1
+   at unify_builder.Program.Main(String[] args_)
 ---
-'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
-'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.h' has been changed.
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-closer.o): in function `_close_r':
+closer.c:(.text._close_r+0xc): warning: _close is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-lseekr.o): in function `_lseek_r':
+lseekr.c:(.text._lseek_r+0x10): warning: _lseek is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-readr.o): in function `_read_r':
+readr.c:(.text._read_r+0x10): warning: _read is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-writer.o): in function `_write_r':
+writer.c:(.text._write_r+0x10): warning: _write is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: warning: ./build/Debug/bujin.elf has a LOAD segment with RWX permissions
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/startup_stm32f407xx copy.o: in function `Reset_Handler':
+c:\Users\liyiqun\Desktop\logistics-handling\bujin/./startup_stm32f407xx copy.s:95:(.text.Reset_Handler+0x2a): undefined reference to `SystemInit'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: c:\Users\liyiqun\Desktop\logistics-handling\bujin/./startup_stm32f407xx copy.s:99:(.text.Reset_Handler+0x32): undefined reference to `main'
+Memory region         Used Size  Region Size  %age Used
+             RAM:        1568 B       128 KB      1.20%
+          CCMRAM:          0 GB        64 KB      0.00%
+           FLASH:         720 B       512 KB      0.14%
+collect2.exe: error: ld returned 1 exit status
 
-[2024-12-12 23:47:31]	[done]
-	build successfully !
 
-[2024-12-12 23:58:21]	[info] incremental build: 1 source files changed
+[2024-12-13 22:33:47]	link failed !, exit code: 1
+   at unify_builder.Program.Main(String[] args_)
+---
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-closer.o): in function `_close_r':
+closer.c:(.text._close_r+0xc): warning: _close is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-lseekr.o): in function `_lseek_r':
+lseekr.c:(.text._lseek_r+0x10): warning: _lseek is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-readr.o): in function `_read_r':
+readr.c:(.text._read_r+0x10): warning: _read is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-writer.o): in function `_write_r':
+writer.c:(.text._write_r+0x10): warning: _write is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: warning: ./build/Debug/bujin.elf has a LOAD segment with RWX permissions
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/startup_stm32f407xx copy.o: in function `Reset_Handler':
+c:\Users\liyiqun\Desktop\logistics-handling\bujin/./startup_stm32f407xx copy.s:95:(.text.Reset_Handler+0x2a): undefined reference to `SystemInit'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: c:\Users\liyiqun\Desktop\logistics-handling\bujin/./startup_stm32f407xx copy.s:99:(.text.Reset_Handler+0x32): undefined reference to `main'
+Memory region         Used Size  Region Size  %age Used
+             RAM:        1568 B       128 KB      1.20%
+          CCMRAM:          0 GB        64 KB      0.00%
+           FLASH:         720 B       512 KB      0.14%
+collect2.exe: error: ld returned 1 exit status
+
+
+[2024-12-13 22:34:43]	[info] incremental build: 1 source files changed
 These source files will be recompiled
 ---
 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
 
-[2024-12-12 23:58:22]	[done]
+[2024-12-13 22:34:43]	[done]
+	build successfully !
+
+[2024-12-13 22:36:06]	[done]
+	build successfully !
+
+[2024-12-13 22:38:06]	[done]
+	build successfully !
+
+[2024-12-13 22:38:49]	[done]
+	build successfully !
+
+[2024-12-13 22:39:47]	[done]
+	build successfully !
+
+[2024-12-13 22:45:10]	[done]
+	build successfully !
+
+[2024-12-16 22:05:58]	[info] incremental build: 5 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\dma.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_it.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\usart.c': source file has been changed.
+
+[2024-12-16 22:06:04]	[done]
+	build successfully !
+
+[2024-12-16 22:10:21]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-16 22:10:23]	[done]
+	build successfully !
+
+[2024-12-16 22:11:47]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-16 22:11:49]	[done]
+	build successfully !
+
+[2024-12-16 22:15:01]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-16 22:15:03]	[done]
+	build successfully !
+
+[2024-12-16 22:15:12]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-16 22:15:14]	[done]
+	build successfully !
+
+[2024-12-16 22:20:26]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-16 22:20:28]	[done]
+	build successfully !
+
+[2024-12-16 22:23:15]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-16 22:23:17]	[done]
+	build successfully !
+
+[2024-12-19 19:21:48]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-19 19:21:48]	[done]
 	build successfully !
 

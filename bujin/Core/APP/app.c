@@ -44,14 +44,15 @@ void Move_TransfromX(int32_t X)
     Target4 = X;
 
     Emm_V5_Pos_Control_Self(1, 1000, 10, Target1, 0, 1); // 多级同步标志位设置为1，
-    HAL_Delay(1);
+    HAL_Delay(10);
     Emm_V5_Pos_Control_Self(2, 1000, 10, Target2, 0, 1);
-    HAL_Delay(1);
+    HAL_Delay(10);
     Emm_V5_Pos_Control_Self(3, 1000, 10, Target3, 0, 1);
-    HAL_Delay(1);
+    HAL_Delay(10);
     Emm_V5_Pos_Control_Self(4, 1000, 10, Target4, 0, 1);
-    HAL_Delay(1);
+    HAL_Delay(10);
     Emm_V5_Synchronous_motion(0); // tongbu
+    HAL_Delay(10);
 }
 
 void Move_TransfromY(int32_t Y)
@@ -64,14 +65,36 @@ void Move_TransfromY(int32_t Y)
     Target4 = -Y;
 
     Emm_V5_Pos_Control_Self(1, 1000, 10, Target1, 0, 1); // 多级同步标志位设置为1，
-    HAL_Delay(1);
+    HAL_Delay(10);
     Emm_V5_Pos_Control_Self(2, 1000, 10, Target2, 0, 1);
-    HAL_Delay(1);
+    HAL_Delay(10);
     Emm_V5_Pos_Control_Self(3, 1000, 10, Target3, 0, 1);
-    HAL_Delay(1);
+    HAL_Delay(10);
     Emm_V5_Pos_Control_Self(4, 1000, 10, Target4, 0, 1);
-    HAL_Delay(1);
+    HAL_Delay(10);
     Emm_V5_Synchronous_motion(0); // tongbu
+    HAL_Delay(10);
+}
+
+void Move_TransfromY_Slow(int32_t Y)
+{
+    int32_t Target1, Target2, Target3, Target4 = 0;
+
+    Target3 = +Y; // 实验结果，不知道为啥与理论不一样，现在是规定的向左为正
+    Target1 = -Y;
+    Target2 = +Y;
+    Target4 = -Y;
+
+    Emm_V5_Pos_Control_Self(1, 100, 10, Target1, 0, 1); // 多级同步标志位设置为1，
+    HAL_Delay(10);
+    Emm_V5_Pos_Control_Self(2, 100, 10, Target2, 0, 1);
+    HAL_Delay(10);
+    Emm_V5_Pos_Control_Self(3, 100, 10, Target3, 0, 1);
+    HAL_Delay(10);
+    Emm_V5_Pos_Control_Self(4, 100, 10, Target4, 0, 1);
+    HAL_Delay(10);
+    Emm_V5_Synchronous_motion(0); // tongbu
+    HAL_Delay(10);
 }
 
 void Move_TransfromXY(int32_t XY)
@@ -85,14 +108,15 @@ void Move_TransfromXY(int32_t XY)
     Target4 = -2 * XY;
 
     Emm_V5_Pos_Control_Self(1, 1000, 10, Target1, 0, 1); // 多级同步标志位设置为1，
-    HAL_Delay(1);
+    HAL_Delay(10);
     Emm_V5_Pos_Control_Self(2, 1000, 10, Target2, 0, 1);
-    HAL_Delay(1);
+    HAL_Delay(10);
     Emm_V5_Pos_Control_Self(3, 1000, 10, Target3, 0, 1);
-    HAL_Delay(1);
+    HAL_Delay(10);
     Emm_V5_Pos_Control_Self(4, 1000, 10, Target4, 0, 1);
-    HAL_Delay(1);
+    HAL_Delay(10);
     Emm_V5_Synchronous_motion(0); // tongbu
+    HAL_Delay(10);
 }
 void Move_TransfromZ(int32_t Z) /// 感觉写完这些也就不需要别的了，就每一个步骤向前或者特定方向
 {
@@ -113,14 +137,15 @@ void Move_TransfromZ(int32_t Z) /// 感觉写完这些也就不需要别的了�
     Target4 = Target4 * ki;
 
     Emm_V5_Pos_Control_Self(1, 100, 10, Target1, 0, 1); // 多级同步标志位设置为1，
-    HAL_Delay(1);
+    HAL_Delay(10);
     Emm_V5_Pos_Control_Self(2, 100, 10, Target2, 0, 1);
-    HAL_Delay(1);
+    HAL_Delay(10);
     Emm_V5_Pos_Control_Self(3, 100, 10, Target3, 0, 1);
-    HAL_Delay(1);
+    HAL_Delay(10);
     Emm_V5_Pos_Control_Self(4, 100, 10, Target4, 0, 1);
-    HAL_Delay(1);
+    HAL_Delay(10);
     Emm_V5_Synchronous_motion(0); // tongbu
+    HAL_Delay(10);
 }
 
 // a pid to change angle
@@ -167,7 +192,7 @@ float outer_PID(float target_position) // 这个还是给x,y调试使用,z单独
 }
 
 float outer_PID_Y(float target_position) // 这个还是给x,y调试使用,z单独用一个
-{                                      // 这里的current angle就是要输入的角度，从摄像头那边得来
+{                                        // 这里的current angle就是要输入的角度，从摄像头那边得来
     float kp_outer = 0.4, ki_outer = 0, kd_outer = 0.2;
     float dt = 0.05;
     // 这里的接受不能使用那个recieveit，因为这样会打断整个程序，而在那个时候写入内存没有意义，算了通过参数和返回值传递信息
@@ -197,7 +222,7 @@ float outer_PID_Y(float target_position) // 这个还是给x,y调试使用,z单�
 }
 
 float outer_PID_Z(float target_position) // 这个还是给x,y调试使用,z单独用一个
-{                                      // 这里的current angle就是要输入的角度，从摄像头那边得来
+{                                        // 这里的current angle就是要输入的角度，从摄像头那边得来
     float kp_outer = 0.0038, ki_outer = 0, kd_outer = 0.002;
     float dt = 0.05;
     // 这里的接受不能使用那个recieveit，因为这样会打断整个程序，而在那个时候写入内存没有意义，算了通过参数和返回值传递信息
@@ -217,7 +242,7 @@ float outer_PID_Z(float target_position) // 这个还是给x,y调试使用,z单�
     float desired_angular_velocity = kp_outer * error_outer + ki_outer * integral_outer + kd_outer * derivative_outer;
 
     // 限幅输出，确保期望的角速度在合理范围内
-    float max_desired_velocity = 50.0 ; // 根据底盘特性设置
+    float max_desired_velocity = 50.0; // 根据底盘特性设置
     if (desired_angular_velocity > max_desired_velocity)
         desired_angular_velocity = max_desired_velocity;
     if (desired_angular_velocity < -max_desired_velocity)
@@ -243,17 +268,18 @@ void Move_TransformX_Micro(Packet2 *packet) // 传入的角度肯定是有负数
     Vel2 = Vx;
     Vel4 = Vx;
 
-    HAL_Delay(46);            // 因为间隔是0.05秒，所以50间隔
+    //HAL_Delay(10);            // 因为间隔是0.05秒，所以50间隔
     uint8_t acc = 2, snF = 1; //(给个慢点的加速度，因为是微调)(1是启动多机同步)
     Emm_V5_Vel_Control_Self(1, Vel1, acc, snF);
-    HAL_Delay(1);
+    HAL_Delay(10);
     Emm_V5_Vel_Control_Self(2, Vel2, acc, snF);
-    HAL_Delay(1);
+    HAL_Delay(10);
     Emm_V5_Vel_Control_Self(3, Vel3, acc, snF);
-    HAL_Delay(1);
+    HAL_Delay(10);
     Emm_V5_Vel_Control_Self(4, Vel4, acc, snF);
-    HAL_Delay(1);
+    HAL_Delay(10);
     Emm_V5_Synchronous_motion(0); // tongbu//每个最后动的都要加上这个
+    HAL_Delay(10);
 }
 
 void Move_TransformY_Micro(Packet2 *packet) // 传入的角度肯定是有负数的啊,数据大小待会规定好就行
@@ -273,23 +299,24 @@ void Move_TransformY_Micro(Packet2 *packet) // 传入的角度肯定是有负数
     Vel2 = +Vy;
     Vel4 = -Vy;
 
-    HAL_Delay(46);            // 因为间隔是0.05秒，所以50间隔
+    ///HAL_Delay(46);            // 因为间隔是0.05秒，所以50间隔
     uint8_t acc = 2, snF = 1; //(给个慢点的加速度，因为是微调)(1是启动多机同步)
     Emm_V5_Vel_Control_Self(1, Vel1, acc, snF);
-    HAL_Delay(1);
+    HAL_Delay(10);
     Emm_V5_Vel_Control_Self(2, Vel2, acc, snF);
-    HAL_Delay(1);
+    HAL_Delay(10);
     Emm_V5_Vel_Control_Self(3, Vel3, acc, snF);
-    HAL_Delay(1);
+    HAL_Delay(10);
     Emm_V5_Vel_Control_Self(4, Vel4, acc, snF);
-    HAL_Delay(1);
+    HAL_Delay(10);
     Emm_V5_Synchronous_motion(0); // tongbu//每个最后动的都要加上这个
+    HAL_Delay(10);
 }
 
 void Move_TransformZ_Micro(Packet2 *packet) // 传入的角度肯定是有负数的啊,数据大小待会规定好就行
 {
-    int16_t W = 0;                            // 这是角速度
-    int32_t ref_Z = - (packet->ref_z); // 好了现在可以进行转换了(改一下方向)
+    int16_t W = 0;                    // 这是角速度
+    int32_t ref_Z = -(packet->ref_z); // 好了现在可以进行转换了(改一下方向)
 
     W = (int16_t)(outer_PID_Z((float)ref_Z)); // 也不知道为啥要这么转，反正最后数据格式对了就行。。
 
@@ -300,25 +327,24 @@ void Move_TransformZ_Micro(Packet2 *packet) // 传入的角度肯定是有负数
     float Car_H = 1.67f, Car_W = 2.38f; // 这个变量随便什么格式，只要知道速度是int16_t,位置uint32_t;
     // 关于这个是角度还是弧度，还是要看具体参数，，所以只需要最后加上一个系数即可，不要纠结
     //(之后每个电机测试完再决定一个用于平衡的参数)
-    Vel3 = (int16_t)(-W * (Car_H / 2 + Car_W / 2) );
-    Vel1 = (int16_t)(-W * (Car_H / 2 + Car_W / 2)) ;
-    Vel2 = (int16_t)(+W * (Car_H / 2 + Car_W / 2)) ;
-    Vel4 = (int16_t)(+W * (Car_H / 2 + Car_W / 2)) ;
+    Vel3 = (int16_t)(-W * (Car_H / 2 + Car_W / 2));
+    Vel1 = (int16_t)(-W * (Car_H / 2 + Car_W / 2));
+    Vel2 = (int16_t)(+W * (Car_H / 2 + Car_W / 2));
+    Vel4 = (int16_t)(+W * (Car_H / 2 + Car_W / 2));
 
-
-    HAL_Delay(46);            // 因为间隔是0.05秒，所以50间隔
+    //HAL_Delay(46);            // 因为间隔是0.05秒，所以50间隔
     uint8_t acc = 2, snF = 1; //(给个慢点的加速度，因为是微调)(1是启动多机同步)
     Emm_V5_Vel_Control_Self(1, Vel1, acc, snF);
-    HAL_Delay(1);
+    HAL_Delay(10);
     Emm_V5_Vel_Control_Self(2, Vel2, acc, snF);
-    HAL_Delay(1);
+    HAL_Delay(10);
     Emm_V5_Vel_Control_Self(3, Vel3, acc, snF);
-    HAL_Delay(1);
+    HAL_Delay(10);
     Emm_V5_Vel_Control_Self(4, Vel4, acc, snF);
-    HAL_Delay(1);
+    HAL_Delay(10);
     Emm_V5_Synchronous_motion(0); // tongbu//每个最后动的都要加上这个
+    HAL_Delay(10);
 }
-
 
 // void Move_TransformXYZ_Micro(Packet2 *packet) // 传入的角度肯定是有负数的啊,数据大小待会规定好就行
 // {
@@ -367,8 +393,11 @@ void Move_TransformZ_Micro(Packet2 *packet) // 传入的角度肯定是有负数
 // 要有返回值自己判断的底盘
 uint8_t Move_TransformXYZ_Micro(Packet2 *packet) // 传入的角度肯定是有负数的啊,数据大小待会规定好就行
 {
-    int16_t W = 0;                            // 这是角速度
-    int32_t ref_Z = - (packet->ref_z); // 好了现在可以进行转换了(改一下方向)
+
+    int16_t K = 1; // 这是按照那个细分来的，假如细分从16变成64，这里再同时扩大四倍，就会那啥
+
+    int16_t W = 0;                    // 这是角速度
+    int32_t ref_Z = -(packet->ref_z); // 好了现在可以进行转换了(改一下方向)
 
     W = (int16_t)(outer_PID_Z((float)ref_Z)); // 也不知道为啥要这么转，反正最后数据格式对了就行。
 
@@ -387,37 +416,40 @@ uint8_t Move_TransformXYZ_Micro(Packet2 *packet) // 传入的角度肯定是有�
     int16_t Vel1 = 0, Vel2 = 0, Vel3 = 0, Vel4 = 0;
 
     // 直接在中间加上函数就行，判断是否到位，大致位置就是差30mm，也就是3cm都行
-    //int32_t ref_Z_check = (int32_t)labs((long)ref_Z); // 使用 labs 计算 long 类型的绝对值
+    // int32_t ref_Z_check = (int32_t)labs((long)ref_Z); // 使用 labs 计算 long 类型的绝对值
 
     // 检查 ref_X, ref_Y 是否在 -30 到 30 之间
     // 检查 ref_Z 是否在 -30 到 30 之间（注意转换为 int32_t 后处理）
-    
-    if ((abs((int)ref_X) <= 100 && abs((int)ref_Y) <= 100 && abs((int)ref_Z)<= 5000))
+
+    if ((abs((int)ref_X) <= 100 && abs((int)ref_Y) <= 100 && abs((int)ref_Z) <= 5000))
     {
         return 1; // 在这里return之后，就会退出函数，不再执行。
     }
 
     // 这里的参数也要带回去改
-    uint16_t Car_H = 1.67, Car_W = 2.38; // 这个变量随便什么格式，只要知道速度是int16_t,位置uint32_t;
+    float Car_H = 1.67f;
+    float Car_W = 2.38f;
+    // 这个变量随便什么格式，只要知道速度是int16_t,位置uint32_t;
     // 关于这个是角度还是弧度，还是要看具体参数，，所以只需要最后加上一个系数即可，不要纠结
     //(之后每个电机测试完再决定一个用于平衡的参数)
-    Vel3 = (int16_t)(-W * (Car_H / 2 + Car_W / 2)) + Vx + Vy;
-    Vel1 = (int16_t)(-W * (Car_H / 2 + Car_W / 2)) + Vx - Vy;
-    Vel2 = (int16_t)(+W * (Car_H / 2 + Car_W / 2)) + Vx + Vy;
-    Vel4 = (int16_t)(+W * (Car_H / 2 + Car_W / 2)) + Vx - Vy;
+    Vel3 = (int16_t)(K * (-W * (Car_H / 2 + Car_W / 2))) + K * Vx + K * Vy;
+    Vel1 = (int16_t)(K * (-W * (Car_H / 2 + Car_W / 2))) + K * Vx - K * Vy;
+    Vel2 = (int16_t)(K * (+W * (Car_H / 2 + Car_W / 2))) + K * Vx + K * Vy;
+    Vel4 = (int16_t)(K * (+W * (Car_H / 2 + Car_W / 2))) + K * Vx - K * Vy;
 
-    HAL_Delay(46); // 因为间隔是0.05秒，所以50间隔
+    //HAL_Delay(46); // 因为间隔是0.05秒，所以50间隔
 
     uint8_t acc = 2, snF = 1; //(给个慢点的加速度，因为是微调)(1是启动多机同步)
     Emm_V5_Vel_Control_Self(1, Vel1, acc, snF);
-    HAL_Delay(1);
+    HAL_Delay(10);
     Emm_V5_Vel_Control_Self(2, Vel2, acc, snF);
-    HAL_Delay(1);
+    HAL_Delay(10);
     Emm_V5_Vel_Control_Self(3, Vel3, acc, snF);
-    HAL_Delay(1);
+    HAL_Delay(10);
     Emm_V5_Vel_Control_Self(4, Vel4, acc, snF);
-    HAL_Delay(1);
+    HAL_Delay(10);
     Emm_V5_Synchronous_motion(0); // tongbu//每个最后动的都要加上这个
+    HAL_Delay(10);
     return 0;
 }
 
@@ -443,14 +475,15 @@ void Move_TransformZ_Micro_Self(void) // 传入的角度肯定是有负数的啊
     Vel4 = +W * (Car_H / 2 + Car_W / 2);
     uint8_t acc = 2, snF = 1; //(给个慢点的加速度，因为是微调)(1是启动多机同步)
     Emm_V5_Vel_Control_Self(1, Vel1, acc, snF);
-    HAL_Delay(1);
+    HAL_Delay(10);
     Emm_V5_Vel_Control_Self(2, Vel2, acc, snF);
-    HAL_Delay(1);
+    HAL_Delay(10);
     Emm_V5_Vel_Control_Self(3, Vel3, acc, snF);
-    HAL_Delay(1);
+    HAL_Delay(10);
     Emm_V5_Vel_Control_Self(4, Vel4, acc, snF);
-    HAL_Delay(1);
+    HAL_Delay(10);
     Emm_V5_Synchronous_motion(0); // tongbu//每个最后动的都要加上这个
+    HAL_Delay(10);
 }
 
 // 内环，输入期望的角速度，得到输出的控制量
@@ -480,42 +513,50 @@ float inner_PID(float kp_inner, float ki_inner, float kd_inner, float desired_an
 
 int fputc(int ch, FILE *f)
 {
-  HAL_UART_Transmit(&huart3, (uint8_t *) &ch, 1  , 1000);
-  return ch ;
+    HAL_UART_Transmit(&huart3, (uint8_t *)&ch, 1, 1000);
+    return ch;
 }
 
 // 写一个检测到位的命令函数
 // 我觉得就检测单个电机的到位情况，然后延迟100ms，别的应该也就到位了。
 // 这里说一下，rxcmd_1是和电机的通信，用于位置模式的位置移动，(代表rxcmd1)
 // 而和树莓派的通信，就是直接用Packet2 * packet_2(也就是代表全局变量中的packet2)
-uint8_t Check_Position(uint8_t * rxcmd_1)
+uint8_t Check_Position(uint8_t *rxcmd_1)
 {
-    uint32_t startTime = HAL_GetTick(); // 获取当前时间作为开始时间
-    uint32_t elapsedTime = 0;           // 已过去的时间
+    static uint32_t startTime= 0 ; // 获取当前时间作为开始时间
+    uint32_t elapsedTime = 0;
+    // 已过去的时间
+    elapsedTime = HAL_GetTick() - startTime; // 计算已过去的时间
+                                             // 注意明天要去修改电机的参数，要求到位就返回
 
-    while (1)
+    // if (rxcmd_1[0] == 0x01)
+    //  只检查一号电机的到位情况
+    //HAL_UART_Transmit(&huart3, rxcmd_1, sizeof(rxcmd_1), 0xFFFF);
+    if (rxcmd_1[1] == 0xFD && rxcmd_1[2] == 0x9F) // && rxcmd_1[3] == 0x6B)
     {
-        // if (rxcmd_1[0] == 0x01)
-        {                                                 // 只检查一号电机的到位情况
-            if (rxcmd_1[1] == 0xFD && rxcmd_1[2] == 0x9F) // && rxcmd_1[3] == 0x6B)
-            {
-                rxcmd_1[1] == 0x00 ;
-                rxcmd_1[2] == 0x00 ;
-                HAL_Delay(300); // 延迟0.3s进行下一步动作
-                return 1;       // 条件满足，立即返回1
-            }
-        }
-
-        elapsedTime = HAL_GetTick() - startTime; // 计算已过去的时间
-        // 注意明天要去修改电机的参数，要求到位就返回
-        if (elapsedTime >= 5000) // 目前觉得5000应该是够用了，要是之后每一个都卡在5s，那就是电机返回值有问题
-        {
-            return 1; // 超时，返回1
-        }
-
-        HAL_Delay(10); // 等待一段时间再检查(0.01秒检查一次)
+        rxcmd_1[1] = 0x00;
+        rxcmd_1[2] = 0x00;
+        elapsedTime = 0 ;
+        startTime = 0 ;
+        HAL_Delay(300); // 延迟0.3s进行下一步动作
+        //HAL_UART_Transmit(&huart3, rxcmd_1, sizeof(rxcmd_1), 0xFFFF);
+        return 1; // 条件满足，立即返回1
     }
-    HAL_Delay(1);
+
+    else if (elapsedTime >= 5000) // 目前觉得5000应该是够用了，要是之后每一个都卡在5s，那就是电机返回值有问题
+    {
+        elapsedTime = 0 ;
+        startTime = 0 ;
+        return 1; // 超时，返回1
+    }
+    else
+    {
+        return 0; // 没有超时，返回0
+    }
+
+    // HAL_Delay(10); // 等待一段时间再检查(0.01秒检查一次)
+
+    // HAL_Delay(1);
 }
 
 // 其实还需要写一个发送的函数，用于发送数据啥的，在每一个任务完成之后，发送指令
@@ -524,52 +565,70 @@ uint8_t Check_Position(uint8_t * rxcmd_1)
 uint8_t task_1(uint8_t *rxcmd_1) // 你搞错了把，和电机通信的是usart1
 {
 
-    Move_TransfromXY(100); //
+    Move_TransfromXY(130); // 130
     while (Check_Position(rxcmd_1) != 1)
     {
+        HAL_Delay(100);
     }
     HAL_Delay(100);
-    Move_TransfromY(1350);
+    Move_TransfromY(400); // 1320 400
     while (Check_Position(rxcmd_1) != 1)
     {
+        HAL_Delay(100);
     }
+    HAL_Delay(2000);
+    Move_TransfromY(920); // 1320
+    while (Check_Position(rxcmd_1) != 1)
+    {
+        HAL_Delay(100);
+    }
+    HAL_Delay(100);
     return 1; // 1表示任务完成
 }
 
-uint8_t task_2_real(Packet2 *packet_2  ,uint8_t *rxcmd_1)
-{
-    Move_TransfromX(packet_2->ref_x); //
+uint8_t task_2_real(Packet2 *packet_2, uint8_t *rxcmd_1)
+{//这里用位置模式去调整的话，需要考虑一个参数，因为并没有实际对应上。同样的数值，横着的就是要比竖着的多
+    float K_ref = 0.1228f;//用于换算返回的数值真实的数值
+    Move_TransfromX((int32_t)((packet_2->ref_x) * K_ref)); //
     while (Check_Position(rxcmd_1) != 1)
     {
+        HAL_Delay(100);
     }
     HAL_Delay(100);
-    Move_TransfromY(packet_2->ref_y);
+    Move_TransfromY((int32_t)((packet_2->ref_y) * K_ref * 1.33));
     while (Check_Position(rxcmd_1) != 1)
     {
+        HAL_Delay(100);
     }
     HAL_Delay(100);
-    //这里角度的调整先不上线，会影响前面的精度
+    // 这里角度的调整先不上线，会影响前面的精度
     // Move_TransfromZ(packet_2->ref_z);
     // while (Check_Position(rxcmd_1) != 1)
     // {
     // }
+    // uint8_t txd[1] = {0x01};
+    // HAL_UART_Transmit(&huart2, txd[0],1, 100);
     return 1; // 1表示任务完成
-
 }
 
 // 这个变量的写法表示写进来的应该要是全局变量中的packet2
 uint8_t task_2(Packet2 *packet_2) // 好像这么编程确实比较麻烦，把uart写到结构体里面确实会轻松很多
 {
+    // 不修改细分了，前面的数值太抽象了
+    // Emm_V5_Change_Subdivision_Up();
+    // HAL_Delay(100);
     while (Move_TransformXYZ_Micro(packet_2) != 1) // 就是返回数值不是一的话，就重新循环
     {
     }
+    // Emm_V5_Change_Subdivision_Down();
+    // HAL_Delay(100);
 
-    //这里真的要那个停止，不然就会以一个速度一直在偏离
-    // 这里需要树莓派发一个信号直接停止电机
-    // 写一个紧急停止信号，
+    // 这里真的要那个停止，不然就会以一个速度一直在偏离
+    //  这里需要树莓派发一个信号直接停止电机
+    //  写一个紧急停止信号，
     HAL_Delay(1);
-    //Emm_V5_Stop_Now(0x00, 0); // 全部停止，多机同步为false
-    //Emm_V5_Vel_Control_Self(0x00, 0, 1,0);//代替急停
+    // Emm_V5_Stop_Now(0x00, 0); // 全部停止，多机同步为false
+    // Emm_V5_Vel_Control_Self(0x00, 0, 1,0);//代替急停
 
     return 1;
 }
@@ -580,25 +639,35 @@ uint8_t task_3(uint8_t *rxcmd_1, Packet2 *packet_2)
     Move_TransfromX(-50);
     while (Check_Position(rxcmd_1) != 1)
     {
+        HAL_Delay(100);
     }
-    Move_TransfromY(-425);
+    HAL_Delay(100);
+    Move_TransfromY(-395);
     while (Check_Position(rxcmd_1) != 1)
     {
+        HAL_Delay(100);
     }
+    HAL_Delay(100);
     Move_TransfromZ(180);
     while (Check_Position(rxcmd_1) != 1)
     {
+        HAL_Delay(100);
     }
-    Move_TransfromX(1775);
+    HAL_Delay(100);
+    Move_TransfromX(1755);
     while (Check_Position(rxcmd_1) != 1)
     {
+        HAL_Delay(100);
     }
+    HAL_Delay(100);
     if (packet_2->order1[0] == RED)
     {
         Move_TransfromY(-150);
         while (Check_Position(rxcmd_1) != 1)
         {
+            HAL_Delay(100);
         }
+        HAL_Delay(100);
     }
     if (packet_2->order1[0] == GREEN)
     {
@@ -606,10 +675,11 @@ uint8_t task_3(uint8_t *rxcmd_1, Packet2 *packet_2)
     }
     if (packet_2->order1[0] == BLUE)
     {
-        Move_TransfromY(150);
         while (Check_Position(rxcmd_1) != 1)
         {
+            HAL_Delay(100);
         }
+        HAL_Delay(100);
     }
     return task_finished; // 应该是完成啦
 }
@@ -921,32 +991,27 @@ uint8_t task_4(uint8_t *rxcmd_1, Packet2 *packet_2, uint8_t *txcmd_2)
     static uint8_t into_count = 0; // 4.0进入，则开始校准所有信号都要防止不同的二次输入，只是4.0，不计数，
     static uint8_t last_taskID = 0xFF;
     static uint8_t last_state = 0xFF; // 返回4.颜色就是对其了
-    //其实上面返回的4.0 和4.1做出区分就好了。
+    // 其实上面返回的4.0 和4.1做出区分就好了。
     if (packet_2->taskID == last_taskID && packet_2->taskstate == last_state)
     {
         return 0; // 和上次一样的指令就不执行 ///随便返回一个乱七八糟的数字，反正不执行就行
     }
-    //返回4.0，开始校准
+    // 返回4.0，开始校准
 
-    if ( packet_2->taskstate == 0)//其实只要是进来了，就判断这一个零就好了
-    {///这就是对接下来的别的要调用这个函数的别的程序重新定义了//其实只需要接收这一个零就好了，
-        task_2(packet_2); // 直接执行校准
+    if (packet_2->taskstate == 0) // 其实只要是进来了，就判断这一个零就好了
+    {                             /// 这就是对接下来的别的要调用这个函数的别的程序重新定义了//其实只需要接收这一个零就好了，
+        task_2(packet_2);         // 直接执行校准
         txcmd_2[0] = 4;
         txcmd_2[1] = 0;
-        HAL_UART_Transmit(&huart2, txcmd_2, 2 ,0xFF);
-        return 0;         // 校准执行完成后，直接返回
+        HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFF);
+        return 0; // 校准执行完成后，直接返回
     }
-    //之后的多个程序都要用到这个函数，所以当进来的taskid改变之后，就要视作一个新的函数
+    // 之后的多个程序都要用到这个函数，所以当进来的taskid改变之后，就要视作一个新的函数
     if (packet_2->taskID != last_taskID)
     {
-        into_count = 0  ;//在别的程序不同的id进来的话，就先清空那啥，(其实后面假如用世界坐标，就不)
-        //用绝对位置，世界坐标的话，就不需要记录次数，只需要根据之前记录的绝对位置形成位移
+        into_count = 0; // 在别的程序不同的id进来的话，就先清空那啥，(其实后面假如用世界坐标，就不)
+        // 用绝对位置，世界坐标的话，就不需要记录次数，只需要根据之前记录的绝对位置形成位移
     }
-    
-
-
-
-
 
     into_count++; // 开始进行计数，然后//
     /// 这里想起来了，后面的也不能直接复制，这里的order要的顺序时不同的
@@ -957,7 +1022,7 @@ uint8_t task_4(uint8_t *rxcmd_1, Packet2 *packet_2, uint8_t *txcmd_2)
     // 1   2   3    红绿蓝
     if (packet_2->order1[0] == RED && packet_2->order1[1] == GREEN && packet_2->order1[2] == BLUE)
     {                        //////////////////要改order的种类
-    //注意当第一次进来的时候，已经在第一个颜色的位置了，所以要开始想第二个颜色移动
+                             // 注意当第一次进来的时候，已经在第一个颜色的位置了，所以要开始想第二个颜色移动
         if (into_count == 1) // 从第一个颜色开始移动到第二个颜色
         {
             Move_TransfromY(150); ///////////////要改移动到的位置
@@ -1002,7 +1067,7 @@ uint8_t task_4(uint8_t *rxcmd_1, Packet2 *packet_2, uint8_t *txcmd_2)
         }
     }
     /////   1   3    2 红懒绿
-    else if(packet_2->order1[0] == RED && packet_2->order1[1] == BLUE && packet_2->order1[2] == GREEN)
+    else if (packet_2->order1[0] == RED && packet_2->order1[1] == BLUE && packet_2->order1[2] == GREEN)
     {                        //////////////////要改order的种类
         if (into_count == 1) // 开始移动到第二个颜色
         {
@@ -1094,7 +1159,7 @@ uint8_t task_4(uint8_t *rxcmd_1, Packet2 *packet_2, uint8_t *txcmd_2)
         }
     }
     ///  2   3   1    绿蓝红
-    else if(packet_2->order1[0] == GREEN && packet_2->order1[1] == BLUE && packet_2->order1[2] == RED)
+    else if (packet_2->order1[0] == GREEN && packet_2->order1[1] == BLUE && packet_2->order1[2] == RED)
     {                        //////////////////要改order的种类
         if (into_count == 1) // 开始移动到第二个颜色
         {
@@ -1141,7 +1206,7 @@ uint8_t task_4(uint8_t *rxcmd_1, Packet2 *packet_2, uint8_t *txcmd_2)
     }
 
     //   3   1    2  蓝  红  绿
-    else if(packet_2->order1[0] == BLUE && packet_2->order1[1] == RED && packet_2->order1[2] == GREEN)
+    else if (packet_2->order1[0] == BLUE && packet_2->order1[1] == RED && packet_2->order1[2] == GREEN)
     {                        //////////////////要改order的种类
         if (into_count == 1) // 开始移动到第二个颜色
         {
@@ -1224,7 +1289,7 @@ uint8_t task_4(uint8_t *rxcmd_1, Packet2 *packet_2, uint8_t *txcmd_2)
             while (Check_Position(rxcmd_1) != 1)
             {
             }
-            //完成任务返回4.1
+            // 完成任务返回4.1
             txcmd_2[0] = packet_2->taskID;
             txcmd_2[1] = 0x01;
             HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFF); // 不想设置成无限等待
@@ -1233,22 +1298,20 @@ uint8_t task_4(uint8_t *rxcmd_1, Packet2 *packet_2, uint8_t *txcmd_2)
         }
     }
 
-    
-
     // 这个序号的更新放在程序最后，每次执行。更新
     last_taskID = packet_2->taskID;
     last_state = packet_2->taskstate;
 
-    if(into_count == 3)//这是对所有返回4.1之后的程序的自动启动，
+    if (into_count == 3) // 这是对所有返回4.1之后的程序的自动启动，
     {
-        packet_2->taskID = packet_2->taskID + 1;//自动调整到下一个程序
+        packet_2->taskID = packet_2->taskID + 1; // 自动调整到下一个程序
         packet_2->taskstate = 0;
     }
 
     return 0; /// 整体最后退出，不要通过主程序发送命令了
 }
-//这个task5可能也需要修改
-uint8_t task_5(uint8_t *rxcmd_1 ,Packet2 * packet_2) // 这个是任务5，就是把所有东西都写进去，然后直接返回
+// 这个task5可能也需要修改
+uint8_t task_5(uint8_t *rxcmd_1, Packet2 *packet_2) // 这个是任务5，就是把所有东西都写进去，然后直接返回
 {
     Move_TransfromX(-50);
     while (Check_Position(rxcmd_1) != 1)
@@ -1298,10 +1361,11 @@ uint8_t task_8(uint8_t *rxcmd_1) // 这个是任务8，就是把所有东西都�
     while (Check_Position(rxcmd_1) != 1)
     {
     }
-    Move_TransfromY(-825);
+    Move_TransfromY(-865);
     while (Check_Position(rxcmd_1) != 1)
     {
     }
+    HAL_Delay(500);
     Move_TransfromZ(-90);
     while (Check_Position(rxcmd_1) != 1)
     {
@@ -1376,7 +1440,7 @@ uint8_t task_15(uint8_t *rxcmd_1)
     while (Check_Position(rxcmd_1) != 1)
     {
     }
-    Move_TransfromY(-825);
+    Move_TransfromY(-845);
     while (Check_Position(rxcmd_1) != 1)
     {
     }
@@ -1384,11 +1448,12 @@ uint8_t task_15(uint8_t *rxcmd_1)
     while (Check_Position(rxcmd_1) != 1)
     {
     }
+    HAL_Delay(500);
     Move_TransfromY(-1775); // 说实话这个数据我不太确定，有待商榷
     while (Check_Position(rxcmd_1) != 1)
     {
     }
-    Move_TransfromXY(-100);
+    Move_TransfromXY(-130);
     return task_finished; // 应该是完成啦
 }
 // 可以那些任务四的任务返回，就自己进行，别的就按照程序去返回。
@@ -1408,12 +1473,12 @@ uint8_t task_sum(uint8_t *rxcmd_1, Packet2 *packet_2, uint8_t *txcmd_2)
 
     static uint8_t last_executed_taskstate = 0xFE; // 初始化为一个不可能的任state值
 
-    //要给两个id多次进入的权限，比如4和后面的啥啥啥。    
+    // 要给两个id多次进入的权限，比如4和后面的啥啥啥。
     //////
     /////
     /////这里要给两个id多次进入的权限，比如4和9，这个9后面要进行修改
     /////
-    if (packet_2->taskID == last_executed_taskID && packet_2->taskstate == last_executed_taskstate &&  packet_2->taskID != 4 && packet_2->taskID != 10)
+    if (packet_2->taskID == last_executed_taskID && packet_2->taskstate == last_executed_taskstate && packet_2->taskID != 4 && packet_2->taskID != 10)
     {
         // 如果相同，则不执行任何操作，并返回某个表示未执行的状态码（例如0）
         return 0;
@@ -1426,23 +1491,23 @@ uint8_t task_sum(uint8_t *rxcmd_1, Packet2 *packet_2, uint8_t *txcmd_2)
     }
     else if (packet_2->taskID == 2)
     {
-        //因为这部分进行了修改，是直接用位置模式走到位置，所以不需要通信，上面给下来二之后，移动到为然后返还
-        // txcmd_2[1] = 0x02;
-        // txcmd_2[2] = 0x00;
-        // HAL_UART_Transmit(&huart2, txcmd_2, 2, 10); // 发送2 0
+        // 因为这部分进行了修改，是直接用位置模式走到位置，所以不需要通信，上面给下来二之后，移动到为然后返还
+        //  txcmd_2[1] = 0x02;
+        //  txcmd_2[2] = 0x00;
+        //  HAL_UART_Transmit(&huart2, txcmd_2, 2, 10); // 发送2 0
 
-        //这里可能回出问题
-        txcmd_2[1] = task_2_real(packet_2 , rxcmd_1);              //这里再真正执行的时候
+        // 这里可能回出问题
+        txcmd_2[1] = task_2_real(packet_2, rxcmd_1); // 这里再真正执行的时候
         txcmd2_transmit(txcmd_2, packet_2);
     }
-    else if  (packet_2->taskID == 3)
+    else if (packet_2->taskID == 3)
     {
-        //不需要进行上面3.0的返回，只需要返回3.1，就可以了
-        // txcmd_2[0] = 0x03;
-        // txcmd_2[1] = 0x00;
-        // HAL_UART_Transmit(&huart2, txcmd_2, 2, 10); // 发送3 0
-        txcmd_2[1] = task_3(rxcmd_1, packet_2);     // 执行任务同时返回完成状态，但是这里没执行完成就不会返回
-
+        // 不需要进行上面3.0的返回，只需要返回3.1，就可以了
+        //  txcmd_2[0] = 0x03;
+        //  txcmd_2[1] = 0x00;
+        //  HAL_UART_Transmit(&huart2, txcmd_2, 2, 10); // 发送3 0
+        txcmd_2[1] = task_3(rxcmd_1, packet_2); // 执行任务同时返回完成状态，但是这里没执行完成就不会返回
+        
         txcmd2_transmit(txcmd_2, packet_2);
     }
     else if (packet_2->taskID == 4)
@@ -1452,7 +1517,7 @@ uint8_t task_sum(uint8_t *rxcmd_1, Packet2 *packet_2, uint8_t *txcmd_2)
     }
     else if (packet_2->taskID == 5)
     {
-        txcmd_2[1] = task_5(rxcmd_1 , packet_2); // 执行任务同时返回完成状态，但是这里没执行完成就不会返回
+        txcmd_2[1] = task_5(rxcmd_1, packet_2); // 执行任务同时返回完成状态，但是这里没执行完成就不会返回
         txcmd2_transmit(txcmd_2, packet_2);
     }
     else if (packet_2->taskID == 6)
@@ -1495,7 +1560,7 @@ uint8_t task_sum(uint8_t *rxcmd_1, Packet2 *packet_2, uint8_t *txcmd_2)
         txcmd_2[1] = task_15(rxcmd_1); // 执行任务同时返回完成状态，但是这里没执行完成就不会返回
         txcmd2_transmit(txcmd_2, packet_2);
     }
-    else 
+    else
     {
         return 0;
     }
@@ -1505,5 +1570,4 @@ uint8_t task_sum(uint8_t *rxcmd_1, Packet2 *packet_2, uint8_t *txcmd_2)
     last_executed_taskstate = packet_2->taskstate;
 
     return 1;
-
 }

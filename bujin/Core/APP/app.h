@@ -75,6 +75,7 @@ typedef struct
 #include "stdint.h"
 void Move_TransfromX(int32_t X);
 void Move_TransfromY(int32_t Y);
+void Move_TransfromY_Slow(int32_t Y);
 void Move_TransfromZ(int32_t Z);
 void Move_TransformZ_Micro(Packet2* packet);//用于角度纠偏的函数
 void Move_TransformX_Micro(Packet2* packet);//加入要把三个合并在一起的话，把输出合成就好。但是角度和位置应该pid要不同
@@ -91,13 +92,14 @@ void Move_TransfromXY(int32_t XY);//刚开始的向左前，不过改版之后�
 //
 //
 //
+uint8_t Check_Position(uint8_t *rxcmd_1);
 int fputc(int ch, FILE *f);
-uint8_t task_1(uint8_t *rxcmd_1);
+uint8_t task_1(uint8_t *rxcmd_1 );
 //这个才是真正的task2，接受到一个位置，然后通过位置模式移动到目标位置
 uint8_t task_2_real(Packet2 *packet_2 , uint8_t *rxcmd_1);
 //这个是真正的微调函数，别的之后都调用他
 uint8_t task_2(Packet2 *packet_2);
-uint8_t task_3(uint8_t *rxcmd_1 , Packet2 *packet_2 );
+uint8_t task_3(uint8_t *rxcmd_1 , Packet2 *packet_2);
 //这里传入的是全局变量的指针，当然能够这么去修改，这样就可以自己手动修改全局变量id，然后自己启动
 uint8_t task_4(uint8_t *rxcmd_1, Packet2 *packet_2 ,  uint8_t* txcmd_2 );
 uint8_t task_5(uint8_t *rxcmd_1 , Packet2 *packet_2 );

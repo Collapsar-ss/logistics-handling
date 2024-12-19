@@ -2,6 +2,7 @@
     "version": "0.2.0",
     "configurations": [
         
+        
         // {
         //     "cwd": "${workspaceFolder}",
         //     "executable": "build/Debug/bujin.elf",
@@ -21,7 +22,7 @@
             "executable": "build/Debug/bujin.elf",
             "runToEntryPoint": "main",
             "configFiles": [
-                "interface/cmsis-dap-v1.cfg",
+                "interface/stlink-v1.cfg",
                 "target/stm32f4x.cfg"
             ],
             "toolchainPrefix": "arm-none-eabi"

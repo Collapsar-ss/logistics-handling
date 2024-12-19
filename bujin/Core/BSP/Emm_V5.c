@@ -157,8 +157,11 @@ void Emm_V5_Vel_Control(uint8_t addr, uint8_t dir, uint16_t vel, uint8_t acc, bo
   cmd[6] =  snF;                        // 多机同步运动标志
   cmd[7] =  0x6B;                       // 校验字节
   
+
+  HAL_UART_Transmit(&huart3, cmd, 8 ,  0xFFFF);
   // 发送命令
   usart_SendCmd(cmd, 8);
+  
 }
 
 /**
@@ -192,6 +195,7 @@ void Emm_V5_Pos_Control(uint8_t addr, uint8_t dir, uint16_t vel, uint8_t acc, ui
   cmd[12] =  0x6B;                      // 校验字节（）这个多机同步是啥意思呢，感觉应该是需要使用的
   
   // 发送命令
+  //HAL_UART_Transmit(&huart3, cmd, 13 , 0xFFFF);
   usart_SendCmd(cmd, 13);
 }
 
@@ -381,23 +385,23 @@ void Emm_V5_Vel_Control_Self(uint8_t addr, int16_t vel, uint8_t acc, bool snF)//
 {
      uint8_t dir=0;
      uint16_t vel2=0;//因为格式问题进行的转换
-     if (addr == 0)
-     {
-      Emm_V5_Vel_Control_Self( 1 , vel, acc , 1);//多级同步信号设置成1，再统一修改
-      HAL_Delay(1);
-      Emm_V5_Vel_Control_Self( 2 , vel, acc , 1);//多级同步信号设置成1，再统一修改
-      HAL_Delay(1);
-      Emm_V5_Vel_Control_Self( 3 , vel, acc , 1);//多级同步信号设置成1，再统一修改
-      HAL_Delay(1);
-      Emm_V5_Vel_Control_Self( 4 , vel, acc , 1);//多级同步信号设置成1，再统一修改
-      HAL_Delay(1);
+    //  if (addr == 0)
+    //  {
+    //   Emm_V5_Vel_Control_Self( 1 , vel, acc , 1);//多级同步信号设置成1，再统一修改
+    //   HAL_Delay(1);
+    //   Emm_V5_Vel_Control_Self( 2 , vel, acc , 1);//多级同步信号设置成1，再统一修改
+    //   HAL_Delay(1);
+    //   Emm_V5_Vel_Control_Self( 3 , vel, acc , 1);//多级同步信号设置成1，再统一修改
+    //   HAL_Delay(1);
+    //   Emm_V5_Vel_Control_Self( 4 , vel, acc , 1);//多级同步信号设置成1，再统一修改
+    //   HAL_Delay(1);
 
-      Emm_V5_Synchronous_motion(0); // tongbu
-      HAL_Delay(1);
-      return 0;
+    //   Emm_V5_Synchronous_motion(0); // tongbu
+    //   HAL_Delay(1);
+    //   return 0;
 
       
-     }
+    //  }
      
 
      if(addr==1||addr==3)//这里先根据位号确定正方向
@@ -411,9 +415,9 @@ void Emm_V5_Vel_Control_Self(uint8_t addr, int16_t vel, uint8_t acc, bool snF)//
      //之后在根据输入数值的正负  决定要正方向转还是反方向转。
      if(vel>=0)
      {
-      vel2=(uint16_t)vel;
+      vel2=(uint16_t)(vel);
      }
-     if(vel<0)//你这里没有修改clk的数值啊，还是没有实现反向。
+     else if(vel<0)//你这里没有修改clk的数值啊，还是没有实现反向。
      {
           if(dir==0)//修改运动方向,因为要向反方向运动。
           {
@@ -425,7 +429,7 @@ void Emm_V5_Vel_Control_Self(uint8_t addr, int16_t vel, uint8_t acc, bool snF)//
           }
           vel2=(uint16_t)(-vel);
      }
-     uint16_t vel3=vel2*pi*diameter/3200;//(换算成mm)
+     uint16_t vel3 = vel2*pi*diameter/3200;//(换算成mm)
      Emm_V5_Vel_Control(addr,  dir,  vel3,  acc, snF); //相比上面没有相对/绝对也就是raf，因为速度就是直接给的，也没有clk
 }
 
@@ -442,7 +446,7 @@ void Emm_V5_Change_Subdivision_Up(void)
   cmd[1]  =  0x84;                      // 功能码
   cmd[2]  =  0x8A;                       // 说明书上这么写的
   cmd[3]  =  0X01;                       // 保存设置//
-  cmd[4]  =  0X20;                      // 32细分注意0X00是256细分（原来原来是给100走100mm，现在可以改一下100走10mm）
+  cmd[4]  =  0X40;                      // 32细分注意0X00是256细分（原来原来是给100走100mm，现在可以改一下100走10mm）
   cmd[5]  =  0X6B;                       // 标志位
   
   // 发送命令
