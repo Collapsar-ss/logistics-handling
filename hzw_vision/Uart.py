@@ -163,81 +163,41 @@ class Uart:
         self.uart.write(bytes.fromhex('ff ff ff'))
 
     
-    def wait_for_32_ack(self, timeout=10, *args, **kwargs):
+    def wait_for_signal(self, target_taskid, target_state, timeout=30, success_message=""):
         """
-        等待stm32回复。
-
+        等待并验证特定的串口信号，带超时功能
+        
         参数:
-            。
+        - target_taskid: 期望的任务ID
+        - target_state: 期望的状态值
+        - timeout: 超时时间（秒），默认30秒
+        - success_message: 成功时打印的消息（可选）
+        
+        返回:
+        - bool: 是否接收到预期的信号
         """
-        time_begin = time.time()
-        time_end = time_begin + timeout
-        task = list(args)
-        while task:
-            if time.time() >= time_end:
-                print("time out")
-                break
-            if self.uart.in_waiting() >= 2:
-                rx_buf = self.uart.read(2).decode("utf-8")
-                ack = int(rx_buf)
-                if ack in task:
-                    print(f"get  {ack}")
-                    task.remove(ack)
-
-            else:
-                time.sleep(0.02)
-        print(f"get ack {args}")
-
-    # def car_move_xy_cm(self, x, y, wait=True):
-    #     print(f"car X{x} Y{y}")
-    #     self.uart_send_command(task_id=1, param1=x, param2=y, wait=wait)
-
-    # def car_move_xy_mm(self, x, y, wait=True):
-    #     print(f"car X{x} Y{y}")
-    #     self.uart_send_command(task_id=9, param1=x, param2=y, wait=wait)
-
-    # def car_move_calibration(self, wait=True):
-    #     print(f"car_move_calibration")
-    #     self.uart_send_command(task_id=7, param1=0, param2=0, wait=wait)
-
-    # def car_move_interval(self, length, wait=True):
-    #     print(f"car length{length}")
-    #     self.car_move_xy_mm(0, 150 * length, wait=wait)
-
-    # def car_move_angle(self, angle, wait=True):
-    #     print(f"car angle{angle}")
-    #     self.uart_send_command(task_id=2, param1=angle, param2=0, wait=wait)
-
-    # #  高位0 低位1
-    # #  内位0 外位1
-
-    # def arm_move_height(self, height, wait=True):
-    #     print(f"arm height{height}")
-    #     height = 0 if height == "high" else 1
-    #     self.uart_send_command(task_id=3, param1=height, param2=0, wait=wait)
-
-    # def arm_move_angle(self, angle, wait=True):
-    #     print(f"car angle{angle}")
-    #     angle = 1 if angle == "out" else 0
-    #     self.uart_send_command(task_id=4, param1=angle, param2=0, wait=wait)
-
-    # def arm_upload(self, disc_id, height, wait=True):
-    #     print(f"arm upload{disc_id}")
-    #     height = 1 if height == "high" else 0
-    #     self.uart_send_command(task_id=5, param1=disc_id, param2=height, wait=wait)
-
-    # def arm_download(self, disc_id, height, wait=True):
-    #     print(f"arm download{height}")
-    #     height = 1 if height == "high" else 0
-
-    #     self.uart_send_command(task_id=6, param1=disc_id, param2=height, wait=wait)
-
-    # def send_lcd_tasks(self, task_list0, task_list1, wait=True):
-
-    #     task0 = task_list0[0] * 100 + task_list0[1] * 10 + task_list0[2]
-    #     task1 = task_list1[0] * 100 + task_list1[1] * 10 + task_list1[2]
-    #     print(f"arm send_lcd_tasks{task0}+{task1}")
-    #     self.uart_send_command(task_id=8, param1=task0, param2=task1, wait=wait)
+        start_time = time.time()
+        
+        while True:
+            # 检查是否超时
+            if time.time() - start_time > timeout:
+                print(f"等待信号超时！目标taskid={target_taskid}, state={target_state}")
+                return False
+                
+            if self.uart.in_waiting >= 2:
+                get_from_stm = self.uart.read(2)
+                taskid = get_from_stm[0]
+                state = get_from_stm[1]
+                print(f"taskid的值为: {taskid}")
+                print(f"state的值为: {state}")
+                
+                if taskid == target_taskid and state == target_state:
+                    if success_message:
+                        print(success_message)
+                    return True
+                    
+            # 短暂休眠以避免CPU占用过高
+            time.sleep(0.01)
 
 #
 
