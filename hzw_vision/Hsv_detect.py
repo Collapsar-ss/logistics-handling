@@ -2,7 +2,7 @@ import cv2
 
 
 # 打开默认摄像头
-cap = cv2.VideoCapture(9,cv2.CAP_V4L2)#
+cap = cv2.VideoCapture(8,cv2.CAP_V4L2)#
 cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc('M', 'J', 'P', 'G'))
 
 while True:

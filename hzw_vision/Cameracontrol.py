@@ -21,7 +21,7 @@ class Cameracontrol:
         self.frame=None
         if(cam_mode ==0):  
         # 从序号0开始尝试，最大尝试到9）
-            self.cap = cv2.VideoCapture(9,cv2.CAP_V4L2)#,cv2.CAP_V4L2
+            self.cap = cv2.VideoCapture(8,cv2.CAP_V4L2)#,cv2.CAP_V4L2
             self.cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc('M', 'J', 'P', 'G'))
             # for camera_index in range(1,10):
             #     self.cap = cv2.VideoCapture(camera_index,cv2.CAP_V4L2)
@@ -209,7 +209,11 @@ class Cameracontrol:
             "green": [],
             "blue": []
         }
+        ret, frame = self.cap.read()
 
+        if not ret or frame is None:
+            print("Failed to grab frame")
+            return None, None, None, 0     
         while time.time() - start_time < duration:
             ret, frame = self.cap.read()
 
