@@ -16,16 +16,16 @@
 
 
 
+extern bool flag_jump;
 
 
-
-enum 
+enum Color
 {
   RED = 1,
   GREEN = 2,
   BLUE = 3,  
 }; 
-enum
+enum taskNumber
 {
   task1 = 1,
   task2 = 2,
@@ -92,6 +92,7 @@ void Move_TransfromXY(int32_t XY);//刚开始的向左前，不过改版之后�
 //
 //
 //
+int32_t Coulor_feedback(enum Color color);
 uint8_t Check_Position(uint8_t *rxcmd_1);
 int fputc(int ch, FILE *f);
 uint8_t task_1(uint8_t *rxcmd_1 );
@@ -105,13 +106,13 @@ uint8_t task_4(uint8_t *rxcmd_1, Packet2 *packet_2 ,  uint8_t* txcmd_2 );
 uint8_t task_5(uint8_t *rxcmd_1 , Packet2 *packet_2 );
 //后面的函数就可以是前面的重复部分了，
 uint8_t task_6(uint8_t *rxcmd_1,Packet2 *packet_2, uint8_t * txcmd_2 );
-uint8_t task_8(uint8_t *rxcmd_1);
-uint8_t task_9(uint8_t *rxcmd_1);
-uint8_t task_10(uint8_t *rxcmd_1);
-uint8_t task_11(uint8_t *rxcmd_1 , Packet2 * packet_2  , uint8_t * txcmd_2 );
-uint8_t task_12(uint8_t *rxcmd_1) ;
-uint8_t task_13(uint8_t *rxcmd_1, Packet2 *packet_2 , uint8_t * txcmd_2);
-uint8_t task_15(uint8_t *rxcmd_1);
+uint8_t task_7(uint8_t *rxcmd_1);
+uint8_t task_8(Packet2 *packet_2 , uint8_t *rxcmd_1);
+uint8_t task_9(uint8_t *rxcmd_1 ,Packet2 *packet_2);
+uint8_t task_10(uint8_t *rxcmd_1 , Packet2 * packet_2  , uint8_t * txcmd_2 );
+uint8_t task_11(uint8_t *rxcmd_1 , Packet2 *packet_2) ;
+uint8_t task_12(uint8_t *rxcmd_1, Packet2 *packet_2 , uint8_t * txcmd_2);
+uint8_t task_13(uint8_t *rxcmd_1);
 uint8_t task_sum(uint8_t * rxcmd_1 ,    Packet2 *packet_2  , uint8_t * txcmd_2);
 
 

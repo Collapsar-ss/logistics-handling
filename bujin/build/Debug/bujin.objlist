@@ -3,7 +3,6 @@
 ./build/Debug/.obj/Core/BSP/bsp.o
 ./build/Debug/.obj/Core/BSP/delay.o
 ./build/Debug/.obj/Core/BSP/fifo.o
-./build/Debug/.obj/Core/Src/dma.o
 ./build/Debug/.obj/Core/Src/gpio.o
 ./build/Debug/.obj/Core/Src/main.o
 ./build/Debug/.obj/Core/Src/stm32f4xx_hal_msp.o

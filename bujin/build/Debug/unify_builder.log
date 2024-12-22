@@ -614,3 +614,2197 @@ These source files will be recompiled
 [2024-12-19 19:21:48]	[done]
 	build successfully !
 
+[2024-12-21 19:21:17]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\startup_stm32f407xx copy.s': source file has been changed.
+
+[2024-12-21 19:21:17]	[done]
+	build successfully !
+
+[2024-12-21 19:29:54]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-21 19:29:56]	[done]
+	build successfully !
+
+[2024-12-21 19:45:59]	[info] incremental build: 4 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_it.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\usart.c': source file has been changed.
+
+[2024-12-21 19:45:59]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IDrivers/STM32F4xx_HAL_Driver/Src -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/app.o -MMD ./Core/APP/app.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/APP/app.c: In function 'Move_TransformXYZ_Micro':
+./Core/APP/app.c:424:10: warning: implicit declaration of function 'abs' [-Wimplicit-function-declaration]
+  424 |     if ((abs((int)ref_X) <= 100 && abs((int)ref_Y) <= 100 && abs((int)ref_Z) <= 5000))
+      |          ^~~
+./Core/APP/app.c:2:1: note: include '<stdlib.h>' or provide a declaration of 'abs'
+    1 | #include "app.h"
+  +++ |+#include <stdlib.h>
+    2 | //
+./Core/APP/app.c: In function 'Check_Position':
+./Core/APP/app.c:546:14: error: expected expression before ')' token
+  546 |     else if ()
+      |              ^
+./Core/APP/app.c: In function 'task_9':
+./Core/APP/app.c:1387:12: warning: passing argument 1 of 'task_2' from incompatible pointer type [-Wincompatible-pointer-types]
+ 1387 |     task_2(rxcmd_1);
+      |            ^~~~~~~
+      |            |
+      |            uint8_t * {aka unsigned char *}
+./Core/APP/app.c:620:25: note: expected 'Packet2 *' but argument is of type 'uint8_t *' {aka 'unsigned char *'}
+  620 | uint8_t task_2(Packet2 *packet_2) // 好像这么编程确实比较麻烦，把uart写到结构体里面确实会轻松很多
+      |                ~~~~~~~~~^~~~~~~~
+./Core/APP/app.c: In function 'Check_Position':
+./Core/APP/app.c:565:1: warning: control reaches end of non-void function [-Wreturn-type]
+  565 | }
+      | ^
+./Core/APP/app.c: In function 'task_6':
+./Core/APP/app.c:1361:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1361 | }
+      | ^
+./Core/APP/app.c: In function 'task_9':
+./Core/APP/app.c:1388:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1388 | }
+      | ^
+./Core/APP/app.c: In function 'task_11':
+./Core/APP/app.c:1414:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1414 | }
+      | ^
+./Core/APP/app.c: In function 'task_13':
+./Core/APP/app.c:1440:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1440 | }
+      | ^
+
+[2024-12-21 19:46:16]	[info] incremental build: 4 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_it.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\usart.c': source file has been changed.
+
+[2024-12-21 19:46:18]	[done]
+	build successfully !
+
+[2024-12-21 19:49:19]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-21 19:49:20]	[done]
+	build successfully !
+
+[2024-12-21 20:01:43]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-21 20:01:45]	[done]
+	build successfully !
+
+[2024-12-21 20:09:00]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-21 20:09:01]	[done]
+	build successfully !
+
+[2024-12-21 20:45:53]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-21 20:45:55]	[done]
+	build successfully !
+
+[2024-12-21 20:48:00]	[done]
+	build successfully !
+
+[2024-12-21 21:08:36]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-21 21:08:37]	[done]
+	build successfully !
+
+[2024-12-21 21:19:50]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-21 21:19:51]	[done]
+	build successfully !
+
+[2024-12-21 21:20:13]	[done]
+	build successfully !
+
+[2024-12-21 21:22:31]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-21 21:22:31]	[done]
+	build successfully !
+
+[2024-12-21 21:38:56]	[done]
+	build successfully !
+
+[2024-12-21 22:23:34]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-21 22:23:35]	[done]
+	build successfully !
+
+[2024-12-21 22:28:19]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-21 22:28:20]	[done]
+	build successfully !
+
+[2024-12-21 22:28:54]	[done]
+	build successfully !
+
+[2024-12-21 22:31:45]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-21 22:31:47]	[done]
+	build successfully !
+
+[2024-12-21 22:32:07]	[done]
+	build successfully !
+
+[2024-12-21 22:33:38]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-21 22:33:40]	[done]
+	build successfully !
+
+[2024-12-21 22:34:01]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-21 22:34:02]	[done]
+	build successfully !
+
+[2024-12-21 22:34:37]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-21 22:34:38]	[done]
+	build successfully !
+
+[2024-12-21 22:34:45]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-21 22:34:46]	[done]
+	build successfully !
+
+[2024-12-21 22:35:31]	[done]
+	build successfully !
+
+[2024-12-21 22:37:00]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-21 22:37:01]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IDrivers/STM32F4xx_HAL_Driver/Src -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/Src/main.o -MMD ./Core/Src/main.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/Src/main.c: In function 'main':
+./Core/Src/main.c:365:5: error: too few arguments to function 'task_5'
+  365 |     task_5(rxcmd1);
+      |     ^~~~~~
+In file included from ./Core/Src/main.c:28:
+Core/APP/app.h:105:9: note: declared here
+  105 | uint8_t task_5(uint8_t *rxcmd_1 , Packet2 *packet_2 );
+      |         ^~~~~~
+./Core/Src/main.c: At top level:
+./Core/Src/main.c:89:17: warning: 'lastReceiveTime' defined but not used [-Wunused-variable]
+   89 | static uint32_t lastReceiveTime = 0;
+      |                 ^~~~~~~~~~~~~~~
+
+[2024-12-21 22:37:27]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-21 22:37:28]	[done]
+	build successfully !
+
+[2024-12-21 22:38:10]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-21 22:38:11]	[done]
+	build successfully !
+
+[2024-12-21 22:39:04]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-21 22:39:06]	[done]
+	build successfully !
+
+[2024-12-21 22:39:51]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-21 22:39:52]	[done]
+	build successfully !
+
+[2024-12-21 22:41:29]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-21 22:41:30]	[done]
+	build successfully !
+
+[2024-12-21 22:42:12]	[done]
+	build successfully !
+
+[2024-12-21 22:44:16]	[done]
+	build successfully !
+
+[2024-12-21 22:45:11]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-21 22:45:12]	[done]
+	build successfully !
+
+[2024-12-21 22:46:18]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-21 22:46:20]	[done]
+	build successfully !
+
+[2024-12-21 22:47:18]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-21 22:47:19]	[done]
+	build successfully !
+
+[2024-12-21 22:47:51]	[done]
+	build successfully !
+
+[2024-12-21 22:48:01]	[done]
+	build successfully !
+
+[2024-12-21 22:48:20]	[done]
+	build successfully !
+
+[2024-12-21 22:49:39]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-21 22:49:40]	[done]
+	build successfully !
+
+[2024-12-21 22:50:11]	[done]
+	build successfully !
+
+[2024-12-21 22:51:01]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-21 22:51:02]	[done]
+	build successfully !
+
+[2024-12-21 22:51:44]	[done]
+	build successfully !
+
+[2024-12-21 22:53:54]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-21 22:53:55]	[done]
+	build successfully !
+
+[2024-12-21 23:00:06]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-21 23:00:08]	[done]
+	build successfully !
+
+[2024-12-21 23:01:15]	[done]
+	build successfully !
+
+[2024-12-21 23:02:05]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-21 23:02:06]	[done]
+	build successfully !
+
+[2024-12-21 23:04:20]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-21 23:04:21]	[done]
+	build successfully !
+
+[2024-12-21 23:05:50]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-21 23:05:51]	[done]
+	build successfully !
+
+[2024-12-21 23:07:08]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-21 23:07:09]	[done]
+	build successfully !
+
+[2024-12-21 23:45:28]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-21 23:45:28]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IDrivers/STM32F4xx_HAL_Driver/Src -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/app.o -MMD ./Core/APP/app.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/APP/app.c: In function 'Move_TransformXYZ_Micro':
+./Core/APP/app.c:446:10: warning: implicit declaration of function 'abs' [-Wimplicit-function-declaration]
+  446 |     if ((abs((int)ref_X) <= 100 && abs((int)ref_Y) <= 100 && abs((int)ref_Z) <= 5000))
+      |          ^~~
+./Core/APP/app.c:2:1: note: include '<stdlib.h>' or provide a declaration of 'abs'
+    1 | #include "app.h"
+  +++ |+#include <stdlib.h>
+    2 | //
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:661:25: error: unknown type name 'Color'
+  661 | int32_t Colour_Feedback(Color color)
+      |                         ^~~~~
+./Core/APP/app.c: In function 'task_3':
+./Core/APP/app.c:704:21: warning: implicit declaration of function 'Colour_Feedback' [-Wimplicit-function-declaration]
+  704 |     Move_TransfromY(Colour_Feedback(packet_2->order1[0]));
+      |                     ^~~~~~~~~~~~~~~
+./Core/APP/app.c: In function 'task_9':
+./Core/APP/app.c:1429:12: warning: passing argument 1 of 'task_2' from incompatible pointer type [-Wincompatible-pointer-types]
+ 1429 |     task_2(rxcmd_1);
+      |            ^~~~~~~
+      |            |
+      |            uint8_t * {aka unsigned char *}
+./Core/APP/app.c:638:25: note: expected 'Packet2 *' but argument is of type 'uint8_t *' {aka 'unsigned char *'}
+  638 | uint8_t task_2(Packet2 *packet_2) // 好像这么编程确实比较麻烦，把uart写到结构体里面确实会轻松很多
+      |                ~~~~~~~~~^~~~~~~~
+./Core/APP/app.c: In function 'task_6':
+./Core/APP/app.c:1399:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1399 | }
+      | ^
+./Core/APP/app.c: In function 'task_9':
+./Core/APP/app.c:1430:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1430 | }
+      | ^
+./Core/APP/app.c: In function 'task_11':
+./Core/APP/app.c:1460:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1460 | }
+      | ^
+./Core/APP/app.c: In function 'task_13':
+./Core/APP/app.c:1490:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1490 | }
+      | ^
+
+[2024-12-21 23:48:27]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-21 23:48:28]	[done]
+	build successfully !
+
+[2024-12-21 23:50:54]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-21 23:50:54]	[done]
+	build successfully !
+
+[2024-12-21 23:52:49]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-21 23:52:51]	[done]
+	build successfully !
+
+[2024-12-22 00:57:08]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-22 00:57:09]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IDrivers/STM32F4xx_HAL_Driver/Src -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/app.o -MMD ./Core/APP/app.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/APP/app.c: In function 'Move_TransformXYZ_Micro':
+./Core/APP/app.c:448:10: warning: implicit declaration of function 'abs' [-Wimplicit-function-declaration]
+  448 |     if ((abs((int)ref_X) <= 100 && abs((int)ref_Y) <= 100 && abs((int)ref_Z) <= 1000))
+      |          ^~~
+./Core/APP/app.c:2:1: note: include '<stdlib.h>' or provide a declaration of 'abs'
+    1 | #include "app.h"
+  +++ |+#include <stdlib.h>
+    2 | //
+./Core/APP/app.c: In function 'task_5':
+./Core/APP/app.c:1488:28: warning: implicit declaration of function 'coulor_feedback'; did you mean 'Colour_Feedback'? [-Wimplicit-function-declaration]
+ 1488 |     Move_TransfromY(-825 + coulor_feedback(GREEN));
+      |                            ^~~~~~~~~~~~~~~
+      |                            Colour_Feedback
+./Core/APP/app.c: In function 'task_8':
+./Core/APP/app.c:1612:12: warning: passing argument 1 of 'task_2' from incompatible pointer type [-Wincompatible-pointer-types]
+ 1612 |     task_2(rxcmd_1);
+      |            ^~~~~~~
+      |            |
+      |            uint8_t * {aka unsigned char *}
+./Core/APP/app.c:644:25: note: expected 'Packet2 *' but argument is of type 'uint8_t *' {aka 'unsigned char *'}
+  644 | uint8_t task_2(Packet2 *packet_2) // 好像这么编程确实比较麻烦，把uart写到结构体里面确实会轻松很多
+      |                ~~~~~~~~~^~~~~~~~
+./Core/APP/app.c: In function 'task_9':
+./Core/APP/app.c:1648:37: error: 'packet_2' undeclared (first use in this function); did you mean 'Packet2'?
+ 1648 |     Move_TransfromY(Colour_Feedback(packet_2->order2[0]));
+      |                                     ^~~~~~~~
+      |                                     Packet2
+./Core/APP/app.c:1648:37: note: each undeclared identifier is reported only once for each function it appears in
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:1652:9: error: conflicting types for 'task_10'; have 'uint8_t(uint8_t *, Packet2 *, uint8_t *)' {aka 'unsigned char(unsigned char *, Packet2 *, unsigned char *)'}
+ 1652 | uint8_t task_10(uint8_t *rxcmd_1, Packet2 *packet_2, uint8_t *txcmd_2) // 这个是任务10，就是把所有东西都写进去，然后直接返回
+      |         ^~~~~~~
+In file included from ./Core/APP/app.c:1:
+./Core/APP/app.h:110:9: note: previous declaration of 'task_10' with type 'uint8_t(uint8_t *)' {aka 'unsigned char(unsigned char *)'}
+  110 | uint8_t task_10(uint8_t *rxcmd_1);
+      |         ^~~~~~~
+./Core/APP/app.c:1773:9: error: conflicting types for 'task_11'; have 'uint8_t(uint8_t *)' {aka 'unsigned char(unsigned char *)'}
+ 1773 | uint8_t task_11(uint8_t *rxcmd_1) // 移动到精确加工区
+      |         ^~~~~~~
+./Core/APP/app.h:111:9: note: previous declaration of 'task_11' with type 'uint8_t(uint8_t *, Packet2 *, uint8_t *)' {aka 'unsigned char(unsigned char *, Packet2 *, unsigned char *)'}
+  111 | uint8_t task_11(uint8_t *rxcmd_1 , Packet2 * packet_2  , uint8_t * txcmd_2 );
+      |         ^~~~~~~
+./Core/APP/app.c: In function 'task_11':
+./Core/APP/app.c:1775:5: error: too few arguments to function 'task_5'
+ 1775 |     task_5(rxcmd_1);//因为放置的时候，是按照原来那个来的
+      |     ^~~~~~
+./Core/APP/app.c:1480:9: note: declared here
+ 1480 | uint8_t task_5(uint8_t *rxcmd_1, Packet2 *packet_2) // 这个是任务5，就是把所有东西都写进去，然后直接返回
+      |         ^~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:1780:9: error: conflicting types for 'task_12'; have 'uint8_t(uint8_t *, Packet2 *, uint8_t *)' {aka 'unsigned char(unsigned char *, Packet2 *, unsigned char *)'}
+ 1780 | uint8_t task_12(uint8_t *rxcmd_1, Packet2 *packet_2, uint8_t *txcmd_2) // 这个是任务13，就是把所有东西都写进去，然后直接返回
+      |         ^~~~~~~
+./Core/APP/app.h:112:9: note: previous declaration of 'task_12' with type 'uint8_t(uint8_t *)' {aka 'unsigned char(unsigned char *)'}
+  112 | uint8_t task_12(uint8_t *rxcmd_1) ;
+      |         ^~~~~~~
+./Core/APP/app.c:1785:9: error: conflicting types for 'task_13'; have 'uint8_t(uint8_t *)' {aka 'unsigned char(unsigned char *)'}
+ 1785 | uint8_t task_13(uint8_t *rxcmd_1)
+      |         ^~~~~~~
+./Core/APP/app.h:113:9: note: previous declaration of 'task_13' with type 'uint8_t(uint8_t *, Packet2 *, uint8_t *)' {aka 'unsigned char(unsigned char *, Packet2 *, unsigned char *)'}
+  113 | uint8_t task_13(uint8_t *rxcmd_1, Packet2 *packet_2 , uint8_t * txcmd_2);
+      |         ^~~~~~~
+./Core/APP/app.c: In function 'task_4':
+./Core/APP/app.c:1478:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1478 | }
+      | ^
+./Core/APP/app.c: In function 'task_6':
+./Core/APP/app.c:1581:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1581 | }
+      | ^
+./Core/APP/app.c: In function 'task_10':
+./Core/APP/app.c:1771:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1771 | }
+      | ^
+./Core/APP/app.c: In function 'task_12':
+./Core/APP/app.c:1783:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1783 | }
+      | ^
+
+[2024-12-22 00:57:41]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-22 00:57:42]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IDrivers/STM32F4xx_HAL_Driver/Src -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/app.o -MMD ./Core/APP/app.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/APP/app.c: In function 'Move_TransformXYZ_Micro':
+./Core/APP/app.c:448:10: warning: implicit declaration of function 'abs' [-Wimplicit-function-declaration]
+  448 |     if ((abs((int)ref_X) <= 100 && abs((int)ref_Y) <= 100 && abs((int)ref_Z) <= 1000))
+      |          ^~~
+./Core/APP/app.c:2:1: note: include '<stdlib.h>' or provide a declaration of 'abs'
+    1 | #include "app.h"
+  +++ |+#include <stdlib.h>
+    2 | //
+./Core/APP/app.c: In function 'task_5':
+./Core/APP/app.c:1488:28: warning: implicit declaration of function 'coulor_feedback'; did you mean 'Colour_Feedback'? [-Wimplicit-function-declaration]
+ 1488 |     Move_TransfromY(-825 + coulor_feedback(GREEN));
+      |                            ^~~~~~~~~~~~~~~
+      |                            Colour_Feedback
+./Core/APP/app.c: In function 'task_8':
+./Core/APP/app.c:1612:12: warning: passing argument 1 of 'task_2' from incompatible pointer type [-Wincompatible-pointer-types]
+ 1612 |     task_2(rxcmd_1);
+      |            ^~~~~~~
+      |            |
+      |            uint8_t * {aka unsigned char *}
+./Core/APP/app.c:644:25: note: expected 'Packet2 *' but argument is of type 'uint8_t *' {aka 'unsigned char *'}
+  644 | uint8_t task_2(Packet2 *packet_2) // 好像这么编程确实比较麻烦，把uart写到结构体里面确实会轻松很多
+      |                ~~~~~~~~~^~~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:1618:9: error: conflicting types for 'task_9'; have 'uint8_t(uint8_t *, Packet2 *)' {aka 'unsigned char(unsigned char *, Packet2 *)'}
+ 1618 | uint8_t task_9(uint8_t *rxcmd_1 ,Packet2 *packet_2) // 移动到粗加工去第一个颜色前面
+      |         ^~~~~~
+In file included from ./Core/APP/app.c:1:
+./Core/APP/app.h:109:9: note: previous declaration of 'task_9' with type 'uint8_t(uint8_t *)' {aka 'unsigned char(unsigned char *)'}
+  109 | uint8_t task_9(uint8_t *rxcmd_1);
+      |         ^~~~~~
+./Core/APP/app.c:1652:9: error: conflicting types for 'task_10'; have 'uint8_t(uint8_t *, Packet2 *, uint8_t *)' {aka 'unsigned char(unsigned char *, Packet2 *, unsigned char *)'}
+ 1652 | uint8_t task_10(uint8_t *rxcmd_1, Packet2 *packet_2, uint8_t *txcmd_2) // 这个是任务10，就是把所有东西都写进去，然后直接返回
+      |         ^~~~~~~
+./Core/APP/app.h:110:9: note: previous declaration of 'task_10' with type 'uint8_t(uint8_t *)' {aka 'unsigned char(unsigned char *)'}
+  110 | uint8_t task_10(uint8_t *rxcmd_1);
+      |         ^~~~~~~
+./Core/APP/app.c:1773:9: error: conflicting types for 'task_11'; have 'uint8_t(uint8_t *)' {aka 'unsigned char(unsigned char *)'}
+ 1773 | uint8_t task_11(uint8_t *rxcmd_1) // 移动到精确加工区
+      |         ^~~~~~~
+./Core/APP/app.h:111:9: note: previous declaration of 'task_11' with type 'uint8_t(uint8_t *, Packet2 *, uint8_t *)' {aka 'unsigned char(unsigned char *, Packet2 *, unsigned char *)'}
+  111 | uint8_t task_11(uint8_t *rxcmd_1 , Packet2 * packet_2  , uint8_t * txcmd_2 );
+      |         ^~~~~~~
+./Core/APP/app.c: In function 'task_11':
+./Core/APP/app.c:1775:5: error: too few arguments to function 'task_5'
+ 1775 |     task_5(rxcmd_1);//因为放置的时候，是按照原来那个来的
+      |     ^~~~~~
+./Core/APP/app.c:1480:9: note: declared here
+ 1480 | uint8_t task_5(uint8_t *rxcmd_1, Packet2 *packet_2) // 这个是任务5，就是把所有东西都写进去，然后直接返回
+      |         ^~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:1780:9: error: conflicting types for 'task_12'; have 'uint8_t(uint8_t *, Packet2 *, uint8_t *)' {aka 'unsigned char(unsigned char *, Packet2 *, unsigned char *)'}
+ 1780 | uint8_t task_12(uint8_t *rxcmd_1, Packet2 *packet_2, uint8_t *txcmd_2) // 这个是任务13，就是把所有东西都写进去，然后直接返回
+      |         ^~~~~~~
+./Core/APP/app.h:112:9: note: previous declaration of 'task_12' with type 'uint8_t(uint8_t *)' {aka 'unsigned char(unsigned char *)'}
+  112 | uint8_t task_12(uint8_t *rxcmd_1) ;
+      |         ^~~~~~~
+./Core/APP/app.c:1785:9: error: conflicting types for 'task_13'; have 'uint8_t(uint8_t *)' {aka 'unsigned char(unsigned char *)'}
+ 1785 | uint8_t task_13(uint8_t *rxcmd_1)
+      |         ^~~~~~~
+./Core/APP/app.h:113:9: note: previous declaration of 'task_13' with type 'uint8_t(uint8_t *, Packet2 *, uint8_t *)' {aka 'unsigned char(unsigned char *, Packet2 *, unsigned char *)'}
+  113 | uint8_t task_13(uint8_t *rxcmd_1, Packet2 *packet_2 , uint8_t * txcmd_2);
+      |         ^~~~~~~
+./Core/APP/app.c: In function 'task_sum':
+./Core/APP/app.c:1891:22: error: too few arguments to function 'task_9'
+ 1891 |         txcmd_2[1] = task_9(rxcmd_1); // 执行任务同时返回完成状态，但是这里没执行完成就不会返回
+      |                      ^~~~~~
+./Core/APP/app.c:1618:9: note: declared here
+ 1618 | uint8_t task_9(uint8_t *rxcmd_1 ,Packet2 *packet_2) // 移动到粗加工去第一个颜色前面
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_4':
+./Core/APP/app.c:1478:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1478 | }
+      | ^
+./Core/APP/app.c: In function 'task_6':
+./Core/APP/app.c:1581:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1581 | }
+      | ^
+./Core/APP/app.c: In function 'task_10':
+./Core/APP/app.c:1771:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1771 | }
+      | ^
+./Core/APP/app.c: In function 'task_12':
+./Core/APP/app.c:1783:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1783 | }
+      | ^
+
+[2024-12-22 00:59:39]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-22 00:59:40]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IDrivers/STM32F4xx_HAL_Driver/Src -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/app.o -MMD ./Core/APP/app.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/APP/app.c: In function 'Move_TransformXYZ_Micro':
+./Core/APP/app.c:448:10: warning: implicit declaration of function 'abs' [-Wimplicit-function-declaration]
+  448 |     if ((abs((int)ref_X) <= 100 && abs((int)ref_Y) <= 100 && abs((int)ref_Z) <= 1000))
+      |          ^~~
+./Core/APP/app.c:2:1: note: include '<stdlib.h>' or provide a declaration of 'abs'
+    1 | #include "app.h"
+  +++ |+#include <stdlib.h>
+    2 | //
+./Core/APP/app.c: In function 'task_5':
+./Core/APP/app.c:1488:28: warning: implicit declaration of function 'coulor_feedback'; did you mean 'Colour_Feedback'? [-Wimplicit-function-declaration]
+ 1488 |     Move_TransfromY(-825 + coulor_feedback(GREEN));
+      |                            ^~~~~~~~~~~~~~~
+      |                            Colour_Feedback
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:1610:9: error: conflicting types for 'task_8'; have 'uint8_t(uint8_t *)' {aka 'unsigned char(unsigned char *)'}
+ 1610 | uint8_t task_8(uint8_t *rxcmd_1) // 这个是任务9，就是把所有东西都写进去，然后直接返回
+      |         ^~~~~~
+In file included from ./Core/APP/app.c:1:
+./Core/APP/app.h:109:9: note: previous declaration of 'task_8' with type 'uint8_t(uint8_t *, Packet2 *)' {aka 'unsigned char(unsigned char *, Packet2 *)'}
+  109 | uint8_t task_8(uint8_t *rxcmd_1 ,Packet2 *packet_2);
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_8':
+./Core/APP/app.c:1612:12: warning: passing argument 1 of 'task_2' from incompatible pointer type [-Wincompatible-pointer-types]
+ 1612 |     task_2(rxcmd_1);
+      |            ^~~~~~~
+      |            |
+      |            uint8_t * {aka unsigned char *}
+./Core/APP/app.c:644:25: note: expected 'Packet2 *' but argument is of type 'uint8_t *' {aka 'unsigned char *'}
+  644 | uint8_t task_2(Packet2 *packet_2) // 好像这么编程确实比较麻烦，把uart写到结构体里面确实会轻松很多
+      |                ~~~~~~~~~^~~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:1618:9: error: conflicting types for 'task_9'; have 'uint8_t(uint8_t *, Packet2 *)' {aka 'unsigned char(unsigned char *, Packet2 *)'}
+ 1618 | uint8_t task_9(uint8_t *rxcmd_1 ,Packet2 *packet_2) // 移动到粗加工去第一个颜色前面
+      |         ^~~~~~
+./Core/APP/app.h:110:9: note: previous declaration of 'task_9' with type 'uint8_t(uint8_t *)' {aka 'unsigned char(unsigned char *)'}
+  110 | uint8_t task_9(uint8_t *rxcmd_1);
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_11':
+./Core/APP/app.c:1775:5: error: too few arguments to function 'task_5'
+ 1775 |     task_5(rxcmd_1);//因为放置的时候，是按照原来那个来的
+      |     ^~~~~~
+./Core/APP/app.c:1480:9: note: declared here
+ 1480 | uint8_t task_5(uint8_t *rxcmd_1, Packet2 *packet_2) // 这个是任务5，就是把所有东西都写进去，然后直接返回
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_sum':
+./Core/APP/app.c:1891:22: error: too few arguments to function 'task_9'
+ 1891 |         txcmd_2[1] = task_9(rxcmd_1); // 执行任务同时返回完成状态，但是这里没执行完成就不会返回
+      |                      ^~~~~~
+./Core/APP/app.c:1618:9: note: declared here
+ 1618 | uint8_t task_9(uint8_t *rxcmd_1 ,Packet2 *packet_2) // 移动到粗加工去第一个颜色前面
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_4':
+./Core/APP/app.c:1478:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1478 | }
+      | ^
+./Core/APP/app.c: In function 'task_6':
+./Core/APP/app.c:1581:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1581 | }
+      | ^
+./Core/APP/app.c: In function 'task_10':
+./Core/APP/app.c:1771:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1771 | }
+      | ^
+./Core/APP/app.c: In function 'task_12':
+./Core/APP/app.c:1783:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1783 | }
+      | ^
+
+[2024-12-22 01:01:30]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-22 01:01:31]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IDrivers/STM32F4xx_HAL_Driver/Src -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/app.o -MMD ./Core/APP/app.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/APP/app.c: In function 'Move_TransformXYZ_Micro':
+./Core/APP/app.c:448:10: warning: implicit declaration of function 'abs' [-Wimplicit-function-declaration]
+  448 |     if ((abs((int)ref_X) <= 100 && abs((int)ref_Y) <= 100 && abs((int)ref_Z) <= 1000))
+      |          ^~~
+./Core/APP/app.c:2:1: note: include '<stdlib.h>' or provide a declaration of 'abs'
+    1 | #include "app.h"
+  +++ |+#include <stdlib.h>
+    2 | //
+./Core/APP/app.c: In function 'task_5':
+./Core/APP/app.c:1488:28: warning: implicit declaration of function 'coulor_feedback'; did you mean 'Colour_Feedback'? [-Wimplicit-function-declaration]
+ 1488 |     Move_TransfromY(-825 + coulor_feedback(GREEN));
+      |                            ^~~~~~~~~~~~~~~
+      |                            Colour_Feedback
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:1610:9: error: conflicting types for 'task_8'; have 'uint8_t(uint8_t *)' {aka 'unsigned char(unsigned char *)'}
+ 1610 | uint8_t task_8(uint8_t *rxcmd_1) // 这个是任务9，就是把所有东西都写进去，然后直接返回
+      |         ^~~~~~
+In file included from ./Core/APP/app.c:1:
+./Core/APP/app.h:109:9: note: previous declaration of 'task_8' with type 'uint8_t(Packet2 *, uint8_t *)' {aka 'unsigned char(Packet2 *, unsigned char *)'}
+  109 | uint8_t task_8(Packet2 *packet_2 , uint8_t *rxcmd_1);
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_8':
+./Core/APP/app.c:1612:17: error: 'packet_2' undeclared (first use in this function); did you mean 'Packet2'?
+ 1612 |     task_2_real(packet_2,rxcmd_1);
+      |                 ^~~~~~~~
+      |                 Packet2
+./Core/APP/app.c:1612:17: note: each undeclared identifier is reported only once for each function it appears in
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:1618:9: error: conflicting types for 'task_9'; have 'uint8_t(uint8_t *, Packet2 *)' {aka 'unsigned char(unsigned char *, Packet2 *)'}
+ 1618 | uint8_t task_9(uint8_t *rxcmd_1 ,Packet2 *packet_2) // 移动到粗加工去第一个颜色前面
+      |         ^~~~~~
+./Core/APP/app.h:110:9: note: previous declaration of 'task_9' with type 'uint8_t(uint8_t *)' {aka 'unsigned char(unsigned char *)'}
+  110 | uint8_t task_9(uint8_t *rxcmd_1);
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_11':
+./Core/APP/app.c:1775:5: error: too few arguments to function 'task_5'
+ 1775 |     task_5(rxcmd_1);//因为放置的时候，是按照原来那个来的
+      |     ^~~~~~
+./Core/APP/app.c:1480:9: note: declared here
+ 1480 | uint8_t task_5(uint8_t *rxcmd_1, Packet2 *packet_2) // 这个是任务5，就是把所有东西都写进去，然后直接返回
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_sum':
+./Core/APP/app.c:1891:22: error: too few arguments to function 'task_9'
+ 1891 |         txcmd_2[1] = task_9(rxcmd_1); // 执行任务同时返回完成状态，但是这里没执行完成就不会返回
+      |                      ^~~~~~
+./Core/APP/app.c:1618:9: note: declared here
+ 1618 | uint8_t task_9(uint8_t *rxcmd_1 ,Packet2 *packet_2) // 移动到粗加工去第一个颜色前面
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_4':
+./Core/APP/app.c:1478:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1478 | }
+      | ^
+./Core/APP/app.c: In function 'task_6':
+./Core/APP/app.c:1581:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1581 | }
+      | ^
+./Core/APP/app.c: In function 'task_10':
+./Core/APP/app.c:1771:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1771 | }
+      | ^
+./Core/APP/app.c: In function 'task_12':
+./Core/APP/app.c:1783:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1783 | }
+      | ^
+
+[2024-12-22 01:02:19]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-22 01:02:19]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IDrivers/STM32F4xx_HAL_Driver/Src -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/app.o -MMD ./Core/APP/app.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/APP/app.c: In function 'Move_TransformXYZ_Micro':
+./Core/APP/app.c:448:10: warning: implicit declaration of function 'abs' [-Wimplicit-function-declaration]
+  448 |     if ((abs((int)ref_X) <= 100 && abs((int)ref_Y) <= 100 && abs((int)ref_Z) <= 1000))
+      |          ^~~
+./Core/APP/app.c:2:1: note: include '<stdlib.h>' or provide a declaration of 'abs'
+    1 | #include "app.h"
+  +++ |+#include <stdlib.h>
+    2 | //
+./Core/APP/app.c: In function 'task_5':
+./Core/APP/app.c:1488:28: warning: implicit declaration of function 'coulor_feedback'; did you mean 'Colour_Feedback'? [-Wimplicit-function-declaration]
+ 1488 |     Move_TransfromY(-825 + coulor_feedback(GREEN));
+      |                            ^~~~~~~~~~~~~~~
+      |                            Colour_Feedback
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:1610:35: error: expected ';', ',' or ')' before '*' token
+ 1610 | uint8_t task_8(Packet2 * packet_2 *rxcmd_1) // 这个是任务9，就是把所有东西都写进去，然后直接返回
+      |                                   ^
+./Core/APP/app.c:1618:9: error: conflicting types for 'task_9'; have 'uint8_t(uint8_t *, Packet2 *)' {aka 'unsigned char(unsigned char *, Packet2 *)'}
+ 1618 | uint8_t task_9(uint8_t *rxcmd_1 ,Packet2 *packet_2) // 移动到粗加工去第一个颜色前面
+      |         ^~~~~~
+In file included from ./Core/APP/app.c:1:
+./Core/APP/app.h:110:9: note: previous declaration of 'task_9' with type 'uint8_t(uint8_t *)' {aka 'unsigned char(unsigned char *)'}
+  110 | uint8_t task_9(uint8_t *rxcmd_1);
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_11':
+./Core/APP/app.c:1775:5: error: too few arguments to function 'task_5'
+ 1775 |     task_5(rxcmd_1);//因为放置的时候，是按照原来那个来的
+      |     ^~~~~~
+./Core/APP/app.c:1480:9: note: declared here
+ 1480 | uint8_t task_5(uint8_t *rxcmd_1, Packet2 *packet_2) // 这个是任务5，就是把所有东西都写进去，然后直接返回
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_sum':
+./Core/APP/app.c:1886:29: warning: passing argument 1 of 'task_8' from incompatible pointer type [-Wincompatible-pointer-types]
+ 1886 |         txcmd_2[1] = task_8(rxcmd_1); // 执行任务同时返回完成状态，但是这里没执行完成就不会返回
+      |                             ^~~~~~~
+      |                             |
+      |                             uint8_t * {aka unsigned char *}
+./Core/APP/app.h:109:25: note: expected 'Packet2 *' but argument is of type 'uint8_t *' {aka 'unsigned char *'}
+  109 | uint8_t task_8(Packet2 *packet_2 , uint8_t *rxcmd_1);
+      |                ~~~~~~~~~^~~~~~~~
+./Core/APP/app.c:1886:22: error: too few arguments to function 'task_8'
+ 1886 |         txcmd_2[1] = task_8(rxcmd_1); // 执行任务同时返回完成状态，但是这里没执行完成就不会返回
+      |                      ^~~~~~
+./Core/APP/app.h:109:9: note: declared here
+  109 | uint8_t task_8(Packet2 *packet_2 , uint8_t *rxcmd_1);
+      |         ^~~~~~
+./Core/APP/app.c:1891:22: error: too few arguments to function 'task_9'
+ 1891 |         txcmd_2[1] = task_9(rxcmd_1); // 执行任务同时返回完成状态，但是这里没执行完成就不会返回
+      |                      ^~~~~~
+./Core/APP/app.c:1618:9: note: declared here
+ 1618 | uint8_t task_9(uint8_t *rxcmd_1 ,Packet2 *packet_2) // 移动到粗加工去第一个颜色前面
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_4':
+./Core/APP/app.c:1478:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1478 | }
+      | ^
+./Core/APP/app.c: In function 'task_6':
+./Core/APP/app.c:1581:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1581 | }
+      | ^
+./Core/APP/app.c: In function 'task_10':
+./Core/APP/app.c:1771:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1771 | }
+      | ^
+./Core/APP/app.c: In function 'task_12':
+./Core/APP/app.c:1783:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1783 | }
+      | ^
+
+[2024-12-22 01:02:43]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-22 01:02:43]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IDrivers/STM32F4xx_HAL_Driver/Src -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/app.o -MMD ./Core/APP/app.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/APP/app.c: In function 'Move_TransformXYZ_Micro':
+./Core/APP/app.c:448:10: warning: implicit declaration of function 'abs' [-Wimplicit-function-declaration]
+  448 |     if ((abs((int)ref_X) <= 100 && abs((int)ref_Y) <= 100 && abs((int)ref_Z) <= 1000))
+      |          ^~~
+./Core/APP/app.c:2:1: note: include '<stdlib.h>' or provide a declaration of 'abs'
+    1 | #include "app.h"
+  +++ |+#include <stdlib.h>
+    2 | //
+./Core/APP/app.c: In function 'task_5':
+./Core/APP/app.c:1488:28: warning: implicit declaration of function 'coulor_feedback'; did you mean 'Colour_Feedback'? [-Wimplicit-function-declaration]
+ 1488 |     Move_TransfromY(-825 + coulor_feedback(GREEN));
+      |                            ^~~~~~~~~~~~~~~
+      |                            Colour_Feedback
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:1618:9: error: conflicting types for 'task_9'; have 'uint8_t(uint8_t *, Packet2 *)' {aka 'unsigned char(unsigned char *, Packet2 *)'}
+ 1618 | uint8_t task_9(uint8_t *rxcmd_1 ,Packet2 *packet_2) // 移动到粗加工去第一个颜色前面
+      |         ^~~~~~
+In file included from ./Core/APP/app.c:1:
+./Core/APP/app.h:110:9: note: previous declaration of 'task_9' with type 'uint8_t(uint8_t *)' {aka 'unsigned char(unsigned char *)'}
+  110 | uint8_t task_9(uint8_t *rxcmd_1);
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_11':
+./Core/APP/app.c:1775:5: error: too few arguments to function 'task_5'
+ 1775 |     task_5(rxcmd_1);//因为放置的时候，是按照原来那个来的
+      |     ^~~~~~
+./Core/APP/app.c:1480:9: note: declared here
+ 1480 | uint8_t task_5(uint8_t *rxcmd_1, Packet2 *packet_2) // 这个是任务5，就是把所有东西都写进去，然后直接返回
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_sum':
+./Core/APP/app.c:1886:29: warning: passing argument 1 of 'task_8' from incompatible pointer type [-Wincompatible-pointer-types]
+ 1886 |         txcmd_2[1] = task_8(rxcmd_1); // 执行任务同时返回完成状态，但是这里没执行完成就不会返回
+      |                             ^~~~~~~
+      |                             |
+      |                             uint8_t * {aka unsigned char *}
+./Core/APP/app.c:1610:26: note: expected 'Packet2 *' but argument is of type 'uint8_t *' {aka 'unsigned char *'}
+ 1610 | uint8_t task_8(Packet2 * packet_2 ,uint8_t *rxcmd_1) // 这个是任务9，就是把所有东西都写进去，然后直接返回
+      |                ~~~~~~~~~~^~~~~~~~
+./Core/APP/app.c:1886:22: error: too few arguments to function 'task_8'
+ 1886 |         txcmd_2[1] = task_8(rxcmd_1); // 执行任务同时返回完成状态，但是这里没执行完成就不会返回
+      |                      ^~~~~~
+./Core/APP/app.c:1610:9: note: declared here
+ 1610 | uint8_t task_8(Packet2 * packet_2 ,uint8_t *rxcmd_1) // 这个是任务9，就是把所有东西都写进去，然后直接返回
+      |         ^~~~~~
+./Core/APP/app.c:1891:22: error: too few arguments to function 'task_9'
+ 1891 |         txcmd_2[1] = task_9(rxcmd_1); // 执行任务同时返回完成状态，但是这里没执行完成就不会返回
+      |                      ^~~~~~
+./Core/APP/app.c:1618:9: note: declared here
+ 1618 | uint8_t task_9(uint8_t *rxcmd_1 ,Packet2 *packet_2) // 移动到粗加工去第一个颜色前面
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_4':
+./Core/APP/app.c:1478:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1478 | }
+      | ^
+./Core/APP/app.c: In function 'task_6':
+./Core/APP/app.c:1581:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1581 | }
+      | ^
+./Core/APP/app.c: In function 'task_10':
+./Core/APP/app.c:1771:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1771 | }
+      | ^
+./Core/APP/app.c: In function 'task_12':
+./Core/APP/app.c:1783:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1783 | }
+      | ^
+
+[2024-12-22 01:03:10]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-22 01:03:11]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IDrivers/STM32F4xx_HAL_Driver/Src -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/app.o -MMD ./Core/APP/app.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/APP/app.c: In function 'Move_TransformXYZ_Micro':
+./Core/APP/app.c:448:10: warning: implicit declaration of function 'abs' [-Wimplicit-function-declaration]
+  448 |     if ((abs((int)ref_X) <= 100 && abs((int)ref_Y) <= 100 && abs((int)ref_Z) <= 1000))
+      |          ^~~
+./Core/APP/app.c:2:1: note: include '<stdlib.h>' or provide a declaration of 'abs'
+    1 | #include "app.h"
+  +++ |+#include <stdlib.h>
+    2 | //
+./Core/APP/app.c: In function 'task_5':
+./Core/APP/app.c:1488:28: warning: implicit declaration of function 'coulor_feedback'; did you mean 'Colour_Feedback'? [-Wimplicit-function-declaration]
+ 1488 |     Move_TransfromY(-825 + coulor_feedback(GREEN));
+      |                            ^~~~~~~~~~~~~~~
+      |                            Colour_Feedback
+./Core/APP/app.c: In function 'task_11':
+./Core/APP/app.c:1775:5: error: too few arguments to function 'task_5'
+ 1775 |     task_5(rxcmd_1);//因为放置的时候，是按照原来那个来的
+      |     ^~~~~~
+./Core/APP/app.c:1480:9: note: declared here
+ 1480 | uint8_t task_5(uint8_t *rxcmd_1, Packet2 *packet_2) // 这个是任务5，就是把所有东西都写进去，然后直接返回
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_sum':
+./Core/APP/app.c:1886:29: warning: passing argument 1 of 'task_8' from incompatible pointer type [-Wincompatible-pointer-types]
+ 1886 |         txcmd_2[1] = task_8(rxcmd_1); // 执行任务同时返回完成状态，但是这里没执行完成就不会返回
+      |                             ^~~~~~~
+      |                             |
+      |                             uint8_t * {aka unsigned char *}
+./Core/APP/app.c:1610:26: note: expected 'Packet2 *' but argument is of type 'uint8_t *' {aka 'unsigned char *'}
+ 1610 | uint8_t task_8(Packet2 * packet_2 ,uint8_t *rxcmd_1) // 这个是任务9，就是把所有东西都写进去，然后直接返回
+      |                ~~~~~~~~~~^~~~~~~~
+./Core/APP/app.c:1886:22: error: too few arguments to function 'task_8'
+ 1886 |         txcmd_2[1] = task_8(rxcmd_1); // 执行任务同时返回完成状态，但是这里没执行完成就不会返回
+      |                      ^~~~~~
+./Core/APP/app.c:1610:9: note: declared here
+ 1610 | uint8_t task_8(Packet2 * packet_2 ,uint8_t *rxcmd_1) // 这个是任务9，就是把所有东西都写进去，然后直接返回
+      |         ^~~~~~
+./Core/APP/app.c:1891:22: error: too few arguments to function 'task_9'
+ 1891 |         txcmd_2[1] = task_9(rxcmd_1); // 执行任务同时返回完成状态，但是这里没执行完成就不会返回
+      |                      ^~~~~~
+./Core/APP/app.c:1618:9: note: declared here
+ 1618 | uint8_t task_9(uint8_t *rxcmd_1 ,Packet2 *packet_2) // 移动到粗加工去第一个颜色前面
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_4':
+./Core/APP/app.c:1478:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1478 | }
+      | ^
+./Core/APP/app.c: In function 'task_6':
+./Core/APP/app.c:1581:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1581 | }
+      | ^
+./Core/APP/app.c: In function 'task_10':
+./Core/APP/app.c:1771:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1771 | }
+      | ^
+./Core/APP/app.c: In function 'task_12':
+./Core/APP/app.c:1783:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1783 | }
+      | ^
+
+[2024-12-22 01:04:06]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-22 01:04:06]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IDrivers/STM32F4xx_HAL_Driver/Src -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/app.o -MMD ./Core/APP/app.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/APP/app.c: In function 'Move_TransformXYZ_Micro':
+./Core/APP/app.c:448:10: warning: implicit declaration of function 'abs' [-Wimplicit-function-declaration]
+  448 |     if ((abs((int)ref_X) <= 100 && abs((int)ref_Y) <= 100 && abs((int)ref_Z) <= 1000))
+      |          ^~~
+./Core/APP/app.c:2:1: note: include '<stdlib.h>' or provide a declaration of 'abs'
+    1 | #include "app.h"
+  +++ |+#include <stdlib.h>
+    2 | //
+./Core/APP/app.c: In function 'task_5':
+./Core/APP/app.c:1488:28: warning: implicit declaration of function 'coulor_feedback'; did you mean 'Colour_Feedback'? [-Wimplicit-function-declaration]
+ 1488 |     Move_TransfromY(-825 + coulor_feedback(GREEN));
+      |                            ^~~~~~~~~~~~~~~
+      |                            Colour_Feedback
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:1773:9: error: conflicting types for 'task_11'; have 'uint8_t(uint8_t *, Packet2 *)' {aka 'unsigned char(unsigned char *, Packet2 *)'}
+ 1773 | uint8_t task_11(uint8_t *rxcmd_1 , Packet2 *packet_2) // 移动到精确加工区
+      |         ^~~~~~~
+In file included from ./Core/APP/app.c:1:
+./Core/APP/app.h:112:9: note: previous declaration of 'task_11' with type 'uint8_t(uint8_t *)' {aka 'unsigned char(unsigned char *)'}
+  112 | uint8_t task_11(uint8_t *rxcmd_1) ;
+      |         ^~~~~~~
+./Core/APP/app.c: In function 'task_sum':
+./Core/APP/app.c:1886:29: warning: passing argument 1 of 'task_8' from incompatible pointer type [-Wincompatible-pointer-types]
+ 1886 |         txcmd_2[1] = task_8(rxcmd_1); // 执行任务同时返回完成状态，但是这里没执行完成就不会返回
+      |                             ^~~~~~~
+      |                             |
+      |                             uint8_t * {aka unsigned char *}
+./Core/APP/app.c:1610:26: note: expected 'Packet2 *' but argument is of type 'uint8_t *' {aka 'unsigned char *'}
+ 1610 | uint8_t task_8(Packet2 * packet_2 ,uint8_t *rxcmd_1) // 这个是任务9，就是把所有东西都写进去，然后直接返回
+      |                ~~~~~~~~~~^~~~~~~~
+./Core/APP/app.c:1886:22: error: too few arguments to function 'task_8'
+ 1886 |         txcmd_2[1] = task_8(rxcmd_1); // 执行任务同时返回完成状态，但是这里没执行完成就不会返回
+      |                      ^~~~~~
+./Core/APP/app.c:1610:9: note: declared here
+ 1610 | uint8_t task_8(Packet2 * packet_2 ,uint8_t *rxcmd_1) // 这个是任务9，就是把所有东西都写进去，然后直接返回
+      |         ^~~~~~
+./Core/APP/app.c:1891:22: error: too few arguments to function 'task_9'
+ 1891 |         txcmd_2[1] = task_9(rxcmd_1); // 执行任务同时返回完成状态，但是这里没执行完成就不会返回
+      |                      ^~~~~~
+./Core/APP/app.c:1618:9: note: declared here
+ 1618 | uint8_t task_9(uint8_t *rxcmd_1 ,Packet2 *packet_2) // 移动到粗加工去第一个颜色前面
+      |         ^~~~~~
+./Core/APP/app.c:1901:22: error: too few arguments to function 'task_11'
+ 1901 |         txcmd_2[1] = task_11(rxcmd_1); // 执行任务同时返回完成状态，但是这里没执行完成就不会返回
+      |                      ^~~~~~~
+./Core/APP/app.c:1773:9: note: declared here
+ 1773 | uint8_t task_11(uint8_t *rxcmd_1 , Packet2 *packet_2) // 移动到精确加工区
+      |         ^~~~~~~
+./Core/APP/app.c: In function 'task_4':
+./Core/APP/app.c:1478:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1478 | }
+      | ^
+./Core/APP/app.c: In function 'task_6':
+./Core/APP/app.c:1581:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1581 | }
+      | ^
+./Core/APP/app.c: In function 'task_10':
+./Core/APP/app.c:1771:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1771 | }
+      | ^
+./Core/APP/app.c: In function 'task_12':
+./Core/APP/app.c:1783:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1783 | }
+      | ^
+
+[2024-12-22 01:04:39]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-22 01:04:39]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IDrivers/STM32F4xx_HAL_Driver/Src -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/app.o -MMD ./Core/APP/app.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/APP/app.c: In function 'Move_TransformXYZ_Micro':
+./Core/APP/app.c:448:10: warning: implicit declaration of function 'abs' [-Wimplicit-function-declaration]
+  448 |     if ((abs((int)ref_X) <= 100 && abs((int)ref_Y) <= 100 && abs((int)ref_Z) <= 1000))
+      |          ^~~
+./Core/APP/app.c:2:1: note: include '<stdlib.h>' or provide a declaration of 'abs'
+    1 | #include "app.h"
+  +++ |+#include <stdlib.h>
+    2 | //
+./Core/APP/app.c: In function 'task_5':
+./Core/APP/app.c:1488:28: warning: implicit declaration of function 'coulor_feedback'; did you mean 'Colour_Feedback'? [-Wimplicit-function-declaration]
+ 1488 |     Move_TransfromY(-825 + coulor_feedback(GREEN));
+      |                            ^~~~~~~~~~~~~~~
+      |                            Colour_Feedback
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:1773:9: error: conflicting types for 'task_11'; have 'uint8_t(uint8_t *, Packet2 *)' {aka 'unsigned char(unsigned char *, Packet2 *)'}
+ 1773 | uint8_t task_11(uint8_t *rxcmd_1 , Packet2 *packet_2) // 移动到精确加工区
+      |         ^~~~~~~
+In file included from ./Core/APP/app.c:1:
+./Core/APP/app.h:112:9: note: previous declaration of 'task_11' with type 'uint8_t(uint8_t *)' {aka 'unsigned char(unsigned char *)'}
+  112 | uint8_t task_11(uint8_t *rxcmd_1) ;
+      |         ^~~~~~~
+./Core/APP/app.c: In function 'task_sum':
+./Core/APP/app.c:1886:29: error: expected expression before 'Packet2'
+ 1886 |         txcmd_2[1] = task_8(Packet2 *packet_2 , uint8_t *rxcmd_1); // 执行任务同时返回完成状态，但是这里没执行完成就不会返回
+      |                             ^~~~~~~
+./Core/APP/app.c:1886:22: error: too few arguments to function 'task_8'
+ 1886 |         txcmd_2[1] = task_8(Packet2 *packet_2 , uint8_t *rxcmd_1); // 执行任务同时返回完成状态，但是这里没执行完成就不会返回
+      |                      ^~~~~~
+./Core/APP/app.c:1610:9: note: declared here
+ 1610 | uint8_t task_8(Packet2 * packet_2 ,uint8_t *rxcmd_1) // 这个是任务9，就是把所有东西都写进去，然后直接返回
+      |         ^~~~~~
+./Core/APP/app.c:1891:22: error: too few arguments to function 'task_9'
+ 1891 |         txcmd_2[1] = task_9(rxcmd_1); // 执行任务同时返回完成状态，但是这里没执行完成就不会返回
+      |                      ^~~~~~
+./Core/APP/app.c:1618:9: note: declared here
+ 1618 | uint8_t task_9(uint8_t *rxcmd_1 ,Packet2 *packet_2) // 移动到粗加工去第一个颜色前面
+      |         ^~~~~~
+./Core/APP/app.c:1901:22: error: too few arguments to function 'task_11'
+ 1901 |         txcmd_2[1] = task_11(rxcmd_1); // 执行任务同时返回完成状态，但是这里没执行完成就不会返回
+      |                      ^~~~~~~
+./Core/APP/app.c:1773:9: note: declared here
+ 1773 | uint8_t task_11(uint8_t *rxcmd_1 , Packet2 *packet_2) // 移动到精确加工区
+      |         ^~~~~~~
+./Core/APP/app.c: In function 'task_4':
+./Core/APP/app.c:1478:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1478 | }
+      | ^
+./Core/APP/app.c: In function 'task_6':
+./Core/APP/app.c:1581:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1581 | }
+      | ^
+./Core/APP/app.c: In function 'task_10':
+./Core/APP/app.c:1771:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1771 | }
+      | ^
+./Core/APP/app.c: In function 'task_12':
+./Core/APP/app.c:1783:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1783 | }
+      | ^
+
+[2024-12-22 01:04:50]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-22 01:04:50]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IDrivers/STM32F4xx_HAL_Driver/Src -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/app.o -MMD ./Core/APP/app.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/APP/app.c: In function 'Move_TransformXYZ_Micro':
+./Core/APP/app.c:448:10: warning: implicit declaration of function 'abs' [-Wimplicit-function-declaration]
+  448 |     if ((abs((int)ref_X) <= 100 && abs((int)ref_Y) <= 100 && abs((int)ref_Z) <= 1000))
+      |          ^~~
+./Core/APP/app.c:2:1: note: include '<stdlib.h>' or provide a declaration of 'abs'
+    1 | #include "app.h"
+  +++ |+#include <stdlib.h>
+    2 | //
+./Core/APP/app.c: In function 'task_5':
+./Core/APP/app.c:1488:28: warning: implicit declaration of function 'coulor_feedback'; did you mean 'Colour_Feedback'? [-Wimplicit-function-declaration]
+ 1488 |     Move_TransfromY(-825 + coulor_feedback(GREEN));
+      |                            ^~~~~~~~~~~~~~~
+      |                            Colour_Feedback
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:1773:9: error: conflicting types for 'task_11'; have 'uint8_t(uint8_t *, Packet2 *)' {aka 'unsigned char(unsigned char *, Packet2 *)'}
+ 1773 | uint8_t task_11(uint8_t *rxcmd_1 , Packet2 *packet_2) // 移动到精确加工区
+      |         ^~~~~~~
+In file included from ./Core/APP/app.c:1:
+./Core/APP/app.h:112:9: note: previous declaration of 'task_11' with type 'uint8_t(uint8_t *)' {aka 'unsigned char(unsigned char *)'}
+  112 | uint8_t task_11(uint8_t *rxcmd_1) ;
+      |         ^~~~~~~
+./Core/APP/app.c: In function 'task_sum':
+./Core/APP/app.c:1891:22: error: too few arguments to function 'task_9'
+ 1891 |         txcmd_2[1] = task_9(rxcmd_1); // 执行任务同时返回完成状态，但是这里没执行完成就不会返回
+      |                      ^~~~~~
+./Core/APP/app.c:1618:9: note: declared here
+ 1618 | uint8_t task_9(uint8_t *rxcmd_1 ,Packet2 *packet_2) // 移动到粗加工去第一个颜色前面
+      |         ^~~~~~
+./Core/APP/app.c:1901:22: error: too few arguments to function 'task_11'
+ 1901 |         txcmd_2[1] = task_11(rxcmd_1); // 执行任务同时返回完成状态，但是这里没执行完成就不会返回
+      |                      ^~~~~~~
+./Core/APP/app.c:1773:9: note: declared here
+ 1773 | uint8_t task_11(uint8_t *rxcmd_1 , Packet2 *packet_2) // 移动到精确加工区
+      |         ^~~~~~~
+./Core/APP/app.c: In function 'task_4':
+./Core/APP/app.c:1478:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1478 | }
+      | ^
+./Core/APP/app.c: In function 'task_6':
+./Core/APP/app.c:1581:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1581 | }
+      | ^
+./Core/APP/app.c: In function 'task_10':
+./Core/APP/app.c:1771:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1771 | }
+      | ^
+./Core/APP/app.c: In function 'task_12':
+./Core/APP/app.c:1783:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1783 | }
+      | ^
+
+[2024-12-22 01:05:31]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-22 01:05:32]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IDrivers/STM32F4xx_HAL_Driver/Src -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/app.o -MMD ./Core/APP/app.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/APP/app.c: In function 'Move_TransformXYZ_Micro':
+./Core/APP/app.c:448:10: warning: implicit declaration of function 'abs' [-Wimplicit-function-declaration]
+  448 |     if ((abs((int)ref_X) <= 100 && abs((int)ref_Y) <= 100 && abs((int)ref_Z) <= 1000))
+      |          ^~~
+./Core/APP/app.c:2:1: note: include '<stdlib.h>' or provide a declaration of 'abs'
+    1 | #include "app.h"
+  +++ |+#include <stdlib.h>
+    2 | //
+./Core/APP/app.c: In function 'task_5':
+./Core/APP/app.c:1488:28: warning: implicit declaration of function 'coulor_feedback'; did you mean 'Colour_Feedback'? [-Wimplicit-function-declaration]
+ 1488 |     Move_TransfromY(-825 + coulor_feedback(GREEN));
+      |                            ^~~~~~~~~~~~~~~
+      |                            Colour_Feedback
+./Core/APP/app.c: In function 'task_sum':
+./Core/APP/app.c:1891:22: error: too few arguments to function 'task_9'
+ 1891 |         txcmd_2[1] = task_9(rxcmd_1); // 执行任务同时返回完成状态，但是这里没执行完成就不会返回
+      |                      ^~~~~~
+./Core/APP/app.c:1618:9: note: declared here
+ 1618 | uint8_t task_9(uint8_t *rxcmd_1 ,Packet2 *packet_2) // 移动到粗加工去第一个颜色前面
+      |         ^~~~~~
+./Core/APP/app.c:1901:22: error: too few arguments to function 'task_11'
+ 1901 |         txcmd_2[1] = task_11(rxcmd_1); // 执行任务同时返回完成状态，但是这里没执行完成就不会返回
+      |                      ^~~~~~~
+./Core/APP/app.c:1773:9: note: declared here
+ 1773 | uint8_t task_11(uint8_t *rxcmd_1 , Packet2 *packet_2) // 移动到精确加工区
+      |         ^~~~~~~
+./Core/APP/app.c: In function 'task_4':
+./Core/APP/app.c:1478:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1478 | }
+      | ^
+./Core/APP/app.c: In function 'task_6':
+./Core/APP/app.c:1581:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1581 | }
+      | ^
+./Core/APP/app.c: In function 'task_10':
+./Core/APP/app.c:1771:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1771 | }
+      | ^
+./Core/APP/app.c: In function 'task_12':
+./Core/APP/app.c:1783:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1783 | }
+      | ^
+
+[2024-12-22 01:06:02]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-22 01:06:02]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IDrivers/STM32F4xx_HAL_Driver/Src -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/app.o -MMD ./Core/APP/app.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/APP/app.c: In function 'Move_TransformXYZ_Micro':
+./Core/APP/app.c:448:10: warning: implicit declaration of function 'abs' [-Wimplicit-function-declaration]
+  448 |     if ((abs((int)ref_X) <= 100 && abs((int)ref_Y) <= 100 && abs((int)ref_Z) <= 1000))
+      |          ^~~
+./Core/APP/app.c:2:1: note: include '<stdlib.h>' or provide a declaration of 'abs'
+    1 | #include "app.h"
+  +++ |+#include <stdlib.h>
+    2 | //
+./Core/APP/app.c: In function 'task_5':
+./Core/APP/app.c:1488:28: warning: implicit declaration of function 'coulor_feedback'; did you mean 'Colour_Feedback'? [-Wimplicit-function-declaration]
+ 1488 |     Move_TransfromY(-825 + coulor_feedback(GREEN));
+      |                            ^~~~~~~~~~~~~~~
+      |                            Colour_Feedback
+./Core/APP/app.c: In function 'task_sum':
+./Core/APP/app.c:1901:22: error: too few arguments to function 'task_11'
+ 1901 |         txcmd_2[1] = task_11(rxcmd_1); // 执行任务同时返回完成状态，但是这里没执行完成就不会返回
+      |                      ^~~~~~~
+./Core/APP/app.c:1773:9: note: declared here
+ 1773 | uint8_t task_11(uint8_t *rxcmd_1 , Packet2 *packet_2) // 移动到精确加工区
+      |         ^~~~~~~
+./Core/APP/app.c: In function 'task_4':
+./Core/APP/app.c:1478:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1478 | }
+      | ^
+./Core/APP/app.c: In function 'task_6':
+./Core/APP/app.c:1581:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1581 | }
+      | ^
+./Core/APP/app.c: In function 'task_10':
+./Core/APP/app.c:1771:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1771 | }
+      | ^
+./Core/APP/app.c: In function 'task_12':
+./Core/APP/app.c:1783:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1783 | }
+      | ^
+
+[2024-12-22 01:06:28]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-22 01:06:29]	[done]
+	build successfully !
+
+[2024-12-22 02:22:48]	[info] incremental build: 3 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-22 02:22:49]	link failed !, exit code: 1
+   at unify_builder.Program.Main(String[] args_)
+---
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-closer.o): in function `_close_r':
+closer.c:(.text._close_r+0xc): warning: _close is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-lseekr.o): in function `_lseek_r':
+lseekr.c:(.text._lseek_r+0x10): warning: _lseek is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-readr.o): in function `_read_r':
+readr.c:(.text._read_r+0x10): warning: _read is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-writer.o): in function `_write_r':
+writer.c:(.text._write_r+0x10): warning: _write is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: warning: ./build/Debug/bujin.elf has a LOAD segment with RWX permissions
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/Core/APP/app.o: in function `task_5':
+c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1498:(.text.task_5+0x16): undefined reference to `coulor_feedback'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1509:(.text.task_5+0x3c): undefined reference to `coulor_feedback'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/Core/APP/app.o: in function `task_7':
+c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1608:(.text.task_7+0x14): undefined reference to `coulor_feedback'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/Core/APP/app.o: in function `task_11':
+c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1803:(.text.task_11+0x16): undefined reference to `coulor_feedback'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1814:(.text.task_11+0x3c): undefined reference to `coulor_feedback'
+Memory region         Used Size  Region Size  %age Used
+             RAM:        1904 B       128 KB      1.45%
+          CCMRAM:          0 GB        64 KB      0.00%
+           FLASH:       13828 B       512 KB      2.64%
+collect2.exe: error: ld returned 1 exit status
+
+
+[2024-12-22 02:25:11]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.h' has been changed.
+
+[2024-12-22 02:25:12]	link failed !, exit code: 1
+   at unify_builder.Program.Main(String[] args_)
+---
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-closer.o): in function `_close_r':
+closer.c:(.text._close_r+0xc): warning: _close is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-lseekr.o): in function `_lseek_r':
+lseekr.c:(.text._lseek_r+0x10): warning: _lseek is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-readr.o): in function `_read_r':
+readr.c:(.text._read_r+0x10): warning: _read is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-writer.o): in function `_write_r':
+writer.c:(.text._write_r+0x10): warning: _write is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: warning: ./build/Debug/bujin.elf has a LOAD segment with RWX permissions
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/Core/APP/app.o: in function `task_5':
+c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1498:(.text.task_5+0x16): undefined reference to `coulor_feedback'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1509:(.text.task_5+0x3c): undefined reference to `coulor_feedback'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/Core/APP/app.o: in function `task_7':
+c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1608:(.text.task_7+0x14): undefined reference to `coulor_feedback'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/Core/APP/app.o: in function `task_11':
+c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1803:(.text.task_11+0x16): undefined reference to `coulor_feedback'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1814:(.text.task_11+0x3c): undefined reference to `coulor_feedback'
+Memory region         Used Size  Region Size  %age Used
+             RAM:        1904 B       128 KB      1.45%
+          CCMRAM:          0 GB        64 KB      0.00%
+           FLASH:       13828 B       512 KB      2.64%
+collect2.exe: error: ld returned 1 exit status
+
+
+[2024-12-22 02:25:36]	link failed !, exit code: 1
+   at unify_builder.Program.Main(String[] args_)
+---
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-closer.o): in function `_close_r':
+closer.c:(.text._close_r+0xc): warning: _close is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-lseekr.o): in function `_lseek_r':
+lseekr.c:(.text._lseek_r+0x10): warning: _lseek is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-readr.o): in function `_read_r':
+readr.c:(.text._read_r+0x10): warning: _read is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-writer.o): in function `_write_r':
+writer.c:(.text._write_r+0x10): warning: _write is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: warning: ./build/Debug/bujin.elf has a LOAD segment with RWX permissions
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/Core/APP/app.o: in function `task_5':
+c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1498:(.text.task_5+0x16): undefined reference to `coulor_feedback'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1509:(.text.task_5+0x3c): undefined reference to `coulor_feedback'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/Core/APP/app.o: in function `task_7':
+c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1608:(.text.task_7+0x14): undefined reference to `coulor_feedback'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/Core/APP/app.o: in function `task_11':
+c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1803:(.text.task_11+0x16): undefined reference to `coulor_feedback'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1814:(.text.task_11+0x3c): undefined reference to `coulor_feedback'
+Memory region         Used Size  Region Size  %age Used
+             RAM:        1904 B       128 KB      1.45%
+          CCMRAM:          0 GB        64 KB      0.00%
+           FLASH:       13828 B       512 KB      2.64%
+collect2.exe: error: ld returned 1 exit status
+
+
+[2024-12-22 02:27:06]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-22 02:27:07]	link failed !, exit code: 1
+   at unify_builder.Program.Main(String[] args_)
+---
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-closer.o): in function `_close_r':
+closer.c:(.text._close_r+0xc): warning: _close is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-lseekr.o): in function `_lseek_r':
+lseekr.c:(.text._lseek_r+0x10): warning: _lseek is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-readr.o): in function `_read_r':
+readr.c:(.text._read_r+0x10): warning: _read is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-writer.o): in function `_write_r':
+writer.c:(.text._write_r+0x10): warning: _write is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: warning: ./build/Debug/bujin.elf has a LOAD segment with RWX permissions
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/Core/APP/app.o: in function `task_5':
+c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1500:(.text.task_5+0x16): undefined reference to `coulor_feedback'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1511:(.text.task_5+0x3c): undefined reference to `coulor_feedback'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/Core/APP/app.o: in function `task_7':
+c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1610:(.text.task_7+0x14): undefined reference to `coulor_feedback'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/Core/APP/app.o: in function `task_11':
+c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1805:(.text.task_11+0x16): undefined reference to `coulor_feedback'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1816:(.text.task_11+0x3c): undefined reference to `coulor_feedback'
+Memory region         Used Size  Region Size  %age Used
+             RAM:        1904 B       128 KB      1.45%
+          CCMRAM:          0 GB        64 KB      0.00%
+           FLASH:       13824 B       512 KB      2.64%
+collect2.exe: error: ld returned 1 exit status
+
+
+[2024-12-22 02:27:37]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.h' has been changed.
+
+[2024-12-22 02:27:38]	link failed !, exit code: 1
+   at unify_builder.Program.Main(String[] args_)
+---
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-closer.o): in function `_close_r':
+closer.c:(.text._close_r+0xc): warning: _close is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-lseekr.o): in function `_lseek_r':
+lseekr.c:(.text._lseek_r+0x10): warning: _lseek is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-readr.o): in function `_read_r':
+readr.c:(.text._read_r+0x10): warning: _read is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-writer.o): in function `_write_r':
+writer.c:(.text._write_r+0x10): warning: _write is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: warning: ./build/Debug/bujin.elf has a LOAD segment with RWX permissions
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/Core/APP/app.o: in function `task_3':
+c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:715:(.text.task_3+0x44): undefined reference to `Colour_Feedback'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:716:(.text.task_3+0x4a): undefined reference to `Colour_Feedback'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/Core/APP/app.o: in function `task_4':
+c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1407:(.text.task_4+0x9c): undefined reference to `Colour_Feedback'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1422:(.text.task_4+0xc6): undefined reference to `Colour_Feedback'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1437:(.text.task_4+0xf0): undefined reference to `Colour_Feedback'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/Core/APP/app.o:c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1452: more undefined references to `Colour_Feedback' follow
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/Core/APP/app.o: in function `task_5':
+c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1500:(.text.task_5+0x16): undefined reference to `coulor_feedback'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1511:(.text.task_5+0x3c): undefined reference to `coulor_feedback'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/Core/APP/app.o: in function `task_6':
+c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1564:(.text.task_6+0x82): undefined reference to `Colour_Feedback'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1579:(.text.task_6+0xac): undefined reference to `Colour_Feedback'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/Core/APP/app.o: in function `task_7':
+c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1610:(.text.task_7+0x14): undefined reference to `coulor_feedback'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/Core/APP/app.o: in function `task_9':
+c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1666:(.text.task_9+0x44): undefined reference to `Colour_Feedback'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1667:(.text.task_9+0x4a): undefined reference to `Colour_Feedback'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/Core/APP/app.o: in function `task_10':
+c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1713:(.text.task_10+0x9c): undefined reference to `Colour_Feedback'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1728:(.text.task_10+0xc6): undefined reference to `Colour_Feedback'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1743:(.text.task_10+0xf0): undefined reference to `Colour_Feedback'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/Core/APP/app.o:c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1758: more undefined references to `Colour_Feedback' follow
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/Core/APP/app.o: in function `task_11':
+c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1805:(.text.task_11+0x16): undefined reference to `coulor_feedback'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1816:(.text.task_11+0x3c): undefined reference to `coulor_feedback'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/Core/APP/app.o: in function `task_12':
+c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1869:(.text.task_12+0x82): undefined reference to `Colour_Feedback'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1884:(.text.task_12+0xac): undefined reference to `Colour_Feedback'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/Core/APP/app.o: in function `task_13':
+c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1915:(.text.task_13+0x14): undefined reference to `Colour_Feedback'
+Memory region         Used Size  Region Size  %age Used
+             RAM:        1904 B       128 KB      1.45%
+          CCMRAM:          0 GB        64 KB      0.00%
+           FLASH:       13808 B       512 KB      2.63%
+collect2.exe: error: ld returned 1 exit status
+
+
+[2024-12-22 02:33:30]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.h' has been changed.
+
+[2024-12-22 02:33:31]	link failed !, exit code: 1
+   at unify_builder.Program.Main(String[] args_)
+---
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-closer.o): in function `_close_r':
+closer.c:(.text._close_r+0xc): warning: _close is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-lseekr.o): in function `_lseek_r':
+lseekr.c:(.text._lseek_r+0x10): warning: _lseek is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-readr.o): in function `_read_r':
+readr.c:(.text._read_r+0x10): warning: _read is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-writer.o): in function `_write_r':
+writer.c:(.text._write_r+0x10): warning: _write is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: warning: ./build/Debug/bujin.elf has a LOAD segment with RWX permissions
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/Core/APP/app.o: in function `task_5':
+c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1500:(.text.task_5+0x16): undefined reference to `Coulor_feedback'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1511:(.text.task_5+0x3c): undefined reference to `Coulor_feedback'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/Core/APP/app.o: in function `task_7':
+c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1610:(.text.task_7+0x14): undefined reference to `Coulor_feedback'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/Core/APP/app.o: in function `task_11':
+c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1805:(.text.task_11+0x16): undefined reference to `Coulor_feedback'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1816:(.text.task_11+0x3c): undefined reference to `Coulor_feedback'
+Memory region         Used Size  Region Size  %age Used
+             RAM:        1904 B       128 KB      1.45%
+          CCMRAM:          0 GB        64 KB      0.00%
+           FLASH:       13824 B       512 KB      2.64%
+collect2.exe: error: ld returned 1 exit status
+
+
+[2024-12-22 02:34:02]	link failed !, exit code: 1
+   at unify_builder.Program.Main(String[] args_)
+---
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-closer.o): in function `_close_r':
+closer.c:(.text._close_r+0xc): warning: _close is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-lseekr.o): in function `_lseek_r':
+lseekr.c:(.text._lseek_r+0x10): warning: _lseek is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-readr.o): in function `_read_r':
+readr.c:(.text._read_r+0x10): warning: _read is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-writer.o): in function `_write_r':
+writer.c:(.text._write_r+0x10): warning: _write is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: warning: ./build/Debug/bujin.elf has a LOAD segment with RWX permissions
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/Core/APP/app.o: in function `task_5':
+c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1500:(.text.task_5+0x16): undefined reference to `Coulor_feedback'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1511:(.text.task_5+0x3c): undefined reference to `Coulor_feedback'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/Core/APP/app.o: in function `task_7':
+c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1610:(.text.task_7+0x14): undefined reference to `Coulor_feedback'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/Core/APP/app.o: in function `task_11':
+c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1805:(.text.task_11+0x16): undefined reference to `Coulor_feedback'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1816:(.text.task_11+0x3c): undefined reference to `Coulor_feedback'
+Memory region         Used Size  Region Size  %age Used
+             RAM:        1904 B       128 KB      1.45%
+          CCMRAM:          0 GB        64 KB      0.00%
+           FLASH:       13824 B       512 KB      2.64%
+collect2.exe: error: ld returned 1 exit status
+
+
+[2024-12-22 02:34:29]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.h' has been changed.
+
+[2024-12-22 02:34:30]	link failed !, exit code: 1
+   at unify_builder.Program.Main(String[] args_)
+---
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-closer.o): in function `_close_r':
+closer.c:(.text._close_r+0xc): warning: _close is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-lseekr.o): in function `_lseek_r':
+lseekr.c:(.text._lseek_r+0x10): warning: _lseek is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-readr.o): in function `_read_r':
+readr.c:(.text._read_r+0x10): warning: _read is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-writer.o): in function `_write_r':
+writer.c:(.text._write_r+0x10): warning: _write is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: warning: ./build/Debug/bujin.elf has a LOAD segment with RWX permissions
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/Core/APP/app.o: in function `task_3':
+c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:715:(.text.task_3+0x44): undefined reference to `Colour_Feedback'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:716:(.text.task_3+0x4a): undefined reference to `Colour_Feedback'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/Core/APP/app.o: in function `task_4':
+c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1407:(.text.task_4+0x9c): undefined reference to `Colour_Feedback'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1422:(.text.task_4+0xc6): undefined reference to `Colour_Feedback'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1437:(.text.task_4+0xf0): undefined reference to `Colour_Feedback'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/Core/APP/app.o:c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1452: more undefined references to `Colour_Feedback' follow
+Memory region         Used Size  Region Size  %age Used
+             RAM:        1904 B       128 KB      1.45%
+          CCMRAM:          0 GB        64 KB      0.00%
+           FLASH:       13824 B       512 KB      2.64%
+collect2.exe: error: ld returned 1 exit status
+
+
+[2024-12-22 02:39:06]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-22 02:39:07]	link failed !, exit code: 1
+   at unify_builder.Program.Main(String[] args_)
+---
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-closer.o): in function `_close_r':
+closer.c:(.text._close_r+0xc): warning: _close is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-lseekr.o): in function `_lseek_r':
+lseekr.c:(.text._lseek_r+0x10): warning: _lseek is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-readr.o): in function `_read_r':
+readr.c:(.text._read_r+0x10): warning: _read is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-writer.o): in function `_write_r':
+writer.c:(.text._write_r+0x10): warning: _write is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: warning: ./build/Debug/bujin.elf has a LOAD segment with RWX permissions
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/Core/APP/app.o: in function `task_3':
+c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:715:(.text.task_3+0x44): undefined reference to `Colour_Feedback'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/Core/APP/app.o: in function `task_9':
+c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1666:(.text.task_9+0x44): undefined reference to `Colour_Feedback'
+Memory region         Used Size  Region Size  %age Used
+             RAM:        1904 B       128 KB      1.45%
+          CCMRAM:          0 GB        64 KB      0.00%
+           FLASH:       13824 B       512 KB      2.64%
+collect2.exe: error: ld returned 1 exit status
+
+
+[2024-12-22 02:39:23]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-22 02:39:24]	link failed !, exit code: 1
+   at unify_builder.Program.Main(String[] args_)
+---
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-closer.o): in function `_close_r':
+closer.c:(.text._close_r+0xc): warning: _close is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-lseekr.o): in function `_lseek_r':
+lseekr.c:(.text._lseek_r+0x10): warning: _lseek is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-readr.o): in function `_read_r':
+readr.c:(.text._read_r+0x10): warning: _read is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-writer.o): in function `_write_r':
+writer.c:(.text._write_r+0x10): warning: _write is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: warning: ./build/Debug/bujin.elf has a LOAD segment with RWX permissions
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/Core/APP/app.o: in function `task_9':
+c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:1666:(.text.task_9+0x44): undefined reference to `Colour_Feedback'
+Memory region         Used Size  Region Size  %age Used
+             RAM:        1904 B       128 KB      1.45%
+          CCMRAM:          0 GB        64 KB      0.00%
+           FLASH:       13824 B       512 KB      2.64%
+collect2.exe: error: ld returned 1 exit status
+
+
+[2024-12-22 02:39:38]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-22 02:39:39]	[done]
+	build successfully !
+
+[2024-12-22 02:44:53]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-22 02:44:54]	[done]
+	build successfully !
+
+[2024-12-22 17:47:20]	[done]
+	build successfully !
+
+[2024-12-22 21:31:51]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-22 21:31:53]	[done]
+	build successfully !
+
+[2024-12-23 00:11:49]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-23 00:11:50]	[done]
+	build successfully !
+
+[2024-12-23 00:13:00]	[done]
+	build successfully !
+
+[2024-12-23 00:22:21]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-23 00:22:22]	[done]
+	build successfully !
+
+[2024-12-23 00:23:36]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-23 00:23:37]	[done]
+	build successfully !
+
+[2024-12-23 00:28:42]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-23 00:28:43]	[done]
+	build successfully !
+
+[2024-12-23 00:32:33]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-23 00:32:35]	[done]
+	build successfully !
+
+[2024-12-23 00:42:15]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-23 00:42:16]	[done]
+	build successfully !
+
+[2024-12-23 00:43:20]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-23 00:43:21]	[done]
+	build successfully !
+
+[2024-12-23 00:58:45]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-23 00:58:47]	[done]
+	build successfully !
+
+[2024-12-23 00:59:38]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-23 00:59:39]	[done]
+	build successfully !
+
+[2024-12-23 01:04:36]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-23 01:04:37]	[done]
+	build successfully !
+
+[2024-12-23 01:05:23]	[done]
+	build successfully !
+
+[2024-12-23 01:07:25]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-23 01:07:26]	[done]
+	build successfully !
+
+[2024-12-23 01:07:48]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-23 01:07:49]	[done]
+	build successfully !
+
+[2024-12-23 01:12:33]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-23 01:12:34]	[done]
+	build successfully !
+
+[2024-12-23 01:17:57]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-23 01:17:58]	[done]
+	build successfully !
+
+[2024-12-23 01:18:18]	[done]
+	build successfully !
+
+[2024-12-23 01:42:21]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-23 01:42:23]	[done]
+	build successfully !
+
+[2024-12-23 01:51:44]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-23 01:51:45]	[done]
+	build successfully !
+
+[2024-12-23 02:05:53]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-23 02:05:54]	[done]
+	build successfully !
+
+[2024-12-23 02:08:45]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-23 02:08:46]	[done]
+	build successfully !
+
+[2024-12-23 02:15:32]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-23 02:15:33]	[done]
+	build successfully !
+
+[2024-12-23 02:28:56]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-23 02:28:58]	[done]
+	build successfully !
+
+[2024-12-23 02:32:22]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-23 02:32:24]	[done]
+	build successfully !
+
+[2024-12-23 02:35:03]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-23 02:35:05]	[done]
+	build successfully !
+
+[2024-12-23 02:38:23]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-23 02:38:25]	[done]
+	build successfully !
+
+[2024-12-23 02:46:01]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-23 02:46:02]	[done]
+	build successfully !
+
+[2024-12-23 02:53:34]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-23 02:53:34]	[done]
+	build successfully !
+
+[2024-12-23 02:53:48]	[done]
+	build successfully !
+
+[2024-12-23 03:10:21]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-23 03:10:22]	[done]
+	build successfully !
+
+[2024-12-23 03:15:53]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-23 03:15:53]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IDrivers/STM32F4xx_HAL_Driver/Src -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/app.o -MMD ./Core/APP/app.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/APP/app.c: In function 'Move_TransformXYZ_Micro':
+./Core/APP/app.c:450:10: warning: implicit declaration of function 'abs' [-Wimplicit-function-declaration]
+  450 |     if ((abs((int)ref_X) <= 13 && abs((int)ref_Y) <= 10 && abs((int)ref_Z) <= 300))
+      |          ^~~
+./Core/APP/app.c:2:1: note: include '<stdlib.h>' or provide a declaration of 'abs'
+    1 | #include "app.h"
+  +++ |+#include <stdlib.h>
+    2 | //
+./Core/APP/app.c: In function 'task_6':
+./Core/APP/app.c:1556:24: warning: statement with no effect [-Wunused-value]
+ 1556 |         txcmd_2[1] = 0;8
+      |                        ^
+./Core/APP/app.c:1556:25: error: expected ';' before 'last_taskID'
+ 1556 |         txcmd_2[1] = 0;8
+      |                         ^
+      |                         ;
+ 1557 |         last_taskID = packet_2->taskID;
+      |         ~~~~~~~~~~~      
+./Core/APP/app.c:1611:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1611 | }
+      | ^
+./Core/APP/app.c: In function 'task_10':
+./Core/APP/app.c:1807:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1807 | }
+      | ^
+./Core/APP/app.c: In function 'task_12':
+./Core/APP/app.c:1919:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1919 | }
+      | ^
+
+[2024-12-23 03:16:45]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-23 03:16:46]	[done]
+	build successfully !
+
+[2024-12-23 03:18:44]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-23 03:18:45]	[done]
+	build successfully !
+
+[2024-12-23 03:19:11]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-23 03:19:11]	[done]
+	build successfully !
+
+[2024-12-23 03:21:17]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-23 03:21:17]	[done]
+	build successfully !
+
+[2024-12-23 03:21:52]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-23 03:21:52]	[done]
+	build successfully !
+
+[2024-12-23 03:22:57]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-23 03:22:57]	[done]
+	build successfully !
+
+[2024-12-23 03:23:51]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-23 03:23:52]	[done]
+	build successfully !
+
+[2024-12-23 03:25:16]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-23 03:25:16]	[done]
+	build successfully !
+
+[2024-12-23 03:26:40]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-23 03:26:40]	[done]
+	build successfully !
+
+[2024-12-23 03:27:29]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-23 03:27:29]	[done]
+	build successfully !
+
+[2024-12-23 03:27:49]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-23 03:27:49]	[done]
+	build successfully !
+
+[2024-12-23 03:28:36]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-23 03:28:37]	[done]
+	build successfully !
+
+[2024-12-23 03:30:32]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-23 03:30:32]	[done]
+	build successfully !
+
+[2024-12-23 03:37:13]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-23 03:37:14]	[done]
+	build successfully !
+
+[2024-12-23 03:37:41]	[done]
+	build successfully !
+
+[2024-12-23 03:41:06]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-23 03:41:07]	[done]
+	build successfully !
+
+[2024-12-23 03:59:51]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-23 03:59:52]	[done]
+	build successfully !
+
+[2024-12-23 04:04:11]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-23 04:04:12]	[done]
+	build successfully !
+
+[2024-12-23 04:05:10]	[done]
+	build successfully !
+
+[2024-12-23 04:21:27]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-23 04:21:28]	[done]
+	build successfully !
+
+[2024-12-23 05:23:36]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': source file has been changed.
+
+[2024-12-23 05:23:38]	[done]
+	build successfully !
+
+[2024-12-23 05:24:25]	[done]
+	build successfully !
+
+[2024-12-23 05:33:36]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-23 05:33:37]	[done]
+	build successfully !
+
+[2024-12-23 05:49:27]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-23 05:49:28]	[done]
+	build successfully !
+
+[2024-12-23 05:51:33]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-23 05:51:34]	[done]
+	build successfully !
+
+[2024-12-23 05:55:08]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-23 05:55:09]	[done]
+	build successfully !
+
+[2024-12-23 06:01:59]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-23 06:02:00]	[done]
+	build successfully !
+
+[2024-12-23 06:08:52]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-23 06:08:53]	[done]
+	build successfully !
+

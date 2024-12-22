@@ -118,6 +118,28 @@ void Move_TransfromXY(int32_t XY)
     Emm_V5_Synchronous_motion(0); // tongbu
     HAL_Delay(10);
 }
+
+void Move_TransfromXY_After(int32_t XY)
+{
+    int32_t Target1, Target2, Target3, Target4 = 0;
+    //     uint8_t dir2,dir4=0;//zhong wen bu neng yong le,CW zheng xiang.
+    //     uint8_t dir1,dir3=1;//ccw,zheng xiang
+    Target3 = -2 * XY;
+    Target1 = 0;
+    Target2 = -2 * XY;
+    Target4 = 0;
+
+    Emm_V5_Pos_Control_Self(1, 1000, 10, Target1, 0, 1); // 多级同步标志位设置为1，
+    HAL_Delay(10);
+    Emm_V5_Pos_Control_Self(2, 1000, 10, Target2, 0, 1);
+    HAL_Delay(10);
+    Emm_V5_Pos_Control_Self(3, 1000, 10, Target3, 0, 1);
+    HAL_Delay(10);
+    Emm_V5_Pos_Control_Self(4, 1000, 10, Target4, 0, 1);
+    HAL_Delay(10);
+    Emm_V5_Synchronous_motion(0); // tongbu
+    HAL_Delay(10);
+}
 void Move_TransfromZ(int32_t Z) /// 感觉写完这些也就不需要别的了，就每一个步骤向前或者特定方向
 {
     //      uint8_t dir2,dir4=0;//zhong wen bu neng yong le,CW zheng xiang.
@@ -163,7 +185,7 @@ void Move_TransfromZ(int32_t Z) /// 感觉写完这些也就不需要别的了�
 // 这里的要读取反馈的话，还是直接在全局里面定义串口返回的数组，然后通过函数传入算了
 float outer_PID(float target_position) // 这个还是给x,y调试使用,z单独用一个
 {                                      // 这里的current angle就是要输入的角度，从摄像头那边得来
-    float kp_outer = 0.5, ki_outer = 0, kd_outer = 0.25;
+    float kp_outer = 0.4, ki_outer = 0, kd_outer = 0.2;
     float dt = 0.05;
     // 这里的接受不能使用那个recieveit，因为这样会打断整个程序，而在那个时候写入内存没有意义，算了通过参数和返回值传递信息
     // 有什么接受不了的，主程序里面有实时的角度输入有啥问题吗，
@@ -182,7 +204,7 @@ float outer_PID(float target_position) // 这个还是给x,y调试使用,z单独
     float desired_angular_velocity = kp_outer * error_outer + ki_outer * integral_outer + kd_outer * derivative_outer;
 
     // 限幅输出，确保期望的角速度在合理范围内
-    float max_desired_velocity = 100.0f; // 根据底盘特性设置
+    float max_desired_velocity = 80.0f; // 根据底盘特性设置
     if (desired_angular_velocity > max_desired_velocity)
         desired_angular_velocity = max_desired_velocity;
     if (desired_angular_velocity < -max_desired_velocity)
@@ -405,6 +427,8 @@ uint8_t Move_TransformXYZ_Micro(Packet2 *packet) // 传入的角度肯定是有�
 
     int16_t ref_X = (int16_t)(packet->ref_x); //(神秘数，其实就是给的范围是0到1000.所以调整到中值就是500)
 
+
+    ///这里说是前后调整的很好，于是采用这个试一下
     Vx = (int16_t)(outer_PID((float)ref_X)); // 也不知道为啥要这么转，反正最后数据格式对了就行。
 
     int16_t Vy = 0; // 这是速度控制
@@ -421,10 +445,23 @@ uint8_t Move_TransformXYZ_Micro(Packet2 *packet) // 传入的角度肯定是有�
     // 检查 ref_X, ref_Y 是否在 -30 到 30 之间
     // 检查 ref_Z 是否在 -30 到 30 之间（注意转换为 int32_t 后处理）
 
-    if ((abs((int)ref_X) <= 100 && abs((int)ref_Y) <= 100 && abs((int)ref_Z) <= 5000))
+    ///
+
+    if ((abs((int)ref_X) <= 10 && abs((int)ref_Y) <= 8 && abs((int)ref_Z) <= 300))
     {
+        Emm_V5_Vel_Control_Self( 0x00,  0 ,  1 , 1);
+        HAL_Delay(10);
         return 1; // 在这里return之后，就会退出函数，不再执行。
+    }//
+    //照理来说进来这个程序，信号就应该一直是
+    if (packet->taskstate == 1)
+    {
+        Emm_V5_Vel_Control_Self( 0x00,  0 ,  1 , 1);
+        HAL_Delay(10);
+        return 1; // 在这里return之后，就会退出函数，不再执行。
+        
     }
+    
 
     // 这里的参数也要带回去改
     float Car_H = 1.67f;
@@ -532,6 +569,7 @@ uint8_t Check_Position(uint8_t *rxcmd_1)
     // if (rxcmd_1[0] == 0x01)
     //  只检查一号电机的到位情况
     //HAL_UART_Transmit(&huart3, rxcmd_1, sizeof(rxcmd_1), 0xFFFF);
+    //这里好像发现了，不知道为什么，后面几个位置才是正确的数据
     if (rxcmd_1[1] == 0xFD && rxcmd_1[2] == 0x9F) // && rxcmd_1[3] == 0x6B)
     {
         rxcmd_1[1] = 0x00;
@@ -542,7 +580,7 @@ uint8_t Check_Position(uint8_t *rxcmd_1)
         //HAL_UART_Transmit(&huart3, rxcmd_1, sizeof(rxcmd_1), 0xFFFF);
         return 1; // 条件满足，立即返回1
     }
-
+    
     else if (elapsedTime >= 5000) // 目前觉得5000应该是够用了，要是之后每一个都卡在5s，那就是电机返回值有问题
     {
         elapsedTime = 0 ;
@@ -559,6 +597,20 @@ uint8_t Check_Position(uint8_t *rxcmd_1)
     // HAL_Delay(1);
 }
 
+int32_t Coulor_feedback(enum Color color)//测试没有问题，只要每次进行一个新的任务之前，把颜色重置回绿色就行
+{
+    static enum Color color_last = GREEN;//直接默认位置在绿色前面，然后通过计算，算出需要的位移,
+    enum Color color_now = color;
+    int32_t ref_position = 0;
+
+    ref_position = (color - color_last) * 150;
+
+
+    color_last = color_now;//记录上次所在的位置，之后可以每个六次更新这个color_last，就是每次归位成绿色再进行计算
+    return ref_position;
+
+}
+
 // 其实还需要写一个发送的函数，用于发送数据啥的，在每一个任务完成之后，发送指令
 
 // 下面写每个流程的任务函数。
@@ -566,23 +618,24 @@ uint8_t task_1(uint8_t *rxcmd_1) // 你搞错了把，和电机通信的是usart
 {
 
     Move_TransfromXY(130); // 130
-    while (Check_Position(rxcmd_1) != 1)
-    {
-        HAL_Delay(100);
-    }
-    HAL_Delay(100);
+    // while (Check_Position(rxcmd_1) != 1)
+    // {
+    //     HAL_Delay(100);
+    // }
+    HAL_Delay(1000);
     Move_TransfromY(400); // 1320 400
-    while (Check_Position(rxcmd_1) != 1)
-    {
-        HAL_Delay(100);
-    }
-    HAL_Delay(2000);
+    // while (Check_Position(rxcmd_1) != 1)
+    // {
+    //     HAL_Delay(100);
+    // }
+    HAL_Delay(3000);
     Move_TransfromY(920); // 1320
-    while (Check_Position(rxcmd_1) != 1)
-    {
-        HAL_Delay(100);
-    }
-    HAL_Delay(100);
+    HAL_Delay(1500);
+    // while (Check_Position(rxcmd_1) != 1)
+    // {
+    //     HAL_Delay(100);
+    // }
+    //HAL_Delay(100);
     return 1; // 1表示任务完成
 }
 
@@ -590,17 +643,17 @@ uint8_t task_2_real(Packet2 *packet_2, uint8_t *rxcmd_1)
 {//这里用位置模式去调整的话，需要考虑一个参数，因为并没有实际对应上。同样的数值，横着的就是要比竖着的多
     float K_ref = 0.1228f;//用于换算返回的数值真实的数值
     Move_TransfromX((int32_t)((packet_2->ref_x) * K_ref)); //
-    while (Check_Position(rxcmd_1) != 1)
-    {
-        HAL_Delay(100);
-    }
-    HAL_Delay(100);
+    // while (Check_Position(rxcmd_1) != 1)
+    // {
+    //     HAL_Delay(100);
+    // }
+    HAL_Delay(1000);
     Move_TransfromY((int32_t)((packet_2->ref_y) * K_ref * 1.33));
-    while (Check_Position(rxcmd_1) != 1)
-    {
-        HAL_Delay(100);
-    }
-    HAL_Delay(100);
+    // while (Check_Position(rxcmd_1) != 1)
+    // {
+    //     HAL_Delay(100);
+    // }
+    HAL_Delay(1000);
     // 这里角度的调整先不上线，会影响前面的精度
     // Move_TransfromZ(packet_2->ref_z);
     // while (Check_Position(rxcmd_1) != 1)
@@ -612,6 +665,10 @@ uint8_t task_2_real(Packet2 *packet_2, uint8_t *rxcmd_1)
 }
 
 // 这个变量的写法表示写进来的应该要是全局变量中的packet2
+
+/// @brief 这个是精确调整的函数
+/// @param packet_2 
+/// @return 
 uint8_t task_2(Packet2 *packet_2) // 好像这么编程确实比较麻烦，把uart写到结构体里面确实会轻松很多
 {
     // 不修改细分了，前面的数值太抽象了
@@ -620,6 +677,8 @@ uint8_t task_2(Packet2 *packet_2) // 好像这么编程确实比较麻烦，把u
     while (Move_TransformXYZ_Micro(packet_2) != 1) // 就是返回数值不是一的话，就重新循环
     {
     }
+    //校准完成之后，需要有一个发送信号是零的“急停”
+    
     // Emm_V5_Change_Subdivision_Down();
     // HAL_Delay(100);
 
@@ -634,53 +693,41 @@ uint8_t task_2(Packet2 *packet_2) // 好像这么编程确实比较麻烦，把u
 }
 // 这里需要注意了，要先向右边移动，然后返回到位命令之后，才能开始运动，然后也搞一个
 // 还要搞一个超时检测，超过时间没有到位就想后面走。
+
+
+
 uint8_t task_3(uint8_t *rxcmd_1, Packet2 *packet_2)
 {
     Move_TransfromX(-50);
-    while (Check_Position(rxcmd_1) != 1)
-    {
-        HAL_Delay(100);
-    }
-    HAL_Delay(100);
+    // while (Check_Position(rxcmd_1) != 1)
+    // {
+    //     HAL_Delay(100);
+    // }
+
+    HAL_Delay(500);
     Move_TransfromY(-395);
-    while (Check_Position(rxcmd_1) != 1)
-    {
-        HAL_Delay(100);
-    }
-    HAL_Delay(100);
+    // while (Check_Position(rxcmd_1) != 1)
+    // {
+    //     HAL_Delay(100);
+    // }
+
+    HAL_Delay(2000);
     Move_TransfromZ(180);
-    while (Check_Position(rxcmd_1) != 1)
-    {
-        HAL_Delay(100);
-    }
-    HAL_Delay(100);
+    // while (Check_Position(rxcmd_1) != 1)
+    // {
+    //     HAL_Delay(100);
+    // }
+
+    HAL_Delay(3000);
     Move_TransfromX(1755);
-    while (Check_Position(rxcmd_1) != 1)
-    {
-        HAL_Delay(100);
-    }
-    HAL_Delay(100);
-    if (packet_2->order1[0] == RED)
-    {
-        Move_TransfromY(-150);
-        while (Check_Position(rxcmd_1) != 1)
-        {
-            HAL_Delay(100);
-        }
-        HAL_Delay(100);
-    }
-    if (packet_2->order1[0] == GREEN)
-    {
-        // 不需要有动作
-    }
-    if (packet_2->order1[0] == BLUE)
-    {
-        while (Check_Position(rxcmd_1) != 1)
-        {
-            HAL_Delay(100);
-        }
-        HAL_Delay(100);
-    }
+    // while (Check_Position(rxcmd_1) != 1)
+    // {
+    //     HAL_Delay(100);
+    // }
+    HAL_Delay(4000);
+    Coulor_feedback(GREEN);
+    Move_TransfromY(Coulor_feedback(packet_2->order1[0]));
+    HAL_Delay(1000);
     return task_finished; // 应该是完成啦
 }
 // 当收到了返回的1/2/3/5，执行对应指令
@@ -978,20 +1025,368 @@ uint8_t task_3(uint8_t *rxcmd_1, Packet2 *packet_2)
 // 有一个问题，要设置程序三只能进行一次，不是和上次不一样，是真的只能进行一次，不然再后面程序四修改了任务代码
 // 就会出现问题
 
-uint8_t task_4(uint8_t *rxcmd_1, Packet2 *packet_2, uint8_t *txcmd_2)
+// uint8_t task_4(uint8_t *rxcmd_1, Packet2 *packet_2, uint8_t *txcmd_2)
+// {
+//     // 在task4函数内部只进行不同命令的分类，并且对于这种可能多次进入的函数，在这里检测是否和上次输入相同
+//     // 然后在外面只需要给task4之类的多个进入权限，然后在task4内部判断命令是否改变
+//     //
+//     // 而别的函数就只进行一次，因为都是
+//     // 然后4.0这种不计入次数，只是不进行执行。只有有效的4.1，4.2.4.3才记录次数并且根据任务码执行不同的命令
+//     // 然后根据计数的不同，执行的指令和返回数值都不同
+//     // 在开始之后，已经在第一个对应颜色的前面了
+//     // 受到4.0，开始调整，收到4.5，移动到对应位置，并且最后一次收到4.5然后到位之后，返回4.5
+//     static uint8_t into_count = 0; // 4.0进入，则开始校准所有信号都要防止不同的二次输入，只是4.0，不计数，
+//     static uint8_t last_taskID = 0xFF;
+//     static uint8_t last_state = 0xFF; // 返回4.颜色就是对其了
+//     // 其实上面返回的4.0 和4.1做出区分就好了。
+//     if (packet_2->taskID == last_taskID && packet_2->taskstate == last_state)
+//     {
+//         return 0; // 和上次一样的指令就不执行 ///随便返回一个乱七八糟的数字，反正不执行就行
+//     }
+//     // 返回4.0，开始校准
+
+//     if (packet_2->taskstate == 0) // 其实只要是进来了，就判断这一个零就好了
+//     {                             /// 这就是对接下来的别的要调用这个函数的别的程序重新定义了//其实只需要接收这一个零就好了，
+//         task_2(packet_2);         // 直接执行校准
+//         txcmd_2[0] = 4;
+//         txcmd_2[1] = 0;
+//         HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFF);
+//         return 0; // 校准执行完成后，直接返回
+//     }
+//     // 之后的多个程序都要用到这个函数，所以当进来的taskid改变之后，就要视作一个新的函数
+//     if (packet_2->taskID != last_taskID)
+//     {
+//         into_count = 0; // 在别的程序不同的id进来的话，就先清空那啥，(其实后面假如用世界坐标，就不)
+//         // 用绝对位置，世界坐标的话，就不需要记录次数，只需要根据之前记录的绝对位置形成位移
+//     }
+
+//     into_count++; // 开始进行计数，然后//
+//     /// 这里想起来了，后面的也不能直接复制，这里的order要的顺序时不同的
+//     /// 注意到红色在右手边方向，    绿色在中间，     蓝色在左手边方向。
+//     // 再注意向左是正方向，，向右是负方向。
+//     // 需要直接移动到第二个,
+
+//     // 1   2   3    红绿蓝
+//     if (packet_2->order1[0] == RED && packet_2->order1[1] == GREEN && packet_2->order1[2] == BLUE)
+//     {                        //////////////////要改order的种类
+//                              // 注意当第一次进来的时候，已经在第一个颜色的位置了，所以要开始想第二个颜色移动
+//         if (into_count == 1) // 从第一个颜色开始移动到第二个颜色
+//         {
+//             Move_TransfromY(150); ///////////////要改移动到的位置
+
+//             // while (Check_Position(rxcmd_1) != 1)
+//             // {
+//             // }
+//             HAL_Delay(1000);
+
+//             txcmd_2[0] = packet_2->taskID - 1; // 这个就是在完成后继续返回 3.。1，神奇逻辑，能用就行
+//             txcmd_2[1] = 0x01;
+//             HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFF); // 不想设置成无限等待
+//             // 其实这里的意思就是返回3.1HAL_UART_Transmit( &huart2,  , 5, 0xFFFF);
+//             // 注意了，在这里手动把全局变量改回3，//没有问题的，可以设置3之进入一次
+//         }
+//         if (into_count == 2) // 开始移动到第三个颜色
+//         {
+//             Move_TransfromY(150); ///////////要改移动到的位置
+
+//             // while (Check_Position(rxcmd_1) != 1)
+//             // {
+//             // }
+//             HAL_Delay(1000);
+
+//             txcmd_2[0] = packet_2->taskID - 1;
+//             txcmd_2[1] = 0x01;
+//             HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFF); // 不想设置成无限等待
+//             // 其实这里的意思就是返回3.1HAL_UART_Transmit( &huart2,  , 5, 0xFFFF);
+//             // 注意了，在这里手动把全局变量改回3，//没有问题的，可以设置3之进入一次
+//         }
+//         if (into_count == 3) // 开始移动到正中间
+//         {
+//             Move_TransfromY(-150); //////////////要改怎么移动到中间
+
+//             // while (Check_Position(rxcmd_1) != 1)
+//             // {
+//             // }
+//             HAL_Delay(1000);
+
+//             txcmd_2[0] = packet_2->taskID;
+//             txcmd_2[1] = 0x01;
+//             HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFF); // 不想设置成无限等待
+//             // 其实这里的意思就是返回3.1HAL_UART_Transmit( &huart2,  , 5, 0xFFFF);
+//             // 注意了，在这里手动把全局变量改回3，//没有问题的，可以设置3之进入一次
+//         }
+//     }
+//     /////   1   3    2 红懒绿
+//     else if (packet_2->order1[0] == RED && packet_2->order1[1] == BLUE && packet_2->order1[2] == GREEN)
+//     {                        //////////////////要改order的种类
+//         if (into_count == 1) // 开始移动到第二个颜色
+//         {
+//             Move_TransfromY(300); ///////////////要改移动到的位置
+
+//             // while (Check_Position(rxcmd_1) != 1)
+//             // {
+//             // }
+//             HAL_Delay(1000);
+
+//             txcmd_2[0] = packet_2->taskID - 1;
+//             txcmd_2[1] = 0x01;
+//             HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFF); // 不想设置成无限等待
+//             // 其实这里的意思就是返回3.1HAL_UART_Transmit( &huart2,  , 5, 0xFFFF);
+//             // 注意了，在这里手动把全局变量改回3，//没有问题的，可以设置3之进入一次
+//         }
+//         if (into_count == 2) // 开始移动到第三个颜色
+//         {
+//             Move_TransfromY(-150); ///////////要改移动到的位置
+
+//             // while (Check_Position(rxcmd_1) != 1)
+//             // {
+//             // }
+//             HAL_Delay(1000);
+
+//             txcmd_2[0] = packet_2->taskID - 1;
+//             txcmd_2[1] = 0x01;
+//             HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFF); // 不想设置成无限等待
+//             // 其实这里的意思就是返回3.1HAL_UART_Transmit( &huart2,  , 5, 0xFFFF);
+//             // 注意了，在这里手动把全局变量改回3，//没有问题的，可以设置3之进入一次
+//         }
+//         if (into_count == 3) // 开始移动到正中间
+//         {
+//             // Move_TransfromX(-150);//////////////要改怎么移动到中间
+
+//             // while (Check_Position(rxcmd_1) != 1)
+//             // {
+//             // }
+
+//             txcmd_2[0] = packet_2->taskID;
+//             txcmd_2[1] = 0x01;
+//             HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFF); // 不想设置成无限等待
+//             // 其实这里的意思就是返回3.1HAL_UART_Transmit( &huart2,  , 5, 0xFFFF);
+//             // 注意了，在这里手动把全局变量改回3，//没有问题的，可以设置3之进入一次
+//         }
+//     }
+//     ///  2   1    3绿红蓝
+//     else if (packet_2->order1[0] == GREEN && packet_2->order1[1] == RED && packet_2->order1[2] == BLUE)
+//     {                        //////////////////要改order的种类
+//         if (into_count == 1) // 开始移动到第二个颜色
+//         {
+//             Move_TransfromY(-150); ///////////////要改移动到的位置
+
+//             // while (Check_Position(rxcmd_1) != 1)
+//             // {
+//             // }
+//             HAL_Delay(1000);
+
+//             txcmd_2[0] = packet_2->taskID - 1;
+//             txcmd_2[1] = 0x01;
+//             HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFF); // 不想设置成无限等待
+//             // 其实这里的意思就是返回3.1HAL_UART_Transmit( &huart2,  , 5, 0xFFFF);
+//             // 注意了，在这里手动把全局变量改回3，//没有问题的，可以设置3之进入一次
+//         }
+//         if (into_count == 2) // 开始移动到第三个颜色
+//         {
+//             Move_TransfromY(300); ///////////要改移动到的位置
+
+//             // while (Check_Position(rxcmd_1) != 1)
+//             // {
+//             // }
+//             HAL_Delay(1000);
+
+//             txcmd_2[0] = packet_2->taskID - 1;
+//             txcmd_2[1] = 0x01;
+//             HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFF); // 不想设置成无限等待
+//             // 其实这里的意思就是返回3.1HAL_UART_Transmit( &huart2,  , 5, 0xFFFF);
+//             // 注意了，在这里手动把全局变量改回3，//没有问题的，可以设置3之进入一次
+//         }
+//         if (into_count == 3) // 开始移动到正中间
+//         {
+//             Move_TransfromY(-150); //////////////要改怎么移动到中间
+
+//             // while (Check_Position(rxcmd_1) != 1)
+//             // {
+//             // }
+//             HAL_Delay(1000);
+
+//             txcmd_2[0] = packet_2->taskID;
+//             txcmd_2[1] = 0x01;
+//             HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFF); // 不想设置成无限等待
+//             // 其实这里的意思就是返回3.1HAL_UART_Transmit( &huart2,  , 5, 0xFFFF);
+//             // 注意了，在这里手动把全局变量改回3，//没有问题的，可以设置3之进入一次
+//         }
+//     }
+//     ///  2   3   1    绿蓝红
+//     else if (packet_2->order1[0] == GREEN && packet_2->order1[1] == BLUE && packet_2->order1[2] == RED)
+//     {                        //////////////////要改order的种类
+//         if (into_count == 1) // 开始移动到第二个颜色
+//         {
+//             Move_TransfromY(150); ///////////////要改移动到的位置
+
+//             // while (Check_Position(rxcmd_1) != 1)
+//             // {
+//             // }
+//             HAL_Delay(1000);
+
+//             txcmd_2[0] = packet_2->taskID - 1;
+//             txcmd_2[1] = 0x01;
+//             HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFF); // 不想设置成无限等待
+//             // 其实这里的意思就是返回3.1HAL_UART_Transmit( &huart2,  , 5, 0xFFFF);
+//             // 注意了，在这里手动把全局变量改回3，//没有问题的，可以设置3之进入一次
+//         }
+//         if (into_count == 2) // 开始移动到第三个颜色
+//         {
+//             Move_TransfromY(-300); ///////////要改移动到的位置
+
+//             // while (Check_Position(rxcmd_1) != 1)
+//             // {
+//             // }
+//             HAL_Delay(1000);
+
+//             txcmd_2[0] = packet_2->taskID - 1;
+//             txcmd_2[1] = 0x01;
+//             HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFF); // 不想设置成无限等待
+//             // 其实这里的意思就是返回3.1HAL_UART_Transmit( &huart2,  , 5, 0xFFFF);
+//             // 注意了，在这里手动把全局变量改回3，//没有问题的，可以设置3之进入一次
+//         }
+//         if (into_count == 3) // 开始移动到正中间
+//         {
+//             Move_TransfromY(150); //////////////要改怎么移动到中间
+
+//             // while (Check_Position(rxcmd_1) != 1)
+//             // {
+//             // }
+//             HAL_Delay(1000);
+
+//             txcmd_2[0] = packet_2->taskID;
+//             txcmd_2[1] = 0x01;
+//             HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFF); // 不想设置成无限等待
+//             // 其实这里的意思就是返回3.1HAL_UART_Transmit( &huart2,  , 5, 0xFFFF);
+//             // 注意了，在这里手动把全局变量改回3，//没有问题的，可以设置3之进入一次
+//         }
+//     }
+
+//     //   3   1    2  蓝  红  绿
+//     else if (packet_2->order1[0] == BLUE && packet_2->order1[1] == RED && packet_2->order1[2] == GREEN)
+//     {                        //////////////////要改order的种类
+//         if (into_count == 1) // 开始移动到第二个颜色
+//         {
+//             Move_TransfromY(-300); ///////////////要改移动到的位置
+
+//             // while (Check_Position(rxcmd_1) != 1)
+//             // {
+//             // }
+//             HAL_Delay(1000);
+
+//             txcmd_2[0] = packet_2->taskID - 1;
+//             txcmd_2[1] = 0x01;
+//             HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFF); // 不想设置成无限等待
+//             // 其实这里的意思就是返回3.1HAL_UART_Transmit( &huart2,  , 5, 0xFFFF);
+//             // 注意了，在这里手动把全局变量改回3，//没有问题的，可以设置3之进入一次
+//         }
+//         if (into_count == 2) // 开始移动到第三个颜色
+//         {
+//             Move_TransfromY(150); ///////////要改移动到的位置
+
+//             // while (Check_Position(rxcmd_1) != 1)
+//             // {
+//             // }
+//             HAL_Delay(1000);
+
+//             txcmd_2[0] = packet_2->taskID - 1;
+//             txcmd_2[1] = 0x01;
+//             HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFF); // 不想设置成无限等待
+//             // 其实这里的意思就是返回3.1HAL_UART_Transmit( &huart2,  , 5, 0xFFFF);
+//             // 注意了，在这里手动把全局变量改回3，//没有问题的，可以设置3之进入一次
+//         }
+//         if (into_count == 3) // 开始移动到正中间
+//         {
+//             // Move_TransfromX(150);//////////////要改怎么移动到中间
+
+//             // while (Check_Position(rxcmd_1) != 1)
+//             // {
+//             // }
+
+//             txcmd_2[0] = packet_2->taskID;
+//             txcmd_2[1] = 0x01;
+//             HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFF); // 不想设置成无限等待
+//             // 其实这里的意思就是返回3.1HAL_UART_Transmit( &huart2,  , 5, 0xFFFF);
+//             // 注意了，在这里手动把全局变量改回3，//没有问题的，可以设置3之进入一次
+//         }
+//     }
+//     ////   3    2    1   蓝 绿 红
+//     else if (packet_2->order1[0] == BLUE && packet_2->order1[1] == GREEN && packet_2->order1[2] == RED)
+//     {                        //////////////////要改order的种类
+//         if (into_count == 1) // 开始移动到第二个颜色
+//         {
+//             Move_TransfromY(-150); ///////////////要改移动到的位置
+
+//             // while (Check_Position(rxcmd_1) != 1)
+//             // {
+//             // }
+//             HAL_Delay(1000);
+
+//             txcmd_2[0] = packet_2->taskID - 1;
+//             txcmd_2[1] = 0x01;
+//             HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFF); // 不想设置成无限等待
+//             // 其实这里的意思就是返回3.1HAL_UART_Transmit( &huart2,  , 5, 0xFFFF);
+//             // 注意了，在这里手动把全局变量改回3，//没有问题的，可以设置3之进入一次
+//         }
+//         if (into_count == 2) // 开始移动到第三个颜色
+//         {
+//             Move_TransfromY(-150); ///////////要改移动到的位置
+
+//             // while (Check_Position(rxcmd_1) != 1)
+//             // {
+//             // }
+//             HAL_Delay(1000);
+
+//             txcmd_2[0] = packet_2->taskID - 1;
+//             txcmd_2[1] = 0x01;
+//             HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFF); // 不想设置成无限等待
+//             // 其实这里的意思就是返回3.1HAL_UART_Transmit( &huart2,  , 5, 0xFFFF);
+//             // 注意了，在这里手动把全局变量改回3，//没有问题的，可以设置3之进入一次
+//         }
+//         if (into_count == 3) // 开始移动到正中间
+//         {
+//             Move_TransfromY(150); //////////////要改怎么移动到中间
+
+//             // while (Check_Position(rxcmd_1) != 1)
+//             // {
+//             // }
+//             HAL_Delay(1000);
+//             // 完成任务返回4.1
+//             txcmd_2[0] = packet_2->taskID;
+//             txcmd_2[1] = 0x01;
+//             HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFF); // 不想设置成无限等待
+//             // 其实这里的意思就是返回3.1HAL_UART_Transmit( &huart2,  , 5, 0xFFFF);
+//             // 注意了，在这里手动把全局变量改回3，//没有问题的，可以设置3之进入一次
+//         }
+//     }
+
+//     // 这个序号的更新放在程序最后，每次执行。更新
+//     last_taskID = packet_2->taskID;
+//     last_state = packet_2->taskstate;
+
+//     if (into_count == 3) // 这是对所有返回4.1之后的程序的自动启动，
+//     {
+//         packet_2->taskID = packet_2->taskID + 1; // 自动调整到下一个程序
+//         packet_2->taskstate = 0;
+//     }
+
+//     return 0; /// 整体最后退出，不要通过主程序发送命令了
+// }
+// 这个task5可能也需要修改
+
+uint8_t task_4(uint8_t *rxcmd_1, Packet2 *packet_2 ,  uint8_t* txcmd_2 ) // 这个是任务4，就是把所有东西都写进去，然后直接返回
 {
-    // 在task4函数内部只进行不同命令的分类，并且对于这种可能多次进入的函数，在这里检测是否和上次输入相同
-    // 然后在外面只需要给task4之类的多个进入权限，然后在task4内部判断命令是否改变
-    //
-    // 而别的函数就只进行一次，因为都是
-    // 然后4.0这种不计入次数，只是不进行执行。只有有效的4.1，4.2.4.3才记录次数并且根据任务码执行不同的命令
-    // 然后根据计数的不同，执行的指令和返回数值都不同
-    // 在开始之后，已经在第一个对应颜色的前面了
-    // 受到4.0，开始调整，收到4.5，移动到对应位置，并且最后一次收到4.5然后到位之后，返回4.5
     static uint8_t into_count = 0; // 4.0进入，则开始校准所有信号都要防止不同的二次输入，只是4.0，不计数，
     static uint8_t last_taskID = 0xFF;
     static uint8_t last_state = 0xFF; // 返回4.颜色就是对其了
     // 其实上面返回的4.0 和4.1做出区分就好了。
+
+    if (packet_2->taskID != last_taskID)
+    {
+        into_count = 0; // 在别的程序不同的id进来的话，就先清空那啥，(其实后面假如用世界坐标，就不)
+        // 用绝对位置，世界坐标的话，就不需要记录次数，只需要根据之前记录的绝对位置形成位移
+    }
     if (packet_2->taskID == last_taskID && packet_2->taskstate == last_state)
     {
         return 0; // 和上次一样的指令就不执行 ///随便返回一个乱七八糟的数字，反正不执行就行
@@ -1001,17 +1396,17 @@ uint8_t task_4(uint8_t *rxcmd_1, Packet2 *packet_2, uint8_t *txcmd_2)
     if (packet_2->taskstate == 0) // 其实只要是进来了，就判断这一个零就好了
     {                             /// 这就是对接下来的别的要调用这个函数的别的程序重新定义了//其实只需要接收这一个零就好了，
         task_2(packet_2);         // 直接执行校准
-        txcmd_2[0] = 4;
+        txcmd_2[0] = packet_2->taskID;
         txcmd_2[1] = 0;
+        last_taskID = packet_2->taskID;
+        last_state = 0;
         HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFF);
+       
+
         return 0; // 校准执行完成后，直接返回
     }
     // 之后的多个程序都要用到这个函数，所以当进来的taskid改变之后，就要视作一个新的函数
-    if (packet_2->taskID != last_taskID)
-    {
-        into_count = 0; // 在别的程序不同的id进来的话，就先清空那啥，(其实后面假如用世界坐标，就不)
-        // 用绝对位置，世界坐标的话，就不需要记录次数，只需要根据之前记录的绝对位置形成位移
-    }
+    
 
     into_count++; // 开始进行计数，然后//
     /// 这里想起来了，后面的也不能直接复制，这里的order要的顺序时不同的
@@ -1020,16 +1415,15 @@ uint8_t task_4(uint8_t *rxcmd_1, Packet2 *packet_2, uint8_t *txcmd_2)
     // 需要直接移动到第二个,
 
     // 1   2   3    红绿蓝
-    if (packet_2->order1[0] == RED && packet_2->order1[1] == GREEN && packet_2->order1[2] == BLUE)
-    {                        //////////////////要改order的种类
-                             // 注意当第一次进来的时候，已经在第一个颜色的位置了，所以要开始想第二个颜色移动
+    //这里要注意了，因为已经移动到了第一个颜色的位置，所以现在要移动到第二个去
         if (into_count == 1) // 从第一个颜色开始移动到第二个颜色
         {
-            Move_TransfromY(150); ///////////////要改移动到的位置
+            Move_TransfromY(Coulor_feedback(packet_2->order1[1])); ///////////////要改移动到的位置
 
-            while (Check_Position(rxcmd_1) != 1)
-            {
-            }
+            // while (Check_Position(rxcmd_1) != 1)
+            // {
+            // }
+            HAL_Delay(2000);
 
             txcmd_2[0] = packet_2->taskID - 1; // 这个就是在完成后继续返回 3.。1，神奇逻辑，能用就行
             txcmd_2[1] = 0x01;
@@ -1039,89 +1433,12 @@ uint8_t task_4(uint8_t *rxcmd_1, Packet2 *packet_2, uint8_t *txcmd_2)
         }
         if (into_count == 2) // 开始移动到第三个颜色
         {
-            Move_TransfromY(150); ///////////要改移动到的位置
-
-            while (Check_Position(rxcmd_1) != 1)
-            {
-            }
-
-            txcmd_2[0] = packet_2->taskID - 1;
-            txcmd_2[1] = 0x01;
-            HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFF); // 不想设置成无限等待
-            // 其实这里的意思就是返回3.1HAL_UART_Transmit( &huart2,  , 5, 0xFFFF);
-            // 注意了，在这里手动把全局变量改回3，//没有问题的，可以设置3之进入一次
-        }
-        if (into_count == 3) // 开始移动到正中间
-        {
-            Move_TransfromY(-150); //////////////要改怎么移动到中间
-
-            while (Check_Position(rxcmd_1) != 1)
-            {
-            }
-
-            txcmd_2[0] = packet_2->taskID;
-            txcmd_2[1] = 0x01;
-            HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFF); // 不想设置成无限等待
-            // 其实这里的意思就是返回3.1HAL_UART_Transmit( &huart2,  , 5, 0xFFFF);
-            // 注意了，在这里手动把全局变量改回3，//没有问题的，可以设置3之进入一次
-        }
-    }
-    /////   1   3    2 红懒绿
-    else if (packet_2->order1[0] == RED && packet_2->order1[1] == BLUE && packet_2->order1[2] == GREEN)
-    {                        //////////////////要改order的种类
-        if (into_count == 1) // 开始移动到第二个颜色
-        {
-            Move_TransfromY(300); ///////////////要改移动到的位置
-
-            while (Check_Position(rxcmd_1) != 1)
-            {
-            }
-
-            txcmd_2[0] = packet_2->taskID - 1;
-            txcmd_2[1] = 0x01;
-            HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFF); // 不想设置成无限等待
-            // 其实这里的意思就是返回3.1HAL_UART_Transmit( &huart2,  , 5, 0xFFFF);
-            // 注意了，在这里手动把全局变量改回3，//没有问题的，可以设置3之进入一次
-        }
-        if (into_count == 2) // 开始移动到第三个颜色
-        {
-            Move_TransfromY(-150); ///////////要改移动到的位置
-
-            while (Check_Position(rxcmd_1) != 1)
-            {
-            }
-
-            txcmd_2[0] = packet_2->taskID - 1;
-            txcmd_2[1] = 0x01;
-            HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFF); // 不想设置成无限等待
-            // 其实这里的意思就是返回3.1HAL_UART_Transmit( &huart2,  , 5, 0xFFFF);
-            // 注意了，在这里手动把全局变量改回3，//没有问题的，可以设置3之进入一次
-        }
-        if (into_count == 3) // 开始移动到正中间
-        {
-            // Move_TransfromX(-150);//////////////要改怎么移动到中间
+            Move_TransfromY(Coulor_feedback(packet_2->order1[2])); ///////////要改移动到的位置
 
             // while (Check_Position(rxcmd_1) != 1)
             // {
             // }
-
-            txcmd_2[0] = packet_2->taskID;
-            txcmd_2[1] = 0x01;
-            HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFF); // 不想设置成无限等待
-            // 其实这里的意思就是返回3.1HAL_UART_Transmit( &huart2,  , 5, 0xFFFF);
-            // 注意了，在这里手动把全局变量改回3，//没有问题的，可以设置3之进入一次
-        }
-    }
-    ///  2   1    3绿红蓝
-    else if (packet_2->order1[0] == GREEN && packet_2->order1[1] == RED && packet_2->order1[2] == BLUE)
-    {                        //////////////////要改order的种类
-        if (into_count == 1) // 开始移动到第二个颜色
-        {
-            Move_TransfromY(-150); ///////////////要改移动到的位置
-
-            while (Check_Position(rxcmd_1) != 1)
-            {
-            }
+            HAL_Delay(2000);
 
             txcmd_2[0] = packet_2->taskID - 1;
             txcmd_2[1] = 0x01;
@@ -1129,138 +1446,14 @@ uint8_t task_4(uint8_t *rxcmd_1, Packet2 *packet_2, uint8_t *txcmd_2)
             // 其实这里的意思就是返回3.1HAL_UART_Transmit( &huart2,  , 5, 0xFFFF);
             // 注意了，在这里手动把全局变量改回3，//没有问题的，可以设置3之进入一次
         }
-        if (into_count == 2) // 开始移动到第三个颜色
+        if (into_count == 3) // 开始重新移动到第一个颜色
         {
-            Move_TransfromY(300); ///////////要改移动到的位置
-
-            while (Check_Position(rxcmd_1) != 1)
-            {
-            }
-
-            txcmd_2[0] = packet_2->taskID - 1;
-            txcmd_2[1] = 0x01;
-            HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFF); // 不想设置成无限等待
-            // 其实这里的意思就是返回3.1HAL_UART_Transmit( &huart2,  , 5, 0xFFFF);
-            // 注意了，在这里手动把全局变量改回3，//没有问题的，可以设置3之进入一次
-        }
-        if (into_count == 3) // 开始移动到正中间
-        {
-            Move_TransfromY(-150); //////////////要改怎么移动到中间
-
-            while (Check_Position(rxcmd_1) != 1)
-            {
-            }
-
-            txcmd_2[0] = packet_2->taskID;
-            txcmd_2[1] = 0x01;
-            HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFF); // 不想设置成无限等待
-            // 其实这里的意思就是返回3.1HAL_UART_Transmit( &huart2,  , 5, 0xFFFF);
-            // 注意了，在这里手动把全局变量改回3，//没有问题的，可以设置3之进入一次
-        }
-    }
-    ///  2   3   1    绿蓝红
-    else if (packet_2->order1[0] == GREEN && packet_2->order1[1] == BLUE && packet_2->order1[2] == RED)
-    {                        //////////////////要改order的种类
-        if (into_count == 1) // 开始移动到第二个颜色
-        {
-            Move_TransfromY(150); ///////////////要改移动到的位置
-
-            while (Check_Position(rxcmd_1) != 1)
-            {
-            }
-
-            txcmd_2[0] = packet_2->taskID - 1;
-            txcmd_2[1] = 0x01;
-            HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFF); // 不想设置成无限等待
-            // 其实这里的意思就是返回3.1HAL_UART_Transmit( &huart2,  , 5, 0xFFFF);
-            // 注意了，在这里手动把全局变量改回3，//没有问题的，可以设置3之进入一次
-        }
-        if (into_count == 2) // 开始移动到第三个颜色
-        {
-            Move_TransfromY(-300); ///////////要改移动到的位置
-
-            while (Check_Position(rxcmd_1) != 1)
-            {
-            }
-
-            txcmd_2[0] = packet_2->taskID - 1;
-            txcmd_2[1] = 0x01;
-            HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFF); // 不想设置成无限等待
-            // 其实这里的意思就是返回3.1HAL_UART_Transmit( &huart2,  , 5, 0xFFFF);
-            // 注意了，在这里手动把全局变量改回3，//没有问题的，可以设置3之进入一次
-        }
-        if (into_count == 3) // 开始移动到正中间
-        {
-            Move_TransfromY(150); //////////////要改怎么移动到中间
-
-            while (Check_Position(rxcmd_1) != 1)
-            {
-            }
-
-            txcmd_2[0] = packet_2->taskID;
-            txcmd_2[1] = 0x01;
-            HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFF); // 不想设置成无限等待
-            // 其实这里的意思就是返回3.1HAL_UART_Transmit( &huart2,  , 5, 0xFFFF);
-            // 注意了，在这里手动把全局变量改回3，//没有问题的，可以设置3之进入一次
-        }
-    }
-
-    //   3   1    2  蓝  红  绿
-    else if (packet_2->order1[0] == BLUE && packet_2->order1[1] == RED && packet_2->order1[2] == GREEN)
-    {                        //////////////////要改order的种类
-        if (into_count == 1) // 开始移动到第二个颜色
-        {
-            Move_TransfromY(-300); ///////////////要改移动到的位置
-
-            while (Check_Position(rxcmd_1) != 1)
-            {
-            }
-
-            txcmd_2[0] = packet_2->taskID - 1;
-            txcmd_2[1] = 0x01;
-            HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFF); // 不想设置成无限等待
-            // 其实这里的意思就是返回3.1HAL_UART_Transmit( &huart2,  , 5, 0xFFFF);
-            // 注意了，在这里手动把全局变量改回3，//没有问题的，可以设置3之进入一次
-        }
-        if (into_count == 2) // 开始移动到第三个颜色
-        {
-            Move_TransfromY(150); ///////////要改移动到的位置
-
-            while (Check_Position(rxcmd_1) != 1)
-            {
-            }
-
-            txcmd_2[0] = packet_2->taskID - 1;
-            txcmd_2[1] = 0x01;
-            HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFF); // 不想设置成无限等待
-            // 其实这里的意思就是返回3.1HAL_UART_Transmit( &huart2,  , 5, 0xFFFF);
-            // 注意了，在这里手动把全局变量改回3，//没有问题的，可以设置3之进入一次
-        }
-        if (into_count == 3) // 开始移动到正中间
-        {
-            // Move_TransfromX(150);//////////////要改怎么移动到中间
+            Move_TransfromY(Coulor_feedback(packet_2->order1[0])); //////////////要改怎么移动到中间
 
             // while (Check_Position(rxcmd_1) != 1)
             // {
             // }
-
-            txcmd_2[0] = packet_2->taskID;
-            txcmd_2[1] = 0x01;
-            HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFF); // 不想设置成无限等待
-            // 其实这里的意思就是返回3.1HAL_UART_Transmit( &huart2,  , 5, 0xFFFF);
-            // 注意了，在这里手动把全局变量改回3，//没有问题的，可以设置3之进入一次
-        }
-    }
-    ////   3    2    1   蓝 绿 红
-    else if (packet_2->order1[0] == BLUE && packet_2->order1[1] == GREEN && packet_2->order1[2] == RED)
-    {                        //////////////////要改order的种类
-        if (into_count == 1) // 开始移动到第二个颜色
-        {
-            Move_TransfromY(-150); ///////////////要改移动到的位置
-
-            while (Check_Position(rxcmd_1) != 1)
-            {
-            }
+            HAL_Delay(2000);
 
             txcmd_2[0] = packet_2->taskID - 1;
             txcmd_2[1] = 0x01;
@@ -1268,13 +1461,14 @@ uint8_t task_4(uint8_t *rxcmd_1, Packet2 *packet_2, uint8_t *txcmd_2)
             // 其实这里的意思就是返回3.1HAL_UART_Transmit( &huart2,  , 5, 0xFFFF);
             // 注意了，在这里手动把全局变量改回3，//没有问题的，可以设置3之进入一次
         }
-        if (into_count == 2) // 开始移动到第三个颜色
+        if (into_count == 4) // 开始重新移动到第2个颜色
         {
-            Move_TransfromY(-150); ///////////要改移动到的位置
+            Move_TransfromY(Coulor_feedback(packet_2->order1[1])); //////////////要改怎么移动到中间
 
-            while (Check_Position(rxcmd_1) != 1)
-            {
-            }
+            // while (Check_Position(rxcmd_1) != 1)
+            // {
+            // }
+            HAL_Delay(2000);
 
             txcmd_2[0] = packet_2->taskID - 1;
             txcmd_2[1] = 0x01;
@@ -1282,178 +1476,476 @@ uint8_t task_4(uint8_t *rxcmd_1, Packet2 *packet_2, uint8_t *txcmd_2)
             // 其实这里的意思就是返回3.1HAL_UART_Transmit( &huart2,  , 5, 0xFFFF);
             // 注意了，在这里手动把全局变量改回3，//没有问题的，可以设置3之进入一次
         }
-        if (into_count == 3) // 开始移动到正中间
+        if (into_count == 5) // 开始重新移动到第3个颜色
         {
-            Move_TransfromY(150); //////////////要改怎么移动到中间
+            Move_TransfromY(Coulor_feedback(packet_2->order1[2])); //////////////要改怎么移动到中间
 
-            while (Check_Position(rxcmd_1) != 1)
-            {
-            }
-            // 完成任务返回4.1
-            txcmd_2[0] = packet_2->taskID;
+            // while (Check_Position(rxcmd_1) != 1)
+            // {
+            // }
+            HAL_Delay(2000);
+
+            txcmd_2[0] = packet_2->taskID - 1;
             txcmd_2[1] = 0x01;
             HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFF); // 不想设置成无限等待
             // 其实这里的意思就是返回3.1HAL_UART_Transmit( &huart2,  , 5, 0xFFFF);
             // 注意了，在这里手动把全局变量改回3，//没有问题的，可以设置3之进入一次
         }
-    }
-
-    // 这个序号的更新放在程序最后，每次执行。更新
+        // 这个序号的更新放在程序最后，每次执行。更新
     last_taskID = packet_2->taskID;
     last_state = packet_2->taskstate;
-
-    if (into_count == 3) // 这是对所有返回4.1之后的程序的自动启动，
+    //因为我不需要回中间，所以在第五次
+    if (into_count == 6) // 这是对所有返回4.1之后的程序的自动启动，
     {
-        packet_2->taskID = packet_2->taskID + 1; // 自动调整到下一个程序
+        packet_2->taskID = (packet_2->taskID) + 1; // 自动调整到下一个程序
         packet_2->taskstate = 0;
+        flag_jump = 1;
     }
-
-    return 0; /// 整体最后退出，不要通过主程序发送命令了
+    return 0 ;
 }
-// 这个task5可能也需要修改
+
 uint8_t task_5(uint8_t *rxcmd_1, Packet2 *packet_2) // 这个是任务5，就是把所有东西都写进去，然后直接返回
 {
-    Move_TransfromX(-50);
-    while (Check_Position(rxcmd_1) != 1)
-    {
-    }
-    Move_TransfromY(-825);
-    while (Check_Position(rxcmd_1) != 1)
-    {
-    }
+    Move_TransfromX(-100);
+    // while (Check_Position(rxcmd_1) != 1)
+    // {
+    // }
+    HAL_Delay(500);
+    //在这里相当于需要先移动到绿色所在位置，然后再那啥,同时颜色换成绿色
+    Move_TransfromY(-775 + Coulor_feedback(GREEN));
+    // while (Check_Position(rxcmd_1) != 1)
+    // {
+    // }
+    HAL_Delay(2500);
     Move_TransfromZ(-90);
-    while (Check_Position(rxcmd_1) != 1)
-    {
-    }
-    Move_TransfromY(-825); // 说实话这个数据我不太确定，有待商榷
-    while (Check_Position(rxcmd_1) != 1)
-    {
-    }
-    if (packet_2->order1[0] == RED)
-    {
-        Move_TransfromY(-150);
-        while (Check_Position(rxcmd_1) != 1)
-        {
-        }
-    }
-    if (packet_2->order1[0] == GREEN)
-    {
-        // 不需要有动作
-    }
-    if (packet_2->order1[0] == BLUE)
-    {
-        Move_TransfromY(150);
-        while (Check_Position(rxcmd_1) != 1)
-        {
-        }
-    }
+    // while (Check_Position(rxcmd_1) != 1)
+    // {
+    // }
+    HAL_Delay(2000);
+    //这里是先移动到绿色，然后再移动到对应的颜色。
+    Move_TransfromY(-825 + Coulor_feedback(packet_2->order1[0])); // 说实话这个数据我不太确定，有待商榷
+    // while (Check_Position(rxcmd_1) != 1)
+    // {
+    // }
+    HAL_Delay(2500);
+    Move_TransfromX(100);
+    HAL_Delay(500);
+    
     return task_finished; // 应该是完成啦
 }
 
 uint8_t task_6(uint8_t *rxcmd_1, Packet2 *packet_2, uint8_t *txcmd_2) // 这个是任务6，就是把所有东西都写进去，然后直接返回
 {
-    task_4(rxcmd_1, packet_2, txcmd_2);
+    static uint8_t into_count = 0; // 4.0进入，则开始校准所有信号都要防止不同的二次输入，只是4.0，不计数，
+    static uint8_t last_taskID = 0xFF;
+    static uint8_t last_state = 0xFF; // 返回4.颜色就是对其了
+    // 其实上面返回的4.0 和4.1做出区分就好了。
+
+    if (packet_2->taskID != last_taskID)
+    {
+        into_count = 0; // 在别的程序不同的id进来的话，就先清空那啥，(其实后面假如用世界坐标，就不)
+        // 用绝对位置，世界坐标的话，就不需要记录次数，只需要根据之前记录的绝对位置形成位移
+    }
+    if (packet_2->taskID == last_taskID && packet_2->taskstate == last_state)
+    {
+        return 0; // 和上次一样的指令就不执行 ///随便返回一个乱七八糟的数字，反正不执行就行
+    }
+    // 返回4.0，开始校准
+
+    if (packet_2->taskstate == 0) // 其实只要是进来了，就判断这一个零就好了
+    {                             /// 这就是对接下来的别的要调用这个函数的别的程序重新定义了//其实只需要接收这一个零就好了，
+        task_2(packet_2);         // 直接执行校准
+        txcmd_2[0] = packet_2->taskID;
+        txcmd_2[1] = 0;
+        last_taskID = packet_2->taskID;
+        last_state = 0;
+        HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFF);
+       
+
+        return 0; // 校准执行完成后，直接返回
+    }
+    into_count++; // 开始进行计数，然后//
+    /// 这里想起来了，后面的也不能直接复制，这里的order要的顺序时不同的
+    /// 注意到红色在右手边方向，    绿色在中间，     蓝色在左手边方向。
+    // 再注意向左是正方向，，向右是负方向。
+    // 需要直接移动到第二个,
+
+    // 1   2   3    红绿蓝
+    //这里要注意了，因为已经移动到了第一个颜色的位置，所以现在要移动到第二个去
+        if (into_count == 1) // 从第一个颜色开始移动到第二个颜色
+        {
+            Move_TransfromY(Coulor_feedback(packet_2->order1[1])); ///////////////要改移动到的位置
+
+            // while (Check_Position(rxcmd_1) != 1)
+            // {
+            // }
+            HAL_Delay(2000);
+
+            txcmd_2[0] = (packet_2->taskID) - 1; // 这个就是在完成后继续返回 3.。1，神奇逻辑，能用就行
+            txcmd_2[1] = 0x01;
+            HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFF); // 不想设置成无限等待
+            // 其实这里的意思就是返回3.1HAL_UART_Transmit( &huart2,  , 5, 0xFFFF);
+            // 注意了，在这里手动把全局变量改回3，//没有问题的，可以设置3之进入一次
+        }
+        if (into_count == 2) // 开始移动到第三个颜色
+        {
+            Move_TransfromY(Coulor_feedback(packet_2->order1[2])); ///////////要改移动到的位置
+
+            // while (Check_Position(rxcmd_1) != 1)
+            // {
+            // }
+            HAL_Delay(2000);
+
+            txcmd_2[0] = (packet_2->taskID) - 1;
+            txcmd_2[1] = 0x01;
+            HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFF); // 不想设置成无限等待
+            // 其实这里的意思就是返回3.1HAL_UART_Transmit( &huart2,  , 5, 0xFFFF);
+            // 注意了，在这里手动把全局变量改回3，//没有问题的，可以设置3之进入一次
+        }
+    last_taskID = packet_2->taskID;
+    last_state = packet_2->taskstate;
+    //因为我不需要回中间，所以在第五次
+    if (into_count == 3) // 这是对所有返回4.1之后的程序的自动启动，
+    {
+        packet_2->taskID = (packet_2->taskID) + 1; // 自动调整到下一个程序
+        packet_2->taskstate = 0;
+        flag_jump = 1;
+    }
 }
 
-uint8_t task_8(uint8_t *rxcmd_1) // 这个是任务8，就是把所有东西都写进去，然后直接返回
+uint8_t task_7(uint8_t *rxcmd_1) // 这个是任务8，就是把所有东西都写进去，然后直接返回
 {
     Move_TransfromX(-50);
-    while (Check_Position(rxcmd_1) != 1)
-    {
-    }
-    Move_TransfromY(-865);
-    while (Check_Position(rxcmd_1) != 1)
-    {
-    }
+    // while (Check_Position(rxcmd_1) != 1)
+    // {
+    // }
     HAL_Delay(500);
+    //还是以绿色为开始
+    Move_TransfromY(-960 + Coulor_feedback(GREEN) );
+    // while (Check_Position(rxcmd_1) != 1)
+    // {
+    // }
+    HAL_Delay(2500);
+    
     Move_TransfromZ(-90);
-    while (Check_Position(rxcmd_1) != 1)
-    {
-    }
-    Move_TransfromY(-425); // 说实话这个数据我不太确定，有待商榷
-    while (Check_Position(rxcmd_1) != 1)
-    {
-    }
+    // while (Check_Position(rxcmd_1) != 1)
+    // {
+    // }
+    HAL_Delay(2000);
+    Move_TransfromY(-455); // 说实话这个数据我不太确定，有待商榷
+    // while (Check_Position(rxcmd_1) != 1)
+    // {
+    // }
+    HAL_Delay(1500);
     return task_finished; // 应该是完成啦
 }
 
-uint8_t task_9(uint8_t *rxcmd_1) // 这个是任务9，就是把所有东西都写进去，然后直接返回
+uint8_t task_8(Packet2 * packet_2 ,uint8_t *rxcmd_1) // 这个是任务9，就是把所有东西都写进去，然后直接返回
 {
-    task_2(rxcmd_1);
+    task_2_real(packet_2,rxcmd_1);
+    return task_finished;
 }
 
-uint8_t task_10(uint8_t *rxcmd_1) // 这个是任务10，就是把所有东西都写进去，然后直接返回
+//这里第十个函数的话，那就要看packet2.order2的内容了，所以要修改，不能套用之前的
+
+uint8_t task_9(uint8_t *rxcmd_1 ,Packet2 *packet_2) // 移动到粗加工去第一个颜色前面
 {
     Move_TransfromX(-50);
-    while (Check_Position(rxcmd_1) != 1)
-    {
-    }
-    Move_TransfromY(-425);
-    while (Check_Position(rxcmd_1) != 1)
-    {
-    }
+    // while (Check_Position(rxcmd_1) != 1)
+    // {
+    //     HAL_Delay(100);
+    // }
+
+    HAL_Delay(500);
+    Move_TransfromY(-395);
+    // while (Check_Position(rxcmd_1) != 1)
+    // {
+    //     HAL_Delay(100);
+    // }
+
+    HAL_Delay(1500);
     Move_TransfromZ(180);
-    while (Check_Position(rxcmd_1) != 1)
-    {
-    }
-    Move_TransfromX(1775);
-    while (Check_Position(rxcmd_1) != 1)
-    {
-    }
+    // while (Check_Position(rxcmd_1) != 1)
+    // {
+    //     HAL_Delay(100);
+    // }
+
+    HAL_Delay(3000);
+    Move_TransfromX(1755);
+    // while (Check_Position(rxcmd_1) != 1)
+    // {
+    //     HAL_Delay(100);
+    // }
+    HAL_Delay(4000);
+    Coulor_feedback(GREEN);
+    Move_TransfromY(Coulor_feedback(packet_2->order2[0]));
     return task_finished; // 应该是完成啦
 }
 
-uint8_t task_11(uint8_t *rxcmd_1, Packet2 *packet_2, uint8_t *txcmd_2) // 这个是任务11，就是把所有东西都写进去，然后直接返回
+uint8_t task_10(uint8_t *rxcmd_1, Packet2 *packet_2, uint8_t *txcmd_2) // 这个是任务10，就是把所有东西都写进去，然后直接返回
 {
-    task_4(rxcmd_1, packet_2, txcmd_2);
+    static uint8_t into_count = 0; // 4.0进入，则开始校准所有信号都要防止不同的二次输入，只是4.0，不计数，
+    static uint8_t last_taskID = 0xFF;
+    static uint8_t last_state = 0xFF; // 返回4.颜色就是对其了
+    // 其实上面返回的4.0 和4.1做出区分就好了。
+
+    if (packet_2->taskID != last_taskID)
+    {
+        into_count = 0; // 在别的程序不同的id进来的话，就先清空那啥，(其实后面假如用世界坐标，就不)
+        // 用绝对位置，世界坐标的话，就不需要记录次数，只需要根据之前记录的绝对位置形成位移
+    }
+
+    if (packet_2->taskID == last_taskID && packet_2->taskstate == last_state)
+    {
+        return 0; // 和上次一样的指令就不执行 ///随便返回一个乱七八糟的数字，反正不执行就行
+    }
+    // 返回4.0，开始校准
+
+    if (packet_2->taskstate == 0) // 其实只要是进来了，就判断这一个零就好了
+    {                             /// 这就是对接下来的别的要调用这个函数的别的程序重新定义了//其实只需要接收这一个零就好了，
+        task_2(packet_2);         // 直接执行校准
+        txcmd_2[0] = packet_2->taskID;
+        txcmd_2[1] = 0;
+        last_taskID = packet_2->taskID;
+        last_state = 0;
+        HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFF);
+        
+        return 0; // 校准执行完成后，直接返回
+    }
+    // 之后的多个程序都要用到这个函数，所以当进来的taskid改变之后，就要视作一个新的函数
+    
+    into_count++; // 开始进行计数，然后//
+    /// 这里想起来了，后面的也不能直接复制，这里的order要的顺序时不同的
+    /// 注意到红色在右手边方向，    绿色在中间，     蓝色在左手边方向。
+    // 再注意向左是正方向，，向右是负方向。
+    // 需要直接移动到第二个,
+
+    // 1   2   3    红绿蓝
+    //这里要注意了，因为已经移动到了第一个颜色的位置，所以现在要移动到第二个去
+        if (into_count == 1) // 从第一个颜色开始移动到第二个颜色
+        {
+            Move_TransfromY(Coulor_feedback(packet_2->order2[1])); ///////////////要改移动到的位置
+
+            // while (Check_Position(rxcmd_1) != 1)
+            // {
+            // }
+            HAL_Delay(2000);
+
+            txcmd_2[0] = packet_2->taskID - 1; // 这个就是在完成后继续返回 3.。1，神奇逻辑，能用就行
+            txcmd_2[1] = 0x01;
+            HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFF); // 不想设置成无限等待
+            // 其实这里的意思就是返回3.1HAL_UART_Transmit( &huart2,  , 5, 0xFFFF);
+            // 注意了，在这里手动把全局变量改回3，//没有问题的，可以设置3之进入一次
+        }
+        if (into_count == 2) // 开始移动到第三个颜色
+        {
+            Move_TransfromY(Coulor_feedback(packet_2->order2[2])); ///////////要改移动到的位置
+
+            // while (Check_Position(rxcmd_1) != 1)
+            // {
+            // }
+            HAL_Delay(2000);
+
+            txcmd_2[0] = packet_2->taskID - 1;
+            txcmd_2[1] = 0x01;
+            HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFF); // 不想设置成无限等待
+            // 其实这里的意思就是返回3.1HAL_UART_Transmit( &huart2,  , 5, 0xFFFF);
+            // 注意了，在这里手动把全局变量改回3，//没有问题的，可以设置3之进入一次
+        }
+        if (into_count == 3) // 开始重新移动到第一个颜色
+        {
+            Move_TransfromY(Coulor_feedback(packet_2->order2[0])); //////////////要改怎么移动到中间
+
+            // while (Check_Position(rxcmd_1) != 1)
+            // {
+            // }
+            HAL_Delay(2000);
+
+            txcmd_2[0] = packet_2->taskID - 1;
+            txcmd_2[1] = 0x01;
+            HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFF); // 不想设置成无限等待
+            // 其实这里的意思就是返回3.1HAL_UART_Transmit( &huart2,  , 5, 0xFFFF);
+            // 注意了，在这里手动把全局变量改回3，//没有问题的，可以设置3之进入一次
+        }
+        if (into_count == 4) // 开始重新移动到第2个颜色
+        {
+            Move_TransfromY(Coulor_feedback(packet_2->order2[1])); //////////////要改怎么移动到中间
+
+            // while (Check_Position(rxcmd_1) != 1)
+            // {
+            // }
+            HAL_Delay(2000);
+
+            txcmd_2[0] = packet_2->taskID - 1;
+            txcmd_2[1] = 0x01;
+            HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFF); // 不想设置成无限等待
+            // 其实这里的意思就是返回3.1HAL_UART_Transmit( &huart2,  , 5, 0xFFFF);
+            // 注意了，在这里手动把全局变量改回3，//没有问题的，可以设置3之进入一次
+        }
+        if (into_count == 5) // 开始重新移动到第3个颜色
+        {
+            Move_TransfromY(Coulor_feedback(packet_2->order2[2])); //////////////要改怎么移动到中间
+
+            // while (Check_Position(rxcmd_1) != 1)
+            // {
+            // }
+            HAL_Delay(2000);
+
+            txcmd_2[0] = packet_2->taskID - 1;
+            txcmd_2[1] = 0x01;
+            HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFF); // 不想设置成无限等待
+            // 其实这里的意思就是返回3.1HAL_UART_Transmit( &huart2,  , 5, 0xFFFF);
+            // 注意了，在这里手动把全局变量改回3，//没有问题的，可以设置3之进入一次
+        }
+        // 这个序号的更新放在程序最后，每次执行。更新
+    last_taskID = packet_2->taskID;
+    last_state = packet_2->taskstate;
+    //因为我不需要回中间，所以在第五次
+    if (into_count == 6) // 这是对所有返回4.1之后的程序的自动启动，
+    {
+        packet_2->taskID = packet_2->taskID + 1; // 自动调整到下一个程序
+        packet_2->taskstate = 0;
+        flag_jump = 1;
+    }
 }
 
-uint8_t task_12(uint8_t *rxcmd_1) // 这个是任务12，就是把所有东西都写进去，然后直接返回
+uint8_t task_11(uint8_t *rxcmd_1 , Packet2 *packet_2) // 移动到精确加工区
 {
-    Move_TransfromX(-50);
-    while (Check_Position(rxcmd_1) != 1)
-    {
-    }
-    Move_TransfromY(-825);
-    while (Check_Position(rxcmd_1) != 1)
-    {
-    }
-    Move_TransfromZ(-90);
-    while (Check_Position(rxcmd_1) != 1)
-    {
-    }
-    Move_TransfromY(-825); // 说实话这个数据我不太确定，有待商榷
-    while (Check_Position(rxcmd_1) != 1)
-    {
-    }
-    return task_finished; // 应该是完成啦
-}
-
-uint8_t task_13(uint8_t *rxcmd_1, Packet2 *packet_2, uint8_t *txcmd_2) // 这个是任务13，就是把所有东西都写进去，然后直接返回
-{
-    task_4(rxcmd_1, packet_2, txcmd_2); // 写一个不一样的变量形式，其实就是标明也就是那个全集变量，但是不要搞混
-}
-
-uint8_t task_15(uint8_t *rxcmd_1)
-{
-    Move_TransfromX(-50);
-    while (Check_Position(rxcmd_1) != 1)
-    {
-    }
-    Move_TransfromY(-845);
-    while (Check_Position(rxcmd_1) != 1)
-    {
-    }
-    Move_TransfromZ(-90);
-    while (Check_Position(rxcmd_1) != 1)
-    {
-    }
+   Move_TransfromX(-100);
+    // while (Check_Position(rxcmd_1) != 1)
+    // {
+    // }
     HAL_Delay(500);
-    Move_TransfromY(-1775); // 说实话这个数据我不太确定，有待商榷
-    while (Check_Position(rxcmd_1) != 1)
+    //在这里相当于需要先移动到绿色所在位置，然后再那啥,同时颜色换成绿色
+    Move_TransfromY(-775 + Coulor_feedback(GREEN));
+    // while (Check_Position(rxcmd_1) != 1)
+    // {
+    // }
+    HAL_Delay(2500);
+    Move_TransfromZ(-90);
+    // while (Check_Position(rxcmd_1) != 1)
+    // {
+    // }
+    HAL_Delay(2000);
+    //这里是先移动到绿色，然后再移动到对应的颜色。
+    Move_TransfromY(-825 + Coulor_feedback(packet_2->order2[0])); // 说实话这个数据我不太确定，有待商榷
+    // while (Check_Position(rxcmd_1) != 1)
+    // {
+    // } 
+    HAL_Delay(2500);
+    Move_TransfromX(100);
+    HAL_Delay(500);
+    
+    return task_finished; // 应该是完成啦
+}
+
+uint8_t task_12(uint8_t *rxcmd_1, Packet2 *packet_2, uint8_t *txcmd_2) // 这个是任务13，就是把所有东西都写进去，然后直接返回
+{
+    static uint8_t into_count = 0; // 4.0进入，则开始校准所有信号都要防止不同的二次输入，只是4.0，不计数，
+    static uint8_t last_taskID = 0xFF;
+    static uint8_t last_state = 0xFF; // 返回4.颜色就是对其了
+    // 其实上面返回的4.0 和4.1做出区分就好了。
+
+    if (packet_2->taskID != last_taskID)
     {
+        into_count = 0; // 在别的程序不同的id进来的话，就先清空那啥，(其实后面假如用世界坐标，就不)
+        // 用绝对位置，世界坐标的话，就不需要记录次数，只需要根据之前记录的绝对位置形成位移
     }
-    Move_TransfromXY(-130);
+
+    if (packet_2->taskID == last_taskID && packet_2->taskstate == last_state)
+    {
+        return 0; // 和上次一样的指令就不执行 ///随便返回一个乱七八糟的数字，反正不执行就行
+    }
+    // 返回4.0，开始校准
+    
+
+    if (packet_2->taskstate == 0) // 其实只要是进来了，就判断这一个零就好了
+    {                             /// 这就是对接下来的别的要调用这个函数的别的程序重新定义了//其实只需要接收这一个零就好了，
+        task_2(packet_2);         // 直接执行校准
+        txcmd_2[0] = packet_2->taskID;
+        txcmd_2[1] = 0;
+        last_taskID = packet_2->taskID;
+        last_state = 0;
+        HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFF);
+        
+        return 0; // 校准执行完成后，直接返回
+    }
+    // 之后的多个程序都要用到这个函数，所以当进来的taskid改变之后，就要视作一个新的函数
+    
+
+    into_count++; // 开始进行计数，然后//
+    /// 这里想起来了，后面的也不能直接复制，这里的order要的顺序时不同的
+    /// 注意到红色在右手边方向，    绿色在中间，     蓝色在左手边方向。
+    // 再注意向左是正方向，，向右是负方向。
+    // 需要直接移动到第二个,
+
+    // 1   2   3    红绿蓝
+    //这里要注意了，因为已经移动到了第一个颜色的位置，所以现在要移动到第二个去
+        if (into_count == 1) // 从第一个颜色开始移动到第二个颜色
+        {
+            Move_TransfromY(Coulor_feedback(packet_2->order2[1])); ///////////////要改移动到的位置
+
+            // while (Check_Position(rxcmd_1) != 1)
+            // {
+            // }
+            HAL_Delay(2000);
+
+            txcmd_2[0] = packet_2->taskID - 1; // 这个就是在完成后继续返回 3.。1，神奇逻辑，能用就行
+            txcmd_2[1] = 0x01;
+            HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFF); // 不想设置成无限等待
+            // 其实这里的意思就是返回3.1HAL_UART_Transmit( &huart2,  , 5, 0xFFFF);
+            // 注意了，在这里手动把全局变量改回3，//没有问题的，可以设置3之进入一次
+        }
+        if (into_count == 2) // 开始移动到第三个颜色
+        {
+            Move_TransfromY(Coulor_feedback(packet_2->order2[2])); ///////////要改移动到的位置
+
+            // while (Check_Position(rxcmd_1) != 1)
+            // {
+            // }
+            HAL_Delay(2000);
+
+            txcmd_2[0] = packet_2->taskID - 1;
+            txcmd_2[1] = 0x01;
+            HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFF); // 不想设置成无限等待
+            // 其实这里的意思就是返回3.1HAL_UART_Transmit( &huart2,  , 5, 0xFFFF);
+            // 注意了，在这里手动把全局变量改回3，//没有问题的，可以设置3之进入一次
+        }
+    last_taskID = packet_2->taskID;
+    last_state = packet_2->taskstate;
+    //因为我不需要回中间，所以在第五次
+    if (into_count == 3) // 这是对所有返回4.1之后的程序的自动启动，
+    {
+        packet_2->taskID = packet_2->taskID + 1; // 自动调整到下一个程序
+        packet_2->taskstate = 0;
+        flag_jump = 1;
+    }
+    
+}
+
+uint8_t task_13(uint8_t *rxcmd_1)
+{
+    Move_TransfromX(-50);
+    // while (Check_Position(rxcmd_1) != 1)
+    // {
+    // }
+    HAL_Delay(500);
+    Move_TransfromY(-905 + Coulor_feedback(GREEN));
+    // while (Check_Position(rxcmd_1) != 1)
+    // {
+    // }
+    HAL_Delay(2500);
+    //Move_TransfromZ(-90);
+    // while (Check_Position(rxcmd_1) != 1)
+    // {
+    // }
+    //HAL_Delay(2000);
+    Move_TransfromX(-1755); // 说实话这个数据我不太确定，有待商榷
+    // while (Check_Position(rxcmd_1) != 1)
+    // {
+    // }
+    HAL_Delay(4000);
+    Move_TransfromXY_After(130);
     return task_finished; // 应该是完成啦
 }
 // 可以那些任务四的任务返回，就自己进行，别的就按照程序去返回。
@@ -1478,7 +1970,7 @@ uint8_t task_sum(uint8_t *rxcmd_1, Packet2 *packet_2, uint8_t *txcmd_2)
     /////
     /////这里要给两个id多次进入的权限，比如4和9，这个9后面要进行修改
     /////
-    if (packet_2->taskID == last_executed_taskID && packet_2->taskstate == last_executed_taskstate && packet_2->taskID != 4 && packet_2->taskID != 10)
+    if (packet_2->taskID == last_executed_taskID && packet_2->taskstate == last_executed_taskstate && packet_2->taskID != 4 && packet_2->taskID != 6  && packet_2->taskID != 10 && packet_2->taskID != 12)
     {
         // 如果相同，则不执行任何操作，并返回某个表示未执行的状态码（例如0）
         return 0;
@@ -1512,7 +2004,7 @@ uint8_t task_sum(uint8_t *rxcmd_1, Packet2 *packet_2, uint8_t *txcmd_2)
     }
     else if (packet_2->taskID == 4)
     {
-        txcmd_2[1] = task_4(rxcmd_1, packet_2, txcmd_2); // 执行任务同时返回完成状态，但是这里没执行完成就不会返回
+        task_4(rxcmd_1, packet_2, txcmd_2); // 执行任务同时返回完成状态，但是这里没执行完成就不会返回
         // 程序内部自己会发送指令出去。，不在这里进行修改了
     }
     else if (packet_2->taskID == 5)
@@ -1522,42 +2014,42 @@ uint8_t task_sum(uint8_t *rxcmd_1, Packet2 *packet_2, uint8_t *txcmd_2)
     }
     else if (packet_2->taskID == 6)
     {
-        txcmd_2[1] = task_6(rxcmd_1, packet_2, txcmd_2); // 执行任务同时返回完成状态，但是这里没执行完成就不会返回
+        task_6(rxcmd_1, packet_2, txcmd_2); // 执行任务同时返回完成状态，但是这里没执行完成就不会返回
+        
+    }
+    else if (packet_2->taskID == 7)
+    {
+        txcmd_2[1] = task_7(rxcmd_1); // 执行任务同时返回完成状态，但是这里没执行完成就不会返回
         txcmd2_transmit(txcmd_2, packet_2);
     }
     else if (packet_2->taskID == 8)
     {
-        txcmd_2[1] = task_8(rxcmd_1); // 执行任务同时返回完成状态，但是这里没执行完成就不会返回
+        txcmd_2[1] = task_8(packet_2 , rxcmd_1); // 执行任务同时返回完成状态，但是这里没执行完成就不会返回
         txcmd2_transmit(txcmd_2, packet_2);
     }
     else if (packet_2->taskID == 9)
     {
-        txcmd_2[1] = task_9(rxcmd_1); // 执行任务同时返回完成状态，但是这里没执行完成就不会返回
+        txcmd_2[1] = task_9(rxcmd_1 ,packet_2); // 执行任务同时返回完成状态，但是这里没执行完成就不会返回
         txcmd2_transmit(txcmd_2, packet_2);
     }
     else if (packet_2->taskID == 10)
     {
-        txcmd_2[1] = task_10(rxcmd_1); // 执行任务同时返回完成状态，但是这里没执行完成就不会返回
-        txcmd2_transmit(txcmd_2, packet_2);
+        task_10(rxcmd_1, packet_2, txcmd_2); // 执行任务同时返回完成状态，但是这里没执行完成就不会返回
+        
     }
     else if (packet_2->taskID == 11)
     {
-        txcmd_2[1] = task_11(rxcmd_1, packet_2, txcmd_2); // 执行任务同时返回完成状态，但是这里没执行完成就不会返回
+        txcmd_2[1] = task_11(rxcmd_1 , packet_2); // 执行任务同时返回完成状态，但是这里没执行完成就不会返回
         txcmd2_transmit(txcmd_2, packet_2);
     }
     else if (packet_2->taskID == 12)
     {
-        txcmd_2[1] = task_12(rxcmd_1); // 执行任务同时返回完成状态，但是这里没执行完成就不会返回
-        txcmd2_transmit(txcmd_2, packet_2);
+        task_12(rxcmd_1, packet_2, txcmd_2); // 执行任务同时返回完成状态，但是这里没执行完成就不会返回
+        
     }
     else if (packet_2->taskID == 13)
     {
-        txcmd_2[1] = task_13(rxcmd_1, packet_2, txcmd_2); // 执行任务同时返回完成状态，但是这里没执行完成就不会返回
-        txcmd2_transmit(txcmd_2, packet_2);
-    }
-    else if (packet_2->taskID == 15)
-    {
-        txcmd_2[1] = task_15(rxcmd_1); // 执行任务同时返回完成状态，但是这里没执行完成就不会返回
+        txcmd_2[1] = task_13(rxcmd_1); // 执行任务同时返回完成状态，但是这里没执行完成就不会返回
         txcmd2_transmit(txcmd_2, packet_2);
     }
     else
@@ -1565,9 +2057,23 @@ uint8_t task_sum(uint8_t *rxcmd_1, Packet2 *packet_2, uint8_t *txcmd_2)
         return 0;
     }
 
-    last_executed_taskID = packet_2->taskID;
 
-    last_executed_taskstate = packet_2->taskstate;
+    if(flag_jump == 1)
+    {
+        last_executed_taskID = packet_2->taskID - 1;//这里只是动了标志位，使他不会增加
+
+        last_executed_taskstate = packet_2->taskstate;
+
+        flag_jump = 0;
+
+    }
+    else
+    {
+        last_executed_taskID = packet_2->taskID;//这里只是动了标志位，使他不会增加
+
+        last_executed_taskstate = packet_2->taskstate;
+    }
+    HAL_Delay(100);
 
     return 1;
 }
