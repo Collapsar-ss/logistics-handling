@@ -1,13 +1,5 @@
 >>> cc
 
-./Core/Src/main.c: In function 'HAL_UARTEx_RxEventCallback':
-./Core/Src/main.c:435:20: warning: unused variable 'RECEIVE_INTERVAL_MS' [-Wunused-variable]
-  435 |     const uint32_t RECEIVE_INTERVAL_MS = 1000; // 设定接收间隔，单位毫秒
-      |                    ^~~~~~~~~~~~~~~~~~~
-./Core/Src/main.c:434:19: warning: unused variable 'lastReceiveTime' [-Wunused-variable]
-  434 |   static uint32_t lastReceiveTime = 0; // 静态变量，用于存储上一次接收的时间戳
-      |                   ^~~~~~~~~~~~~~~
-./Core/Src/main.c: At top level:
 ./Core/Src/main.c:90:17: warning: 'lastReceiveTime' defined but not used [-Wunused-variable]
    90 | static uint32_t lastReceiveTime = 0;
       |                 ^~~~~~~~~~~~~~~
@@ -24,6 +16,6 @@ C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/
 writer.c:(.text._write_r+0x10): warning: _write is not implemented and will always fail
 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: warning: ./build/Debug/bujin.elf has a LOAD segment with RWX permissions
 Memory region         Used Size  Region Size  %age Used
-             RAM:        1976 B       128 KB      1.51%
+             RAM:        1912 B       128 KB      1.46%
           CCMRAM:          0 GB        64 KB      0.00%
-           FLASH:       10200 B       512 KB      1.95%
+           FLASH:       13960 B       512 KB      2.66%

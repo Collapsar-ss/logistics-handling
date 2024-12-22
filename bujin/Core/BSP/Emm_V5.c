@@ -158,9 +158,10 @@ void Emm_V5_Vel_Control(uint8_t addr, uint8_t dir, uint16_t vel, uint8_t acc, bo
   cmd[7] =  0x6B;                       // 校验字节
   
 
-  HAL_UART_Transmit(&huart3, cmd, 8 ,  0xFFFF);
+  //HAL_UART_Transmit(&huart3, cmd, 8 ,  0xFFFF);
   // 发送命令
-  usart_SendCmd(cmd, 8);
+  //usart_SendCmd(cmd, 8);
+  HAL_UART_Transmit(&huart1, cmd, 8 ,  0xFFFF);
   
 }
 
@@ -196,7 +197,8 @@ void Emm_V5_Pos_Control(uint8_t addr, uint8_t dir, uint16_t vel, uint8_t acc, ui
   
   // 发送命令
   //HAL_UART_Transmit(&huart3, cmd, 13 , 0xFFFF);
-  usart_SendCmd(cmd, 13);
+  //usart_SendCmd(cmd, 13);
+  HAL_UART_Transmit(&huart1, cmd, 13 ,  0xFFFF);
 }
 
 /**
@@ -385,23 +387,23 @@ void Emm_V5_Vel_Control_Self(uint8_t addr, int16_t vel, uint8_t acc, bool snF)//
 {
      uint8_t dir=0;
      uint16_t vel2=0;//因为格式问题进行的转换
-    //  if (addr == 0)
-    //  {
-    //   Emm_V5_Vel_Control_Self( 1 , vel, acc , 1);//多级同步信号设置成1，再统一修改
-    //   HAL_Delay(1);
-    //   Emm_V5_Vel_Control_Self( 2 , vel, acc , 1);//多级同步信号设置成1，再统一修改
-    //   HAL_Delay(1);
-    //   Emm_V5_Vel_Control_Self( 3 , vel, acc , 1);//多级同步信号设置成1，再统一修改
-    //   HAL_Delay(1);
-    //   Emm_V5_Vel_Control_Self( 4 , vel, acc , 1);//多级同步信号设置成1，再统一修改
-    //   HAL_Delay(1);
+     if (addr == 0)
+     {
+      Emm_V5_Vel_Control_Self( 1 , vel, acc , 1);//多级同步信号设置成1，再统一修改
+      HAL_Delay(10);
+      Emm_V5_Vel_Control_Self( 2 , vel, acc , 1);//多级同步信号设置成1，再统一修改
+      HAL_Delay(10);
+      Emm_V5_Vel_Control_Self( 3 , vel, acc , 1);//多级同步信号设置成1，再统一修改
+      HAL_Delay(10);
+      Emm_V5_Vel_Control_Self( 4 , vel, acc , 1);//多级同步信号设置成1，再统一修改
+      HAL_Delay(10);
 
-    //   Emm_V5_Synchronous_motion(0); // tongbu
-    //   HAL_Delay(1);
-    //   return 0;
+      Emm_V5_Synchronous_motion(0); // tongbu
+      HAL_Delay(10);
+      return 0;
 
       
-    //  }
+     }
      
 
      if(addr==1||addr==3)//这里先根据位号确定正方向
