@@ -2,7 +2,10 @@
   "name": "bujin",
   "type": "ARM",
   "dependenceList": [],
-  "srcDirs": [],
+  "srcDirs": [
+    "Core",
+    "Drivers"
+  ],
   "virtualFolder": {
     "name": "<virtual_root>",
     "files": [],

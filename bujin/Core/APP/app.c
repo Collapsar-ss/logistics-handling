@@ -43,13 +43,13 @@ void Move_TransfromX(int32_t X)
     Target2 = X;
     Target4 = X;
 
-    Emm_V5_Pos_Control_Self(1, 1000, 10, Target1, 0, 1); // 多级同步标志位设置为1，
+    Emm_V5_Pos_Control_Self(1, 1000, 20, Target1, 0, 1); // 多级同步标志位设置为1，
     HAL_Delay(10);
-    Emm_V5_Pos_Control_Self(2, 1000, 10, Target2, 0, 1);
+    Emm_V5_Pos_Control_Self(2, 1000, 20, Target2, 0, 1);
     HAL_Delay(10);
-    Emm_V5_Pos_Control_Self(3, 1000, 10, Target3, 0, 1);
+    Emm_V5_Pos_Control_Self(3, 1000, 20, Target3, 0, 1);
     HAL_Delay(10);
-    Emm_V5_Pos_Control_Self(4, 1000, 10, Target4, 0, 1);
+    Emm_V5_Pos_Control_Self(4, 1000, 20, Target4, 0, 1);
     HAL_Delay(10);
     Emm_V5_Synchronous_motion(0); // tongbu
     HAL_Delay(10);
@@ -64,13 +64,13 @@ void Move_TransfromY(int32_t Y)
     Target2 = +Y;
     Target4 = -Y;
 
-    Emm_V5_Pos_Control_Self(1, 1000, 10, Target1, 0, 1); // 多级同步标志位设置为1，
+    Emm_V5_Pos_Control_Self(1, 1000, 20, Target1, 0, 1); // 多级同步标志位设置为1，
     HAL_Delay(10);
-    Emm_V5_Pos_Control_Self(2, 1000, 10, Target2, 0, 1);
+    Emm_V5_Pos_Control_Self(2, 1000, 20, Target2, 0, 1);
     HAL_Delay(10);
-    Emm_V5_Pos_Control_Self(3, 1000, 10, Target3, 0, 1);
+    Emm_V5_Pos_Control_Self(3, 1000, 20, Target3, 0, 1);
     HAL_Delay(10);
-    Emm_V5_Pos_Control_Self(4, 1000, 10, Target4, 0, 1);
+    Emm_V5_Pos_Control_Self(4, 1000, 20, Target4, 0, 1);
     HAL_Delay(10);
     Emm_V5_Synchronous_motion(0); // tongbu
     HAL_Delay(10);
@@ -373,7 +373,7 @@ uint8_t Move_TransformXYZ_Micro(Packet2 *packet_2)
 {
     int16_t K = 1; // 细分系数
     uint32_t startTime = HAL_GetTick(); // 记录开始时间
-    uint32_t timeout = 15000; // 10秒超时时间
+    uint32_t timeout = 4000; // 4秒超时时间
     
     while(1)
     {
@@ -381,8 +381,11 @@ uint8_t Move_TransformXYZ_Micro(Packet2 *packet_2)
         if (HAL_GetTick() - startTime > timeout) {
             Emm_V5_Vel_Control_Self(0x00, 0, 1, 1); // 停止所有电机
             HAL_Delay(10);
+            Emm_V5_Vel_Control_Self(0x00, 0, 1, 1);
             return 1;
         }
+       
+        
 
         // 到位检查
         if (abs((int)packet_2->ref_x) <= 10 && 
@@ -391,6 +394,7 @@ uint8_t Move_TransformXYZ_Micro(Packet2 *packet_2)
         {
             Emm_V5_Vel_Control_Self(0x00, 0, 1, 1);
             HAL_Delay(10);
+            Emm_V5_Vel_Control_Self(0x00, 0, 1, 1);
             return 1;
         }
 
@@ -399,6 +403,7 @@ uint8_t Move_TransformXYZ_Micro(Packet2 *packet_2)
         {
             Emm_V5_Vel_Control_Self(0x00, 0, 1, 1);
             HAL_Delay(10);
+            Emm_V5_Vel_Control_Self(0x00, 0, 1, 1);
             return 1;
         }
 
@@ -426,7 +431,7 @@ uint8_t Move_TransformXYZ_Micro(Packet2 *packet_2)
         int16_t Vel4 = (int16_t)(K * (+W * (Car_H / 2 + Car_W / 2))) + K * Vx - K * Vy;
 
         // 电机控制
-        uint8_t acc = 2, snF = 1;
+        uint8_t acc = 10, snF = 1;
         Emm_V5_Vel_Control_Self(1, Vel1, acc, snF);
         HAL_Delay(10);
         Emm_V5_Vel_Control_Self(2, Vel2, acc, snF);
@@ -470,7 +475,7 @@ void task_1(void)
     Move_TransfromY(400);
     HAL_Delay(2000);
 
-    Move_TransfromY(920)
+    Move_TransfromY(920);
     HAL_Delay(1500);
 
     txcmd_2[0] = 0x01;
@@ -507,11 +512,14 @@ void task_3( Packet2 *packet_2)
         Move_TransfromY(-395);
         HAL_Delay(2000);
 
-        Move_TransfromZ(180);
-        HAL_Delay(3000);
+        Move_TransfromZ(90);
+        HAL_Delay(2000);
 
-        Move_TransfromX(1755);
+        Move_TransfromY(1755);
         HAL_Delay(4000);
+
+        Move_TransfromZ(90);
+        HAL_Delay(2000);
 
         Coulor_feedback(GREEN);
         Move_TransfromY(Coulor_feedback(packet_2->order1[0]));
@@ -631,7 +639,7 @@ void task_5(Packet2 *packet_2)
     Move_TransfromX(-100);
     HAL_Delay(500);
 
-    Move_TransfromY(-775 + Coulor_feedback(GREEN));
+    Move_TransfromY(-815 + Coulor_feedback(GREEN));
     HAL_Delay(2500);
 
     Move_TransfromZ(-90);
@@ -639,6 +647,11 @@ void task_5(Packet2 *packet_2)
 
     Move_TransfromY(-825 + Coulor_feedback(packet_2->order1[0]));
     HAL_Delay(2500);
+
+    Move_TransfromX(70);
+    HAL_Delay(700);
+
+
 
     txcmd_2[0] = 0x05;
     txcmd_2[1] = 0x01;
@@ -728,7 +741,7 @@ void task_7(void) // 这个是任务8，就是把所有东西都写进去，然�
     Move_TransfromX(-50);
     HAL_Delay(500);
     //还是以绿色为开始
-    Move_TransfromY(-960 + Coulor_feedback(GREEN) );
+    Move_TransfromY(-930 + Coulor_feedback(GREEN) );
     HAL_Delay(2500);
     
     Move_TransfromZ(-90);
@@ -772,11 +785,14 @@ void task_9(Packet2 *packet_2) // 移动到粗加工去第一个颜色前面
         Move_TransfromY(-395);
         HAL_Delay(2000);
 
-        Move_TransfromZ(180);
-        HAL_Delay(3000);
+        Move_TransfromZ(90);
+        HAL_Delay(2000);
 
-        Move_TransfromX(1755);
+        Move_TransfromY(1755);
         HAL_Delay(4000);
+
+        Move_TransfromZ(90);
+        HAL_Delay(2000);
 
         Coulor_feedback(GREEN);
         Move_TransfromY(Coulor_feedback(packet_2->order2[0]));
@@ -896,7 +912,7 @@ void task_11(Packet2 *packet_2) // 移动到精确加工区
     Move_TransfromX(-100);
     HAL_Delay(500);
 
-    Move_TransfromY(-775 + Coulor_feedback(GREEN));
+    Move_TransfromY(-815 + Coulor_feedback(GREEN));
     HAL_Delay(2500);
 
     Move_TransfromZ(-90);
@@ -904,6 +920,9 @@ void task_11(Packet2 *packet_2) // 移动到精确加工区
 
     Move_TransfromY(-825 + Coulor_feedback(packet_2->order2[0]));
     HAL_Delay(2500);
+
+    Move_TransfromX(70);
+    HAL_Delay(700);
 
     txcmd_2[0] = 11;
     txcmd_2[1] = 0x01;
@@ -995,13 +1014,15 @@ void task_13(Packet2 *packet_2)
     Move_TransfromY(-905 + Coulor_feedback(GREEN));
     HAL_Delay(2500);
     
-    Move_TransfromZ(-90);
-    HAL_Delay(2000);
-
-    Move_TransfromX(-1755);
+    
+    Move_TransfromX(-1785);
     HAL_Delay(4000);
 
     Move_TransfromXY_After(130);
+
+    txcmd_2[0] = 13;
+    txcmd_2[1] = 0x01;
+    HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);   
 
 }
 // 可以那些任务四的任务返回，就自己进行，别的就按照程序去返回。
@@ -1014,11 +1035,11 @@ void txcmd2_transmit(uint8_t *txcmd_2, Packet2 *packet_2)
     HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFFFF); // 10ms
 }
 
-uint8_t task_sum(Packet2 *packet_2, uint8_t *txcmd_2)
+void task_sum(Packet2 *packet_2)
 {
     static TaskState current_state = TASK_IDLE;
     static TaskState last_executed_state = TASK_IDLE;
-    uint8_t task_result = 0;
+
 
     // 状态转换
     if (current_state != packet_2->taskID) {

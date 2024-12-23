@@ -2808,3 +2808,1325 @@ These source files will be recompiled
 [2024-12-23 06:08:53]	[done]
 	build successfully !
 
+[2024-12-23 11:13:54]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-23 11:13:54]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/Src -ICore/BSP -ICore/APP -IDrivers/STM32F4xx_HAL_Driver/Src -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/app.o -MMD ./Core/APP/app.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/APP/app.c: In function 'Move_TransformXYZ_Micro':
+./Core/APP/app.c:388:13: warning: implicit declaration of function 'abs' [-Wimplicit-function-declaration]
+  388 |         if (abs((int)packet_2->ref_x) <= 10 &&
+      |             ^~~
+./Core/APP/app.c:2:1: note: include '<stdlib.h>' or provide a declaration of 'abs'
+    1 | #include "app.h"
+  +++ |+#include <stdlib.h>
+    2 | //
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:465:6: error: conflicting types for 'task_1'; have 'void(void)'
+  465 | void task_1(void)
+      |      ^~~~~~
+In file included from ./Core/APP/app.c:1:
+./Core/APP/app.h:96:9: note: previous declaration of 'task_1' with type 'uint8_t(uint8_t *)' {aka 'unsigned char(unsigned char *)'}
+   96 | uint8_t task_1(uint8_t *rxcmd_1 );
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_1':
+./Core/APP/app.c:473:25: error: expected ';' before 'HAL_Delay'
+  473 |     Move_TransfromY(920)
+      |                         ^
+      |                         ;
+  474 |     HAL_Delay(1500);
+      |     ~~~~~~~~~            
+./Core/APP/app.c:476:5: error: 'txcmd_2' undeclared (first use in this function)
+  476 |     txcmd_2[0] = 0x01;
+      |     ^~~~~~~
+./Core/APP/app.c:476:5: note: each undeclared identifier is reported only once for each function it appears in
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:481:6: error: conflicting types for 'task_2_real'; have 'void(Packet2 *)'
+  481 | void task_2_real(Packet2 *packet_2)
+      |      ^~~~~~~~~~~
+./Core/APP/app.h:98:9: note: previous declaration of 'task_2_real' with type 'uint8_t(Packet2 *, uint8_t *)' {aka 'unsigned char(Packet2 *, unsigned char *)'}
+   98 | uint8_t task_2_real(Packet2 *packet_2 , uint8_t *rxcmd_1);
+      |         ^~~~~~~~~~~
+./Core/APP/app.c: In function 'task_2_real':
+./Core/APP/app.c:492:9: error: 'txcmd_2' undeclared (first use in this function)
+  492 |         txcmd_2[0] = 0x02;
+      |         ^~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:499:6: error: conflicting types for 'task_3'; have 'void(Packet2 *)'
+  499 | void task_3( Packet2 *packet_2)
+      |      ^~~~~~
+./Core/APP/app.h:101:9: note: previous declaration of 'task_3' with type 'uint8_t(uint8_t *, Packet2 *)' {aka 'unsigned char(unsigned char *, Packet2 *)'}
+  101 | uint8_t task_3(uint8_t *rxcmd_1 , Packet2 *packet_2);
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_3':
+./Core/APP/app.c:520:9: error: 'txcmd_2' undeclared (first use in this function)
+  520 |         txcmd_2[0] = 0x03;
+      |         ^~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:527:6: error: conflicting types for 'task_4'; have 'void(Packet2 *)'
+  527 | void task_4(Packet2 *packet_2)
+      |      ^~~~~~
+./Core/APP/app.h:103:9: note: previous declaration of 'task_4' with type 'uint8_t(uint8_t *, Packet2 *, uint8_t *)' {aka 'unsigned char(unsigned char *, Packet2 *, unsigned char *)'}
+  103 | uint8_t task_4(uint8_t *rxcmd_1, Packet2 *packet_2 ,  uint8_t* txcmd_2 );
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_4':
+./Core/APP/app.c:543:17: error: 'txcmd_2' undeclared (first use in this function)
+  543 |                 txcmd_2[0] = 0x04;
+      |                 ^~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:629:6: error: conflicting types for 'task_5'; have 'void(Packet2 *)'
+  629 | void task_5(Packet2 *packet_2)
+      |      ^~~~~~
+./Core/APP/app.h:104:9: note: previous declaration of 'task_5' with type 'uint8_t(uint8_t *, Packet2 *)' {aka 'unsigned char(unsigned char *, Packet2 *)'}
+  104 | uint8_t task_5(uint8_t *rxcmd_1 , Packet2 *packet_2 );
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_5':
+./Core/APP/app.c:643:5: error: 'txcmd_2' undeclared (first use in this function)
+  643 |     txcmd_2[0] = 0x05;
+      |     ^~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:648:6: error: conflicting types for 'task_6'; have 'void(Packet2 *)'
+  648 | void task_6(Packet2 *packet_2)
+      |      ^~~~~~
+./Core/APP/app.h:106:9: note: previous declaration of 'task_6' with type 'uint8_t(uint8_t *, Packet2 *, uint8_t *)' {aka 'unsigned char(unsigned char *, Packet2 *, unsigned char *)'}
+  106 | uint8_t task_6(uint8_t *rxcmd_1,Packet2 *packet_2, uint8_t * txcmd_2 );
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_6':
+./Core/APP/app.c:664:17: error: 'txcmd_2' undeclared (first use in this function)
+  664 |                 txcmd_2[0] = 0x06;
+      |                 ^~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:726:6: error: conflicting types for 'task_7'; have 'void(void)'
+  726 | void task_7(void) // 这个是任务8，就是把所有东西都写进去，然后直接返回
+      |      ^~~~~~
+./Core/APP/app.h:107:9: note: previous declaration of 'task_7' with type 'uint8_t(uint8_t *)' {aka 'unsigned char(unsigned char *)'}
+  107 | uint8_t task_7(uint8_t *rxcmd_1);
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_7':
+./Core/APP/app.c:740:5: error: 'txcmd_2' undeclared (first use in this function)
+  740 |     txcmd_2[0] = 0x07;
+      |     ^~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:745:6: error: conflicting types for 'task_8'; have 'void(Packet2 *)'
+  745 | void task_8(Packet2 * packet_2 ) // 这个是任务9，就是把所有东西都写进去，然后直接返回
+      |      ^~~~~~
+./Core/APP/app.h:108:9: note: previous declaration of 'task_8' with type 'uint8_t(Packet2 *, uint8_t *)' {aka 'unsigned char(Packet2 *, unsigned char *)'}
+  108 | uint8_t task_8(Packet2 *packet_2 , uint8_t *rxcmd_1);
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_8':
+./Core/APP/app.c:756:9: error: 'txcmd_2' undeclared (first use in this function)
+  756 |         txcmd_2[0] = 0x08;
+      |         ^~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:765:6: error: conflicting types for 'task_9'; have 'void(Packet2 *)'
+  765 | void task_9(Packet2 *packet_2) // 移动到粗加工去第一个颜色前面
+      |      ^~~~~~
+./Core/APP/app.h:109:9: note: previous declaration of 'task_9' with type 'uint8_t(uint8_t *, Packet2 *)' {aka 'unsigned char(unsigned char *, Packet2 *)'}
+  109 | uint8_t task_9(uint8_t *rxcmd_1 ,Packet2 *packet_2);
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_9':
+./Core/APP/app.c:785:9: error: 'txcmd_2' undeclared (first use in this function)
+  785 |         txcmd_2[0] = 0x09;
+      |         ^~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:792:6: error: conflicting types for 'task_10'; have 'void(Packet2 *)'
+  792 | void task_10(Packet2 *packet_2) // 这个是任务10，就是把所有东西都写进去，然后直接返回
+      |      ^~~~~~~
+./Core/APP/app.h:110:9: note: previous declaration of 'task_10' with type 'uint8_t(uint8_t *, Packet2 *, uint8_t *)' {aka 'unsigned char(unsigned char *, Packet2 *, unsigned char *)'}
+  110 | uint8_t task_10(uint8_t *rxcmd_1 , Packet2 * packet_2  , uint8_t * txcmd_2 );
+      |         ^~~~~~~
+./Core/APP/app.c: In function 'task_10':
+./Core/APP/app.c:808:17: error: 'txcmd_2' undeclared (first use in this function)
+  808 |                 txcmd_2[0] = 10;
+      |                 ^~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:894:6: error: conflicting types for 'task_11'; have 'void(Packet2 *)'
+  894 | void task_11(Packet2 *packet_2) // 移动到精确加工区
+      |      ^~~~~~~
+./Core/APP/app.h:111:9: note: previous declaration of 'task_11' with type 'uint8_t(uint8_t *, Packet2 *)' {aka 'unsigned char(unsigned char *, Packet2 *)'}
+  111 | uint8_t task_11(uint8_t *rxcmd_1 , Packet2 *packet_2) ;
+      |         ^~~~~~~
+./Core/APP/app.c: In function 'task_11':
+./Core/APP/app.c:908:5: error: 'txcmd_2' undeclared (first use in this function)
+  908 |     txcmd_2[0] = 11;
+      |     ^~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:913:6: error: conflicting types for 'task_12'; have 'void(Packet2 *)'
+  913 | void task_12(Packet2 *packet_2) // 这个是任务13，就是把所有东西都写进去，然后直接返回
+      |      ^~~~~~~
+./Core/APP/app.h:112:9: note: previous declaration of 'task_12' with type 'uint8_t(uint8_t *, Packet2 *, uint8_t *)' {aka 'unsigned char(unsigned char *, Packet2 *, unsigned char *)'}
+  112 | uint8_t task_12(uint8_t *rxcmd_1, Packet2 *packet_2 , uint8_t * txcmd_2);
+      |         ^~~~~~~
+./Core/APP/app.c: In function 'task_12':
+./Core/APP/app.c:929:17: error: 'txcmd_2' undeclared (first use in this function)
+  929 |                 txcmd_2[0] = 12;
+      |                 ^~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:990:6: error: conflicting types for 'task_13'; have 'void(Packet2 *)'
+  990 | void task_13(Packet2 *packet_2)
+      |      ^~~~~~~
+./Core/APP/app.h:113:9: note: previous declaration of 'task_13' with type 'uint8_t(uint8_t *)' {aka 'unsigned char(unsigned char *)'}
+  113 | uint8_t task_13(uint8_t *rxcmd_1);
+      |         ^~~~~~~
+./Core/APP/app.c:1017:9: error: conflicting types for 'task_sum'; have 'uint8_t(Packet2 *, uint8_t *)' {aka 'unsigned char(Packet2 *, unsigned char *)'}
+ 1017 | uint8_t task_sum(Packet2 *packet_2, uint8_t *txcmd_2)
+      |         ^~~~~~~~
+./Core/APP/app.h:114:9: note: previous declaration of 'task_sum' with type 'uint8_t(uint8_t *, Packet2 *, uint8_t *)' {aka 'unsigned char(unsigned char *, Packet2 *, unsigned char *)'}
+  114 | uint8_t task_sum(uint8_t * rxcmd_1 ,    Packet2 *packet_2  , uint8_t * txcmd_2);
+      |         ^~~~~~~~
+./Core/APP/app.c: In function 'task_sum':
+./Core/APP/app.c:1021:13: warning: unused variable 'task_result' [-Wunused-variable]
+ 1021 |     uint8_t task_result = 0;
+      |             ^~~~~~~~~~~
+
+[2024-12-23 11:15:42]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-23 11:15:42]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/Src -ICore/BSP -ICore/APP -IDrivers/STM32F4xx_HAL_Driver/Src -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/app.o -MMD ./Core/APP/app.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/APP/app.c: In function 'Move_TransformXYZ_Micro':
+./Core/APP/app.c:388:13: warning: implicit declaration of function 'abs' [-Wimplicit-function-declaration]
+  388 |         if (abs((int)packet_2->ref_x) <= 10 &&
+      |             ^~~
+./Core/APP/app.c:2:1: note: include '<stdlib.h>' or provide a declaration of 'abs'
+    1 | #include "app.h"
+  +++ |+#include <stdlib.h>
+    2 | //
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:465:6: error: conflicting types for 'task_1'; have 'void(void)'
+  465 | void task_1(void)
+      |      ^~~~~~
+In file included from ./Core/APP/app.c:1:
+./Core/APP/app.h:97:9: note: previous declaration of 'task_1' with type 'uint8_t(uint8_t *)' {aka 'unsigned char(unsigned char *)'}
+   97 | uint8_t task_1(uint8_t *rxcmd_1 );
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_1':
+./Core/APP/app.c:473:25: error: expected ';' before 'HAL_Delay'
+  473 |     Move_TransfromY(920)
+      |                         ^
+      |                         ;
+  474 |     HAL_Delay(1500);
+      |     ~~~~~~~~~            
+./Core/APP/app.c:476:5: error: 'txcmd_2' undeclared (first use in this function)
+  476 |     txcmd_2[0] = 0x01;
+      |     ^~~~~~~
+./Core/APP/app.c:476:5: note: each undeclared identifier is reported only once for each function it appears in
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:481:6: error: conflicting types for 'task_2_real'; have 'void(Packet2 *)'
+  481 | void task_2_real(Packet2 *packet_2)
+      |      ^~~~~~~~~~~
+./Core/APP/app.h:99:9: note: previous declaration of 'task_2_real' with type 'uint8_t(Packet2 *, uint8_t *)' {aka 'unsigned char(Packet2 *, unsigned char *)'}
+   99 | uint8_t task_2_real(Packet2 *packet_2 , uint8_t *rxcmd_1);
+      |         ^~~~~~~~~~~
+./Core/APP/app.c: In function 'task_2_real':
+./Core/APP/app.c:492:9: error: 'txcmd_2' undeclared (first use in this function)
+  492 |         txcmd_2[0] = 0x02;
+      |         ^~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:499:6: error: conflicting types for 'task_3'; have 'void(Packet2 *)'
+  499 | void task_3( Packet2 *packet_2)
+      |      ^~~~~~
+./Core/APP/app.h:102:9: note: previous declaration of 'task_3' with type 'uint8_t(uint8_t *, Packet2 *)' {aka 'unsigned char(unsigned char *, Packet2 *)'}
+  102 | uint8_t task_3(uint8_t *rxcmd_1 , Packet2 *packet_2);
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_3':
+./Core/APP/app.c:520:9: error: 'txcmd_2' undeclared (first use in this function)
+  520 |         txcmd_2[0] = 0x03;
+      |         ^~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:527:6: error: conflicting types for 'task_4'; have 'void(Packet2 *)'
+  527 | void task_4(Packet2 *packet_2)
+      |      ^~~~~~
+./Core/APP/app.h:104:9: note: previous declaration of 'task_4' with type 'uint8_t(uint8_t *, Packet2 *, uint8_t *)' {aka 'unsigned char(unsigned char *, Packet2 *, unsigned char *)'}
+  104 | uint8_t task_4(uint8_t *rxcmd_1, Packet2 *packet_2 ,  uint8_t* txcmd_2 );
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_4':
+./Core/APP/app.c:543:17: error: 'txcmd_2' undeclared (first use in this function)
+  543 |                 txcmd_2[0] = 0x04;
+      |                 ^~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:629:6: error: conflicting types for 'task_5'; have 'void(Packet2 *)'
+  629 | void task_5(Packet2 *packet_2)
+      |      ^~~~~~
+./Core/APP/app.h:105:9: note: previous declaration of 'task_5' with type 'uint8_t(uint8_t *, Packet2 *)' {aka 'unsigned char(unsigned char *, Packet2 *)'}
+  105 | uint8_t task_5(uint8_t *rxcmd_1 , Packet2 *packet_2 );
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_5':
+./Core/APP/app.c:643:5: error: 'txcmd_2' undeclared (first use in this function)
+  643 |     txcmd_2[0] = 0x05;
+      |     ^~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:648:6: error: conflicting types for 'task_6'; have 'void(Packet2 *)'
+  648 | void task_6(Packet2 *packet_2)
+      |      ^~~~~~
+./Core/APP/app.h:107:9: note: previous declaration of 'task_6' with type 'uint8_t(uint8_t *, Packet2 *, uint8_t *)' {aka 'unsigned char(unsigned char *, Packet2 *, unsigned char *)'}
+  107 | uint8_t task_6(uint8_t *rxcmd_1,Packet2 *packet_2, uint8_t * txcmd_2 );
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_6':
+./Core/APP/app.c:664:17: error: 'txcmd_2' undeclared (first use in this function)
+  664 |                 txcmd_2[0] = 0x06;
+      |                 ^~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:726:6: error: conflicting types for 'task_7'; have 'void(void)'
+  726 | void task_7(void) // 这个是任务8，就是把所有东西都写进去，然后直接返回
+      |      ^~~~~~
+./Core/APP/app.h:108:9: note: previous declaration of 'task_7' with type 'uint8_t(uint8_t *)' {aka 'unsigned char(unsigned char *)'}
+  108 | uint8_t task_7(uint8_t *rxcmd_1);
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_7':
+./Core/APP/app.c:740:5: error: 'txcmd_2' undeclared (first use in this function)
+  740 |     txcmd_2[0] = 0x07;
+      |     ^~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:745:6: error: conflicting types for 'task_8'; have 'void(Packet2 *)'
+  745 | void task_8(Packet2 * packet_2 ) // 这个是任务9，就是把所有东西都写进去，然后直接返回
+      |      ^~~~~~
+./Core/APP/app.h:109:9: note: previous declaration of 'task_8' with type 'uint8_t(Packet2 *, uint8_t *)' {aka 'unsigned char(Packet2 *, unsigned char *)'}
+  109 | uint8_t task_8(Packet2 *packet_2 , uint8_t *rxcmd_1);
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_8':
+./Core/APP/app.c:756:9: error: 'txcmd_2' undeclared (first use in this function)
+  756 |         txcmd_2[0] = 0x08;
+      |         ^~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:765:6: error: conflicting types for 'task_9'; have 'void(Packet2 *)'
+  765 | void task_9(Packet2 *packet_2) // 移动到粗加工去第一个颜色前面
+      |      ^~~~~~
+./Core/APP/app.h:110:9: note: previous declaration of 'task_9' with type 'uint8_t(uint8_t *, Packet2 *)' {aka 'unsigned char(unsigned char *, Packet2 *)'}
+  110 | uint8_t task_9(uint8_t *rxcmd_1 ,Packet2 *packet_2);
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_9':
+./Core/APP/app.c:785:9: error: 'txcmd_2' undeclared (first use in this function)
+  785 |         txcmd_2[0] = 0x09;
+      |         ^~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:792:6: error: conflicting types for 'task_10'; have 'void(Packet2 *)'
+  792 | void task_10(Packet2 *packet_2) // 这个是任务10，就是把所有东西都写进去，然后直接返回
+      |      ^~~~~~~
+./Core/APP/app.h:111:9: note: previous declaration of 'task_10' with type 'uint8_t(uint8_t *, Packet2 *, uint8_t *)' {aka 'unsigned char(unsigned char *, Packet2 *, unsigned char *)'}
+  111 | uint8_t task_10(uint8_t *rxcmd_1 , Packet2 * packet_2  , uint8_t * txcmd_2 );
+      |         ^~~~~~~
+./Core/APP/app.c: In function 'task_10':
+./Core/APP/app.c:808:17: error: 'txcmd_2' undeclared (first use in this function)
+  808 |                 txcmd_2[0] = 10;
+      |                 ^~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:894:6: error: conflicting types for 'task_11'; have 'void(Packet2 *)'
+  894 | void task_11(Packet2 *packet_2) // 移动到精确加工区
+      |      ^~~~~~~
+./Core/APP/app.h:112:9: note: previous declaration of 'task_11' with type 'uint8_t(uint8_t *, Packet2 *)' {aka 'unsigned char(unsigned char *, Packet2 *)'}
+  112 | uint8_t task_11(uint8_t *rxcmd_1 , Packet2 *packet_2) ;
+      |         ^~~~~~~
+./Core/APP/app.c: In function 'task_11':
+./Core/APP/app.c:908:5: error: 'txcmd_2' undeclared (first use in this function)
+  908 |     txcmd_2[0] = 11;
+      |     ^~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:913:6: error: conflicting types for 'task_12'; have 'void(Packet2 *)'
+  913 | void task_12(Packet2 *packet_2) // 这个是任务13，就是把所有东西都写进去，然后直接返回
+      |      ^~~~~~~
+./Core/APP/app.h:113:9: note: previous declaration of 'task_12' with type 'uint8_t(uint8_t *, Packet2 *, uint8_t *)' {aka 'unsigned char(unsigned char *, Packet2 *, unsigned char *)'}
+  113 | uint8_t task_12(uint8_t *rxcmd_1, Packet2 *packet_2 , uint8_t * txcmd_2);
+      |         ^~~~~~~
+./Core/APP/app.c: In function 'task_12':
+./Core/APP/app.c:929:17: error: 'txcmd_2' undeclared (first use in this function)
+  929 |                 txcmd_2[0] = 12;
+      |                 ^~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:990:6: error: conflicting types for 'task_13'; have 'void(Packet2 *)'
+  990 | void task_13(Packet2 *packet_2)
+      |      ^~~~~~~
+./Core/APP/app.h:114:9: note: previous declaration of 'task_13' with type 'uint8_t(uint8_t *)' {aka 'unsigned char(unsigned char *)'}
+  114 | uint8_t task_13(uint8_t *rxcmd_1);
+      |         ^~~~~~~
+./Core/APP/app.c:1017:9: error: conflicting types for 'task_sum'; have 'uint8_t(Packet2 *, uint8_t *)' {aka 'unsigned char(Packet2 *, unsigned char *)'}
+ 1017 | uint8_t task_sum(Packet2 *packet_2, uint8_t *txcmd_2)
+      |         ^~~~~~~~
+./Core/APP/app.h:115:9: note: previous declaration of 'task_sum' with type 'uint8_t(uint8_t *, Packet2 *, uint8_t *)' {aka 'unsigned char(unsigned char *, Packet2 *, unsigned char *)'}
+  115 | uint8_t task_sum(uint8_t * rxcmd_1 ,    Packet2 *packet_2  , uint8_t * txcmd_2);
+      |         ^~~~~~~~
+./Core/APP/app.c: In function 'task_sum':
+./Core/APP/app.c:1021:13: warning: unused variable 'task_result' [-Wunused-variable]
+ 1021 |     uint8_t task_result = 0;
+      |             ^~~~~~~~~~~
+
+[2024-12-23 11:16:33]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-23 11:16:33]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/Src -ICore/BSP -ICore/APP -IDrivers/STM32F4xx_HAL_Driver/Src -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/app.o -MMD ./Core/APP/app.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/APP/app.c:465:6: error: conflicting types for 'task_1'; have 'void(void)'
+  465 | void task_1(void)
+      |      ^~~~~~
+In file included from ./Core/APP/app.c:1:
+./Core/APP/app.h:98:9: note: previous declaration of 'task_1' with type 'uint8_t(uint8_t *)' {aka 'unsigned char(unsigned char *)'}
+   98 | uint8_t task_1(uint8_t *rxcmd_1 );
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_1':
+./Core/APP/app.c:473:25: error: expected ';' before 'HAL_Delay'
+  473 |     Move_TransfromY(920)
+      |                         ^
+      |                         ;
+  474 |     HAL_Delay(1500);
+      |     ~~~~~~~~~            
+./Core/APP/app.c:476:5: error: 'txcmd_2' undeclared (first use in this function)
+  476 |     txcmd_2[0] = 0x01;
+      |     ^~~~~~~
+./Core/APP/app.c:476:5: note: each undeclared identifier is reported only once for each function it appears in
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:481:6: error: conflicting types for 'task_2_real'; have 'void(Packet2 *)'
+  481 | void task_2_real(Packet2 *packet_2)
+      |      ^~~~~~~~~~~
+./Core/APP/app.h:100:9: note: previous declaration of 'task_2_real' with type 'uint8_t(Packet2 *, uint8_t *)' {aka 'unsigned char(Packet2 *, unsigned char *)'}
+  100 | uint8_t task_2_real(Packet2 *packet_2 , uint8_t *rxcmd_1);
+      |         ^~~~~~~~~~~
+./Core/APP/app.c: In function 'task_2_real':
+./Core/APP/app.c:492:9: error: 'txcmd_2' undeclared (first use in this function)
+  492 |         txcmd_2[0] = 0x02;
+      |         ^~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:499:6: error: conflicting types for 'task_3'; have 'void(Packet2 *)'
+  499 | void task_3( Packet2 *packet_2)
+      |      ^~~~~~
+./Core/APP/app.h:103:9: note: previous declaration of 'task_3' with type 'uint8_t(uint8_t *, Packet2 *)' {aka 'unsigned char(unsigned char *, Packet2 *)'}
+  103 | uint8_t task_3(uint8_t *rxcmd_1 , Packet2 *packet_2);
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_3':
+./Core/APP/app.c:520:9: error: 'txcmd_2' undeclared (first use in this function)
+  520 |         txcmd_2[0] = 0x03;
+      |         ^~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:527:6: error: conflicting types for 'task_4'; have 'void(Packet2 *)'
+  527 | void task_4(Packet2 *packet_2)
+      |      ^~~~~~
+./Core/APP/app.h:105:9: note: previous declaration of 'task_4' with type 'uint8_t(uint8_t *, Packet2 *, uint8_t *)' {aka 'unsigned char(unsigned char *, Packet2 *, unsigned char *)'}
+  105 | uint8_t task_4(uint8_t *rxcmd_1, Packet2 *packet_2 ,  uint8_t* txcmd_2 );
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_4':
+./Core/APP/app.c:543:17: error: 'txcmd_2' undeclared (first use in this function)
+  543 |                 txcmd_2[0] = 0x04;
+      |                 ^~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:629:6: error: conflicting types for 'task_5'; have 'void(Packet2 *)'
+  629 | void task_5(Packet2 *packet_2)
+      |      ^~~~~~
+./Core/APP/app.h:106:9: note: previous declaration of 'task_5' with type 'uint8_t(uint8_t *, Packet2 *)' {aka 'unsigned char(unsigned char *, Packet2 *)'}
+  106 | uint8_t task_5(uint8_t *rxcmd_1 , Packet2 *packet_2 );
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_5':
+./Core/APP/app.c:643:5: error: 'txcmd_2' undeclared (first use in this function)
+  643 |     txcmd_2[0] = 0x05;
+      |     ^~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:648:6: error: conflicting types for 'task_6'; have 'void(Packet2 *)'
+  648 | void task_6(Packet2 *packet_2)
+      |      ^~~~~~
+./Core/APP/app.h:108:9: note: previous declaration of 'task_6' with type 'uint8_t(uint8_t *, Packet2 *, uint8_t *)' {aka 'unsigned char(unsigned char *, Packet2 *, unsigned char *)'}
+  108 | uint8_t task_6(uint8_t *rxcmd_1,Packet2 *packet_2, uint8_t * txcmd_2 );
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_6':
+./Core/APP/app.c:664:17: error: 'txcmd_2' undeclared (first use in this function)
+  664 |                 txcmd_2[0] = 0x06;
+      |                 ^~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:726:6: error: conflicting types for 'task_7'; have 'void(void)'
+  726 | void task_7(void) // 这个是任务8，就是把所有东西都写进去，然后直接返回
+      |      ^~~~~~
+./Core/APP/app.h:109:9: note: previous declaration of 'task_7' with type 'uint8_t(uint8_t *)' {aka 'unsigned char(unsigned char *)'}
+  109 | uint8_t task_7(uint8_t *rxcmd_1);
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_7':
+./Core/APP/app.c:740:5: error: 'txcmd_2' undeclared (first use in this function)
+  740 |     txcmd_2[0] = 0x07;
+      |     ^~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:745:6: error: conflicting types for 'task_8'; have 'void(Packet2 *)'
+  745 | void task_8(Packet2 * packet_2 ) // 这个是任务9，就是把所有东西都写进去，然后直接返回
+      |      ^~~~~~
+./Core/APP/app.h:110:9: note: previous declaration of 'task_8' with type 'uint8_t(Packet2 *, uint8_t *)' {aka 'unsigned char(Packet2 *, unsigned char *)'}
+  110 | uint8_t task_8(Packet2 *packet_2 , uint8_t *rxcmd_1);
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_8':
+./Core/APP/app.c:756:9: error: 'txcmd_2' undeclared (first use in this function)
+  756 |         txcmd_2[0] = 0x08;
+      |         ^~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:765:6: error: conflicting types for 'task_9'; have 'void(Packet2 *)'
+  765 | void task_9(Packet2 *packet_2) // 移动到粗加工去第一个颜色前面
+      |      ^~~~~~
+./Core/APP/app.h:111:9: note: previous declaration of 'task_9' with type 'uint8_t(uint8_t *, Packet2 *)' {aka 'unsigned char(unsigned char *, Packet2 *)'}
+  111 | uint8_t task_9(uint8_t *rxcmd_1 ,Packet2 *packet_2);
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_9':
+./Core/APP/app.c:785:9: error: 'txcmd_2' undeclared (first use in this function)
+  785 |         txcmd_2[0] = 0x09;
+      |         ^~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:792:6: error: conflicting types for 'task_10'; have 'void(Packet2 *)'
+  792 | void task_10(Packet2 *packet_2) // 这个是任务10，就是把所有东西都写进去，然后直接返回
+      |      ^~~~~~~
+./Core/APP/app.h:112:9: note: previous declaration of 'task_10' with type 'uint8_t(uint8_t *, Packet2 *, uint8_t *)' {aka 'unsigned char(unsigned char *, Packet2 *, unsigned char *)'}
+  112 | uint8_t task_10(uint8_t *rxcmd_1 , Packet2 * packet_2  , uint8_t * txcmd_2 );
+      |         ^~~~~~~
+./Core/APP/app.c: In function 'task_10':
+./Core/APP/app.c:808:17: error: 'txcmd_2' undeclared (first use in this function)
+  808 |                 txcmd_2[0] = 10;
+      |                 ^~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:894:6: error: conflicting types for 'task_11'; have 'void(Packet2 *)'
+  894 | void task_11(Packet2 *packet_2) // 移动到精确加工区
+      |      ^~~~~~~
+./Core/APP/app.h:113:9: note: previous declaration of 'task_11' with type 'uint8_t(uint8_t *, Packet2 *)' {aka 'unsigned char(unsigned char *, Packet2 *)'}
+  113 | uint8_t task_11(uint8_t *rxcmd_1 , Packet2 *packet_2) ;
+      |         ^~~~~~~
+./Core/APP/app.c: In function 'task_11':
+./Core/APP/app.c:908:5: error: 'txcmd_2' undeclared (first use in this function)
+  908 |     txcmd_2[0] = 11;
+      |     ^~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:913:6: error: conflicting types for 'task_12'; have 'void(Packet2 *)'
+  913 | void task_12(Packet2 *packet_2) // 这个是任务13，就是把所有东西都写进去，然后直接返回
+      |      ^~~~~~~
+./Core/APP/app.h:114:9: note: previous declaration of 'task_12' with type 'uint8_t(uint8_t *, Packet2 *, uint8_t *)' {aka 'unsigned char(unsigned char *, Packet2 *, unsigned char *)'}
+  114 | uint8_t task_12(uint8_t *rxcmd_1, Packet2 *packet_2 , uint8_t * txcmd_2);
+      |         ^~~~~~~
+./Core/APP/app.c: In function 'task_12':
+./Core/APP/app.c:929:17: error: 'txcmd_2' undeclared (first use in this function)
+  929 |                 txcmd_2[0] = 12;
+      |                 ^~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:990:6: error: conflicting types for 'task_13'; have 'void(Packet2 *)'
+  990 | void task_13(Packet2 *packet_2)
+      |      ^~~~~~~
+./Core/APP/app.h:115:9: note: previous declaration of 'task_13' with type 'uint8_t(uint8_t *)' {aka 'unsigned char(unsigned char *)'}
+  115 | uint8_t task_13(uint8_t *rxcmd_1);
+      |         ^~~~~~~
+./Core/APP/app.c:1017:9: error: conflicting types for 'task_sum'; have 'uint8_t(Packet2 *, uint8_t *)' {aka 'unsigned char(Packet2 *, unsigned char *)'}
+ 1017 | uint8_t task_sum(Packet2 *packet_2, uint8_t *txcmd_2)
+      |         ^~~~~~~~
+./Core/APP/app.h:116:9: note: previous declaration of 'task_sum' with type 'uint8_t(uint8_t *, Packet2 *, uint8_t *)' {aka 'unsigned char(unsigned char *, Packet2 *, unsigned char *)'}
+  116 | uint8_t task_sum(uint8_t * rxcmd_1 ,    Packet2 *packet_2  , uint8_t * txcmd_2);
+      |         ^~~~~~~~
+./Core/APP/app.c: In function 'task_sum':
+./Core/APP/app.c:1021:13: warning: unused variable 'task_result' [-Wunused-variable]
+ 1021 |     uint8_t task_result = 0;
+      |             ^~~~~~~~~~~
+
+[2024-12-23 11:18:58]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-23 11:18:58]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/Src -ICore/BSP -ICore/APP -IDrivers/STM32F4xx_HAL_Driver/Src -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/app.o -MMD ./Core/APP/app.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/APP/app.c: In function 'task_1':
+./Core/APP/app.c:473:25: error: expected ';' before 'HAL_Delay'
+  473 |     Move_TransfromY(920)
+      |                         ^
+      |                         ;
+  474 |     HAL_Delay(1500);
+      |     ~~~~~~~~~            
+./Core/APP/app.c:476:5: error: 'txcmd_2' undeclared (first use in this function)
+  476 |     txcmd_2[0] = 0x01;
+      |     ^~~~~~~
+./Core/APP/app.c:476:5: note: each undeclared identifier is reported only once for each function it appears in
+./Core/APP/app.c: In function 'task_2_real':
+./Core/APP/app.c:492:9: error: 'txcmd_2' undeclared (first use in this function)
+  492 |         txcmd_2[0] = 0x02;
+      |         ^~~~~~~
+./Core/APP/app.c: In function 'task_3':
+./Core/APP/app.c:520:9: error: 'txcmd_2' undeclared (first use in this function)
+  520 |         txcmd_2[0] = 0x03;
+      |         ^~~~~~~
+./Core/APP/app.c: In function 'task_4':
+./Core/APP/app.c:543:17: error: 'txcmd_2' undeclared (first use in this function)
+  543 |                 txcmd_2[0] = 0x04;
+      |                 ^~~~~~~
+./Core/APP/app.c: In function 'task_5':
+./Core/APP/app.c:643:5: error: 'txcmd_2' undeclared (first use in this function)
+  643 |     txcmd_2[0] = 0x05;
+      |     ^~~~~~~
+./Core/APP/app.c: In function 'task_6':
+./Core/APP/app.c:664:17: error: 'txcmd_2' undeclared (first use in this function)
+  664 |                 txcmd_2[0] = 0x06;
+      |                 ^~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:726:6: error: conflicting types for 'task_7'; have 'void(void)'
+  726 | void task_7(void) // 这个是任务8，就是把所有东西都写进去，然后直接返回
+      |      ^~~~~~
+In file included from ./Core/APP/app.c:1:
+./Core/APP/app.h:109:9: note: previous declaration of 'task_7' with type 'uint8_t(uint8_t *)' {aka 'unsigned char(unsigned char *)'}
+  109 | uint8_t task_7(uint8_t *rxcmd_1);
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_7':
+./Core/APP/app.c:740:5: error: 'txcmd_2' undeclared (first use in this function)
+  740 |     txcmd_2[0] = 0x07;
+      |     ^~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:745:6: error: conflicting types for 'task_8'; have 'void(Packet2 *)'
+  745 | void task_8(Packet2 * packet_2 ) // 这个是任务9，就是把所有东西都写进去，然后直接返回
+      |      ^~~~~~
+./Core/APP/app.h:110:9: note: previous declaration of 'task_8' with type 'uint8_t(Packet2 *, uint8_t *)' {aka 'unsigned char(Packet2 *, unsigned char *)'}
+  110 | uint8_t task_8(Packet2 *packet_2 , uint8_t *rxcmd_1);
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_8':
+./Core/APP/app.c:756:9: error: 'txcmd_2' undeclared (first use in this function)
+  756 |         txcmd_2[0] = 0x08;
+      |         ^~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:765:6: error: conflicting types for 'task_9'; have 'void(Packet2 *)'
+  765 | void task_9(Packet2 *packet_2) // 移动到粗加工去第一个颜色前面
+      |      ^~~~~~
+./Core/APP/app.h:111:9: note: previous declaration of 'task_9' with type 'uint8_t(uint8_t *, Packet2 *)' {aka 'unsigned char(unsigned char *, Packet2 *)'}
+  111 | uint8_t task_9(uint8_t *rxcmd_1 ,Packet2 *packet_2);
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_9':
+./Core/APP/app.c:785:9: error: 'txcmd_2' undeclared (first use in this function)
+  785 |         txcmd_2[0] = 0x09;
+      |         ^~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:792:6: error: conflicting types for 'task_10'; have 'void(Packet2 *)'
+  792 | void task_10(Packet2 *packet_2) // 这个是任务10，就是把所有东西都写进去，然后直接返回
+      |      ^~~~~~~
+./Core/APP/app.h:112:9: note: previous declaration of 'task_10' with type 'uint8_t(uint8_t *, Packet2 *, uint8_t *)' {aka 'unsigned char(unsigned char *, Packet2 *, unsigned char *)'}
+  112 | uint8_t task_10(uint8_t *rxcmd_1 , Packet2 * packet_2  , uint8_t * txcmd_2 );
+      |         ^~~~~~~
+./Core/APP/app.c: In function 'task_10':
+./Core/APP/app.c:808:17: error: 'txcmd_2' undeclared (first use in this function)
+  808 |                 txcmd_2[0] = 10;
+      |                 ^~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:894:6: error: conflicting types for 'task_11'; have 'void(Packet2 *)'
+  894 | void task_11(Packet2 *packet_2) // 移动到精确加工区
+      |      ^~~~~~~
+./Core/APP/app.h:113:9: note: previous declaration of 'task_11' with type 'uint8_t(uint8_t *, Packet2 *)' {aka 'unsigned char(unsigned char *, Packet2 *)'}
+  113 | uint8_t task_11(uint8_t *rxcmd_1 , Packet2 *packet_2) ;
+      |         ^~~~~~~
+./Core/APP/app.c: In function 'task_11':
+./Core/APP/app.c:908:5: error: 'txcmd_2' undeclared (first use in this function)
+  908 |     txcmd_2[0] = 11;
+      |     ^~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:913:6: error: conflicting types for 'task_12'; have 'void(Packet2 *)'
+  913 | void task_12(Packet2 *packet_2) // 这个是任务13，就是把所有东西都写进去，然后直接返回
+      |      ^~~~~~~
+./Core/APP/app.h:114:9: note: previous declaration of 'task_12' with type 'uint8_t(uint8_t *, Packet2 *, uint8_t *)' {aka 'unsigned char(unsigned char *, Packet2 *, unsigned char *)'}
+  114 | uint8_t task_12(uint8_t *rxcmd_1, Packet2 *packet_2 , uint8_t * txcmd_2);
+      |         ^~~~~~~
+./Core/APP/app.c: In function 'task_12':
+./Core/APP/app.c:929:17: error: 'txcmd_2' undeclared (first use in this function)
+  929 |                 txcmd_2[0] = 12;
+      |                 ^~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:990:6: error: conflicting types for 'task_13'; have 'void(Packet2 *)'
+  990 | void task_13(Packet2 *packet_2)
+      |      ^~~~~~~
+./Core/APP/app.h:115:9: note: previous declaration of 'task_13' with type 'uint8_t(uint8_t *)' {aka 'unsigned char(unsigned char *)'}
+  115 | uint8_t task_13(uint8_t *rxcmd_1);
+      |         ^~~~~~~
+./Core/APP/app.c:1017:9: error: conflicting types for 'task_sum'; have 'uint8_t(Packet2 *, uint8_t *)' {aka 'unsigned char(Packet2 *, unsigned char *)'}
+ 1017 | uint8_t task_sum(Packet2 *packet_2, uint8_t *txcmd_2)
+      |         ^~~~~~~~
+./Core/APP/app.h:116:9: note: previous declaration of 'task_sum' with type 'uint8_t(uint8_t *, Packet2 *, uint8_t *)' {aka 'unsigned char(unsigned char *, Packet2 *, unsigned char *)'}
+  116 | uint8_t task_sum(uint8_t * rxcmd_1 ,    Packet2 *packet_2  , uint8_t * txcmd_2);
+      |         ^~~~~~~~
+./Core/APP/app.c: In function 'task_sum':
+./Core/APP/app.c:1021:13: warning: unused variable 'task_result' [-Wunused-variable]
+ 1021 |     uint8_t task_result = 0;
+      |             ^~~~~~~~~~~
+
+[2024-12-23 11:19:13]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-23 11:19:13]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/Src -ICore/BSP -ICore/APP -IDrivers/STM32F4xx_HAL_Driver/Src -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/app.o -MMD ./Core/APP/app.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/APP/app.c: In function 'task_1':
+./Core/APP/app.c:476:5: error: 'txcmd_2' undeclared (first use in this function)
+  476 |     txcmd_2[0] = 0x01;
+      |     ^~~~~~~
+./Core/APP/app.c:476:5: note: each undeclared identifier is reported only once for each function it appears in
+./Core/APP/app.c: In function 'task_2_real':
+./Core/APP/app.c:492:9: error: 'txcmd_2' undeclared (first use in this function)
+  492 |         txcmd_2[0] = 0x02;
+      |         ^~~~~~~
+./Core/APP/app.c: In function 'task_3':
+./Core/APP/app.c:520:9: error: 'txcmd_2' undeclared (first use in this function)
+  520 |         txcmd_2[0] = 0x03;
+      |         ^~~~~~~
+./Core/APP/app.c: In function 'task_4':
+./Core/APP/app.c:543:17: error: 'txcmd_2' undeclared (first use in this function)
+  543 |                 txcmd_2[0] = 0x04;
+      |                 ^~~~~~~
+./Core/APP/app.c: In function 'task_5':
+./Core/APP/app.c:643:5: error: 'txcmd_2' undeclared (first use in this function)
+  643 |     txcmd_2[0] = 0x05;
+      |     ^~~~~~~
+./Core/APP/app.c: In function 'task_6':
+./Core/APP/app.c:664:17: error: 'txcmd_2' undeclared (first use in this function)
+  664 |                 txcmd_2[0] = 0x06;
+      |                 ^~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:726:6: error: conflicting types for 'task_7'; have 'void(void)'
+  726 | void task_7(void) // 这个是任务8，就是把所有东西都写进去，然后直接返回
+      |      ^~~~~~
+In file included from ./Core/APP/app.c:1:
+./Core/APP/app.h:109:9: note: previous declaration of 'task_7' with type 'uint8_t(uint8_t *)' {aka 'unsigned char(unsigned char *)'}
+  109 | uint8_t task_7(uint8_t *rxcmd_1);
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_7':
+./Core/APP/app.c:740:5: error: 'txcmd_2' undeclared (first use in this function)
+  740 |     txcmd_2[0] = 0x07;
+      |     ^~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:745:6: error: conflicting types for 'task_8'; have 'void(Packet2 *)'
+  745 | void task_8(Packet2 * packet_2 ) // 这个是任务9，就是把所有东西都写进去，然后直接返回
+      |      ^~~~~~
+./Core/APP/app.h:110:9: note: previous declaration of 'task_8' with type 'uint8_t(Packet2 *, uint8_t *)' {aka 'unsigned char(Packet2 *, unsigned char *)'}
+  110 | uint8_t task_8(Packet2 *packet_2 , uint8_t *rxcmd_1);
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_8':
+./Core/APP/app.c:756:9: error: 'txcmd_2' undeclared (first use in this function)
+  756 |         txcmd_2[0] = 0x08;
+      |         ^~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:765:6: error: conflicting types for 'task_9'; have 'void(Packet2 *)'
+  765 | void task_9(Packet2 *packet_2) // 移动到粗加工去第一个颜色前面
+      |      ^~~~~~
+./Core/APP/app.h:111:9: note: previous declaration of 'task_9' with type 'uint8_t(uint8_t *, Packet2 *)' {aka 'unsigned char(unsigned char *, Packet2 *)'}
+  111 | uint8_t task_9(uint8_t *rxcmd_1 ,Packet2 *packet_2);
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_9':
+./Core/APP/app.c:785:9: error: 'txcmd_2' undeclared (first use in this function)
+  785 |         txcmd_2[0] = 0x09;
+      |         ^~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:792:6: error: conflicting types for 'task_10'; have 'void(Packet2 *)'
+  792 | void task_10(Packet2 *packet_2) // 这个是任务10，就是把所有东西都写进去，然后直接返回
+      |      ^~~~~~~
+./Core/APP/app.h:112:9: note: previous declaration of 'task_10' with type 'uint8_t(uint8_t *, Packet2 *, uint8_t *)' {aka 'unsigned char(unsigned char *, Packet2 *, unsigned char *)'}
+  112 | uint8_t task_10(uint8_t *rxcmd_1 , Packet2 * packet_2  , uint8_t * txcmd_2 );
+      |         ^~~~~~~
+./Core/APP/app.c: In function 'task_10':
+./Core/APP/app.c:808:17: error: 'txcmd_2' undeclared (first use in this function)
+  808 |                 txcmd_2[0] = 10;
+      |                 ^~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:894:6: error: conflicting types for 'task_11'; have 'void(Packet2 *)'
+  894 | void task_11(Packet2 *packet_2) // 移动到精确加工区
+      |      ^~~~~~~
+./Core/APP/app.h:113:9: note: previous declaration of 'task_11' with type 'uint8_t(uint8_t *, Packet2 *)' {aka 'unsigned char(unsigned char *, Packet2 *)'}
+  113 | uint8_t task_11(uint8_t *rxcmd_1 , Packet2 *packet_2) ;
+      |         ^~~~~~~
+./Core/APP/app.c: In function 'task_11':
+./Core/APP/app.c:908:5: error: 'txcmd_2' undeclared (first use in this function)
+  908 |     txcmd_2[0] = 11;
+      |     ^~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:913:6: error: conflicting types for 'task_12'; have 'void(Packet2 *)'
+  913 | void task_12(Packet2 *packet_2) // 这个是任务13，就是把所有东西都写进去，然后直接返回
+      |      ^~~~~~~
+./Core/APP/app.h:114:9: note: previous declaration of 'task_12' with type 'uint8_t(uint8_t *, Packet2 *, uint8_t *)' {aka 'unsigned char(unsigned char *, Packet2 *, unsigned char *)'}
+  114 | uint8_t task_12(uint8_t *rxcmd_1, Packet2 *packet_2 , uint8_t * txcmd_2);
+      |         ^~~~~~~
+./Core/APP/app.c: In function 'task_12':
+./Core/APP/app.c:929:17: error: 'txcmd_2' undeclared (first use in this function)
+  929 |                 txcmd_2[0] = 12;
+      |                 ^~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:990:6: error: conflicting types for 'task_13'; have 'void(Packet2 *)'
+  990 | void task_13(Packet2 *packet_2)
+      |      ^~~~~~~
+./Core/APP/app.h:115:9: note: previous declaration of 'task_13' with type 'uint8_t(uint8_t *)' {aka 'unsigned char(unsigned char *)'}
+  115 | uint8_t task_13(uint8_t *rxcmd_1);
+      |         ^~~~~~~
+./Core/APP/app.c:1017:9: error: conflicting types for 'task_sum'; have 'uint8_t(Packet2 *, uint8_t *)' {aka 'unsigned char(Packet2 *, unsigned char *)'}
+ 1017 | uint8_t task_sum(Packet2 *packet_2, uint8_t *txcmd_2)
+      |         ^~~~~~~~
+./Core/APP/app.h:116:9: note: previous declaration of 'task_sum' with type 'uint8_t(uint8_t *, Packet2 *, uint8_t *)' {aka 'unsigned char(unsigned char *, Packet2 *, unsigned char *)'}
+  116 | uint8_t task_sum(uint8_t * rxcmd_1 ,    Packet2 *packet_2  , uint8_t * txcmd_2);
+      |         ^~~~~~~~
+./Core/APP/app.c: In function 'task_sum':
+./Core/APP/app.c:1021:13: warning: unused variable 'task_result' [-Wunused-variable]
+ 1021 |     uint8_t task_result = 0;
+      |             ^~~~~~~~~~~
+
+[2024-12-23 11:21:03]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-23 11:21:03]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/Src -ICore/BSP -ICore/APP -IDrivers/STM32F4xx_HAL_Driver/Src -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/app.o -MMD ./Core/APP/app.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/APP/app.c: In function 'task_1':
+./Core/APP/app.c:476:5: error: 'txcmd_2' undeclared (first use in this function); did you mean 'rxcmd_2'?
+  476 |     txcmd_2[0] = 0x01;
+      |     ^~~~~~~
+      |     rxcmd_2
+./Core/APP/app.c:476:5: note: each undeclared identifier is reported only once for each function it appears in
+./Core/APP/app.c: In function 'task_2_real':
+./Core/APP/app.c:492:9: error: 'txcmd_2' undeclared (first use in this function); did you mean 'rxcmd_2'?
+  492 |         txcmd_2[0] = 0x02;
+      |         ^~~~~~~
+      |         rxcmd_2
+./Core/APP/app.c: In function 'task_3':
+./Core/APP/app.c:520:9: error: 'txcmd_2' undeclared (first use in this function); did you mean 'rxcmd_2'?
+  520 |         txcmd_2[0] = 0x03;
+      |         ^~~~~~~
+      |         rxcmd_2
+./Core/APP/app.c: In function 'task_4':
+./Core/APP/app.c:543:17: error: 'txcmd_2' undeclared (first use in this function); did you mean 'rxcmd_2'?
+  543 |                 txcmd_2[0] = 0x04;
+      |                 ^~~~~~~
+      |                 rxcmd_2
+./Core/APP/app.c: In function 'task_5':
+./Core/APP/app.c:643:5: error: 'txcmd_2' undeclared (first use in this function); did you mean 'rxcmd_2'?
+  643 |     txcmd_2[0] = 0x05;
+      |     ^~~~~~~
+      |     rxcmd_2
+./Core/APP/app.c: In function 'task_6':
+./Core/APP/app.c:664:17: error: 'txcmd_2' undeclared (first use in this function); did you mean 'rxcmd_2'?
+  664 |                 txcmd_2[0] = 0x06;
+      |                 ^~~~~~~
+      |                 rxcmd_2
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:726:6: error: conflicting types for 'task_7'; have 'void(void)'
+  726 | void task_7(void) // 这个是任务8，就是把所有东西都写进去，然后直接返回
+      |      ^~~~~~
+In file included from ./Core/APP/app.c:1:
+./Core/APP/app.h:109:9: note: previous declaration of 'task_7' with type 'uint8_t(uint8_t *)' {aka 'unsigned char(unsigned char *)'}
+  109 | uint8_t task_7(uint8_t *rxcmd_1);
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_7':
+./Core/APP/app.c:740:5: error: 'txcmd_2' undeclared (first use in this function); did you mean 'rxcmd_2'?
+  740 |     txcmd_2[0] = 0x07;
+      |     ^~~~~~~
+      |     rxcmd_2
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:745:6: error: conflicting types for 'task_8'; have 'void(Packet2 *)'
+  745 | void task_8(Packet2 * packet_2 ) // 这个是任务9，就是把所有东西都写进去，然后直接返回
+      |      ^~~~~~
+./Core/APP/app.h:110:9: note: previous declaration of 'task_8' with type 'uint8_t(Packet2 *, uint8_t *)' {aka 'unsigned char(Packet2 *, unsigned char *)'}
+  110 | uint8_t task_8(Packet2 *packet_2 , uint8_t *rxcmd_1);
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_8':
+./Core/APP/app.c:756:9: error: 'txcmd_2' undeclared (first use in this function); did you mean 'rxcmd_2'?
+  756 |         txcmd_2[0] = 0x08;
+      |         ^~~~~~~
+      |         rxcmd_2
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:765:6: error: conflicting types for 'task_9'; have 'void(Packet2 *)'
+  765 | void task_9(Packet2 *packet_2) // 移动到粗加工去第一个颜色前面
+      |      ^~~~~~
+./Core/APP/app.h:111:9: note: previous declaration of 'task_9' with type 'uint8_t(uint8_t *, Packet2 *)' {aka 'unsigned char(unsigned char *, Packet2 *)'}
+  111 | uint8_t task_9(uint8_t *rxcmd_1 ,Packet2 *packet_2);
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_9':
+./Core/APP/app.c:785:9: error: 'txcmd_2' undeclared (first use in this function); did you mean 'rxcmd_2'?
+  785 |         txcmd_2[0] = 0x09;
+      |         ^~~~~~~
+      |         rxcmd_2
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:792:6: error: conflicting types for 'task_10'; have 'void(Packet2 *)'
+  792 | void task_10(Packet2 *packet_2) // 这个是任务10，就是把所有东西都写进去，然后直接返回
+      |      ^~~~~~~
+./Core/APP/app.h:112:9: note: previous declaration of 'task_10' with type 'uint8_t(uint8_t *, Packet2 *, uint8_t *)' {aka 'unsigned char(unsigned char *, Packet2 *, unsigned char *)'}
+  112 | uint8_t task_10(uint8_t *rxcmd_1 , Packet2 * packet_2  , uint8_t * txcmd_2 );
+      |         ^~~~~~~
+./Core/APP/app.c: In function 'task_10':
+./Core/APP/app.c:808:17: error: 'txcmd_2' undeclared (first use in this function); did you mean 'rxcmd_2'?
+  808 |                 txcmd_2[0] = 10;
+      |                 ^~~~~~~
+      |                 rxcmd_2
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:894:6: error: conflicting types for 'task_11'; have 'void(Packet2 *)'
+  894 | void task_11(Packet2 *packet_2) // 移动到精确加工区
+      |      ^~~~~~~
+./Core/APP/app.h:113:9: note: previous declaration of 'task_11' with type 'uint8_t(uint8_t *, Packet2 *)' {aka 'unsigned char(unsigned char *, Packet2 *)'}
+  113 | uint8_t task_11(uint8_t *rxcmd_1 , Packet2 *packet_2) ;
+      |         ^~~~~~~
+./Core/APP/app.c: In function 'task_11':
+./Core/APP/app.c:908:5: error: 'txcmd_2' undeclared (first use in this function); did you mean 'rxcmd_2'?
+  908 |     txcmd_2[0] = 11;
+      |     ^~~~~~~
+      |     rxcmd_2
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:913:6: error: conflicting types for 'task_12'; have 'void(Packet2 *)'
+  913 | void task_12(Packet2 *packet_2) // 这个是任务13，就是把所有东西都写进去，然后直接返回
+      |      ^~~~~~~
+./Core/APP/app.h:114:9: note: previous declaration of 'task_12' with type 'uint8_t(uint8_t *, Packet2 *, uint8_t *)' {aka 'unsigned char(unsigned char *, Packet2 *, unsigned char *)'}
+  114 | uint8_t task_12(uint8_t *rxcmd_1, Packet2 *packet_2 , uint8_t * txcmd_2);
+      |         ^~~~~~~
+./Core/APP/app.c: In function 'task_12':
+./Core/APP/app.c:929:17: error: 'txcmd_2' undeclared (first use in this function); did you mean 'rxcmd_2'?
+  929 |                 txcmd_2[0] = 12;
+      |                 ^~~~~~~
+      |                 rxcmd_2
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:990:6: error: conflicting types for 'task_13'; have 'void(Packet2 *)'
+  990 | void task_13(Packet2 *packet_2)
+      |      ^~~~~~~
+./Core/APP/app.h:115:9: note: previous declaration of 'task_13' with type 'uint8_t(uint8_t *)' {aka 'unsigned char(unsigned char *)'}
+  115 | uint8_t task_13(uint8_t *rxcmd_1);
+      |         ^~~~~~~
+./Core/APP/app.c:1017:9: error: conflicting types for 'task_sum'; have 'uint8_t(Packet2 *, uint8_t *)' {aka 'unsigned char(Packet2 *, unsigned char *)'}
+ 1017 | uint8_t task_sum(Packet2 *packet_2, uint8_t *txcmd_2)
+      |         ^~~~~~~~
+./Core/APP/app.h:116:9: note: previous declaration of 'task_sum' with type 'uint8_t(uint8_t *, Packet2 *, uint8_t *)' {aka 'unsigned char(unsigned char *, Packet2 *, unsigned char *)'}
+  116 | uint8_t task_sum(uint8_t * rxcmd_1 ,    Packet2 *packet_2  , uint8_t * txcmd_2);
+      |         ^~~~~~~~
+./Core/APP/app.c: In function 'task_sum':
+./Core/APP/app.c:1021:13: warning: unused variable 'task_result' [-Wunused-variable]
+ 1021 |     uint8_t task_result = 0;
+      |             ^~~~~~~~~~~
+
+[2024-12-23 11:21:15]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-23 11:21:15]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/Src -ICore/BSP -ICore/APP -IDrivers/STM32F4xx_HAL_Driver/Src -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/app.o -MMD ./Core/APP/app.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/APP/app.c: In function 'task_1':
+./Core/APP/app.c:476:5: error: 'txcmd_2' undeclared (first use in this function); did you mean 'rxcmd_2'?
+  476 |     txcmd_2[0] = 0x01;
+      |     ^~~~~~~
+      |     rxcmd_2
+./Core/APP/app.c:476:5: note: each undeclared identifier is reported only once for each function it appears in
+./Core/APP/app.c: In function 'task_2_real':
+./Core/APP/app.c:492:9: error: 'txcmd_2' undeclared (first use in this function); did you mean 'rxcmd_2'?
+  492 |         txcmd_2[0] = 0x02;
+      |         ^~~~~~~
+      |         rxcmd_2
+./Core/APP/app.c: In function 'task_3':
+./Core/APP/app.c:520:9: error: 'txcmd_2' undeclared (first use in this function); did you mean 'rxcmd_2'?
+  520 |         txcmd_2[0] = 0x03;
+      |         ^~~~~~~
+      |         rxcmd_2
+./Core/APP/app.c: In function 'task_4':
+./Core/APP/app.c:543:17: error: 'txcmd_2' undeclared (first use in this function); did you mean 'rxcmd_2'?
+  543 |                 txcmd_2[0] = 0x04;
+      |                 ^~~~~~~
+      |                 rxcmd_2
+./Core/APP/app.c: In function 'task_5':
+./Core/APP/app.c:643:5: error: 'txcmd_2' undeclared (first use in this function); did you mean 'rxcmd_2'?
+  643 |     txcmd_2[0] = 0x05;
+      |     ^~~~~~~
+      |     rxcmd_2
+./Core/APP/app.c: In function 'task_6':
+./Core/APP/app.c:664:17: error: 'txcmd_2' undeclared (first use in this function); did you mean 'rxcmd_2'?
+  664 |                 txcmd_2[0] = 0x06;
+      |                 ^~~~~~~
+      |                 rxcmd_2
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:726:6: error: conflicting types for 'task_7'; have 'void(void)'
+  726 | void task_7(void) // 这个是任务8，就是把所有东西都写进去，然后直接返回
+      |      ^~~~~~
+In file included from ./Core/APP/app.c:1:
+./Core/APP/app.h:109:9: note: previous declaration of 'task_7' with type 'uint8_t(uint8_t *)' {aka 'unsigned char(unsigned char *)'}
+  109 | uint8_t task_7(uint8_t *rxcmd_1);
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_7':
+./Core/APP/app.c:740:5: error: 'txcmd_2' undeclared (first use in this function); did you mean 'rxcmd_2'?
+  740 |     txcmd_2[0] = 0x07;
+      |     ^~~~~~~
+      |     rxcmd_2
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:745:6: error: conflicting types for 'task_8'; have 'void(Packet2 *)'
+  745 | void task_8(Packet2 * packet_2 ) // 这个是任务9，就是把所有东西都写进去，然后直接返回
+      |      ^~~~~~
+./Core/APP/app.h:110:9: note: previous declaration of 'task_8' with type 'uint8_t(Packet2 *, uint8_t *)' {aka 'unsigned char(Packet2 *, unsigned char *)'}
+  110 | uint8_t task_8(Packet2 *packet_2 , uint8_t *rxcmd_1);
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_8':
+./Core/APP/app.c:756:9: error: 'txcmd_2' undeclared (first use in this function); did you mean 'rxcmd_2'?
+  756 |         txcmd_2[0] = 0x08;
+      |         ^~~~~~~
+      |         rxcmd_2
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:765:6: error: conflicting types for 'task_9'; have 'void(Packet2 *)'
+  765 | void task_9(Packet2 *packet_2) // 移动到粗加工去第一个颜色前面
+      |      ^~~~~~
+./Core/APP/app.h:111:9: note: previous declaration of 'task_9' with type 'uint8_t(uint8_t *, Packet2 *)' {aka 'unsigned char(unsigned char *, Packet2 *)'}
+  111 | uint8_t task_9(uint8_t *rxcmd_1 ,Packet2 *packet_2);
+      |         ^~~~~~
+./Core/APP/app.c: In function 'task_9':
+./Core/APP/app.c:785:9: error: 'txcmd_2' undeclared (first use in this function); did you mean 'rxcmd_2'?
+  785 |         txcmd_2[0] = 0x09;
+      |         ^~~~~~~
+      |         rxcmd_2
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:792:6: error: conflicting types for 'task_10'; have 'void(Packet2 *)'
+  792 | void task_10(Packet2 *packet_2) // 这个是任务10，就是把所有东西都写进去，然后直接返回
+      |      ^~~~~~~
+./Core/APP/app.h:112:9: note: previous declaration of 'task_10' with type 'uint8_t(uint8_t *, Packet2 *, uint8_t *)' {aka 'unsigned char(unsigned char *, Packet2 *, unsigned char *)'}
+  112 | uint8_t task_10(uint8_t *rxcmd_1 , Packet2 * packet_2  , uint8_t * txcmd_2 );
+      |         ^~~~~~~
+./Core/APP/app.c: In function 'task_10':
+./Core/APP/app.c:808:17: error: 'txcmd_2' undeclared (first use in this function); did you mean 'rxcmd_2'?
+  808 |                 txcmd_2[0] = 10;
+      |                 ^~~~~~~
+      |                 rxcmd_2
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:894:6: error: conflicting types for 'task_11'; have 'void(Packet2 *)'
+  894 | void task_11(Packet2 *packet_2) // 移动到精确加工区
+      |      ^~~~~~~
+./Core/APP/app.h:113:9: note: previous declaration of 'task_11' with type 'uint8_t(uint8_t *, Packet2 *)' {aka 'unsigned char(unsigned char *, Packet2 *)'}
+  113 | uint8_t task_11(uint8_t *rxcmd_1 , Packet2 *packet_2) ;
+      |         ^~~~~~~
+./Core/APP/app.c: In function 'task_11':
+./Core/APP/app.c:908:5: error: 'txcmd_2' undeclared (first use in this function); did you mean 'rxcmd_2'?
+  908 |     txcmd_2[0] = 11;
+      |     ^~~~~~~
+      |     rxcmd_2
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:913:6: error: conflicting types for 'task_12'; have 'void(Packet2 *)'
+  913 | void task_12(Packet2 *packet_2) // 这个是任务13，就是把所有东西都写进去，然后直接返回
+      |      ^~~~~~~
+./Core/APP/app.h:114:9: note: previous declaration of 'task_12' with type 'uint8_t(uint8_t *, Packet2 *, uint8_t *)' {aka 'unsigned char(unsigned char *, Packet2 *, unsigned char *)'}
+  114 | uint8_t task_12(uint8_t *rxcmd_1, Packet2 *packet_2 , uint8_t * txcmd_2);
+      |         ^~~~~~~
+./Core/APP/app.c: In function 'task_12':
+./Core/APP/app.c:929:17: error: 'txcmd_2' undeclared (first use in this function); did you mean 'rxcmd_2'?
+  929 |                 txcmd_2[0] = 12;
+      |                 ^~~~~~~
+      |                 rxcmd_2
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:990:6: error: conflicting types for 'task_13'; have 'void(Packet2 *)'
+  990 | void task_13(Packet2 *packet_2)
+      |      ^~~~~~~
+./Core/APP/app.h:115:9: note: previous declaration of 'task_13' with type 'uint8_t(uint8_t *)' {aka 'unsigned char(unsigned char *)'}
+  115 | uint8_t task_13(uint8_t *rxcmd_1);
+      |         ^~~~~~~
+./Core/APP/app.c:1017:9: error: conflicting types for 'task_sum'; have 'uint8_t(Packet2 *, uint8_t *)' {aka 'unsigned char(Packet2 *, unsigned char *)'}
+ 1017 | uint8_t task_sum(Packet2 *packet_2, uint8_t *txcmd_2)
+      |         ^~~~~~~~
+./Core/APP/app.h:116:9: note: previous declaration of 'task_sum' with type 'uint8_t(uint8_t *, Packet2 *, uint8_t *)' {aka 'unsigned char(unsigned char *, Packet2 *, unsigned char *)'}
+  116 | uint8_t task_sum(uint8_t * rxcmd_1 ,    Packet2 *packet_2  , uint8_t * txcmd_2);
+      |         ^~~~~~~~
+./Core/APP/app.c: In function 'task_sum':
+./Core/APP/app.c:1021:13: warning: unused variable 'task_result' [-Wunused-variable]
+ 1021 |     uint8_t task_result = 0;
+      |             ^~~~~~~~~~~
+
+[2024-12-23 11:21:41]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-23 11:21:41]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/Src -ICore/BSP -ICore/APP -IDrivers/STM32F4xx_HAL_Driver/Src -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/app.o -MMD ./Core/APP/app.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/APP/app.c:726:6: error: conflicting types for 'task_7'; have 'void(void)'
+  726 | void task_7(void) // 这个是任务8，就是把所有东西都写进去，然后直接返回
+      |      ^~~~~~
+In file included from ./Core/APP/app.c:1:
+./Core/APP/app.h:109:9: note: previous declaration of 'task_7' with type 'uint8_t(uint8_t *)' {aka 'unsigned char(unsigned char *)'}
+  109 | uint8_t task_7(uint8_t *rxcmd_1);
+      |         ^~~~~~
+./Core/APP/app.c:745:6: error: conflicting types for 'task_8'; have 'void(Packet2 *)'
+  745 | void task_8(Packet2 * packet_2 ) // 这个是任务9，就是把所有东西都写进去，然后直接返回
+      |      ^~~~~~
+./Core/APP/app.h:110:9: note: previous declaration of 'task_8' with type 'uint8_t(Packet2 *, uint8_t *)' {aka 'unsigned char(Packet2 *, unsigned char *)'}
+  110 | uint8_t task_8(Packet2 *packet_2 , uint8_t *rxcmd_1);
+      |         ^~~~~~
+./Core/APP/app.c:765:6: error: conflicting types for 'task_9'; have 'void(Packet2 *)'
+  765 | void task_9(Packet2 *packet_2) // 移动到粗加工去第一个颜色前面
+      |      ^~~~~~
+./Core/APP/app.h:111:9: note: previous declaration of 'task_9' with type 'uint8_t(uint8_t *, Packet2 *)' {aka 'unsigned char(unsigned char *, Packet2 *)'}
+  111 | uint8_t task_9(uint8_t *rxcmd_1 ,Packet2 *packet_2);
+      |         ^~~~~~
+./Core/APP/app.c:792:6: error: conflicting types for 'task_10'; have 'void(Packet2 *)'
+  792 | void task_10(Packet2 *packet_2) // 这个是任务10，就是把所有东西都写进去，然后直接返回
+      |      ^~~~~~~
+./Core/APP/app.h:112:9: note: previous declaration of 'task_10' with type 'uint8_t(uint8_t *, Packet2 *, uint8_t *)' {aka 'unsigned char(unsigned char *, Packet2 *, unsigned char *)'}
+  112 | uint8_t task_10(uint8_t *rxcmd_1 , Packet2 * packet_2  , uint8_t * txcmd_2 );
+      |         ^~~~~~~
+./Core/APP/app.c:894:6: error: conflicting types for 'task_11'; have 'void(Packet2 *)'
+  894 | void task_11(Packet2 *packet_2) // 移动到精确加工区
+      |      ^~~~~~~
+./Core/APP/app.h:113:9: note: previous declaration of 'task_11' with type 'uint8_t(uint8_t *, Packet2 *)' {aka 'unsigned char(unsigned char *, Packet2 *)'}
+  113 | uint8_t task_11(uint8_t *rxcmd_1 , Packet2 *packet_2) ;
+      |         ^~~~~~~
+./Core/APP/app.c:913:6: error: conflicting types for 'task_12'; have 'void(Packet2 *)'
+  913 | void task_12(Packet2 *packet_2) // 这个是任务13，就是把所有东西都写进去，然后直接返回
+      |      ^~~~~~~
+./Core/APP/app.h:114:9: note: previous declaration of 'task_12' with type 'uint8_t(uint8_t *, Packet2 *, uint8_t *)' {aka 'unsigned char(unsigned char *, Packet2 *, unsigned char *)'}
+  114 | uint8_t task_12(uint8_t *rxcmd_1, Packet2 *packet_2 , uint8_t * txcmd_2);
+      |         ^~~~~~~
+./Core/APP/app.c:990:6: error: conflicting types for 'task_13'; have 'void(Packet2 *)'
+  990 | void task_13(Packet2 *packet_2)
+      |      ^~~~~~~
+./Core/APP/app.h:115:9: note: previous declaration of 'task_13' with type 'uint8_t(uint8_t *)' {aka 'unsigned char(unsigned char *)'}
+  115 | uint8_t task_13(uint8_t *rxcmd_1);
+      |         ^~~~~~~
+./Core/APP/app.c:1017:9: error: conflicting types for 'task_sum'; have 'uint8_t(Packet2 *, uint8_t *)' {aka 'unsigned char(Packet2 *, unsigned char *)'}
+ 1017 | uint8_t task_sum(Packet2 *packet_2, uint8_t *txcmd_2)
+      |         ^~~~~~~~
+./Core/APP/app.h:116:9: note: previous declaration of 'task_sum' with type 'uint8_t(uint8_t *, Packet2 *, uint8_t *)' {aka 'unsigned char(unsigned char *, Packet2 *, unsigned char *)'}
+  116 | uint8_t task_sum(uint8_t * rxcmd_1 ,    Packet2 *packet_2  , uint8_t * txcmd_2);
+      |         ^~~~~~~~
+./Core/APP/app.c: In function 'task_sum':
+./Core/APP/app.c:1021:13: warning: unused variable 'task_result' [-Wunused-variable]
+ 1021 |     uint8_t task_result = 0;
+      |             ^~~~~~~~~~~
+
+[2024-12-23 11:23:49]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-23 11:23:49]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/Src -ICore/BSP -ICore/APP -IDrivers/STM32F4xx_HAL_Driver/Src -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/app.o -MMD ./Core/APP/app.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/APP/app.c:990:6: error: conflicting types for 'task_13'; have 'void(Packet2 *)'
+  990 | void task_13(Packet2 *packet_2)
+      |      ^~~~~~~
+In file included from ./Core/APP/app.c:1:
+./Core/APP/app.h:115:6: note: previous declaration of 'task_13' with type 'void(void)'
+  115 | void task_13(void);
+      |      ^~~~~~~
+./Core/APP/app.c:1017:9: error: conflicting types for 'task_sum'; have 'uint8_t(Packet2 *, uint8_t *)' {aka 'unsigned char(Packet2 *, unsigned char *)'}
+ 1017 | uint8_t task_sum(Packet2 *packet_2, uint8_t *txcmd_2)
+      |         ^~~~~~~~
+./Core/APP/app.h:116:6: note: previous declaration of 'task_sum' with type 'void(Packet2 *)'
+  116 | void task_sum(   Packet2 *packet_2  );
+      |      ^~~~~~~~
+./Core/APP/app.c: In function 'task_sum':
+./Core/APP/app.c:1021:13: warning: unused variable 'task_result' [-Wunused-variable]
+ 1021 |     uint8_t task_result = 0;
+      |             ^~~~~~~~~~~
+
+[2024-12-23 11:24:14]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-23 11:24:14]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/Src -ICore/BSP -ICore/APP -IDrivers/STM32F4xx_HAL_Driver/Src -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/app.o -MMD ./Core/APP/app.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/APP/app.c:1017:9: error: conflicting types for 'task_sum'; have 'uint8_t(Packet2 *, uint8_t *)' {aka 'unsigned char(Packet2 *, unsigned char *)'}
+ 1017 | uint8_t task_sum(Packet2 *packet_2, uint8_t *txcmd_2)
+      |         ^~~~~~~~
+In file included from ./Core/APP/app.c:1:
+./Core/APP/app.h:116:6: note: previous declaration of 'task_sum' with type 'void(Packet2 *)'
+  116 | void task_sum(   Packet2 *packet_2  );
+      |      ^~~~~~~~
+./Core/APP/app.c: In function 'task_sum':
+./Core/APP/app.c:1021:13: warning: unused variable 'task_result' [-Wunused-variable]
+ 1021 |     uint8_t task_result = 0;
+      |             ^~~~~~~~~~~
+
+[2024-12-23 11:25:35]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-23 11:25:35]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/Src -ICore/BSP -ICore/APP -IDrivers/STM32F4xx_HAL_Driver/Src -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/app.o -MMD ./Core/APP/app.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/APP/app.c:1017:9: error: conflicting types for 'task_sum'; have 'uint8_t(Packet2 *, uint8_t *)' {aka 'unsigned char(Packet2 *, unsigned char *)'}
+ 1017 | uint8_t task_sum(Packet2 *packet_2, uint8_t *txcmd_2)
+      |         ^~~~~~~~
+In file included from ./Core/APP/app.c:1:
+./Core/APP/app.h:116:6: note: previous declaration of 'task_sum' with type 'void(Packet2 *)'
+  116 | void task_sum(   Packet2 *packet_2  );
+      |      ^~~~~~~~
+
+[2024-12-23 11:25:56]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-23 11:25:57]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/Src -ICore/BSP -ICore/APP -IDrivers/STM32F4xx_HAL_Driver/Src -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/Src/main.o -MMD ./Core/Src/main.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/Src/main.c: In function 'main':
+./Core/Src/main.c:163:3: error: 'txcmd2' undeclared (first use in this function); did you mean 'rxcmd2'?
+  163 |   txcmd2[0] = 0x00; // 0号任务
+      |   ^~~~~~
+      |   rxcmd2
+./Core/Src/main.c:163:3: note: each undeclared identifier is reported only once for each function it appears in
+./Core/Src/main.c: At top level:
+./Core/Src/main.c:90:17: warning: 'lastReceiveTime' defined but not used [-Wunused-variable]
+   90 | static uint32_t lastReceiveTime = 0;
+      |                 ^~~~~~~~~~~~~~~
+
+[2024-12-23 11:26:51]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2024-12-23 11:26:51]	[done]
+	build successfully !
+
+[2024-12-23 11:28:22]	[done]
+	build successfully !
+
+[2024-12-23 11:42:21]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-23 11:42:22]	[done]
+	build successfully !
+
+[2024-12-23 11:43:10]	[done]
+	build successfully !
+
+[2024-12-23 11:43:35]	[done]
+	build successfully !
+
+[2024-12-23 11:54:55]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-23 11:54:57]	[done]
+	build successfully !
+
+[2024-12-23 11:55:35]	[done]
+	build successfully !
+
+[2024-12-23 11:55:55]	[done]
+	build successfully !
+
+[2024-12-23 12:09:58]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-23 12:09:59]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/Src -ICore/BSP -ICore/APP -IDrivers/STM32F4xx_HAL_Driver/Src -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/app.o -MMD ./Core/APP/app.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/APP/app.c: In function 'task_13':
+./Core/APP/app.c:1018:23: error: expected expression before ',' token
+ 1018 |     txcmd_2[1] = 0x01;,
+      |                       ^
+./Core/APP/app.c:1018:23: warning: left-hand operand of comma expression has no effect [-Wunused-value]
+./Core/APP/app.c: In function 'task_sum':
+./Core/APP/app.c:1045:16: warning: 'return' with a value, in function returning void [-Wreturn-type]
+ 1045 |         return 1;
+      |                ^
+./Core/APP/app.c:1032:6: note: declared here
+ 1032 | void task_sum(Packet2 *packet_2)
+      |      ^~~~~~~~
+./Core/APP/app.c:1103:20: warning: 'return' with a value, in function returning void [-Wreturn-type]
+ 1103 |             return 0;
+      |                    ^
+./Core/APP/app.c:1032:6: note: declared here
+ 1032 | void task_sum(Packet2 *packet_2)
+      |      ^~~~~~~~
+./Core/APP/app.c:1111:12: warning: 'return' with a value, in function returning void [-Wreturn-type]
+ 1111 |     return 1;
+      |            ^
+./Core/APP/app.c:1032:6: note: declared here
+ 1032 | void task_sum(Packet2 *packet_2)
+      |      ^~~~~~~~
+
+[2024-12-23 12:10:09]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-23 12:10:11]	[done]
+	build successfully !
+
+[2024-12-23 12:10:32]	[done]
+	build successfully !
+
+[2024-12-23 12:21:20]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-23 12:21:21]	[done]
+	build successfully !
+
+[2024-12-23 12:36:45]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-23 12:36:46]	[done]
+	build successfully !
+
+[2024-12-23 12:43:50]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-23 12:43:51]	[done]
+	build successfully !
+
+[2024-12-23 12:44:39]	[done]
+	build successfully !
+
+[2024-12-23 12:57:02]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-23 12:57:03]	[done]
+	build successfully !
+
+[2024-12-23 13:47:01]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2024-12-23 13:47:03]	[done]
+	build successfully !
+

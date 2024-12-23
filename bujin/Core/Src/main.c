@@ -68,7 +68,7 @@ uint8_t txcmd1[16]; // 和电机通信。//这里的信号格式就不知道咋�
 // 数据通信格式(任务码，x,y,z,状态)
 // 发送格式(状态，完成状态)
 uint8_t rxcmd2[16]; // 串口2的数据 主要是不知道要接收什么数据，传输的数据就已经知道了，那就看看是不是没有使能吧（本来是uint6_t 4个，现在改一下）
-uint8_t txcmd2[16]; // 和树莓派通信的。//最后还是要统一数据格式
+uint8_t txcmd_2[16]; // 和树莓派通信的。//最后还是要统一数据格式
 // uint8_t txcmd3[2];//测试远程串口的数据发送
 //  uint8_t taskID=0x01,taskstate=0x00;//任务码的顺序，完成状态。
 //  txcmd2[0]=0x01;
@@ -160,10 +160,10 @@ int main(void)
   Emm_V5_Vel_Control_Self(0, 0, 2, 1);
   while(!(packet2->taskID == 0x01 && packet2->taskstate == 0x00));
 
-  txcmd2[0] = 0x00; // 0号任务
-  txcmd2[1] = 0x01; // 完成啦了
+  txcmd_2[0] = 0x00; // 0号任务
+  txcmd_2[1] = 0x01; // 完成啦了
 
-  HAL_UART_Transmit(&huart2, txcmd2, 2, 100); 
+  HAL_UART_Transmit(&huart2, txcmd_2, 2, 100); 
   while (1)
   {
 
@@ -171,7 +171,7 @@ int main(void)
 
     /* USER CODE BEGIN 3 */
 
-    task_sum(packet2, txcmd2);
+    task_sum(packet2);
     
   }
   /* USER CODE END 3 */

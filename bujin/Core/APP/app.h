@@ -6,6 +6,8 @@
 // #include "Emm_V5.h"
 // #include "fifo.h"
 #include "stdio.h" //重定向，然后覆写，给到串口
+#include "math.h"
+#include "stdlib.h"
 //写下对于信号帧的描述，反正就是按照
 //要不我就直接把那些东西全部写完，就在结构体
 //
@@ -16,7 +18,7 @@
 
 
 
-extern bool flag_jump;
+extern uint8_t txcmd_2[16];
 
 
 enum Color
@@ -91,27 +93,27 @@ void Move_TransfromXY(int32_t XY);//刚开始的向左前，不过改版之后�
 //
 //
 int32_t Coulor_feedback(enum Color color);
-uint8_t Check_Position(uint8_t *rxcmd_1);
-int fputc(int ch, FILE *f);
-uint8_t task_1(uint8_t *rxcmd_1 );
+
+
+void task_1(void);
 //这个才是真正的task2，接受到一个位置，然后通过位置模式移动到目标位置
-uint8_t task_2_real(Packet2 *packet_2 , uint8_t *rxcmd_1);
+void task_2_real(Packet2 *packet_2 );
 //这个是真正的微调函数，别的之后都调用他
-uint8_t task_2(Packet2 *packet_2);
-uint8_t task_3(uint8_t *rxcmd_1 , Packet2 *packet_2);
+void task_2(Packet2 *packet_2);
+void task_3( Packet2 *packet_2);
 //这里传入的是全局变量的指针，当然能够这么去修改，这样就可以自己手动修改全局变量id，然后自己启动
-uint8_t task_4(uint8_t *rxcmd_1, Packet2 *packet_2 ,  uint8_t* txcmd_2 );
-uint8_t task_5(uint8_t *rxcmd_1 , Packet2 *packet_2 );
+void task_4( Packet2 *packet_2  );
+void task_5( Packet2 *packet_2 );
 //后面的函数就可以是前面的重复部分了，
-uint8_t task_6(uint8_t *rxcmd_1,Packet2 *packet_2, uint8_t * txcmd_2 );
-uint8_t task_7(uint8_t *rxcmd_1);
-uint8_t task_8(Packet2 *packet_2 , uint8_t *rxcmd_1);
-uint8_t task_9(uint8_t *rxcmd_1 ,Packet2 *packet_2);
-uint8_t task_10(uint8_t *rxcmd_1 , Packet2 * packet_2  , uint8_t * txcmd_2 );
-uint8_t task_11(uint8_t *rxcmd_1 , Packet2 *packet_2) ;
-uint8_t task_12(uint8_t *rxcmd_1, Packet2 *packet_2 , uint8_t * txcmd_2);
-uint8_t task_13(uint8_t *rxcmd_1);
-uint8_t task_sum(uint8_t * rxcmd_1 ,    Packet2 *packet_2  , uint8_t * txcmd_2);
+void task_6(Packet2 *packet_2);
+void task_7(void);
+void task_8(Packet2 *packet_2);
+void task_9(Packet2 *packet_2);
+void task_10( Packet2 * packet_2  );
+void task_11( Packet2 *packet_2) ;
+void task_12( Packet2 *packet_2 );
+void task_13(Packet2 *packet_2);
+void task_sum(   Packet2 *packet_2  );
 
 
 #endif
