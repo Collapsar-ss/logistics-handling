@@ -25,25 +25,23 @@ enum Color
   GREEN = 2,
   BLUE = 3,  
 }; 
-enum taskNumber
-{
-  task1 = 1,
-  task2 = 2,
-  task3 = 3,
-  task4 = 4,
-  task5 = 5,
-  task6 = 6,
-  task7 = 7,
-  task8 = 8,
-  task9 = 9,
-  task10 = 10,
-  task11 = 11,
-  task12 = 12,
-  task13 = 13,
-  task14 =14,
-  task15 = 15,
-  task16 = 16,
-};
+typedef enum {
+    TASK_IDLE = 0,
+    TASK_1,
+    TASK_2,
+    TASK_3,
+    TASK_4,
+    TASK_5,
+    TASK_6,
+    TASK_7,
+    TASK_8,
+    TASK_9,
+    TASK_10,
+    TASK_11,
+    TASK_12,
+    TASK_13,
+    TASK_MAX
+} TaskState;
 enum 
 {
   task_unfinished = 0,
