@@ -28,6 +28,7 @@ class Servocontrol:
         self.ser = serial.Serial("/dev/ttyAMA0", 9600)#/dev/ttyAMA0
         self.cnt1 =0
         self.cnt2 =0
+        self.cnt3 =0
         # 用于记录每个舵机上一次设置的角度，初始化为None
         self.last_angle_dict = {}
         self.step_size_dict = {
@@ -117,6 +118,7 @@ class Servocontrol:
         else:
             self.extend_arm()
         print("grab color",color_id ,"over")
+
     def grab_2(self,color_id):
         self.turn_storage(color_id)#转动储物盘
         self.cnt2+=1
@@ -127,12 +129,12 @@ class Servocontrol:
         self.UARTServo(2, HEIGHT_4)
         self.UARTServo(1, ANLGE_STORE)
         time.sleep(0.8)
-        self.UARTServo(3, OPEN)
-        self.UARTServo(2, HEIGHT_5)
+        self.UARTServo(3, HALF)
         if(self.cnt2==3 or self.cnt2==6):
             self.fold_arm()
         else:
-            self.extend_arm()
+            self.detect_ring()
+
     def put_1(self,color_id):
         self.turn_storage(color_id)
         self.fold_arm()
@@ -145,9 +147,11 @@ class Servocontrol:
         self.UARTServo(2,HEIGHT_1)
         time.sleep(0.8)
         self.UARTServo(3,OPEN)
-        self.extend_arm() 
+        self.detect_ring()
+
     def put_2(self,color_id):
         self.turn_storage(color_id)
+        self.cnt3+=1
         self.fold_arm()
         self.UARTServo(2,HEIGHT_6)#抓取物料高度 
         self.UARTServo(3,HOLD)
@@ -158,7 +162,12 @@ class Servocontrol:
         self.UARTServo(2,HEIGHT_2)
         time.sleep(0.8)
         self.UARTServo(3,OPEN)
-        self.extend_arm() 
+        if(self.cnt3==3):
+            self.fold_arm()
+        else:
+            self.UARTServo(2,90)#抬起机械臂,避免与码垛碰撞
+
+
 
 
 
