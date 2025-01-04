@@ -6,7 +6,6 @@ import struct
 from pyzbar.pyzbar import decode
 from collections import Counter
 import threading
-from picamera2 import Picamera2
 
 
 class Cameracontrol:
@@ -19,10 +18,21 @@ class Cameracontrol:
 
        """
         self.frame=None
-        if(cam_mode ==0):  
-        # 从序号0开始尝试，最大尝试到9）
-            self.cap = cv2.VideoCapture(8,cv2.CAP_V4L2)#,cv2.CAP_V4L2
-            self.cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc('M', 'J', 'P', 'G'))
+        if cam_mode == 0:
+            try:
+                self.cap = cv2.VideoCapture(0, cv2.CAP_V4L2) 
+                if not self.cap.isOpened():
+                    raise ValueError("camera not open")
+                self.cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc('M', 'J', 'P', 'G')) 
+                self.cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
+                self.cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)  
+                for _ in range(5):
+                    ret, _ = self.cap.read()
+                    time.sleep(0.1)
+            except Exception as e:
+                print(f"camera init error: {e}")
+                raise
+
             # for camera_index in range(1,10):
             #     self.cap = cv2.VideoCapture(camera_index,cv2.CAP_V4L2)
             #     self.cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc('M', 'J', 'P', 'G'))
@@ -36,11 +46,16 @@ class Cameracontrol:
             #     raise ValueError("没有找到可以打开的摄像头设备")
             
         elif(cam_mode ==1):
+            from picamera2 import Picamera2
         #打开二维码摄像头
-            self.Csi_cam = Picamera2()
-            camera_config = self.Csi_cam.create_preview_configuration()
+            self.Csi_cam = Picamera2(0)
+            
+            camera_config = self.Csi_cam.create_preview_configuration(
+               main={"size": (1640,1232)},
+               buffer_count=4)
             self.Csi_cam.configure(camera_config)
 
+            
         self.last_theta = 0
         # self.current_x = None
         # self.current_y = None
@@ -60,7 +75,7 @@ class Cameracontrol:
             color(int)
         返回值：(x,y)
         """
-        color_coords, found_flag, _ = self.get_color_center(color,MIN_AREA=10000,MAX_AREA=30000)#30000
+        color_coords, found_flag, _ = self.get_color_center(color,duration=0.05,MIN_AREA=13000,MAX_AREA=38000)#30000
         if(found_flag):
             #更新颜色坐标
             return color_coords
@@ -157,32 +172,43 @@ class Cameracontrol:
             str: 识别到的二维码字符串数据，如果未识别到则返回None。
         """   
         self.Csi_cam.start()
-        print("success!!!!")
+        print("识别二维码----")
         while True:
             image_array = self.Csi_cam.capture_array()
+            image_array = self.Csi_cam.capture_array()
+            image_array = self.Csi_cam.capture_array()
+
             if len(image_array.shape) != 3:
                 print("CSI摄像头开启失败")
                 time.sleep(0.01)
                 continue    
             frame = cv2.cvtColor(image_array, cv2.COLOR_RGB2BGR)
-            frame = cv2.flip(frame, 0)
+            alpha = 1.2  # �Աȶ�
+            beta = 10    # ����
+            frame = cv2.convertScaleAbs(frame, alpha=alpha, beta=beta)
             # 使用pyzbar库解码图像中的条码信息    
             # ret, frame = self.cap.read()
             # if not ret or frame is None:
             #     print("Failed to grab frame")
             #     return None, None, None, 0 
-                 
+            gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+            blurred = cv2.GaussianBlur(gray, (5, 5), 0)
+            thresh = cv2.adaptiveThreshold(blurred, 255, 
+            cv2.ADAPTIVE_THRESH_GAUSSIAN_C, 
+            cv2.THRESH_BINARY, 11, 2)     
             decoded_objects = decode(frame)
+            if not decoded_objects:
+                decoded_objects = decode(gray)
+            if not decoded_objects:
+                decoded_objects = decode(thresh)
             # 遍历解码得到的条码对象            
             for obj in decoded_objects:
                 data = obj.data.decode('utf-8')
                 self.Csi_cam.stop()
-                self.Csi_cam.close()
-                cv2.destroyAllWindows()
                 # 如果成功解码到条码，则返回识别到的字符串数据
                 return data
             # 查看扫码时的实时画面
-            cv2.imshow('Camera Feed', frame)
+            # cv2.imshow('Camera Feed', frame)
             if cv2.waitKey(1) & 0xFF == ord('q'):
                 break
 
@@ -198,7 +224,7 @@ class Cameracontrol:
         dim_red_max = [13, 255, 255]
         dim_red_min1 = [160, 50, 50]
         dim_red_max1 = [180, 255, 255]
-        dim_green_min = [45, 40, 55]
+        dim_green_min = [39, 40, 55]
         dim_green_max = [95, 255, 250]
         dim_blue_min = [100, 60, 60]
         dim_blue_max = [124, 255, 255]
@@ -396,7 +422,7 @@ class Cameracontrol:
 
         return average_coords_dict, frame, found_flag, still_flag
 
-    def get_closest_center(self, target_coord, duration=0.5, still_threshold=2, MIN_AREA=16000, MAX_AREA=38000):
+    def get_closest_center(self, target_coord, duration=0.15,still_threshold=2, MIN_AREA=15000, MAX_AREA=39000):
         """
         得到离目标位置最近的色块颜色和坐标
         返回：
@@ -438,8 +464,8 @@ class Cameracontrol:
         包含指定颜色的坐标列表（如果检测到指定颜色）、found_flag（是否检测到指定颜色）、still_flag（是否有静止物块）
         """
         color_coords_dict, frame, found_flag, still_flag = self.get_center(duration, still_threshold, MIN_AREA, MAX_AREA)
-        cv2.imshow("colorcenter",frame)
-        cv2.waitKey(1)
+        # cv2.imshow("colorcenter",frame)
+        # cv2.waitKey(1)
         color_mapping = {
             1: "red",
             2: "green",

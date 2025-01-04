@@ -163,7 +163,7 @@ class Uart:
         self.uart.write(bytes.fromhex('ff ff ff'))
 
     
-    def wait_for_signal(self, target_taskid, target_state, timeout=30, success_message=""):
+    def wait_for_signal(self, target_taskid, target_state, timeout=99, success_message=""):
         """
         等待并验证特定的串口信号，带超时功能
         

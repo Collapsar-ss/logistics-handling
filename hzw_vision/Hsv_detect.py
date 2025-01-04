@@ -2,7 +2,7 @@ import cv2
 
 
 # 打开默认摄像头
-cap = cv2.VideoCapture(8,cv2.CAP_V4L2)#
+cap = cv2.VideoCapture(0)#
 cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc('M', 'J', 'P', 'G'))
 
 while True:
@@ -21,6 +21,7 @@ while True:
     def get_hsv(event, x, y, flags, param):
         if event == cv2.EVENT_LBUTTONDOWN:
             hsv_value = hsv[y, x]
+            
             print(f'HSV Value at ({x}, {y}): {hsv_value}')
 
     cv2.setMouseCallback('Frame', get_hsv)
