@@ -80,9 +80,9 @@ uint8_t rxcmd3[16];//测试远程串口的数据发送
 uint8_t txcmd3[16] ={0};//
 //我们这个没有串口4，串口5是imu
 //uint8_t rxcmd5[16];//陀螺仪的数据，主要是看角度
-uint8_t txcmd5[16];//要可能在开机的时候需要发送指令再次校准，这个到时候写一个专门的函数进行通讯协议
-uint8_t rxcmd5_dma[16];  // DMA 写入的缓冲区
-uint8_t rxcmd5_app[16];  // 应用程序读取的缓冲区
+uint8_t txcmd5[44];//要可能在开机的时候需要发送指令再次校准，这个到时候写一个专门的函数进行通讯协议
+uint8_t rxcmd5_dma[44];  // DMA 写入的缓冲区
+uint8_t rxcmd5_app[44];  // 应用程序读取的缓冲区
 volatile bool new_data_available = false;  // 标志位，表示新数据是否可用
 //  uint8_t taskID=0x01,taskstate=0x00;//任务码的顺序，完成状态。
 //  txcmd2[0]=0x01;
@@ -156,7 +156,8 @@ int main(void)
   MX_UART5_Init();
   /* USER CODE BEGIN 2 */
   HAL_UART_Transmit(&huart3, txcmd3, 16, 100);
-  HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rxcmd5_dma , 16 );
+  HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rxcmd5_dma , 22 );
+  omega_zero();
   /* USER CODE END 2 */
 
   /* Init scheduler */
@@ -238,14 +239,16 @@ void  HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)
     // 获取当前时间
     lastReceiveTime = HAL_GetTick();
 
-    for (int i = 0; i < 16; i++) {
+    for (int i = 0; i < 22; i++) {
         rxcmd5_app[i] = rxcmd5_dma[i];
     }
 
     // 设置新数据可用标志
     new_data_available = true;
+
+    //HAL_UART_Transmit(&huart5, rxcmd5_app, 22 ,0xFF);
     
-    HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rxcmd5_dma , 16 );
+    HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rxcmd5_dma , 22 );
   }
 }
 

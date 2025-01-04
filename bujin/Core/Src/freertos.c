@@ -37,8 +37,8 @@
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
 extern  packet2;
-extern  rxcmd5_app;
-extern  rxcmd5_dma;
+extern  uint8_t rxcmd5_app[44];
+extern  uint8_t rxcmd5_dma[44];
 /* USER CODE END PD */
 
 /* Private macro -------------------------------------------------------------*/
@@ -216,7 +216,7 @@ void StartTask04(void *argument)
     {
       txcmd_3[i] = i;
     }
-    HAL_UART_Transmit(&huart3,  rxcmd5_dma , 16, 100);
+    HAL_UART_Transmit(&huart3,  rxcmd5_app , 22, 100);
     osDelay(100);
   }
   /* USER CODE END StartTask04 */

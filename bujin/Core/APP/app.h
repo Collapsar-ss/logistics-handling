@@ -8,6 +8,7 @@
 #include "stdio.h" //重定向，然后覆写，给到串口
 #include "math.h"
 #include "stdlib.h"
+#include "stdint.h"
 //写下对于信号帧的描述，反正就是按照
 //要不我就直接把那些东西全部写完，就在结构体
 //
@@ -19,11 +20,11 @@
 
 
 extern uint8_t txcmd_2[16];
-extern uint8_t txcmd5[16];
+extern uint8_t txcmd5[44];
 extern float omega;
 extern volatile bool new_data_available;
-extern uint8_t rxcmd5_dma[16];
-extern uint8_t rxcmd5_app[16];
+extern uint8_t rxcmd5_dma[44];
+extern uint8_t rxcmd5_app[44];
 
 
 enum Color
@@ -77,7 +78,18 @@ typedef struct
   uint8_t order2[3];
   uint8_t Terminator; //(0xFF)
 } Packet2;
-#include "stdint.h"
+
+typedef enum {
+    STOP = 0,
+    ACCEL,
+    RUN,
+    DECEL
+} TrapezoidalState;
+
+
+
+
+
 void Move_TransfromX(int32_t X);
 void Move_TransfromY(int32_t Y);
 void Move_TransfromY_Slow(int32_t Y);
@@ -122,6 +134,8 @@ void task_sum(   Packet2 *packet_2  );
 
 //通过全局变量接收到的数据算角度
 void omega_calc(void );
+void omega_zero();
+void Move_To_Position(float target_x, float target_y, float acceleration_deceleration, float max_speed, float dt);
 
 //然后参考别人的代码，实现速度模式控制位移，（角度纠偏）
 //角度的旋转

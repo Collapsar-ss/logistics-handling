@@ -1089,7 +1089,7 @@ void task_sum(Packet2 *packet_2)
     // 记录当前执行的任务状态
     last_executed_state = current_state;
 
-    HAL_Delay(100);
+    HAL_Delay(100); // 不知道这个hal_delay
     return 1;
 }
 
@@ -1102,35 +1102,294 @@ void omega_calc()
     {                               // 检查新数据是否可用
         new_data_available = false; // 清除标志
 
-        if (rxcmd5_app[1] == 0x53)
+        if (rxcmd5_app[12] == 0x53)
         {
             // 计算当前角度（-180 到 180 度）
-            float omega_1 = ((float)((int16_t)((rxcmd5_app[7] << 8) | rxcmd5_app[6]))) / 32768 * 180;
+            float omega_1 = ((float)((int16_t)((rxcmd5_app[18] << 8) | rxcmd5_app[17]))) / 32768 * 180;
 
             // 检测跳变并更新圈数
             if (prev_omega < 180 && prev_omega > 90 && omega_1 < -90 && omega_1 > -180)
             {
                 wrap_count++; // 正向跳变（经过 180 度）
             }
-            else if (prev_omega < -90 && prev_omega > -180 && omega_1 > 90  && omega_1 < 180)
+            else if (prev_omega < -90 && prev_omega > -180 && omega_1 > 90 && omega_1 < 180)
             {
                 wrap_count--; // 负向跳变（经过 -180 度）
             }
-            if(omega_1 != 180 && omega_1 != -180)
+            if (omega_1 != 180 && omega_1 != -180)
             {
                 // 计算实际角度
-            omega = omega_1 + wrap_count * 360.0f;
+                omega = omega_1 + wrap_count * 360.0f;
 
-            // 更新上一次的角度
-            prev_omega = omega_1;
+                // 更新上一次的角度
+                prev_omega = omega_1;
 
-            // return omega;
-
+                // return omega;
             }
-
-            
         }
     }
 
     // return 0;  // 如果条件不满足，返回 0
+}
+
+// 在写一个z轴校零的函数
+void omega_zero() // 角度校准变成零
+{
+    uint8_t txcmd_3[16] = {0};
+    txcmd_3[0] = 0xFF;
+    txcmd_3[1] = 0xAA;
+    txcmd_3[2] = 0x00;
+    txcmd_3[3] = 0xFF;
+    txcmd_3[4] = 0x00;
+    HAL_UART_Transmit(&huart5, txcmd_3, 5, 100);
+}
+
+float outer_PID_omega(float target_position) // 这个还是给x,y调试使用,z单独用一个
+{                                            // 这里的current angle就是要输入的角度，从摄像头那边得来
+    float kp_outer = 0.0038, ki_outer = 0, kd_outer = 0.002;
+    float dt = 0.05;
+    // 这里的接受不能使用那个recieveit，因为这样会打断整个程序，而在那个时候写入内存没有意义，算了通过参数和返回值传递信息
+    // 有什么接受不了的，主程序里面有实时的角度输入有啥问题吗，
+    static float current_position = 0; // 每次进入，如果没有被赋予新的变量的话，就取开始的数值
+
+    // 我可以在速度微调模式下关闭反馈"或者时时刻刻打开反馈"
+
+    static float integral_outer = 0.0f;
+    static float prev_error_outer = 0.0f;
+
+    float error_outer = target_position - current_position;
+    integral_outer += error_outer * dt;
+    float derivative_outer = (error_outer - prev_error_outer) / dt;
+    prev_error_outer = error_outer;
+
+    float desired_angular_velocity = kp_outer * error_outer + ki_outer * integral_outer + kd_outer * derivative_outer;
+
+    // 限幅输出，确保期望的角速度在合理范围内
+    float max_desired_velocity = 50.0; // 根据底盘特性设置
+    if (desired_angular_velocity > max_desired_velocity)
+        desired_angular_velocity = max_desired_velocity;
+    if (desired_angular_velocity < -max_desired_velocity)
+        desired_angular_velocity = -max_desired_velocity;
+
+    return desired_angular_velocity; // 之后强转为uint16_t,输入给角度微调
+}
+
+// 梯形加减速控制函数
+void Move_To_Position(float target_x, float target_y, float acceleration_deceleration, float max_speed, float dt)
+{                                          // 这里需要把握好延时的，要在那个电机控制的函数里考虑好全部的延时，计算信号传输的过程，然后别的地方的延时就不准卡着
+    float current_speed_x = 0;             // 当前 x 方向速度
+    float current_speed_y = 0;             // 当前 y 方向速度
+    float distance_remaining_x = target_x; // 剩余 x 方向距离
+    float distance_remaining_y = target_y; // 剩余 y 方向距离
+    TrapezoidalState run_state = ACCEL;    // 运行状态
+    float K = 1.0f;                        // 这就是一个参数，到时候就可以先修改这个来把实际的位移和之前的那个函数统一起来
+    float direction_x;
+    float direction_y;
+    float distance_remaining;
+    float total_distance = 0.0f;
+    // 在运算的过程中规定一个基准的Omega，然后角度纠正偏转在这个基础上计算
+    float omega_basic = omega;
+    // 计算总距离 //这个变量倒是不影响，不过也没啥用就是了
+
+    total_distance = sqrt(target_x * target_x + target_y * target_y);
+
+    if (total_distance < 1e-6)
+    {
+        direction_x = 0;
+        direction_y = 0;
+    }
+    else
+    {
+        direction_x = distance_remaining_x / total_distance;
+        direction_y = distance_remaining_y / total_distance;
+    }
+
+    // 运行循环
+    while (1)
+    {
+        // 计算当前速度方向
+        float direction_x = distance_remaining_x / total_distance;
+        float direction_y = distance_remaining_y / total_distance;
+
+        // 这个是梯形减速的部分，计算x/y方向的主要速度
+        //  更新速度控制
+        if (run_state == ACCEL)
+        { // 加速状态
+            current_speed_x += acceleration_deceleration * direction_x * dt;
+            current_speed_y += acceleration_deceleration * direction_y * dt;
+            float current_speed = sqrt(current_speed_x * current_speed_x + current_speed_y * current_speed_y);
+            if (current_speed >= max_speed)
+            {
+                current_speed_x = max_speed * direction_x;
+                current_speed_y = max_speed * direction_y;
+                run_state = RUN; // 进入匀速状态
+            }
+        }
+        else if (run_state == RUN)
+        { // 匀速状态
+            distance_remaining = sqrt(distance_remaining_x * distance_remaining_x + distance_remaining_y * distance_remaining_y);
+            if (distance_remaining <= (max_speed * max_speed) / (2 * acceleration_deceleration))
+            {
+                run_state = DECEL; // 进入减速状态
+            }
+        }
+        else if (run_state == DECEL)
+        { // 减速状态
+            current_speed_x -= acceleration_deceleration * direction_x * dt;
+            current_speed_y -= acceleration_deceleration * direction_y * dt;
+            if (current_speed_x <= 0 && current_speed_y <= 0)
+            {
+                current_speed_x = 0;
+                current_speed_y = 0;
+                run_state = STOP; // 停止
+            }
+        }
+        // 通过角度pid计算出角速度纠偏。
+        /// 注意了，这个角度的纠正函数是内置的0.05秒的间隔，所以要那啥
+        float current_w = outer_PID_omega(omega_basic - omega);
+
+        // 然后还要有一个修正速度
+
+        float offset_x = -current_w * dt * distance_remaining_y; // 横向偏移（x 方向）
+        float offset_y = current_w * dt * distance_remaining_x;  // 横向偏移（y 方向）
+
+        // 更新剩余距离，考虑角度纠偏的偏移
+        distance_remaining_x -= current_speed_x * dt + offset_x;
+        distance_remaining_y -= current_speed_y * dt + offset_y;
+
+        // 调用电机驱动函数
+        // 在这里调用电机驱动函数
+        // 因为这个循环就在这个内部，所以只需要考虑信号传输的延迟就行
+        // 这里加上一个把整体速度换算到每个轮子速度的函数
+        // 麦轮运动学解算
+        float Car_H = 1.67f;
+        float Car_W = 2.38f;
+        // 然后速度的矫正要在这个基础上进行，通过omega这一个参数，对速度进行修改，然后还要修改distance_remaining
+
+        int16_t Vel1 = (int16_t)(K * (-current_w * (Car_H / 2 + Car_W / 2))) + K * current_speed_x - K * current_speed_y;
+        int16_t Vel2 = (int16_t)(K * (+current_w * (Car_H / 2 + Car_W / 2))) + K * current_speed_x + K * current_speed_y;
+        int16_t Vel3 = (int16_t)(K * (-current_w * (Car_H / 2 + Car_W / 2))) + K * current_speed_x + K * current_speed_y;
+        int16_t Vel4 = (int16_t)(K * (+current_w * (Car_H / 2 + Car_W / 2))) + K * current_speed_x - K * current_speed_y;
+
+        // 电机控制
+        uint8_t acc = (uint8_t)(acceleration_deceleration), snF = 1;
+        Emm_V5_Vel_Control_Self(1, Vel1, acc, snF);
+        HAL_Delay(10);
+        Emm_V5_Vel_Control_Self(2, Vel2, acc, snF);
+        HAL_Delay(10);
+        Emm_V5_Vel_Control_Self(3, Vel3, acc, snF);
+        HAL_Delay(10);
+        Emm_V5_Vel_Control_Self(4, Vel4, acc, snF);
+        HAL_Delay(10);
+        Emm_V5_Synchronous_motion(0);
+        HAL_Delay(10);
+
+        // 输出当前状态（可选）
+
+        // 检查是否完成
+        if (run_state == STOP)
+        {
+            // printf("Movement Complete!\n");
+            // 这个是每个轮子的速度设置为零，然后就相当于急停
+            Emm_V5_Vel_Control_Self(0, 0, 1, 1);
+
+            break;
+        }
+    }
+}
+
+/// 这里先替换那个大范围的角度变换，采用omega作为参数
+
+float Angle_PID_Control(float target_angle, float dt)
+{
+    // PID 控制参数
+    float kp = 1.0;  // 比例系数
+    float ki = 0.0; // 积分系数
+    float kd = 0.1;  // 微分系数
+
+    // 静态本地变量：用于保存 PID 控制器的状态
+    static float angle_integral = 0.0;       // 积分项
+    static float angle_previous_error = 0.0; // 上一次的误差
+
+    // 计算角度差
+    float angle_error = target_angle - omega;
+
+    // 更新积分项（带限幅）
+    angle_integral += angle_error * dt;
+    float max_integral = 100.0; // 积分项限幅
+    if (angle_integral > max_integral)
+        angle_integral = max_integral;
+    if (angle_integral < -max_integral)
+        angle_integral = -max_integral;
+
+    // 计算微分项
+    float derivative = (angle_error - angle_previous_error) / dt;
+    angle_previous_error = angle_error;
+
+    // 计算 PID 输出
+    float output = kp * angle_error + ki * angle_integral + kd * derivative;
+
+    // 限幅输出
+    float max_output = 50.0; // 输出限幅
+    if (output > max_output)
+        output = max_output;
+    if (output < -max_output)
+        output = -max_output;
+
+    return output;
+}
+
+// 重置 PID 控制器的状态
+void Reset_PID_State()
+{
+    // 静态本地变量的地址可以通过一个辅助函数重置
+    // 这里使用一个标志位来重置状态
+    extern float angle_integral;       // 声明外部静态变量
+    extern float angle_previous_error; // 声明外部静态变量
+
+    angle_integral = 0.0;
+    angle_previous_error = 0.0;
+
+    //printf("PID State Reset!\n");
+}
+
+// 转到特定角度的函数
+void Rotate_To_Angle(float target_angle, float dt)
+{
+    // 设置角度容差（单位：度）
+    float angle_tolerance = 1.0;
+
+    // 设置超时时间（单位：秒）
+    float timeout = 5.0; // 例如：5 秒超时
+    float elapsed_time = 0.0;
+
+    // 循环直到到达目标角度或超时
+    while (fabs(target_angle - omega) > angle_tolerance)
+    {
+        // 检查是否超时
+        if (elapsed_time >= timeout)
+        {
+            //printf("Timeout! Emergency Stop Triggered.\n");
+            Emergency_Stop();  // 调用急停函数
+            Reset_PID_State(); // 重置 PID 状态
+            return;
+        }
+
+        // 调用角度 PID 控制器
+        float output = Angle_PID_Control(target_angle, dt);
+
+        // 输出当前状态（可选）
+        // printf("Current Angle: %.2f, PID Output: %.2f, Elapsed Time: %.2f\n", omega, output, elapsed_time);
+
+        // 这里可以添加电机控制逻辑，将 output 传递给电机
+        // 例如：Drive_Motor(output);
+
+        // 更新已用时间
+        elapsed_time += dt;
+
+        // 假设 omega 由外部传感器更新，这里不需要手动更新 omega
+    }
+
+    // printf("Target Angle Reached!\n");
+    Reset_PID_State(); // 任务完成后重置 PID 状态
 }

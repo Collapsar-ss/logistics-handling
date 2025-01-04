@@ -22,7 +22,7 @@
             "executable": "build/Debug/bujin.elf",
             "runToEntryPoint": "main",
             "configFiles": [
-                "interface/stlink-v1.cfg",
+                "interface/cmsis-dap.cfg",
                 "target/stm32f4x.cfg"
             ],
             "toolchainPrefix": "arm-none-eabi"
