@@ -19,6 +19,11 @@
 
 
 extern uint8_t txcmd_2[16];
+extern uint8_t txcmd5[16];
+extern float omega;
+extern volatile bool new_data_available;
+extern uint8_t rxcmd5_dma[16];
+extern uint8_t rxcmd5_app[16];
 
 
 enum Color
@@ -114,6 +119,14 @@ void task_11( Packet2 *packet_2) ;
 void task_12( Packet2 *packet_2 );
 void task_13(Packet2 *packet_2);
 void task_sum(   Packet2 *packet_2  );
+
+//通过全局变量接收到的数据算角度
+void omega_calc(void );
+
+//然后参考别人的代码，实现速度模式控制位移，（角度纠偏）
+//角度的旋转
+//角度的精确调整（把精确调整都去掉//或者说直接让上位机发送默认的角度（不去修改他了））
+//可以在精确调整的同时用新的omega进行调整
 
 
 #endif

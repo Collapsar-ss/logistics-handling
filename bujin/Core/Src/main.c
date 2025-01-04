@@ -18,6 +18,8 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
+#include "cmsis_os.h"
+#include "dma.h"
 #include "usart.h"
 #include "gpio.h"
 
@@ -62,14 +64,26 @@ UART_ReceiveState receiveState;
 
 /* USER CODE BEGIN PV */
 //现在的问题其实是两次进入函数，所以试着加长接受区域，就不会那啥了
+//这个rxcmd1[4]目前没有使用，不会读取电机的反馈，到时候要看返回数据的话，就直接把数据通过串口3发送出去
+
+/// 电机控制串口
 uint8_t rxcmd1[4];  // 写在这看看串口有没有正确的返还数字，可以在调试的时候看全局变量
 uint8_t txcmd1[16]; // 和电机通信。//这里的信号格式就不知道咋搞//其实不会读取返回信号了
 //
 // 数据通信格式(任务码，x,y,z,状态)
 // 发送格式(状态，完成状态)
+//上位机通信串口
 uint8_t rxcmd2[16]; // 串口2的数据 主要是不知道要接收什么数据，传输的数据就已经知道了，那就看看是不是没有使能吧（本来是uint6_t 4个，现在改一下）
 uint8_t txcmd_2[16]; // 和树莓派通信的。//最后还是要统一数据格式
-// uint8_t txcmd3[2];//测试远程串口的数据发送
+///远程调试川酷
+uint8_t rxcmd3[16];//测试远程串口的数据发送
+uint8_t txcmd3[16] ={0};//
+//我们这个没有串口4，串口5是imu
+//uint8_t rxcmd5[16];//陀螺仪的数据，主要是看角度
+uint8_t txcmd5[16];//要可能在开机的时候需要发送指令再次校准，这个到时候写一个专门的函数进行通讯协议
+uint8_t rxcmd5_dma[16];  // DMA 写入的缓冲区
+uint8_t rxcmd5_app[16];  // 应用程序读取的缓冲区
+volatile bool new_data_available = false;  // 标志位，表示新数据是否可用
 //  uint8_t taskID=0x01,taskstate=0x00;//任务码的顺序，完成状态。
 //  txcmd2[0]=0x01;
 //  txcmd2[1]=taskID;
@@ -86,7 +100,8 @@ Packet1 *packet1 = &packet_var1;
 Packet2 packet_var2; // 这就是设置一个中间变量，最后反正只要用packet1
 Packet2 *packet2 = &packet_var2;
 bool flag_jump = 0;//这里记录一个用于函数自动跳转的变量，假设这个变量是1，那么在主程序中就不执行人物的更新
-
+//这个变量是陀螺仪返回的角度。会在线程中循环读取和解算
+float omega = 0;
 static uint32_t lastReceiveTime = 0;
 //#define RECEIVE_INTERVAL_MS  500  // 设定时间间隔阈值（毫秒）
 // int i=0;
@@ -95,6 +110,7 @@ static uint32_t lastReceiveTime = 0;
 
 /* Private function prototypes -----------------------------------------------*/
 void SystemClock_Config(void);
+void MX_FREERTOS_Init(void);
 /* USER CODE BEGIN PFP */
 
 /* USER CODE END PFP */
@@ -133,40 +149,28 @@ int main(void)
 
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
+  MX_DMA_Init();
   MX_USART1_UART_Init();
   MX_USART2_UART_Init();
   MX_USART3_UART_Init();
+  MX_UART5_Init();
   /* USER CODE BEGIN 2 */
-  // 数据包格式固定的话就用这个就好了，也就是�?123这样的数据罢了，只要接收到然后写入，再重新打�?接收
-  // 这里就先不管这些串口通信了，这就很离谱啊，我都不需要反馈我需要什么接收中断呢
+  HAL_UART_Transmit(&huart3, txcmd3, 16, 100);
+  HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rxcmd5_dma , 16 );
+  /* USER CODE END 2 */
 
-  //HAL_UARTEx_ReceiveToIdle_DMA(&huart1, rxcmd1, sizeof(rxcmd1));
-  // HAL_UARTEx_ReceiveToIdle_DMA(&huart2, rxcmd2, 8); //
-  // HAL_Delay(1000);//等待启动
-  /// 妈呀，被那个啥卡死了
-  // 在准备开始接收树莓派数据之前，就要触发这啥
-  // 这个是和上位机的信号
+  /* Init scheduler */
+  osKernelInitialize();  /* Call init function for freertos objects (in freertos.c) */
+  MX_FREERTOS_Init();
 
-  HAL_UART_Receive_IT(&huart2, rxcmd2, 1);
+  /* Start scheduler */
+  osKernelStart();
 
-  // 这里是���一个卡死，之后实验的时候要把这个注释掉
-  ////
-  ///
-  /////
-  ///
-  ///
-  //
-  //
-  Emm_V5_Vel_Control_Self(0, 0, 2, 1);
-  while(!(packet2->taskID == 0x01 && packet2->taskstate == 0x00));
-
-  txcmd_2[0] = 0x00; // 0号任务
-  txcmd_2[1] = 0x01; // 完成啦了
-
-  HAL_UART_Transmit(&huart2, txcmd_2, 2, 100); 
+  /* We should never get here as control is now taken by the scheduler */
+  /* Infinite loop */
+  /* USER CODE BEGIN WHILE */
   while (1)
   {
-
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
@@ -223,6 +227,27 @@ void SystemClock_Config(void)
 }
 
 /* USER CODE BEGIN 4 */
+
+//这个是imu的dma接收
+void  HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)
+{
+  if (huart == &huart5)
+  {
+    
+    
+    // 获取当前时间
+    lastReceiveTime = HAL_GetTick();
+
+    for (int i = 0; i < 16; i++) {
+        rxcmd5_app[i] = rxcmd5_dma[i];
+    }
+
+    // 设置新数据可用标志
+    new_data_available = true;
+    
+    HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rxcmd5_dma , 16 );
+  }
+}
 
 
 
@@ -353,6 +378,27 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 // }
 
 /* USER CODE END 4 */
+
+/**
+  * @brief  Period elapsed callback in non blocking mode
+  * @note   This function is called  when TIM7 interrupt took place, inside
+  * HAL_TIM_IRQHandler(). It makes a direct call to HAL_IncTick() to increment
+  * a global variable "uwTick" used as application time base.
+  * @param  htim : TIM handle
+  * @retval None
+  */
+void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
+{
+  /* USER CODE BEGIN Callback 0 */
+
+  /* USER CODE END Callback 0 */
+  if (htim->Instance == TIM7) {
+    HAL_IncTick();
+  }
+  /* USER CODE BEGIN Callback 1 */
+
+  /* USER CODE END Callback 1 */
+}
 
 /**
   * @brief  This function is executed in case of error occurrence.

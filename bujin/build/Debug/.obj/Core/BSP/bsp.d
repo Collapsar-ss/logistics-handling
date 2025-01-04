@@ -22,6 +22,8 @@ build/Debug/.obj/Core/BSP/bsp.o: Core/BSP/bsp.c Core/BSP/bsp.h \
  Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_flash_ramfunc.h \
  Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pwr.h \
  Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pwr_ex.h \
+ Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim.h \
+ Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim_ex.h \
  Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h Core/BSP/Emm_V5.h \
  Core/Inc/usart.h Core/Inc/main.h Core/BSP/bsp.h Core/Inc/usart.h \
  Core/BSP/fifo.h Core/BSP/fifo.h

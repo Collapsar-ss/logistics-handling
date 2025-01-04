@@ -1,24 +1,6 @@
 >>> cc
 
-./Core/APP/app.c: In function 'task_sum':
-./Core/APP/app.c:1051:16: warning: 'return' with a value, in function returning void [-Wreturn-type]
- 1051 |         return 1;
-      |                ^
-./Core/APP/app.c:1038:6: note: declared here
- 1038 | void task_sum(Packet2 *packet_2)
-      |      ^~~~~~~~
-./Core/APP/app.c:1109:20: warning: 'return' with a value, in function returning void [-Wreturn-type]
- 1109 |             return 0;
-      |                    ^
-./Core/APP/app.c:1038:6: note: declared here
- 1038 | void task_sum(Packet2 *packet_2)
-      |      ^~~~~~~~
-./Core/APP/app.c:1117:12: warning: 'return' with a value, in function returning void [-Wreturn-type]
- 1117 |     return 1;
-      |            ^
-./Core/APP/app.c:1038:6: note: declared here
- 1038 | void task_sum(Packet2 *packet_2)
-      |      ^~~~~~~~
+
 
 >>> ld
 
@@ -32,6 +14,6 @@ C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/
 writer.c:(.text._write_r+0x10): warning: _write is not implemented and will always fail
 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: warning: ./build/Debug/bujin.elf has a LOAD segment with RWX permissions
 Memory region         Used Size  Region Size  %age Used
-             RAM:        1920 B       128 KB      1.46%
+             RAM:       21016 B       128 KB     16.03%
           CCMRAM:          0 GB        64 KB      0.00%
-           FLASH:       14344 B       512 KB      2.74%
+           FLASH:       25440 B       512 KB      4.85%
