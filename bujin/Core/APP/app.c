@@ -290,7 +290,7 @@ void Move_TransformX_Micro(Packet2 *packet) // 传入的角度肯定是有负数
     Vel2 = Vx;
     Vel4 = Vx;
 
-    //HAL_Delay(10);            // 因为间隔是0.05秒，所以50间隔
+    // HAL_Delay(10);            // 因为间隔是0.05秒，所以50间隔
     uint8_t acc = 2, snF = 1; //(给个慢点的加速度，因为是微调)(1是启动多机同步)
     Emm_V5_Vel_Control_Self(1, Vel1, acc, snF);
     HAL_Delay(10);
@@ -321,7 +321,7 @@ void Move_TransformY_Micro(Packet2 *packet) // 传入的角度肯定是有负数
     Vel2 = +Vy;
     Vel4 = -Vy;
 
-    ///HAL_Delay(46);            // 因为间隔是0.05秒，所以50间隔
+    /// HAL_Delay(46);            // 因为间隔是0.05秒，所以50间隔
     uint8_t acc = 2, snF = 1; //(给个慢点的加速度，因为是微调)(1是启动多机同步)
     Emm_V5_Vel_Control_Self(1, Vel1, acc, snF);
     HAL_Delay(10);
@@ -354,7 +354,7 @@ void Move_TransformZ_Micro(Packet2 *packet) // 传入的角度肯定是有负数
     Vel2 = (int16_t)(+W * (Car_H / 2 + Car_W / 2));
     Vel4 = (int16_t)(+W * (Car_H / 2 + Car_W / 2));
 
-    //HAL_Delay(46);            // 因为间隔是0.05秒，所以50间隔
+    // HAL_Delay(46);            // 因为间隔是0.05秒，所以50间隔
     uint8_t acc = 2, snF = 1; //(给个慢点的加速度，因为是微调)(1是启动多机同步)
     Emm_V5_Vel_Control_Self(1, Vel1, acc, snF);
     HAL_Delay(10);
@@ -368,28 +368,26 @@ void Move_TransformZ_Micro(Packet2 *packet) // 传入的角度肯定是有负数
     HAL_Delay(10);
 }
 
-
-uint8_t Move_TransformXYZ_Micro(Packet2 *packet_2) 
+uint8_t Move_TransformXYZ_Micro(Packet2 *packet_2)
 {
-    int16_t K = 1; // 细分系数
+    int16_t K = 1;                      // 细分系数
     uint32_t startTime = HAL_GetTick(); // 记录开始时间
-    uint32_t timeout = 4000; // 4秒超时时间
-    
-    while(1)
+    uint32_t timeout = 4000;            // 4秒超时时间
+
+    while (1)
     {
         // 超时检查
-        if (HAL_GetTick() - startTime > timeout) {
+        if (HAL_GetTick() - startTime > timeout)
+        {
             Emm_V5_Vel_Control_Self(0x00, 0, 1, 1); // 停止所有电机
             HAL_Delay(10);
             Emm_V5_Vel_Control_Self(0x00, 0, 1, 1);
             return 1;
         }
-       
-        
 
         // 到位检查
-        if (abs((int)packet_2->ref_x) <= 10 && 
-            abs((int)packet_2->ref_y) <= 8 && 
+        if (abs((int)packet_2->ref_x) <= 10 &&
+            abs((int)packet_2->ref_y) <= 8 &&
             abs((int)packet_2->ref_z) <= 300)
         {
             Emm_V5_Vel_Control_Self(0x00, 0, 1, 1);
@@ -408,14 +406,14 @@ uint8_t Move_TransformXYZ_Micro(Packet2 *packet_2)
         }
 
         // Z轴角度控制
-        int16_t W = 0;                    
+        int16_t W = 0;
         int32_t ref_Z = -(packet_2->ref_z);
-        W = (int16_t)(outer_PID_Z((float)ref_Z)); 
+        W = (int16_t)(outer_PID_Z((float)ref_Z));
 
         // X轴位置控制
-        int16_t Vx = 0; 
+        int16_t Vx = 0;
         int16_t ref_X = (int16_t)(packet_2->ref_x);
-        Vx = (int16_t)(outer_PID((float)ref_X)); 
+        Vx = (int16_t)(outer_PID((float)ref_X));
 
         // Y轴位置控制
         int16_t Vy = 0;
@@ -448,20 +446,16 @@ uint8_t Move_TransformXYZ_Micro(Packet2 *packet_2)
 // 可能最后xyz调整所需要的PID不相同，到时候插入参数即可，即pid作为参数传入
 // 这是一个临时实验的函数，没啥意义
 
-
-
-int32_t Coulor_feedback(enum Color color)//测试没有问题，只要每次进行一个新的任务之前，把颜色重置回绿色就行
+int32_t Coulor_feedback(enum Color color) // 测试没有问题，只要每次进行一个新的任务之前，把颜色重置回绿色就行
 {
-    static enum Color color_last = GREEN;//直接默认位置在绿色前面，然后通过计算，算出需要的位移,
+    static enum Color color_last = GREEN; // 直接默认位置在绿色前面，然后通过计算，算出需要的位移,
     enum Color color_now = color;
     int32_t ref_position = 0;
 
     ref_position = (color - color_last) * 150;
 
-
-    color_last = color_now;//记录上次所在的位置，之后可以每个六次更新这个color_last，就是每次归位成绿色再进行计算
+    color_last = color_now; // 记录上次所在的位置，之后可以每个六次更新这个color_last，就是每次归位成绿色再进行计算
     return ref_position;
-
 }
 
 // 其实还需要写一个发送的函数，用于发送数据啥的，在每一个任务完成之后，发送指令
@@ -485,26 +479,25 @@ void task_1(void)
 
 void task_2_real(Packet2 *packet_2)
 {
-    if(packet_2->taskID == 0x02&&packet_2->taskstate == 0x00)
+    if (packet_2->taskID == 0x02 && packet_2->taskstate == 0x00)
     {
-        float K_ref = 0.1228f;//用于换算返回的数值真实的数值
-        Move_TransfromX((int32_t)((packet_2->ref_x) * K_ref)); 
+        float K_ref = 0.1228f; // 用于换算返回的数值真实的数值
+        Move_TransfromX((int32_t)((packet_2->ref_x) * K_ref));
         HAL_Delay(500);
-        
+
         Move_TransfromY((int32_t)((packet_2->ref_y) * K_ref * 1.33));
         HAL_Delay(500);
 
         txcmd_2[0] = 0x02;
         txcmd_2[1] = 0x01;
         HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
-        
     }
 }
 
-void task_3( Packet2 *packet_2)
+void task_3(Packet2 *packet_2)
 {
-    
-    if(packet_2->taskID == 0x03&&packet_2->taskstate == 0x01)
+
+    if (packet_2->taskID == 0x03 && packet_2->taskstate == 0x01)
     {
         Move_TransfromX(-50);
         HAL_Delay(500);
@@ -529,20 +522,19 @@ void task_3( Packet2 *packet_2)
         txcmd_2[1] = 0x01;
         HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
     }
-    
 }
 
 void task_4(Packet2 *packet_2)
 {
     static uint8_t into_count = 0;
     static int flag = 0;
-    
-    while(1)
-    {   
 
-        if(packet_2->taskstate == 0&&flag == 0)
+    while (1)
+    {
 
-        {   
+        if (packet_2->taskstate == 0 && flag == 0)
+
+        {
             switch (into_count)
             {
             case 0:
@@ -552,7 +544,7 @@ void task_4(Packet2 *packet_2)
                 txcmd_2[1] = 0x00;
                 HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
                 break;
-            
+
             case 1:
                 Move_TransformXYZ_Micro(packet_2);
 
@@ -565,7 +557,7 @@ void task_4(Packet2 *packet_2)
 
                 txcmd_2[0] = 0x04;
                 txcmd_2[1] = 0x00;
-                HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);    
+                HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
                 break;
             default:
                 break;
@@ -573,55 +565,54 @@ void task_4(Packet2 *packet_2)
             into_count++;
             flag = 1;
         }
-        else if(packet_2->taskstate == 1&&flag == 1)
-        {   
+        else if (packet_2->taskstate == 1 && flag == 1)
+        {
             switch (into_count)
             {
 
             case 1:
-                Move_TransfromY(Coulor_feedback(packet_2->order1[1])); 
+                Move_TransfromY(Coulor_feedback(packet_2->order1[1]));
                 HAL_Delay(2000);
                 flag = 0;
 
                 txcmd_2[0] = 0x03;
                 txcmd_2[1] = 0x01;
                 HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
-            break;
+                break;
             case 2:
-                Move_TransfromY(Coulor_feedback(packet_2->order1[2])); 
+                Move_TransfromY(Coulor_feedback(packet_2->order1[2]));
                 HAL_Delay(2000);
                 flag = 0;
 
                 txcmd_2[0] = 0x03;
                 txcmd_2[1] = 0x01;
                 HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
-            break;
+                break;
             case 3:
-                Move_TransfromY(Coulor_feedback(packet_2->order1[0])); 
+                Move_TransfromY(Coulor_feedback(packet_2->order1[0]));
                 HAL_Delay(2000);
                 flag = 0;
 
                 txcmd_2[0] = 0x03;
                 txcmd_2[1] = 0x01;
                 HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
-            break;
+                break;
             default:
                 break;
             }
-            
         }
-        else if (packet_2->taskstate == 2&&flag == 0)
+        else if (packet_2->taskstate == 2 && flag == 0)
         {
-            Move_TransfromY(Coulor_feedback(packet_2->order1[1])); 
+            Move_TransfromY(Coulor_feedback(packet_2->order1[1]));
             HAL_Delay(2000);
             flag = 1;
             txcmd_2[0] = 0x03;
             txcmd_2[1] = 0x01;
             HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
         }
-        else if (packet_2->taskstate == 3&&flag == 1)
+        else if (packet_2->taskstate == 3 && flag == 1)
         {
-            Move_TransfromY(Coulor_feedback(packet_2->order1[2])); 
+            Move_TransfromY(Coulor_feedback(packet_2->order1[2]));
             HAL_Delay(2000);
             flag = 0;
             txcmd_2[0] = 0x03;
@@ -629,9 +620,7 @@ void task_4(Packet2 *packet_2)
             HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
             break;
         }
-        
     }
-
 }
 
 void task_5(Packet2 *packet_2)
@@ -651,8 +640,6 @@ void task_5(Packet2 *packet_2)
     Move_TransfromX(70);
     HAL_Delay(700);
 
-
-
     txcmd_2[0] = 0x05;
     txcmd_2[1] = 0x01;
     HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
@@ -661,14 +648,14 @@ void task_5(Packet2 *packet_2)
 void task_6(Packet2 *packet_2)
 {
     static uint8_t into_count = 0;
-    static int flag = 0; 
+    static int flag = 0;
 
-    while(1)
-    {   
+    while (1)
+    {
 
-        if(packet_2->taskstate == 0&&flag == 0)
+        if (packet_2->taskstate == 0 && flag == 0)
 
-        {   
+        {
             switch (into_count)
             {
             case 0:
@@ -678,7 +665,7 @@ void task_6(Packet2 *packet_2)
                 txcmd_2[1] = 0x00;
                 HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
                 break;
-            
+
             case 1:
                 Move_TransformXYZ_Micro(packet_2);
 
@@ -691,7 +678,7 @@ void task_6(Packet2 *packet_2)
 
                 txcmd_2[0] = 0x06;
                 txcmd_2[1] = 0x00;
-                HAL_UART_Transmit(&huart2, txcmd_2, 2, 100); 
+                HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
                 break;
             default:
                 break;
@@ -699,51 +686,48 @@ void task_6(Packet2 *packet_2)
             into_count++;
             flag = 1;
         }
-        else if(packet_2->taskstate == 1&&flag == 1)
-        {   
+        else if (packet_2->taskstate == 1 && flag == 1)
+        {
             switch (into_count)
             {
 
             case 1:
-                Move_TransfromY(Coulor_feedback(packet_2->order1[1])); 
+                Move_TransfromY(Coulor_feedback(packet_2->order1[1]));
                 HAL_Delay(2000);
                 flag = 0;
 
                 txcmd_2[0] = 0x05;
                 txcmd_2[1] = 0x01;
                 HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
-            break;
+                break;
             case 2:
-                Move_TransfromY(Coulor_feedback(packet_2->order1[2])); 
+                Move_TransfromY(Coulor_feedback(packet_2->order1[2]));
                 HAL_Delay(2000);
                 flag = 0;
 
                 txcmd_2[0] = 0x05;
                 txcmd_2[1] = 0x01;
                 HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
-            break;
+                break;
             default:
                 break;
             }
-            
         }
-        else if(into_count == 3&&flag == 1)
+        else if (into_count == 3 && flag == 1)
         {
             break;
         }
-        
     }
-
 }
 
 void task_7(void) // 这个是任务8，就是把所有东西都写进去，然后直接返回
 {
     Move_TransfromX(-50);
     HAL_Delay(500);
-    //还是以绿色为开始
-    Move_TransfromY(-930 + Coulor_feedback(GREEN) );
+    // 还是以绿色为开始
+    Move_TransfromY(-930 + Coulor_feedback(GREEN));
     HAL_Delay(2500);
-    
+
     Move_TransfromZ(-90);
     HAL_Delay(2000);
 
@@ -755,29 +739,28 @@ void task_7(void) // 这个是任务8，就是把所有东西都写进去，然�
     HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
 }
 
-void task_8(Packet2 * packet_2 ) // 这个是任务9，就是把所有东西都写进去，然后直接返回
+void task_8(Packet2 *packet_2) // 这个是任务9，就是把所有东西都写进去，然后直接返回
 {
-    if(packet_2->taskID == 8&&packet_2->taskstate == 0x00)
+    if (packet_2->taskID == 8 && packet_2->taskstate == 0x00)
     {
-        float K_ref = 0.1228f;//用于换算返回的数值真实的数值
-        Move_TransfromX((int32_t)((packet_2->ref_x) * K_ref)); 
+        float K_ref = 0.1228f; // 用于换算返回的数值真实的数值
+        Move_TransfromX((int32_t)((packet_2->ref_x) * K_ref));
         HAL_Delay(500);
-        
+
         Move_TransfromY((int32_t)((packet_2->ref_y) * K_ref * 1.33));
         HAL_Delay(500);
 
         txcmd_2[0] = 0x08;
         txcmd_2[1] = 0x01;
         HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
-        
     }
 }
 
-//这里第十个函数的话，那就要看packet2.order2的内容了，所以要修改，不能套用之前的
+// 这里第十个函数的话，那就要看packet2.order2的内容了，所以要修改，不能套用之前的
 
 void task_9(Packet2 *packet_2) // 移动到粗加工去第一个颜色前面
 {
-    if(packet_2->taskID == 0x09&&packet_2->taskstate == 0x01)
+    if (packet_2->taskID == 0x09 && packet_2->taskstate == 0x01)
     {
         Move_TransfromX(-50);
         HAL_Delay(500);
@@ -802,20 +785,19 @@ void task_9(Packet2 *packet_2) // 移动到粗加工去第一个颜色前面
         txcmd_2[1] = 0x01;
         HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
     }
-    
 }
 
 void task_10(Packet2 *packet_2) // 这个是任务10，就是把所有东西都写进去，然后直接返回
 {
     static uint8_t into_count = 0;
     static int flag = 0;
-    
-    while(1)
-    {   
 
-        if(packet_2->taskstate == 0&&flag == 0)
+    while (1)
+    {
 
-        {   
+        if (packet_2->taskstate == 0 && flag == 0)
+
+        {
             switch (into_count)
             {
             case 0:
@@ -825,7 +807,7 @@ void task_10(Packet2 *packet_2) // 这个是任务10，就是把所有东西都�
                 txcmd_2[1] = 0x00;
                 HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
                 break;
-            
+
             case 1:
                 Move_TransformXYZ_Micro(packet_2);
 
@@ -838,7 +820,7 @@ void task_10(Packet2 *packet_2) // 这个是任务10，就是把所有东西都�
 
                 txcmd_2[0] = 10;
                 txcmd_2[1] = 0x00;
-                HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);    
+                HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
                 break;
             default:
                 break;
@@ -846,55 +828,54 @@ void task_10(Packet2 *packet_2) // 这个是任务10，就是把所有东西都�
             into_count++;
             flag = 1;
         }
-        else if(packet_2->taskstate == 1&&flag == 1)
-        {   
+        else if (packet_2->taskstate == 1 && flag == 1)
+        {
             switch (into_count)
             {
 
             case 1:
-                Move_TransfromY(Coulor_feedback(packet_2->order2[1])); 
+                Move_TransfromY(Coulor_feedback(packet_2->order2[1]));
                 HAL_Delay(2000);
                 flag = 0;
 
                 txcmd_2[0] = 0x09;
                 txcmd_2[1] = 0x01;
                 HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
-            break;
+                break;
             case 2:
-                Move_TransfromY(Coulor_feedback(packet_2->order2[2])); 
+                Move_TransfromY(Coulor_feedback(packet_2->order2[2]));
                 HAL_Delay(2000);
                 flag = 0;
 
                 txcmd_2[0] = 0x09;
                 txcmd_2[1] = 0x01;
                 HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
-            break;
+                break;
             case 3:
-                Move_TransfromY(Coulor_feedback(packet_2->order2[0])); 
+                Move_TransfromY(Coulor_feedback(packet_2->order2[0]));
                 HAL_Delay(2000);
                 flag = 0;
 
                 txcmd_2[0] = 0x09;
                 txcmd_2[1] = 0x01;
                 HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
-            break;
+                break;
             default:
                 break;
             }
-            
         }
-        else if (packet_2->taskstate == 2&&flag == 0)
+        else if (packet_2->taskstate == 2 && flag == 0)
         {
-            Move_TransfromY(Coulor_feedback(packet_2->order2[1])); 
+            Move_TransfromY(Coulor_feedback(packet_2->order2[1]));
             HAL_Delay(2000);
             flag = 1;
             txcmd_2[0] = 0x09;
             txcmd_2[1] = 0x01;
             HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
         }
-        else if (packet_2->taskstate == 3&&flag == 1)
+        else if (packet_2->taskstate == 3 && flag == 1)
         {
-            Move_TransfromY(Coulor_feedback(packet_2->order2[2])); 
+            Move_TransfromY(Coulor_feedback(packet_2->order2[2]));
             HAL_Delay(2000);
             flag = 0;
             txcmd_2[0] = 0x09;
@@ -902,9 +883,7 @@ void task_10(Packet2 *packet_2) // 这个是任务10，就是把所有东西都�
             HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
             break;
         }
-        
     }
-
 }
 
 void task_11(Packet2 *packet_2) // 移动到精确加工区
@@ -932,14 +911,14 @@ void task_11(Packet2 *packet_2) // 移动到精确加工区
 void task_12(Packet2 *packet_2) // 这个是任务13，就是把所有东西都写进去，然后直接返回
 {
     static uint8_t into_count = 0;
-    static int flag = 0; 
+    static int flag = 0;
 
-    while(1)
-    {   
+    while (1)
+    {
 
-        if(packet_2->taskstate == 0&&flag == 0)
+        if (packet_2->taskstate == 0 && flag == 0)
 
-        {   
+        {
             switch (into_count)
             {
             case 0:
@@ -949,7 +928,7 @@ void task_12(Packet2 *packet_2) // 这个是任务13，就是把所有东西都�
                 txcmd_2[1] = 0x00;
                 HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
                 break;
-            
+
             case 1:
                 Move_TransformXYZ_Micro(packet_2);
 
@@ -962,7 +941,7 @@ void task_12(Packet2 *packet_2) // 这个是任务13，就是把所有东西都�
 
                 txcmd_2[0] = 12;
                 txcmd_2[1] = 0x00;
-                HAL_UART_Transmit(&huart2, txcmd_2, 2, 100); 
+                HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
                 break;
             default:
                 break;
@@ -970,39 +949,37 @@ void task_12(Packet2 *packet_2) // 这个是任务13，就是把所有东西都�
             into_count++;
             flag = 1;
         }
-        else if(packet_2->taskstate == 1&&flag == 1)
-        {   
+        else if (packet_2->taskstate == 1 && flag == 1)
+        {
             switch (into_count)
             {
 
             case 1:
-                Move_TransfromY(Coulor_feedback(packet_2->order2[1])); 
+                Move_TransfromY(Coulor_feedback(packet_2->order2[1]));
                 HAL_Delay(2000);
                 flag = 0;
 
                 txcmd_2[0] = 11;
                 txcmd_2[1] = 0x01;
                 HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
-            break;
+                break;
             case 2:
-                Move_TransfromY(Coulor_feedback(packet_2->order2[2])); 
+                Move_TransfromY(Coulor_feedback(packet_2->order2[2]));
                 HAL_Delay(2000);
                 flag = 0;
 
                 txcmd_2[0] = 11;
                 txcmd_2[1] = 0x01;
                 HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
-            break;
+                break;
             default:
                 break;
             }
-            
         }
-        else if(into_count == 3&&flag == 1)
+        else if (into_count == 3 && flag == 1)
         {
             break;
         }
-        
     }
 }
 
@@ -1013,8 +990,7 @@ void task_13(Packet2 *packet_2)
 
     Move_TransfromY(-905 + Coulor_feedback(GREEN));
     HAL_Delay(2500);
-    
-    
+
     Move_TransfromX(-1785);
     HAL_Delay(4000);
 
@@ -1022,8 +998,7 @@ void task_13(Packet2 *packet_2)
 
     txcmd_2[0] = 13;
     txcmd_2[1] = 0x01;
-    HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);   
-
+    HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
 }
 // 可以那些任务四的任务返回，就自己进行，别的就按照程序去返回。
 void txcmd2_transmit(uint8_t *txcmd_2, Packet2 *packet_2)
@@ -1031,7 +1006,7 @@ void txcmd2_transmit(uint8_t *txcmd_2, Packet2 *packet_2)
 
     txcmd_2[0] = packet_2->taskID; // id
     // txcmd_2[2] = 0x00;//这个就看函数自己返回什么吧
-    txcmd_2[1] = 0x01;                           // 完成了
+    txcmd_2[1] = 0x01;                              // 完成了
     HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFFFF); // 10ms
 }
 
@@ -1040,79 +1015,122 @@ void task_sum(Packet2 *packet_2)
     static TaskState current_state = TASK_IDLE;
     static TaskState last_executed_state = TASK_IDLE;
 
-
     // 状态转换
-    if (current_state != packet_2->taskID) {
+    if (current_state != packet_2->taskID)
+    {
         current_state = packet_2->taskID;
     }
 
     // 如果当前任务已经执行过，直接返回
-    if (current_state == last_executed_state && current_state != TASK_IDLE) {
+    if (current_state == last_executed_state && current_state != TASK_IDLE)
+    {
         return 1;
     }
 
     // 状态执行
-    switch (current_state) {
-        case TASK_1:
-            task_1();
-            break;
+    switch (current_state)
+    {
+    case TASK_1:
+        task_1();
+        break;
 
-        case TASK_2:
-            task_2_real(packet_2);
-            break;
+    case TASK_2:
+        task_2_real(packet_2);
+        break;
 
-        case TASK_3:
-            task_3( packet_2);   
-            break;
+    case TASK_3:
+        task_3(packet_2);
+        break;
 
-        case TASK_4:
-            task_4(packet_2);
-            break;
+    case TASK_4:
+        task_4(packet_2);
+        break;
 
-        case TASK_5:
-            task_5( packet_2);
-            break;
+    case TASK_5:
+        task_5(packet_2);
+        break;
 
-        case TASK_6:
-            task_6(packet_2);
-            break;
+    case TASK_6:
+        task_6(packet_2);
+        break;
 
-        case TASK_7:
-            task_7();       
-            break;
+    case TASK_7:
+        task_7();
+        break;
 
-        case TASK_8:
-            task_8(packet_2);
-            break;
+    case TASK_8:
+        task_8(packet_2);
+        break;
 
-        case TASK_9:
-            task_9(packet_2);
-            break;
+    case TASK_9:
+        task_9(packet_2);
+        break;
 
-        case TASK_10:
-            task_10(packet_2);
-            break;
+    case TASK_10:
+        task_10(packet_2);
+        break;
 
-        case TASK_11:
-            task_11(packet_2);
-            break;
+    case TASK_11:
+        task_11(packet_2);
+        break;
 
-        case TASK_12:
-            task_12(packet_2);
-            break;
+    case TASK_12:
+        task_12(packet_2);
+        break;
 
-        case TASK_13:
-            task_13(packet_2);
-            break;
+    case TASK_13:
+        task_13(packet_2);
+        break;
 
-        default:
-            return 0;
+    default:
+        return 0;
     }
-
 
     // 记录当前执行的任务状态
     last_executed_state = current_state;
 
     HAL_Delay(100);
     return 1;
+}
+
+void omega_calc()
+{
+    static int wrap_count = 0;   // 静态本地变量，记录圈数
+    static float prev_omega = 0; // 静态本地变量，记录上一次的角度
+
+    if (new_data_available)
+    {                               // 检查新数据是否可用
+        new_data_available = false; // 清除标志
+
+        if (rxcmd5_app[1] == 0x53)
+        {
+            // 计算当前角度（-180 到 180 度）
+            float omega_1 = ((float)((int16_t)((rxcmd5_app[7] << 8) | rxcmd5_app[6]))) / 32768 * 180;
+
+            // 检测跳变并更新圈数
+            if (prev_omega < 180 && prev_omega > 90 && omega_1 < -90 && omega_1 > -180)
+            {
+                wrap_count++; // 正向跳变（经过 180 度）
+            }
+            else if (prev_omega < -90 && prev_omega > -180 && omega_1 > 90  && omega_1 < 180)
+            {
+                wrap_count--; // 负向跳变（经过 -180 度）
+            }
+            if(omega_1 != 180 && omega_1 != -180)
+            {
+                // 计算实际角度
+            omega = omega_1 + wrap_count * 360.0f;
+
+            // 更新上一次的角度
+            prev_omega = omega_1;
+
+            // return omega;
+
+            }
+
+            
+        }
+    }
+
+    // return 0;  // 如果条件不满足，返回 0
 }

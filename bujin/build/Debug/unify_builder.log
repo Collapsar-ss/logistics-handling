@@ -4130,3 +4130,1188 @@ These source files will be recompiled
 [2024-12-23 13:47:03]	[done]
 	build successfully !
 
+[2025-01-04 00:00:08]	[info] incremental build: 30 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\usart.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\bsp.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\delay.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\fifo.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\dma.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\freertos.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\gpio.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_timebase_tim.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_it.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\system_stm32f4xx.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\usart.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_cortex.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma_ex.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_exti.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ex.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ramfunc.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_gpio.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr_ex.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc_ex.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim_ex.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_uart.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+
+[2025-01-04 00:00:09]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/Src -ICore/BSP -ICore/APP -IDrivers/STM32F4xx_HAL_Driver/Src -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/Src/main.o -MMD ./Core/Src/main.c
+   at unify_builder.Program.compileByMulThread(Int32 thrNum, CmdInfo[] cmds_, List`1 errLogs)
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/Src/freertos.c:21:10: fatal error: FreeRTOS.h: No such file or directory
+   21 | #include "FreeRTOS.h"
+      |          ^~~~~~~~~~~~
+compilation terminated.
+In file included from ./Core/APP/app.c:1:
+./Core/APP/app.h:121:1: error: unknown type name 'voidt'; did you mean 'void'?
+  121 | voidt omega_calc(void );
+      | ^~~~~
+      | void
+./Core/APP/app.c: In function 'task_sum':
+./Core/APP/app.c:1027:16: warning: 'return' with a value, in function returning void [-Wreturn-type]
+ 1027 |         return 1;
+      |                ^
+./Core/APP/app.c:1013:6: note: declared here
+ 1013 | void task_sum(Packet2 *packet_2)
+      |      ^~~~~~~~
+./Core/APP/app.c:1086:16: warning: 'return' with a value, in function returning void [-Wreturn-type]
+ 1086 |         return 0;
+      |                ^
+./Core/APP/app.c:1013:6: note: declared here
+ 1013 | void task_sum(Packet2 *packet_2)
+      |      ^~~~~~~~
+./Core/APP/app.c:1093:12: warning: 'return' with a value, in function returning void [-Wreturn-type]
+ 1093 |     return 1;
+      |            ^
+./Core/APP/app.c:1013:6: note: declared here
+ 1013 | void task_sum(Packet2 *packet_2)
+      |      ^~~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:1096:6: error: conflicting types for 'omega_calc'; have 'void()'
+ 1096 | void omega_calc()
+      |      ^~~~~~~~~~
+./Core/APP/app.h:121:7: note: previous declaration of 'omega_calc' with type 'int(void)'
+  121 | voidt omega_calc(void );
+      |       ^~~~~~~~~~
+./Core/APP/app.c: In function 'omega_calc':
+./Core/APP/app.c:1101:9: error: 'new_data_available' undeclared (first use in this function)
+ 1101 |     if (new_data_available)
+      |         ^~~~~~~~~~~~~~~~~~
+./Core/APP/app.c:1101:9: note: each undeclared identifier is reported only once for each function it appears in
+./Core/APP/app.c:1105:13: error: 'rxcmd5_app' undeclared (first use in this function)
+ 1105 |         if (rxcmd5_app[1] == 0x53)
+      |             ^~~~~~~~~~
+./Core/Src/main.c:21:10: fatal error: cmsis_os.h: No such file or directory
+   21 | #include "cmsis_os.h"
+      |          ^~~~~~~~~~~~
+compilation terminated.
+
+[2025-01-04 00:02:25]	[info] incremental build: 21 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\freertos.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\system_stm32f4xx.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\usart.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_cortex.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma_ex.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_exti.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ex.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ramfunc.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_gpio.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr_ex.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc_ex.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim_ex.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_uart.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+
+[2025-01-04 00:02:26]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/Src -ICore/BSP -ICore/APP -IDrivers/STM32F4xx_HAL_Driver/Src -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/app.o -MMD ./Core/APP/app.c
+   at unify_builder.Program.compileByMulThread(Int32 thrNum, CmdInfo[] cmds_, List`1 errLogs)
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/Src/freertos.c:21:10: fatal error: FreeRTOS.h: No such file or directory
+   21 | #include "FreeRTOS.h"
+      |          ^~~~~~~~~~~~
+compilation terminated.
+./Core/Src/main.c:21:10: fatal error: cmsis_os.h: No such file or directory
+   21 | #include "cmsis_os.h"
+      |          ^~~~~~~~~~~~
+compilation terminated.
+In file included from ./Core/APP/app.c:1:
+./Core/APP/app.h:121:1: error: unknown type name 'voidt'; did you mean 'void'?
+  121 | voidt omega_calc(void );
+      | ^~~~~
+      | void
+./Core/APP/app.c: In function 'task_sum':
+./Core/APP/app.c:1027:16: warning: 'return' with a value, in function returning void [-Wreturn-type]
+ 1027 |         return 1;
+      |                ^
+./Core/APP/app.c:1013:6: note: declared here
+ 1013 | void task_sum(Packet2 *packet_2)
+      |      ^~~~~~~~
+./Core/APP/app.c:1086:16: warning: 'return' with a value, in function returning void [-Wreturn-type]
+ 1086 |         return 0;
+      |                ^
+./Core/APP/app.c:1013:6: note: declared here
+ 1013 | void task_sum(Packet2 *packet_2)
+      |      ^~~~~~~~
+./Core/APP/app.c:1093:12: warning: 'return' with a value, in function returning void [-Wreturn-type]
+ 1093 |     return 1;
+      |            ^
+./Core/APP/app.c:1013:6: note: declared here
+ 1013 | void task_sum(Packet2 *packet_2)
+      |      ^~~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:1096:6: error: conflicting types for 'omega_calc'; have 'void()'
+ 1096 | void omega_calc()
+      |      ^~~~~~~~~~
+./Core/APP/app.h:121:7: note: previous declaration of 'omega_calc' with type 'int(void)'
+  121 | voidt omega_calc(void );
+      |       ^~~~~~~~~~
+./Core/APP/app.c: In function 'omega_calc':
+./Core/APP/app.c:1101:9: error: 'new_data_available' undeclared (first use in this function)
+ 1101 |     if (new_data_available)
+      |         ^~~~~~~~~~~~~~~~~~
+./Core/APP/app.c:1101:9: note: each undeclared identifier is reported only once for each function it appears in
+./Core/APP/app.c:1105:13: error: 'rxcmd5_app' undeclared (first use in this function)
+ 1105 |         if (rxcmd5_app[1] == 0x53)
+      |             ^~~~~~~~~~
+
+[2025-01-04 00:32:41]	[info] incremental build: 18 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\freertos.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_cortex.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma_ex.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_exti.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ex.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ramfunc.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_gpio.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr_ex.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc_ex.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim_ex.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_uart.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+
+[2025-01-04 00:32:41]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/Src -ICore/BSP -ICore/APP -IDrivers/STM32F4xx_HAL_Driver/Src -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/app.o -MMD ./Core/APP/app.c
+   at unify_builder.Program.compileByMulThread(Int32 thrNum, CmdInfo[] cmds_, List`1 errLogs)
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/Src/freertos.c:21:10: fatal error: FreeRTOS.h: No such file or directory
+   21 | #include "FreeRTOS.h"
+      |          ^~~~~~~~~~~~
+compilation terminated.
+./Core/Src/main.c:21:10: fatal error: cmsis_os.h: No such file or directory
+   21 | #include "cmsis_os.h"
+      |          ^~~~~~~~~~~~
+compilation terminated.
+In file included from ./Core/APP/app.c:1:
+./Core/APP/app.h:121:1: error: unknown type name 'voidt'; did you mean 'void'?
+  121 | voidt omega_calc(void );
+      | ^~~~~
+      | void
+./Core/APP/app.c: In function 'task_sum':
+./Core/APP/app.c:1027:16: warning: 'return' with a value, in function returning void [-Wreturn-type]
+ 1027 |         return 1;
+      |                ^
+./Core/APP/app.c:1013:6: note: declared here
+ 1013 | void task_sum(Packet2 *packet_2)
+      |      ^~~~~~~~
+./Core/APP/app.c:1086:16: warning: 'return' with a value, in function returning void [-Wreturn-type]
+ 1086 |         return 0;
+      |                ^
+./Core/APP/app.c:1013:6: note: declared here
+ 1013 | void task_sum(Packet2 *packet_2)
+      |      ^~~~~~~~
+./Core/APP/app.c:1093:12: warning: 'return' with a value, in function returning void [-Wreturn-type]
+ 1093 |     return 1;
+      |            ^
+./Core/APP/app.c:1013:6: note: declared here
+ 1013 | void task_sum(Packet2 *packet_2)
+      |      ^~~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:1096:6: error: conflicting types for 'omega_calc'; have 'void()'
+ 1096 | void omega_calc()
+      |      ^~~~~~~~~~
+./Core/APP/app.h:121:7: note: previous declaration of 'omega_calc' with type 'int(void)'
+  121 | voidt omega_calc(void );
+      |       ^~~~~~~~~~
+./Core/APP/app.c: In function 'omega_calc':
+./Core/APP/app.c:1101:9: error: 'new_data_available' undeclared (first use in this function)
+ 1101 |     if (new_data_available)
+      |         ^~~~~~~~~~~~~~~~~~
+./Core/APP/app.c:1101:9: note: each undeclared identifier is reported only once for each function it appears in
+./Core/APP/app.c:1105:13: error: 'rxcmd5_app' undeclared (first use in this function)
+ 1105 |         if (rxcmd5_app[1] == 0x53)
+      |             ^~~~~~~~~~
+
+[2025-01-04 00:39:19]	[info] incremental build: 15 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\freertos.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_exti.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ex.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ramfunc.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_gpio.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr_ex.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc_ex.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim_ex.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_uart.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+
+[2025-01-04 00:39:19]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/Src -ICore/BSP -ICore/APP -IDrivers/STM32F4xx_HAL_Driver/Src -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/app.o -MMD ./Core/APP/app.c
+   at unify_builder.Program.compileByMulThread(Int32 thrNum, CmdInfo[] cmds_, List`1 errLogs)
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/Src/freertos.c:21:10: fatal error: FreeRTOS.h: No such file or directory
+   21 | #include "FreeRTOS.h"
+      |          ^~~~~~~~~~~~
+compilation terminated.
+./Core/Src/main.c:21:10: fatal error: cmsis_os.h: No such file or directory
+   21 | #include "cmsis_os.h"
+      |          ^~~~~~~~~~~~
+compilation terminated.
+In file included from ./Core/APP/app.c:1:
+./Core/APP/app.h:121:1: error: unknown type name 'voidt'; did you mean 'void'?
+  121 | voidt omega_calc(void );
+      | ^~~~~
+      | void
+./Core/APP/app.c: In function 'task_sum':
+./Core/APP/app.c:1027:16: warning: 'return' with a value, in function returning void [-Wreturn-type]
+ 1027 |         return 1;
+      |                ^
+./Core/APP/app.c:1013:6: note: declared here
+ 1013 | void task_sum(Packet2 *packet_2)
+      |      ^~~~~~~~
+./Core/APP/app.c:1086:16: warning: 'return' with a value, in function returning void [-Wreturn-type]
+ 1086 |         return 0;
+      |                ^
+./Core/APP/app.c:1013:6: note: declared here
+ 1013 | void task_sum(Packet2 *packet_2)
+      |      ^~~~~~~~
+./Core/APP/app.c:1093:12: warning: 'return' with a value, in function returning void [-Wreturn-type]
+ 1093 |     return 1;
+      |            ^
+./Core/APP/app.c:1013:6: note: declared here
+ 1013 | void task_sum(Packet2 *packet_2)
+      |      ^~~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:1096:6: error: conflicting types for 'omega_calc'; have 'void()'
+ 1096 | void omega_calc()
+      |      ^~~~~~~~~~
+./Core/APP/app.h:121:7: note: previous declaration of 'omega_calc' with type 'int(void)'
+  121 | voidt omega_calc(void );
+      |       ^~~~~~~~~~
+./Core/APP/app.c: In function 'omega_calc':
+./Core/APP/app.c:1101:9: error: 'new_data_available' undeclared (first use in this function)
+ 1101 |     if (new_data_available)
+      |         ^~~~~~~~~~~~~~~~~~
+./Core/APP/app.c:1101:9: note: each undeclared identifier is reported only once for each function it appears in
+./Core/APP/app.c:1105:13: error: 'rxcmd5_app' undeclared (first use in this function)
+ 1105 |         if (rxcmd5_app[1] == 0x53)
+      |             ^~~~~~~~~~
+
+[2025-01-04 00:40:55]	[info] incremental build: 12 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\freertos.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ramfunc.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_gpio.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr_ex.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc_ex.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim_ex.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_uart.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+
+[2025-01-04 00:40:56]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -IMiddlewares -ICore/Src -ICore/BSP -ICore/APP -IDrivers/STM32F4xx_HAL_Driver/Src -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/app.o -MMD ./Core/APP/app.c
+   at unify_builder.Program.compileByMulThread(Int32 thrNum, CmdInfo[] cmds_, List`1 errLogs)
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/Src/freertos.c:21:10: fatal error: FreeRTOS.h: No such file or directory
+   21 | #include "FreeRTOS.h"
+      |          ^~~~~~~~~~~~
+compilation terminated.
+./Core/Src/main.c:21:10: fatal error: cmsis_os.h: No such file or directory
+   21 | #include "cmsis_os.h"
+      |          ^~~~~~~~~~~~
+compilation terminated.
+In file included from ./Core/APP/app.c:1:
+./Core/APP/app.h:121:1: error: unknown type name 'voidt'; did you mean 'void'?
+  121 | voidt omega_calc(void );
+      | ^~~~~
+      | void
+./Core/APP/app.c: In function 'task_sum':
+./Core/APP/app.c:1027:16: warning: 'return' with a value, in function returning void [-Wreturn-type]
+ 1027 |         return 1;
+      |                ^
+./Core/APP/app.c:1013:6: note: declared here
+ 1013 | void task_sum(Packet2 *packet_2)
+      |      ^~~~~~~~
+./Core/APP/app.c:1086:16: warning: 'return' with a value, in function returning void [-Wreturn-type]
+ 1086 |         return 0;
+      |                ^
+./Core/APP/app.c:1013:6: note: declared here
+ 1013 | void task_sum(Packet2 *packet_2)
+      |      ^~~~~~~~
+./Core/APP/app.c:1093:12: warning: 'return' with a value, in function returning void [-Wreturn-type]
+ 1093 |     return 1;
+      |            ^
+./Core/APP/app.c:1013:6: note: declared here
+ 1013 | void task_sum(Packet2 *packet_2)
+      |      ^~~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:1096:6: error: conflicting types for 'omega_calc'; have 'void()'
+ 1096 | void omega_calc()
+      |      ^~~~~~~~~~
+./Core/APP/app.h:121:7: note: previous declaration of 'omega_calc' with type 'int(void)'
+  121 | voidt omega_calc(void );
+      |       ^~~~~~~~~~
+./Core/APP/app.c: In function 'omega_calc':
+./Core/APP/app.c:1101:9: error: 'new_data_available' undeclared (first use in this function)
+ 1101 |     if (new_data_available)
+      |         ^~~~~~~~~~~~~~~~~~
+./Core/APP/app.c:1101:9: note: each undeclared identifier is reported only once for each function it appears in
+./Core/APP/app.c:1105:13: error: 'rxcmd5_app' undeclared (first use in this function)
+ 1105 |         if (rxcmd5_app[1] == 0x53)
+      |             ^~~~~~~~~~
+
+[2025-01-04 00:46:14]	[info] incremental build: 9 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\freertos.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr_ex.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc_ex.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim_ex.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_uart.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+
+[2025-01-04 00:46:14]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -IMiddlewares/Third_Party/FreeRTOS/Source/include -ICore/Src -ICore/BSP -ICore/APP -IDrivers/STM32F4xx_HAL_Driver/Src -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/app.o -MMD ./Core/APP/app.c
+   at unify_builder.Program.compileByMulThread(Int32 thrNum, CmdInfo[] cmds_, List`1 errLogs)
+   at unify_builder.Program.Main(String[] args_)
+---
+In file included from Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h:62,
+                 from ./Core/Src/freertos.c:21:
+Middlewares/Third_Party/FreeRTOS/Source/include/portable.h:52:18: fatal error: portmacro.h: No such file or directory
+   52 |         #include "portmacro.h"
+      |                  ^~~~~~~~~~~~~
+compilation terminated.
+./Core/Src/main.c:21:10: fatal error: cmsis_os.h: No such file or directory
+   21 | #include "cmsis_os.h"
+      |          ^~~~~~~~~~~~
+compilation terminated.
+In file included from ./Core/APP/app.c:1:
+./Core/APP/app.h:121:1: error: unknown type name 'voidt'; did you mean 'void'?
+  121 | voidt omega_calc(void );
+      | ^~~~~
+      | void
+./Core/APP/app.c: In function 'task_sum':
+./Core/APP/app.c:1027:16: warning: 'return' with a value, in function returning void [-Wreturn-type]
+ 1027 |         return 1;
+      |                ^
+./Core/APP/app.c:1013:6: note: declared here
+ 1013 | void task_sum(Packet2 *packet_2)
+      |      ^~~~~~~~
+./Core/APP/app.c:1086:16: warning: 'return' with a value, in function returning void [-Wreturn-type]
+ 1086 |         return 0;
+      |                ^
+./Core/APP/app.c:1013:6: note: declared here
+ 1013 | void task_sum(Packet2 *packet_2)
+      |      ^~~~~~~~
+./Core/APP/app.c:1093:12: warning: 'return' with a value, in function returning void [-Wreturn-type]
+ 1093 |     return 1;
+      |            ^
+./Core/APP/app.c:1013:6: note: declared here
+ 1013 | void task_sum(Packet2 *packet_2)
+      |      ^~~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:1096:6: error: conflicting types for 'omega_calc'; have 'void()'
+ 1096 | void omega_calc()
+      |      ^~~~~~~~~~
+./Core/APP/app.h:121:7: note: previous declaration of 'omega_calc' with type 'int(void)'
+  121 | voidt omega_calc(void );
+      |       ^~~~~~~~~~
+./Core/APP/app.c: In function 'omega_calc':
+./Core/APP/app.c:1101:9: error: 'new_data_available' undeclared (first use in this function)
+ 1101 |     if (new_data_available)
+      |         ^~~~~~~~~~~~~~~~~~
+./Core/APP/app.c:1101:9: note: each undeclared identifier is reported only once for each function it appears in
+./Core/APP/app.c:1105:13: error: 'rxcmd5_app' undeclared (first use in this function)
+ 1105 |         if (rxcmd5_app[1] == 0x53)
+      |             ^~~~~~~~~~
+
+[2025-01-04 00:46:50]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -IMiddlewares -ICore/Src -ICore/BSP -ICore/APP -IDrivers/STM32F4xx_HAL_Driver/Src -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/Src/main.o -MMD ./Core/Src/main.c
+   at unify_builder.Program.compileByMulThread(Int32 thrNum, CmdInfo[] cmds_, List`1 errLogs)
+   at unify_builder.Program.Main(String[] args_)
+---
+In file included from ./Core/APP/app.c:1:
+./Core/APP/app.h:121:1: error: unknown type name 'voidt'; did you mean 'void'?
+  121 | voidt omega_calc(void );
+      | ^~~~~
+      | void
+./Core/APP/app.c: In function 'task_sum':
+./Core/APP/app.c:1027:16: warning: 'return' with a value, in function returning void [-Wreturn-type]
+ 1027 |         return 1;
+      |                ^
+./Core/APP/app.c:1013:6: note: declared here
+ 1013 | void task_sum(Packet2 *packet_2)
+      |      ^~~~~~~~
+./Core/APP/app.c:1086:16: warning: 'return' with a value, in function returning void [-Wreturn-type]
+ 1086 |         return 0;
+      |                ^
+./Core/APP/app.c:1013:6: note: declared here
+ 1013 | void task_sum(Packet2 *packet_2)
+      |      ^~~~~~~~
+./Core/APP/app.c:1093:12: warning: 'return' with a value, in function returning void [-Wreturn-type]
+ 1093 |     return 1;
+      |            ^
+./Core/APP/app.c:1013:6: note: declared here
+ 1013 | void task_sum(Packet2 *packet_2)
+      |      ^~~~~~~~
+./Core/APP/app.c: At top level:
+./Core/APP/app.c:1096:6: error: conflicting types for 'omega_calc'; have 'void()'
+ 1096 | void omega_calc()
+      |      ^~~~~~~~~~
+./Core/APP/app.h:121:7: note: previous declaration of 'omega_calc' with type 'int(void)'
+  121 | voidt omega_calc(void );
+      |       ^~~~~~~~~~
+./Core/APP/app.c: In function 'omega_calc':
+./Core/APP/app.c:1101:9: error: 'new_data_available' undeclared (first use in this function)
+ 1101 |     if (new_data_available)
+      |         ^~~~~~~~~~~~~~~~~~
+./Core/APP/app.c:1101:9: note: each undeclared identifier is reported only once for each function it appears in
+./Core/APP/app.c:1105:13: error: 'rxcmd5_app' undeclared (first use in this function)
+ 1105 |         if (rxcmd5_app[1] == 0x53)
+      |             ^~~~~~~~~~
+./Core/Src/freertos.c:21:10: fatal error: FreeRTOS.h: No such file or directory
+   21 | #include "FreeRTOS.h"
+      |          ^~~~~~~~~~~~
+compilation terminated.
+./Core/Src/main.c:21:10: fatal error: cmsis_os.h: No such file or directory
+   21 | #include "cmsis_os.h"
+      |          ^~~~~~~~~~~~
+compilation terminated.
+
+[2025-01-04 00:47:07]	[info] incremental build: 9 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\freertos.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr_ex.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc_ex.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim_ex.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_uart.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+
+[2025-01-04 00:47:08]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -IMiddlewares -ICore/Src -ICore/BSP -ICore/APP -IDrivers/STM32F4xx_HAL_Driver/Src -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/app.o -MMD ./Core/APP/app.c
+   at unify_builder.Program.compileByMulThread(Int32 thrNum, CmdInfo[] cmds_, List`1 errLogs)
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/Src/freertos.c:21:10: fatal error: FreeRTOS.h: No such file or directory
+   21 | #include "FreeRTOS.h"
+      |          ^~~~~~~~~~~~
+compilation terminated.
+./Core/Src/main.c:21:10: fatal error: cmsis_os.h: No such file or directory
+   21 | #include "cmsis_os.h"
+      |          ^~~~~~~~~~~~
+compilation terminated.
+./Core/APP/app.c: In function 'task_sum':
+./Core/APP/app.c:1027:16: warning: 'return' with a value, in function returning void [-Wreturn-type]
+ 1027 |         return 1;
+      |                ^
+./Core/APP/app.c:1013:6: note: declared here
+ 1013 | void task_sum(Packet2 *packet_2)
+      |      ^~~~~~~~
+./Core/APP/app.c:1086:16: warning: 'return' with a value, in function returning void [-Wreturn-type]
+ 1086 |         return 0;
+      |                ^
+./Core/APP/app.c:1013:6: note: declared here
+ 1013 | void task_sum(Packet2 *packet_2)
+      |      ^~~~~~~~
+./Core/APP/app.c:1093:12: warning: 'return' with a value, in function returning void [-Wreturn-type]
+ 1093 |     return 1;
+      |            ^
+./Core/APP/app.c:1013:6: note: declared here
+ 1013 | void task_sum(Packet2 *packet_2)
+      |      ^~~~~~~~
+./Core/APP/app.c: In function 'omega_calc':
+./Core/APP/app.c:1101:9: error: 'new_data_available' undeclared (first use in this function)
+ 1101 |     if (new_data_available)
+      |         ^~~~~~~~~~~~~~~~~~
+./Core/APP/app.c:1101:9: note: each undeclared identifier is reported only once for each function it appears in
+./Core/APP/app.c:1105:13: error: 'rxcmd5_app' undeclared (first use in this function)
+ 1105 |         if (rxcmd5_app[1] == 0x53)
+      |             ^~~~~~~~~~
+
+[2025-01-04 00:48:37]	[info] incremental build: 19 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\freertos.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr_ex.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc_ex.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim_ex.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_uart.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS_V2\cmsis_os2.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\croutine.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\event_groups.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\list.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\GCC\ARM_CM4F\port.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\MemMang\heap_4.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\queue.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\stream_buffer.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\tasks.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\timers.c': object (.o) file not exist
+
+[2025-01-04 00:48:38]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -IMiddlewares -ICore/Src -ICore/BSP -ICore/APP -IDrivers/STM32F4xx_HAL_Driver/Src -IMiddlewares/Third_Party/FreeRTOS/Source -IMiddlewares/Third_Party/FreeRTOS/Source/portable/MemMang -IMiddlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/Src/main.o -MMD ./Core/Src/main.c
+   at unify_builder.Program.compileByMulThread(Int32 thrNum, CmdInfo[] cmds_, List`1 errLogs)
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/APP/app.c: In function 'task_sum':
+./Core/APP/app.c:1027:16: warning: 'return' with a value, in function returning void [-Wreturn-type]
+ 1027 |         return 1;
+      |                ^
+./Core/APP/app.c:1013:6: note: declared here
+ 1013 | void task_sum(Packet2 *packet_2)
+      |      ^~~~~~~~
+./Core/APP/app.c:1086:16: warning: 'return' with a value, in function returning void [-Wreturn-type]
+ 1086 |         return 0;
+      |                ^
+./Core/APP/app.c:1013:6: note: declared here
+ 1013 | void task_sum(Packet2 *packet_2)
+      |      ^~~~~~~~
+./Core/APP/app.c:1093:12: warning: 'return' with a value, in function returning void [-Wreturn-type]
+ 1093 |     return 1;
+      |            ^
+./Core/APP/app.c:1013:6: note: declared here
+ 1013 | void task_sum(Packet2 *packet_2)
+      |      ^~~~~~~~
+./Core/APP/app.c: In function 'omega_calc':
+./Core/APP/app.c:1101:9: error: 'new_data_available' undeclared (first use in this function)
+ 1101 |     if (new_data_available)
+      |         ^~~~~~~~~~~~~~~~~~
+./Core/APP/app.c:1101:9: note: each undeclared identifier is reported only once for each function it appears in
+./Core/APP/app.c:1105:13: error: 'rxcmd5_app' undeclared (first use in this function)
+ 1105 |         if (rxcmd5_app[1] == 0x53)
+      |             ^~~~~~~~~~
+./Core/Src/main.c:104:7: error: conflicting types for 'omega'; have 'float'
+  104 | float omega = 0;
+      |       ^~~~~
+In file included from ./Core/Src/main.c:30:
+Core/APP/app.h:23:17: note: previous declaration of 'omega' with type 'uint16_t' {aka 'short unsigned int'}
+   23 | extern uint16_t omega;
+      |                 ^~~~~
+./Core/Src/main.c: In function 'HAL_UARTEx_RxEventCallback':
+./Core/Src/main.c:247:5: error: too many arguments to function 'HAL_UARTEx_ReceiveToIdle_DMA'
+  247 |     HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rxcmd5_dma, 16, 1000);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from Core/Inc/stm32f4xx_hal_conf.h:411,
+                 from Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:29,
+                 from Core/Inc/main.h:30,
+                 from ./Core/Src/main.c:20:
+Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h:735:19: note: declared here
+  735 | HAL_StatusTypeDef HAL_UARTEx_ReceiveToIdle_DMA(UART_HandleTypeDef *huart, uint8_t *pData, uint16_t Size);
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+[2025-01-04 00:49:32]	[info] incremental build: 15 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim_ex.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_uart.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Inc\stm32f4xx_hal_conf.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS_V2\cmsis_os2.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\croutine.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\event_groups.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\list.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\GCC\ARM_CM4F\port.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\MemMang\heap_4.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\queue.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\stream_buffer.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\tasks.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\timers.c': object (.o) file not exist
+
+[2025-01-04 00:49:33]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -IMiddlewares -ICore/Src -ICore/BSP -ICore/APP -IDrivers/STM32F4xx_HAL_Driver/Src -IMiddlewares/Third_Party/FreeRTOS/Source -IMiddlewares/Third_Party/FreeRTOS/Source/portable/MemMang -IMiddlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/Src/main.o -MMD ./Core/Src/main.c
+   at unify_builder.Program.compileByMulThread(Int32 thrNum, CmdInfo[] cmds_, List`1 errLogs)
+   at unify_builder.Program.Main(String[] args_)
+---
+In file included from ./Core/APP/app.c:1:
+./Core/APP/app.h:24:8: warning: type defaults to 'int' in declaration of 'new_data_available' [-Wimplicit-int]
+   24 | extern new_data_available;
+      |        ^~~~~~~~~~~~~~~~~~
+./Core/APP/app.c: In function 'task_sum':
+./Core/APP/app.c:1027:16: warning: 'return' with a value, in function returning void [-Wreturn-type]
+ 1027 |         return 1;
+      |                ^
+./Core/APP/app.c:1013:6: note: declared here
+ 1013 | void task_sum(Packet2 *packet_2)
+      |      ^~~~~~~~
+./Core/APP/app.c:1086:16: warning: 'return' with a value, in function returning void [-Wreturn-type]
+ 1086 |         return 0;
+      |                ^
+./Core/APP/app.c:1013:6: note: declared here
+ 1013 | void task_sum(Packet2 *packet_2)
+      |      ^~~~~~~~
+./Core/APP/app.c:1093:12: warning: 'return' with a value, in function returning void [-Wreturn-type]
+ 1093 |     return 1;
+      |            ^
+./Core/APP/app.c:1013:6: note: declared here
+ 1013 | void task_sum(Packet2 *packet_2)
+      |      ^~~~~~~~
+./Core/APP/app.c: In function 'omega_calc':
+./Core/APP/app.c:1105:13: error: 'rxcmd5_app' undeclared (first use in this function)
+ 1105 |         if (rxcmd5_app[1] == 0x53)
+      |             ^~~~~~~~~~
+./Core/APP/app.c:1105:13: note: each undeclared identifier is reported only once for each function it appears in
+In file included from ./Core/Src/main.c:30:
+Core/APP/app.h:24:8: warning: type defaults to 'int' in declaration of 'new_data_available' [-Wimplicit-int]
+   24 | extern new_data_available;
+      |        ^~~~~~~~~~~~~~~~~~
+./Core/Src/main.c:86:15: error: conflicting type qualifiers for 'new_data_available'
+   86 | volatile bool new_data_available = false;  // 标志位，表示新数据是否可用
+      |               ^~~~~~~~~~~~~~~~~~
+Core/APP/app.h:24:8: note: previous declaration of 'new_data_available' with type 'int'
+   24 | extern new_data_available;
+      |        ^~~~~~~~~~~~~~~~~~
+./Core/Src/main.c:104:7: error: conflicting types for 'omega'; have 'float'
+  104 | float omega = 0;
+      |       ^~~~~
+Core/APP/app.h:23:17: note: previous declaration of 'omega' with type 'uint16_t' {aka 'short unsigned int'}
+   23 | extern uint16_t omega;
+      |                 ^~~~~
+./Core/Src/main.c: In function 'HAL_UARTEx_RxEventCallback':
+./Core/Src/main.c:247:5: error: too many arguments to function 'HAL_UARTEx_ReceiveToIdle_DMA'
+  247 |     HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rxcmd5_dma, 16, 1000);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from Core/Inc/stm32f4xx_hal_conf.h:411,
+                 from Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:29,
+                 from Core/Inc/main.h:30,
+                 from ./Core/Src/main.c:20:
+Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h:735:19: note: declared here
+  735 | HAL_StatusTypeDef HAL_UARTEx_ReceiveToIdle_DMA(UART_HandleTypeDef *huart, uint8_t *pData, uint16_t Size);
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+[2025-01-04 00:50:41]	[info] incremental build: 11 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\croutine.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\event_groups.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\list.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\GCC\ARM_CM4F\port.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\MemMang\heap_4.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\queue.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\stream_buffer.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\tasks.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\timers.c': object (.o) file not exist
+
+[2025-01-04 00:50:41]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -IMiddlewares -ICore/Src -ICore/BSP -ICore/APP -IDrivers/STM32F4xx_HAL_Driver/Src -IMiddlewares/Third_Party/FreeRTOS/Source -IMiddlewares/Third_Party/FreeRTOS/Source/portable/MemMang -IMiddlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/app.o -MMD ./Core/APP/app.c
+   at unify_builder.Program.compileByMulThread(Int32 thrNum, CmdInfo[] cmds_, List`1 errLogs)
+   at unify_builder.Program.Main(String[] args_)
+---
+In file included from ./Core/Src/main.c:30:
+Core/APP/app.h:24:8: warning: type defaults to 'int' in declaration of 'new_data_available' [-Wimplicit-int]
+   24 | extern new_data_available;
+      |        ^~~~~~~~~~~~~~~~~~
+Core/APP/app.h:25:8: warning: type defaults to 'int' in declaration of 'rxcmd5_dma' [-Wimplicit-int]
+   25 | extern rxcmd5_dma;
+      |        ^~~~~~~~~~
+Core/APP/app.h:26:8: warning: type defaults to 'int' in declaration of 'rxcmd5_app' [-Wimplicit-int]
+   26 | extern rxcmd5_app;
+      |        ^~~~~~~~~~
+./Core/Src/main.c:84:9: error: conflicting types for 'rxcmd5_dma'; have 'uint8_t[16]' {aka 'unsigned char[16]'}
+   84 | uint8_t rxcmd5_dma[16];  // DMA 写入的缓冲区
+      |         ^~~~~~~~~~
+Core/APP/app.h:25:8: note: previous declaration of 'rxcmd5_dma' with type 'int'
+   25 | extern rxcmd5_dma;
+      |        ^~~~~~~~~~
+./Core/Src/main.c:85:9: error: conflicting types for 'rxcmd5_app'; have 'uint8_t[16]' {aka 'unsigned char[16]'}
+   85 | uint8_t rxcmd5_app[16];  // 应用程序读取的缓冲区
+      |         ^~~~~~~~~~
+Core/APP/app.h:26:8: note: previous declaration of 'rxcmd5_app' with type 'int'
+   26 | extern rxcmd5_app;
+      |        ^~~~~~~~~~
+./Core/Src/main.c:86:15: error: conflicting type qualifiers for 'new_data_available'
+   86 | volatile bool new_data_available = false;  // 标志位，表示新数据是否可用
+      |               ^~~~~~~~~~~~~~~~~~
+Core/APP/app.h:24:8: note: previous declaration of 'new_data_available' with type 'int'
+   24 | extern new_data_available;
+      |        ^~~~~~~~~~~~~~~~~~
+./Core/Src/main.c:104:7: error: conflicting types for 'omega'; have 'float'
+  104 | float omega = 0;
+      |       ^~~~~
+Core/APP/app.h:23:17: note: previous declaration of 'omega' with type 'uint16_t' {aka 'short unsigned int'}
+   23 | extern uint16_t omega;
+      |                 ^~~~~
+./Core/Src/main.c: In function 'HAL_UARTEx_RxEventCallback':
+./Core/Src/main.c:247:5: error: too many arguments to function 'HAL_UARTEx_ReceiveToIdle_DMA'
+  247 |     HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rxcmd5_dma, 16, 1000);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from Core/Inc/stm32f4xx_hal_conf.h:411,
+                 from Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:29,
+                 from Core/Inc/main.h:30,
+                 from ./Core/Src/main.c:20:
+Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h:735:19: note: declared here
+  735 | HAL_StatusTypeDef HAL_UARTEx_ReceiveToIdle_DMA(UART_HandleTypeDef *huart, uint8_t *pData, uint16_t Size);
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from ./Core/APP/app.c:1:
+./Core/APP/app.h:24:8: warning: type defaults to 'int' in declaration of 'new_data_available' [-Wimplicit-int]
+   24 | extern new_data_available;
+      |        ^~~~~~~~~~~~~~~~~~
+./Core/APP/app.h:25:8: warning: type defaults to 'int' in declaration of 'rxcmd5_dma' [-Wimplicit-int]
+   25 | extern rxcmd5_dma;
+      |        ^~~~~~~~~~
+./Core/APP/app.h:26:8: warning: type defaults to 'int' in declaration of 'rxcmd5_app' [-Wimplicit-int]
+   26 | extern rxcmd5_app;
+      |        ^~~~~~~~~~
+./Core/APP/app.c: In function 'task_sum':
+./Core/APP/app.c:1027:16: warning: 'return' with a value, in function returning void [-Wreturn-type]
+ 1027 |         return 1;
+      |                ^
+./Core/APP/app.c:1013:6: note: declared here
+ 1013 | void task_sum(Packet2 *packet_2)
+      |      ^~~~~~~~
+./Core/APP/app.c:1086:16: warning: 'return' with a value, in function returning void [-Wreturn-type]
+ 1086 |         return 0;
+      |                ^
+./Core/APP/app.c:1013:6: note: declared here
+ 1013 | void task_sum(Packet2 *packet_2)
+      |      ^~~~~~~~
+./Core/APP/app.c:1093:12: warning: 'return' with a value, in function returning void [-Wreturn-type]
+ 1093 |     return 1;
+      |            ^
+./Core/APP/app.c:1013:6: note: declared here
+ 1013 | void task_sum(Packet2 *packet_2)
+      |      ^~~~~~~~
+./Core/APP/app.c: In function 'omega_calc':
+./Core/APP/app.c:1105:23: error: subscripted value is neither array nor pointer nor vector
+ 1105 |         if (rxcmd5_app[1] == 0x53)
+      |                       ^
+./Core/APP/app.c:1108:59: error: subscripted value is neither array nor pointer nor vector
+ 1108 |             float omega_1 = ((float)((int16_t)((rxcmd5_app[7] << 8) | rxcmd5_app[6]))) / 32768 * 180;
+      |                                                           ^
+./Core/APP/app.c:1108:81: error: subscripted value is neither array nor pointer nor vector
+ 1108 |             float omega_1 = ((float)((int16_t)((rxcmd5_app[7] << 8) | rxcmd5_app[6]))) / 32768 * 180;
+      |                                                                                 ^
+
+[2025-01-04 00:51:39]	[info] incremental build: 10 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\event_groups.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\list.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\GCC\ARM_CM4F\port.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\MemMang\heap_4.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\queue.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\stream_buffer.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\tasks.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\timers.c': object (.o) file not exist
+
+[2025-01-04 00:51:40]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -IMiddlewares -ICore/Src -ICore/BSP -ICore/APP -IDrivers/STM32F4xx_HAL_Driver/Src -IMiddlewares/Third_Party/FreeRTOS/Source -IMiddlewares/Third_Party/FreeRTOS/Source/portable/MemMang -IMiddlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/Src/main.o -MMD ./Core/Src/main.c
+   at unify_builder.Program.compileByMulThread(Int32 thrNum, CmdInfo[] cmds_, List`1 errLogs)
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/Src/main.c:86:15: error: conflicting type qualifiers for 'new_data_available'
+   86 | volatile bool new_data_available = false;  // 标志位，表示新数据是否可用
+      |               ^~~~~~~~~~~~~~~~~~
+In file included from ./Core/Src/main.c:30:
+Core/APP/app.h:24:13: note: previous declaration of 'new_data_available' with type '_Bool'
+   24 | extern bool new_data_available;
+      |             ^~~~~~~~~~~~~~~~~~
+./Core/Src/main.c:104:7: error: conflicting types for 'omega'; have 'float'
+  104 | float omega = 0;
+      |       ^~~~~
+Core/APP/app.h:23:17: note: previous declaration of 'omega' with type 'uint16_t' {aka 'short unsigned int'}
+   23 | extern uint16_t omega;
+      |                 ^~~~~
+./Core/Src/main.c: In function 'HAL_UARTEx_RxEventCallback':
+./Core/Src/main.c:247:5: error: too many arguments to function 'HAL_UARTEx_ReceiveToIdle_DMA'
+  247 |     HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rxcmd5_dma, 16, 1000);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from Core/Inc/stm32f4xx_hal_conf.h:411,
+                 from Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:29,
+                 from Core/Inc/main.h:30,
+                 from ./Core/Src/main.c:20:
+Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h:735:19: note: declared here
+  735 | HAL_StatusTypeDef HAL_UARTEx_ReceiveToIdle_DMA(UART_HandleTypeDef *huart, uint8_t *pData, uint16_t Size);
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+[2025-01-04 00:52:22]	[info] incremental build: 9 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\list.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\GCC\ARM_CM4F\port.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\MemMang\heap_4.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\queue.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\stream_buffer.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\tasks.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\timers.c': object (.o) file not exist
+
+[2025-01-04 00:52:23]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -IMiddlewares -ICore/Src -ICore/BSP -ICore/APP -IDrivers/STM32F4xx_HAL_Driver/Src -IMiddlewares/Third_Party/FreeRTOS/Source -IMiddlewares/Third_Party/FreeRTOS/Source/portable/MemMang -IMiddlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/Src/main.o -MMD ./Core/Src/main.c
+   at unify_builder.Program.compileByMulThread(Int32 thrNum, CmdInfo[] cmds_, List`1 errLogs)
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/Src/main.c:104:7: error: conflicting types for 'omega'; have 'float'
+  104 | float omega = 0;
+      |       ^~~~~
+In file included from ./Core/Src/main.c:30:
+Core/APP/app.h:23:17: note: previous declaration of 'omega' with type 'uint16_t' {aka 'short unsigned int'}
+   23 | extern uint16_t omega;
+      |                 ^~~~~
+./Core/Src/main.c: In function 'HAL_UARTEx_RxEventCallback':
+./Core/Src/main.c:247:5: error: too many arguments to function 'HAL_UARTEx_ReceiveToIdle_DMA'
+  247 |     HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rxcmd5_dma, 16, 1000);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from Core/Inc/stm32f4xx_hal_conf.h:411,
+                 from Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:29,
+                 from Core/Inc/main.h:30,
+                 from ./Core/Src/main.c:20:
+Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h:735:19: note: declared here
+  735 | HAL_StatusTypeDef HAL_UARTEx_ReceiveToIdle_DMA(UART_HandleTypeDef *huart, uint8_t *pData, uint16_t Size);
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+[2025-01-04 00:52:39]	[info] incremental build: 8 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\GCC\ARM_CM4F\port.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\MemMang\heap_4.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\queue.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\stream_buffer.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\tasks.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\timers.c': object (.o) file not exist
+
+[2025-01-04 00:52:39]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -IMiddlewares -ICore/Src -ICore/BSP -ICore/APP -IDrivers/STM32F4xx_HAL_Driver/Src -IMiddlewares/Third_Party/FreeRTOS/Source -IMiddlewares/Third_Party/FreeRTOS/Source/portable/MemMang -IMiddlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/Src/main.o -MMD ./Core/Src/main.c
+   at unify_builder.Program.compileByMulThread(Int32 thrNum, CmdInfo[] cmds_, List`1 errLogs)
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/Src/main.c: In function 'HAL_UARTEx_RxEventCallback':
+./Core/Src/main.c:247:5: error: too many arguments to function 'HAL_UARTEx_ReceiveToIdle_DMA'
+  247 |     HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rxcmd5_dma, 16, 1000);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from Core/Inc/stm32f4xx_hal_conf.h:411,
+                 from Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:29,
+                 from Core/Inc/main.h:30,
+                 from ./Core/Src/main.c:20:
+Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h:735:19: note: declared here
+  735 | HAL_StatusTypeDef HAL_UARTEx_ReceiveToIdle_DMA(UART_HandleTypeDef *huart, uint8_t *pData, uint16_t Size);
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+[2025-01-04 00:53:29]	[info] incremental build: 6 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\MemMang\heap_4.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\queue.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\stream_buffer.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\tasks.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\timers.c': object (.o) file not exist
+
+[2025-01-04 00:53:30]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -IMiddlewares -ICore/Src -ICore/BSP -ICore/APP -IDrivers/STM32F4xx_HAL_Driver/Src -IMiddlewares/Third_Party/FreeRTOS/Source -IMiddlewares/Third_Party/FreeRTOS/Source/portable/MemMang -IMiddlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/Src/main.o -MMD ./Core/Src/main.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/Src/main.c: In function 'HAL_UARTEx_RxEventCallback':
+./Core/Src/main.c:247:5: error: too few arguments to function 'HAL_UARTEx_ReceiveToIdle_DMA'
+  247 |     HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rxcmd5_dma  );
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from Core/Inc/stm32f4xx_hal_conf.h:411,
+                 from Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:29,
+                 from Core/Inc/main.h:30,
+                 from ./Core/Src/main.c:20:
+Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h:735:19: note: declared here
+  735 | HAL_StatusTypeDef HAL_UARTEx_ReceiveToIdle_DMA(UART_HandleTypeDef *huart, uint8_t *pData, uint16_t Size);
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+[2025-01-04 00:53:46]	[info] incremental build: 6 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\MemMang\heap_4.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\queue.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\stream_buffer.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\tasks.c': object (.o) file not exist
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\timers.c': object (.o) file not exist
+
+[2025-01-04 00:53:48]	link failed !, exit code: 1
+   at unify_builder.Program.Main(String[] args_)
+---
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-closer.o): in function `_close_r':
+closer.c:(.text._close_r+0xc): warning: _close is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-lseekr.o): in function `_lseek_r':
+lseekr.c:(.text._lseek_r+0x10): warning: _lseek is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-readr.o): in function `_read_r':
+readr.c:(.text._read_r+0x10): warning: _read is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-writer.o): in function `_write_r':
+writer.c:(.text._write_r+0x10): warning: _write is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: warning: ./build/Debug/bujin.elf has a LOAD segment with RWX permissions
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/Core/Src/freertos.o: in function `StartTask02':
+c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/Src/freertos.c:171:(.text.StartTask02+0x14): undefined reference to `rxcmd5'
+Memory region         Used Size  Region Size  %age Used
+             RAM:       21000 B       128 KB     16.02%
+          CCMRAM:          0 GB        64 KB      0.00%
+           FLASH:       25376 B       512 KB      4.84%
+collect2.exe: error: ld returned 1 exit status
+
+
+[2025-01-04 00:54:12]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\freertos.c': source file has been changed.
+
+[2025-01-04 00:54:12]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\freertos.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -IMiddlewares -ICore/Src -ICore/BSP -ICore/APP -IDrivers/STM32F4xx_HAL_Driver/Src -IMiddlewares/Third_Party/FreeRTOS/Source -IMiddlewares/Third_Party/FreeRTOS/Source/portable/MemMang -IMiddlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/Src/freertos.o -MMD ./Core/Src/freertos.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/Src/freertos.c:39:9: warning: type defaults to 'int' in declaration of 'packet2' [-Wimplicit-int]
+   39 | extern  packet2;
+      |         ^~~~~~~
+./Core/Src/freertos.c:40:9: warning: type defaults to 'int' in declaration of 'rxcmd5' [-Wimplicit-int]
+   40 | extern  rxcmd5;
+      |         ^~~~~~
+./Core/Src/freertos.c: In function 'StartTask02':
+./Core/Src/freertos.c:173:5: warning: implicit declaration of function 'omega_calc' [-Wimplicit-function-declaration]
+  173 |     omega_calc(rxcmd5_app);
+      |     ^~~~~~~~~~
+./Core/Src/freertos.c:173:16: error: 'rxcmd5_app' undeclared (first use in this function); did you mean 'rxcmd5'?
+  173 |     omega_calc(rxcmd5_app);
+      |                ^~~~~~~~~~
+      |                rxcmd5
+./Core/Src/freertos.c:173:16: note: each undeclared identifier is reported only once for each function it appears in
+./Core/Src/freertos.c: In function 'StartTask03':
+./Core/Src/freertos.c:192:5: warning: implicit declaration of function 'task_sum' [-Wimplicit-function-declaration]
+  192 |     task_sum(packet2);
+      |     ^~~~~~~~
+
+[2025-01-04 00:54:45]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\freertos.c': source file has been changed.
+
+[2025-01-04 00:54:45]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\freertos.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -IMiddlewares -ICore/Src -ICore/BSP -ICore/APP -IDrivers/STM32F4xx_HAL_Driver/Src -IMiddlewares/Third_Party/FreeRTOS/Source -IMiddlewares/Third_Party/FreeRTOS/Source/portable/MemMang -IMiddlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/Src/freertos.o -MMD ./Core/Src/freertos.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/Src/freertos.c:39:9: warning: type defaults to 'int' in declaration of 'packet2' [-Wimplicit-int]
+   39 | extern  packet2;
+      |         ^~~~~~~
+./Core/Src/freertos.c:40:9: warning: type defaults to 'int' in declaration of 'rxcmd5' [-Wimplicit-int]
+   40 | extern  rxcmd5;
+      |         ^~~~~~
+./Core/Src/freertos.c: In function 'StartTask02':
+./Core/Src/freertos.c:173:5: warning: implicit declaration of function 'omega_calc' [-Wimplicit-function-declaration]
+  173 |     omega_calc(rxcmd5_app);
+      |     ^~~~~~~~~~
+./Core/Src/freertos.c:173:16: error: 'rxcmd5_app' undeclared (first use in this function); did you mean 'rxcmd5'?
+  173 |     omega_calc(rxcmd5_app);
+      |                ^~~~~~~~~~
+      |                rxcmd5
+./Core/Src/freertos.c:173:16: note: each undeclared identifier is reported only once for each function it appears in
+./Core/Src/freertos.c: In function 'StartTask03':
+./Core/Src/freertos.c:192:5: warning: implicit declaration of function 'task_sum' [-Wimplicit-function-declaration]
+  192 |     task_sum(packet2);
+      |     ^~~~~~~~
+
+[2025-01-04 00:55:44]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\freertos.c': source file has been changed.
+
+[2025-01-04 00:55:45]	[done]
+	build successfully !
+
+[2025-01-04 00:58:30]	[done]
+	build successfully !
+
+[2025-01-04 01:02:17]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\freertos.c': source file has been changed.
+
+[2025-01-04 01:02:18]	[done]
+	build successfully !
+
+[2025-01-04 01:20:09]	[done]
+	build successfully !
+
+[2025-01-04 01:23:04]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-01-04 01:23:05]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -IMiddlewares -ICore/Src -ICore/BSP -ICore/APP -IDrivers/STM32F4xx_HAL_Driver/Src -IMiddlewares/Third_Party/FreeRTOS/Source -IMiddlewares/Third_Party/FreeRTOS/Source/portable/MemMang -IMiddlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/Src/main.o -MMD ./Core/Src/main.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/Src/main.c: In function 'main':
+./Core/Src/main.c:158:3: error: too few arguments to function 'HAL_UART_Transmit'
+  158 |   HAL_UART_Transmit(&huart3, txcmd3, 16);
+      |   ^~~~~~~~~~~~~~~~~
+In file included from Core/Inc/stm32f4xx_hal_conf.h:411,
+                 from Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:29,
+                 from Core/Inc/main.h:30,
+                 from ./Core/Src/main.c:20:
+Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h:722:19: note: declared here
+  722 | HAL_StatusTypeDef HAL_UART_Transmit(UART_HandleTypeDef *huart, const uint8_t *pData, uint16_t Size, uint32_t Timeout);
+      |                   ^~~~~~~~~~~~~~~~~
+
+[2025-01-04 01:23:16]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-01-04 01:23:17]	[done]
+	build successfully !
+
+[2025-01-04 01:36:29]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\freertos.c': source file has been changed.
+
+[2025-01-04 01:36:31]	[done]
+	build successfully !
+
+[2025-01-04 01:37:23]	[done]
+	build successfully !
+
+[2025-01-04 01:49:51]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\freertos.c': source file has been changed.
+
+[2025-01-04 01:49:52]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\freertos.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -IMiddlewares -ICore/Src -ICore/BSP -ICore/APP -IDrivers/STM32F4xx_HAL_Driver/Src -IMiddlewares/Third_Party/FreeRTOS/Source -IMiddlewares/Third_Party/FreeRTOS/Source/portable/MemMang -IMiddlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/Src/freertos.o -MMD ./Core/Src/freertos.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/Src/freertos.c:39:9: warning: type defaults to 'int' in declaration of 'packet2' [-Wimplicit-int]
+   39 | extern  packet2;
+      |         ^~~~~~~
+./Core/Src/freertos.c:40:9: warning: type defaults to 'int' in declaration of 'rxcmd5_app' [-Wimplicit-int]
+   40 | extern  rxcmd5_app;
+      |         ^~~~~~~~~~
+./Core/Src/freertos.c:41:9: warning: type defaults to 'int' in declaration of 'rxcmd5_dmaqz' [-Wimplicit-int]
+   41 | extern  rxcmd5_dmaqz;
+      |         ^~~~~~~~~~~~
+./Core/Src/freertos.c: In function 'StartTask02':
+./Core/Src/freertos.c:174:5: warning: implicit declaration of function 'omega_calc' [-Wimplicit-function-declaration]
+  174 |     omega_calc(rxcmd5_app);
+      |     ^~~~~~~~~~
+./Core/Src/freertos.c: In function 'StartTask03':
+./Core/Src/freertos.c:193:5: warning: implicit declaration of function 'task_sum' [-Wimplicit-function-declaration]
+  193 |     task_sum(packet2);
+      |     ^~~~~~~~
+./Core/Src/freertos.c: In function 'StartTask04':
+./Core/Src/freertos.c:219:33: error: 'rxcmd5_dma' undeclared (first use in this function); did you mean 'rxcmd5_dmaqz'?
+  219 |     HAL_UART_Transmit(&huart3,  rxcmd5_dma , 16, 100);
+      |                                 ^~~~~~~~~~
+      |                                 rxcmd5_dmaqz
+./Core/Src/freertos.c:219:33: note: each undeclared identifier is reported only once for each function it appears in
+./Core/Src/freertos.c:213:13: warning: variable 'txcmd_3' set but not used [-Wunused-but-set-variable]
+  213 |     uint8_t txcmd_3[16] = {0};
+      |             ^~~~~~~
+
+[2025-01-04 01:50:25]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\freertos.c': source file has been changed.
+
+[2025-01-04 01:50:26]	[done]
+	build successfully !
+
+[2025-01-04 01:55:45]	[done]
+	build successfully !
+
+[2025-01-04 01:57:53]	[done]
+	build successfully !
+
+[2025-01-04 02:01:41]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-01-04 02:01:41]	[done]
+	build successfully !
+
+[2025-01-04 02:04:22]	[done]
+	build successfully !
+
+[2025-01-04 02:11:13]	[done]
+	build successfully !
+
