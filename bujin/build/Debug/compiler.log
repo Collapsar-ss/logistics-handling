@@ -1,38 +1,12 @@
 >>> cc
 
-./Core/APP/app.c: In function 'task_sum':
-./Core/APP/app.c:1027:16: warning: 'return' with a value, in function returning void [-Wreturn-type]
- 1027 |         return 1;
-      |                ^
-./Core/APP/app.c:1013:6: note: declared here
- 1013 | void task_sum(Packet2 *packet_2)
-      |      ^~~~~~~~
-./Core/APP/app.c:1086:16: warning: 'return' with a value, in function returning void [-Wreturn-type]
- 1086 |         return 0;
-      |                ^
-./Core/APP/app.c:1013:6: note: declared here
- 1013 | void task_sum(Packet2 *packet_2)
-      |      ^~~~~~~~
-./Core/APP/app.c:1093:12: warning: 'return' with a value, in function returning void [-Wreturn-type]
- 1093 |     return 1;
-      |            ^
-./Core/APP/app.c:1013:6: note: declared here
- 1013 | void task_sum(Packet2 *packet_2)
-      |      ^~~~~~~~
-./Core/APP/app.c: In function 'Move_To_Position':
-./Core/APP/app.c:1187:11: warning: variable 'direction_y' set but not used [-Wunused-but-set-variable]
- 1187 |     float direction_y;
-      |           ^~~~~~~~~~~
-./Core/APP/app.c:1186:11: warning: variable 'direction_x' set but not used [-Wunused-but-set-variable]
- 1186 |     float direction_x;
-      |           ^~~~~~~~~~~
-./Core/APP/app.c: In function 'Rotate_To_Angle':
-./Core/APP/app.c:1373:13: warning: implicit declaration of function 'Emergency_Stop' [-Wimplicit-function-declaration]
- 1373 |             Emergency_Stop();  // 调用急停函数
-      |             ^~~~~~~~~~~~~~
-./Core/APP/app.c:1379:15: warning: unused variable 'output' [-Wunused-variable]
- 1379 |         float output = Angle_PID_Control(target_angle, dt);
-      |               ^~~~~~
+./Core/BSP/Emm_V5.c: In function 'Emm_V5_Vel_Control_Self':
+./Core/BSP/Emm_V5.c:408:14: warning: 'return' with a value, in function returning void [-Wreturn-type]
+  408 |       return 0;
+      |              ^
+./Core/BSP/Emm_V5.c:391:6: note: declared here
+  391 | void Emm_V5_Vel_Control_Self(uint8_t addr, int16_t vel, uint8_t acc, bool snF)//ͬ��dir���ڲ���ַ��clk����
+      |      ^~~~~~~~~~~~~~~~~~~~~~~
 
 >>> ld
 
@@ -46,6 +20,6 @@ C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/
 writer.c:(.text._write_r+0x10): warning: _write is not implemented and will always fail
 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: warning: ./build/Debug/bujin.elf has a LOAD segment with RWX permissions
 Memory region         Used Size  Region Size  %age Used
-             RAM:       21072 B       128 KB     16.08%
+             RAM:       21056 B       128 KB     16.06%
           CCMRAM:          0 GB        64 KB      0.00%
-           FLASH:       25952 B       512 KB      4.95%
+           FLASH:       26128 B       512 KB      4.98%

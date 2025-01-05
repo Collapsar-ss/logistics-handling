@@ -98,7 +98,8 @@ void Move_TransformZ_Micro(Packet2* packet);//用于角度纠偏的函数
 void Move_TransformX_Micro(Packet2* packet);//加入要把三个合并在一起的话，把输出合成就好。但是角度和位置应该pid要不同
 void Move_TransformY_Micro(Packet2* packet);//
 //void Move_TransformXYZ_Micro(Packet2* packet);//拼接在一起罢了
-uint8_t Move_TransformXYZ_Micro(Packet2* packet);
+//一个角度的参数，要转到的全局的目标位置
+uint8_t Move_TransformXYZ_Micro(Packet2* packet , uint32_t TIMEOUT ,float ref_omega);
 void Move_TransformZ_Micro_Self(void);//一个试试速度环的空函数
 void Move_TransfromXY(int32_t XY);//刚开始的向左前，不过改版之后需要向左后
 //这里最好再写一个，因为函数自己需要返回值，所以到了位置就返回1（到位）
@@ -135,7 +136,7 @@ void task_sum(   Packet2 *packet_2  );
 //通过全局变量接收到的数据算角度
 void omega_calc(void );
 void omega_zero();
-void Move_To_Position(float target_x, float target_y, float acceleration_deceleration, float max_speed, float dt);
+void Move_To_Position(float target_x, float target_y, float target_omega ,float acceleration_deceleration, float max_speed, float dt);
 
 //然后参考别人的代码，实现速度模式控制位移，（角度纠偏）
 //角度的旋转

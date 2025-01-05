@@ -155,9 +155,38 @@ int main(void)
   MX_USART3_UART_Init();
   MX_UART5_Init();
   /* USER CODE BEGIN 2 */
-  HAL_UART_Transmit(&huart3, txcmd3, 16, 100);
+
+  ////
+
+  ///////
+  //HAL_UART_Transmit(&huart3, txcmd3, 16, 100);
+
+  HAL_UART_Receive_IT(&huart2, rxcmd2, 1);
+
   HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rxcmd5_dma , 22 );
+
+
+  ////现在是我们不去接受，到时候这里会需要卡住
+  ////while ( ! (packet2->taskID == 0x01 && packet2->taskstate == 0x00)  ) ;
+
+  //Emm_V5_Vel_Control_Self(0, 0, 2, 1);
+  
+  
+  txcmd_2[0] = 0x00;
+  txcmd_2[1] = 0x01;
+
+  HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFFFF);
+
+  
+
   omega_zero();
+
+  // packet2->taskID = 0x01;
+  // packet2->taskstate = 0x00;
+
+  Move_TransfromX(1000);
+  HAL_Delay(1000);
+  
   /* USER CODE END 2 */
 
   /* Init scheduler */
@@ -175,8 +204,9 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+    //假如开了线程之后就不会到这来啦
 
-    task_sum(packet2);
+    //task_sum(packet2);
     
   }
   /* USER CODE END 3 */

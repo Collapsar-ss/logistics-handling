@@ -368,11 +368,14 @@ void Move_TransformZ_Micro(Packet2 *packet) // 传入的角度肯定是有负数
     HAL_Delay(10);
 }
 
-uint8_t Move_TransformXYZ_Micro(Packet2 *packet_2)
+//这里设置一个Omega是因为要根据全局变量这样一个omega去进行校准，
+uint8_t Move_TransformXYZ_Micro(Packet2 *packet_2  , uint32_t TIMEOUT  ,  float ref_omega)
 {
     int16_t K = 1;                      // 细分系数
     uint32_t startTime = HAL_GetTick(); // 记录开始时间
-    uint32_t timeout = 4000;            // 4秒超时时间
+    uint32_t timeout = 3000;            // 4秒超时时间
+    timeout = TIMEOUT;                  //假如有外部的输入，那就用外部的
+    //还是不能这么写因为我们不能默认当前的角度就是我们想要的那个角度，所以要设置一个全局变量
 
     while (1)
     {
@@ -417,7 +420,10 @@ uint8_t Move_TransformXYZ_Micro(Packet2 *packet_2)
 
         // Y轴位置控制
         int16_t Vy = 0;
-        int16_t ref_Y = (int16_t)(packet_2->ref_y);
+        //int16_t ref_Y = (int16_t)(packet_2->ref_y);
+        // Vy = (int16_t)(outer_PID_Y((float)ref_Y));
+        //这里暂时修改一下，要用omega的参数来实现校准
+        int16_t ref_Y = (int16_t)(  (ref_omega - omega)  * 1000);//这个1000是原来的输入比和现在的输入比
         Vy = (int16_t)(outer_PID_Y((float)ref_Y));
 
         // 麦轮运动学解算
@@ -538,7 +544,7 @@ void task_4(Packet2 *packet_2)
             switch (into_count)
             {
             case 0:
-                Move_TransformXYZ_Micro(packet_2);
+                Move_TransformXYZ_Micro(packet_2 , 3000 , 180 );
 
                 txcmd_2[0] = 0x04;
                 txcmd_2[1] = 0x00;
@@ -546,14 +552,14 @@ void task_4(Packet2 *packet_2)
                 break;
 
             case 1:
-                Move_TransformXYZ_Micro(packet_2);
+                Move_TransformXYZ_Micro(packet_2 , 3000 , 180 );
 
                 txcmd_2[0] = 0x04;
                 txcmd_2[1] = 0x00;
                 HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
                 break;
             case 2:
-                Move_TransformXYZ_Micro(packet_2);
+                Move_TransformXYZ_Micro(packet_2 , 3000 , 180 );
 
                 txcmd_2[0] = 0x04;
                 txcmd_2[1] = 0x00;
@@ -659,7 +665,7 @@ void task_6(Packet2 *packet_2)
             switch (into_count)
             {
             case 0:
-                Move_TransformXYZ_Micro(packet_2);
+                Move_TransformXYZ_Micro(packet_2 , 3000 , 90);
 
                 txcmd_2[0] = 0x06;
                 txcmd_2[1] = 0x00;
@@ -667,14 +673,14 @@ void task_6(Packet2 *packet_2)
                 break;
 
             case 1:
-                Move_TransformXYZ_Micro(packet_2);
+                Move_TransformXYZ_Micro(packet_2 , 3000 , 90);
 
                 txcmd_2[0] = 0x06;
                 txcmd_2[1] = 0x00;
                 HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
                 break;
             case 2:
-                Move_TransformXYZ_Micro(packet_2);
+                Move_TransformXYZ_Micro(packet_2 , 3000 , 90);
 
                 txcmd_2[0] = 0x06;
                 txcmd_2[1] = 0x00;
@@ -801,7 +807,7 @@ void task_10(Packet2 *packet_2) // 这个是任务10，就是把所有东西都�
             switch (into_count)
             {
             case 0:
-                Move_TransformXYZ_Micro(packet_2);
+                Move_TransformXYZ_Micro(packet_2 , 3000 ,180 );
 
                 txcmd_2[0] = 10;
                 txcmd_2[1] = 0x00;
@@ -809,14 +815,14 @@ void task_10(Packet2 *packet_2) // 这个是任务10，就是把所有东西都�
                 break;
 
             case 1:
-                Move_TransformXYZ_Micro(packet_2);
+                Move_TransformXYZ_Micro(packet_2 , 3000 ,180 );
 
                 txcmd_2[0] = 10;
                 txcmd_2[1] = 0x00;
                 HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
                 break;
             case 2:
-                Move_TransformXYZ_Micro(packet_2);
+                Move_TransformXYZ_Micro(packet_2 , 3000 ,180 );
 
                 txcmd_2[0] = 10;
                 txcmd_2[1] = 0x00;
@@ -922,7 +928,7 @@ void task_12(Packet2 *packet_2) // 这个是任务13，就是把所有东西都�
             switch (into_count)
             {
             case 0:
-                Move_TransformXYZ_Micro(packet_2);
+                Move_TransformXYZ_Micro(packet_2 , 1000 , 90 );
 
                 txcmd_2[0] = 12;
                 txcmd_2[1] = 0x00;
@@ -930,14 +936,14 @@ void task_12(Packet2 *packet_2) // 这个是任务13，就是把所有东西都�
                 break;
 
             case 1:
-                Move_TransformXYZ_Micro(packet_2);
+                Move_TransformXYZ_Micro(packet_2 , 1000  , 90 );
 
                 txcmd_2[0] = 12;
                 txcmd_2[1] = 0x00;
                 HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
                 break;
             case 2:
-                Move_TransformXYZ_Micro(packet_2);
+                Move_TransformXYZ_Micro(packet_2 , 1000 , 90);
 
                 txcmd_2[0] = 12;
                 txcmd_2[1] = 0x00;
@@ -1089,7 +1095,7 @@ void task_sum(Packet2 *packet_2)
     // 记录当前执行的任务状态
     last_executed_state = current_state;
 
-    HAL_Delay(100); // 不知道这个hal_delay
+    HAL_Delay(100); // 不知道这个HAL_Delay
     return 1;
 }
 
@@ -1175,7 +1181,10 @@ float outer_PID_omega(float target_position) // 这个还是给x,y调试使用,z
 }
 
 // 梯形加减速控制函数
-void Move_To_Position(float target_x, float target_y, float acceleration_deceleration, float max_speed, float dt)
+///这边默认的最大速度是1000，然后默认的加速度是20//这个加速度可以给大一点，
+
+//这里只需要继续加上一个角度纠正偏转就好了，假如已经到达位置了，就继续角度纠偏
+void Move_To_Position(float target_x, float target_y, float target_omega ,float acceleration_deceleration, float max_speed, float dt)
 {                                          // 这里需要把握好延时的，要在那个电机控制的函数里考虑好全部的延时，计算信号传输的过程，然后别的地方的延时就不准卡着
     float current_speed_x = 0;             // 当前 x 方向速度
     float current_speed_y = 0;             // 当前 y 方向速度
@@ -1189,6 +1198,8 @@ void Move_To_Position(float target_x, float target_y, float acceleration_deceler
     float total_distance = 0.0f;
     // 在运算的过程中规定一个基准的Omega，然后角度纠正偏转在这个基础上计算
     float omega_basic = omega;
+    float omega_ref = omega_basic + target_omega ;
+    uint32_t basic_time = HAL_GetTick();
     // 计算总距离 //这个变量倒是不影响，不过也没啥用就是了
 
     total_distance = sqrt(target_x * target_x + target_y * target_y);
@@ -1246,7 +1257,7 @@ void Move_To_Position(float target_x, float target_y, float acceleration_deceler
         }
         // 通过角度pid计算出角速度纠偏。
         /// 注意了，这个角度的纠正函数是内置的0.05秒的间隔，所以要那啥
-        float current_w = outer_PID_omega(omega_basic - omega);
+        float current_w = outer_PID_omega(omega_ref - omega);
 
         // 然后还要有一个修正速度
 
@@ -1287,13 +1298,20 @@ void Move_To_Position(float target_x, float target_y, float acceleration_deceler
         // 输出当前状态（可选）
 
         // 检查是否完成
-        if (run_state == STOP)
+        if (run_state == STOP && abs(target_omega  -  omega) < 3.0f)
         {
             // printf("Movement Complete!\n");
             // 这个是每个轮子的速度设置为零，然后就相当于急停
             Emm_V5_Vel_Control_Self(0, 0, 1, 1);
 
             break;
+        }
+        if (HAL_GetTick() - basic_time >= 5000)
+        {
+            Emm_V5_Vel_Control_Self(0, 0, 1, 1);
+
+            break;
+
         }
     }
 }
