@@ -171,7 +171,7 @@ void StartTask02(void *argument)
   /* Infinite loop */
   for(;;)
   {//这里打算是创建一个全局变量，通过imu实时改变那个全局变量来，通过uart5来接受数据，然后巴拉巴拉
-    omega_calc(rxcmd5_app);
+    omega_calc();
     osDelay(1);
   }
   /* USER CODE END StartTask02 */

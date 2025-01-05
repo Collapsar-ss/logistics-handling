@@ -26,5 +26,5 @@ build/Debug/.obj/Core/APP/app.o: Core/APP/app.c Core/APP/app.h \
  Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim.h \
  Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim_ex.h \
  Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h Core/BSP/Emm_V5.h \
- Core/Inc/usart.h Core/Inc/main.h Core/Inc/usart.h Core/BSP/fifo.h \
- Core/BSP/fifo.h
+ Core/Inc/usart.h Core/Inc/main.h Core/Inc/usart.h Core/APP/app.h \
+ Core/BSP/fifo.h Core/BSP/fifo.h
