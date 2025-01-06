@@ -26,7 +26,7 @@ build/Debug/.obj/Core/Src/main.o: Core/Src/main.c Core/Inc/main.h \
  Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim_ex.h \
  Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h Core/BSP/bsp.h \
  Core/BSP/delay.h Core/BSP/Emm_V5.h Core/Inc/usart.h Core/Inc/main.h \
- Core/BSP/fifo.h Core/BSP/fifo.h Core/Inc/usart.h \
+ Core/BSP/fifo.h Core/BSP/fifo.h Core/Inc/usart.h Core/APP/app.h \
  Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os.h \
  Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h \
  Core/Inc/FreeRTOSConfig.h \
@@ -38,4 +38,4 @@ build/Debug/.obj/Core/Src/main.o: Core/Src/main.c Core/Inc/main.h \
  Middlewares/Third_Party/FreeRTOS/Source/include/task.h \
  Middlewares/Third_Party/FreeRTOS/Source/include/list.h \
  Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.h \
- Core/Inc/dma.h Core/Inc/gpio.h Core/APP/app.h
+ Core/Inc/dma.h Core/Inc/gpio.h

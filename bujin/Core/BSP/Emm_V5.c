@@ -199,6 +199,7 @@ void Emm_V5_Pos_Control(uint8_t addr, uint8_t dir, uint16_t vel, uint8_t acc, ui
   //HAL_UART_Transmit(&huart3, cmd, 13 , 0xFFFF);
   //usart_SendCmd(cmd, 13);
   HAL_UART_Transmit(&huart1, cmd, 13 ,  0xFFFF);
+  //HAL_UART_Transmit(&huart3, cmd, 13 ,  0xFFFF);
 }
 
 /**
@@ -259,7 +260,11 @@ void Emm_V5_Origin_Set_O(uint8_t addr, bool svF)
   cmd[4] =  0x6B;                       // 校验字节
   
   // 发送命令
-  usart_SendCmd(cmd, 5);
+  //usart_SendCmd(cmd, 5);
+
+  HAL_UART_Transmit(&huart1, cmd, 5 , 0xFFFF);
+
+
 }
 
 /**

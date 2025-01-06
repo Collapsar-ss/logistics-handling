@@ -29,6 +29,8 @@
 #include "bsp.h"
 #include "app.h"
 
+//#include "stdio.h"
+
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -106,6 +108,8 @@ static uint32_t lastReceiveTime = 0;
 //#define RECEIVE_INTERVAL_MS  500  // 设定时间间隔阈值（毫秒）
 // int i=0;
 // uint8_t rxdata2,txdata2;
+
+#define RXCMD5_DMA_SIZE 44
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -155,9 +159,39 @@ int main(void)
   MX_USART3_UART_Init();
   MX_UART5_Init();
   /* USER CODE BEGIN 2 */
-  HAL_UART_Transmit(&huart3, txcmd3, 16, 100);
-  HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rxcmd5_dma , 22 );
+
+  ////
+
+  ///////
+  //HAL_UART_Transmit(&huart3, txcmd3, 16, 100);
+
+  __HAL_UART_ENABLE_IT(&huart5, UART_IT_IDLE);
+  HAL_UART_Receive_IT(&huart2, rxcmd2, 1);
+ ///这个既可以是满了的中断，也可以是空闲的中断，要在两个接收中断服务函数里面都写这个
+  HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rxcmd5_dma , RXCMD5_DMA_SIZE  );
+  memset(rxcmd5_dma,0, RXCMD5_DMA_SIZE);
+
+
+  ////现在是我们不去接受，到时候这里会需要卡住
+  ////while ( ! (packet2->taskID == 0x01 && packet2->taskstate == 0x00)  ) ;
+
+  //Emm_V5_Vel_Control_Self(0, 0, 2, 1);
+  
+  
+  txcmd_2[0] = 0x00;
+  txcmd_2[1] = 0x01;
+
+  HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFFFF);
+
+  
+
   omega_zero();
+
+  // packet2->taskID = 0x01;
+  // packet2->taskstate = 0x00;
+
+  
+  
   /* USER CODE END 2 */
 
   /* Init scheduler */
@@ -175,6 +209,7 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+    //假如开了线程之后就不会到这来啦
 
     task_sum(packet2);
     
@@ -242,13 +277,14 @@ void  HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)
     for (int i = 0; i < 22; i++) {
         rxcmd5_app[i] = rxcmd5_dma[i];
     }
+    memset(rxcmd5_dma,0, RXCMD5_DMA_SIZE);
 
     // 设置新数据可用标志
     new_data_available = true;
 
     //HAL_UART_Transmit(&huart5, rxcmd5_app, 22 ,0xFF);
     
-    HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rxcmd5_dma , 22 );
+    HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rxcmd5_dma , RXCMD5_DMA_SIZE  );
   }
 }
 
@@ -257,6 +293,27 @@ void  HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)
 
 void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 {
+
+  if (huart == &huart5)
+  {
+    
+    
+    // 获取当前时间
+    lastReceiveTime = HAL_GetTick();
+
+    for (int i = 0; i < 22; i++) {
+        rxcmd5_app[i] = rxcmd5_dma[i];
+    }
+
+    memset(rxcmd5_dma,0, RXCMD5_DMA_SIZE);
+
+    // 设置新数据可用标志
+    new_data_available = true;
+
+    //HAL_UART_Transmit(&huart5, rxcmd5_app, 22 ,0xFF);
+    
+    HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rxcmd5_dma , RXCMD5_DMA_SIZE  );
+  }
   
   if (huart == &huart2)
   {
