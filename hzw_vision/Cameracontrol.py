@@ -75,7 +75,7 @@ class Cameracontrol:
             color(int)
         返回值：(x,y)
         """
-        color_coords, found_flag, _ = self.get_color_center(color,duration=0.05,MIN_AREA=13000,MAX_AREA=38000)#30000
+        color_coords, found_flag, _ = self.get_color_center(color,duration=0.05,still_threshold=1,MIN_AREA=13000,MAX_AREA=40000)#30000
         if(found_flag):
             #更新颜色坐标
             return color_coords
