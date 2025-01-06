@@ -229,7 +229,7 @@ servocontrol.extend_arm_2()
 send_flag = 0  # 重置标志位
 for target_color_id in color_id[1]:  # 使用第二组颜色顺序
     while(True):
-        current_color_id, coord, _, still_flag= color_cam.get_closest_center((0.49,0.42))  
+        current_color_id, coord, _, still_flag= color_cam.get_closest_center((0.49,0.42),duration=0.2,still_threshold=3)  
         if(still_flag==1 ):
             if(send_flag==0):
                 stm_serial.send_cmd(coord[0],coord[1],0,8,0)  # 精调改为8,0
