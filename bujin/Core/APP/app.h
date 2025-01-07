@@ -20,12 +20,14 @@
 
 
 extern uint8_t txcmd_2[16];
-extern uint8_t txcmd5[44];
+extern uint8_t txcmd5[33];
 extern float omega;
 extern volatile bool new_data_available;
-extern uint8_t rxcmd5_dma[44];
-extern uint8_t rxcmd5_app[44];
-
+extern uint8_t rxcmd5_dma[33];
+extern uint8_t rxcmd5_app[33];
+extern uint8_t data_ready ;
+extern uint8_t rx_buffer[6];  // 数据缓冲区
+extern float omega_1 ;
 
 enum Color
 {
@@ -136,8 +138,8 @@ void task_sum(   Packet2 *packet_2  );
 //通过全局变量接收到的数据算角度
 void omega_calc(void );
 void omega_zero();
-uint8_t Move_To_Position(float target_x, float target_y, float target_omega ,float acceleration_deceleration, float max_speed, float dt);
-uint8_t Move_To_Position_Z( float target_omega, float acceleration_deceleration, float max_speed, float dt);
+uint8_t Move_To_Position(float target_x, float target_y, float target_omega ,float acceleration_deceleration, float max_speed, float dt , uint32_t TIMEOUT);
+uint8_t Move_To_Position_Z( float target_omega, float acceleration_deceleration, float max_speed, float dt ,uint32_t TIMEOUT);
 //然后参考别人的代码，实现速度模式控制位移，（角度纠偏）
 //角度的旋转
 //角度的精确调整（把精确调整都去掉//或者说直接让上位机发送默认的角度（不去修改他了））

@@ -29,7 +29,7 @@
 #include "bsp.h"
 #include "app.h"
 
-//#include "stdio.h"
+// #include "stdio.h"
 
 /* USER CODE END Includes */
 
@@ -46,6 +46,8 @@
 
 #define SHORT_PACKET_LENGTH 6
 #define LONG_PACKET_LENGTH 10
+
+#define RX_BUFFER_SIZE 6 // 数据位长度
 
 typedef enum
 {
@@ -65,8 +67,8 @@ UART_ReceiveState receiveState;
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-//现在的问题其实是两次进入函数，所以试着加长接受区域，就不会那啥了
-//这个rxcmd1[4]目前没有使用，不会读取电机的反馈，到时候要看返回数据的话，就直接把数据通过串口3发送出去
+// 现在的问题其实是两次进入函数，所以试着加长接受区域，就不会那啥了
+// 这个rxcmd1[4]目前没有使用，不会读取电机的反馈，到时候要看返回数据的话，就直接把数据通过串口3发送出去
 
 /// 电机控制串口
 uint8_t rxcmd1[4];  // 写在这看看串口有没有正确的返还数字，可以在调试的时候看全局变量
@@ -74,18 +76,31 @@ uint8_t txcmd1[16]; // 和电机通信。//这里的信号格式就不知道咋�
 //
 // 数据通信格式(任务码，x,y,z,状态)
 // 发送格式(状态，完成状态)
-//上位机通信串口
-uint8_t rxcmd2[16]; // 串口2的数据 主要是不知道要接收什么数据，传输的数据就已经知道了，那就看看是不是没有使能吧（本来是uint6_t 4个，现在改一下）
+// 上位机通信串口
+uint8_t rxcmd2[16];  // 串口2的数据 主要是不知道要接收什么数据，传输的数据就已经知道了，那就看看是不是没有使能吧（本来是uint6_t 4个，现在改一下）
 uint8_t txcmd_2[16]; // 和树莓派通信的。//最后还是要统一数据格式
-///远程调试川酷
-uint8_t rxcmd3[16];//测试远程串口的数据发送
-uint8_t txcmd3[16] ={0};//
-//我们这个没有串口4，串口5是imu
-//uint8_t rxcmd5[16];//陀螺仪的数据，主要是看角度
-uint8_t txcmd5[44];//要可能在开机的时候需要发送指令再次校准，这个到时候写一个专门的函数进行通讯协议
-uint8_t rxcmd5_dma[44];  // DMA 写入的缓冲区
-uint8_t rxcmd5_app[44];  // 应用程序读取的缓冲区
-volatile bool new_data_available = false;  // 标志位，表示新数据是否可用
+/// 远程调试川酷
+uint8_t rxcmd3[16];       // 测试远程串口的数据发送
+uint8_t txcmd3[16] = {0}; //
+// 我们这个没有串口4，串口5是imu
+// uint8_t rxcmd5[16];//陀螺仪的数据，主要是看角度
+
+uint8_t rx_buffer[RX_BUFFER_SIZE]; // 数据缓冲区
+uint8_t rx_index = 0;              // 缓冲区索引
+uint8_t frame_header[2] = {0};     // 帧头缓冲区
+uint8_t frame_detected = 0;        // 帧头检测标志
+uint8_t data_ready = 0;            // 数据接收完成标志
+
+#define RXCMD5_DMA_SIZE 33
+uint8_t txcmd5[RXCMD5_DMA_SIZE];          // 要可能在开机的时候需要发送指令再次校准，这个到时候写一个专门的函数进行通讯协议
+uint8_t rxcmd5_dma[RXCMD5_DMA_SIZE];      // DMA 写入的缓冲区
+uint8_t rxcmd5_app[RXCMD5_DMA_SIZE];      // 应用程序读取的缓冲区
+volatile bool new_data_available = false; // 标志位，表示新数据是否可用
+
+uint8_t received_byte;
+
+float omega_1 = 0;
+
 //  uint8_t taskID=0x01,taskstate=0x00;//任务码的顺序，完成状态。
 //  txcmd2[0]=0x01;
 //  txcmd2[1]=taskID;
@@ -101,15 +116,15 @@ Packet1 packet_var1; // 这就是设置一个中间变量，最后反正只要�
 Packet1 *packet1 = &packet_var1;
 Packet2 packet_var2; // 这就是设置一个中间变量，最后反正只要用packet1
 Packet2 *packet2 = &packet_var2;
-bool flag_jump = 0;//这里记录一个用于函数自动跳转的变量，假设这个变量是1，那么在主程序中就不执行人物的更新
-//这个变量是陀螺仪返回的角度。会在线程中循环读取和解算
+bool flag_jump = 0; // 这里记录一个用于函数自动跳转的变量，假设这个变量是1，那么在主程序中就不执行人物的更新
+// 这个变量是陀螺仪返回的角度。会在线程中循环读取和解算
 float omega = 0;
 static uint32_t lastReceiveTime = 0;
-//#define RECEIVE_INTERVAL_MS  500  // 设定时间间隔阈值（毫秒）
-// int i=0;
-// uint8_t rxdata2,txdata2;
+// #define RECEIVE_INTERVAL_MS  500  // 设定时间间隔阈值（毫秒）
+//  int i=0;
+//  uint8_t rxdata2,txdata2;
 
-#define RXCMD5_DMA_SIZE 44
+
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -163,35 +178,36 @@ int main(void)
   ////
 
   ///////
-  //HAL_UART_Transmit(&huart3, txcmd3, 16, 100);
+  // HAL_UART_Transmit(&huart3, txcmd3, 16, 100);
 
   __HAL_UART_ENABLE_IT(&huart5, UART_IT_IDLE);
   HAL_UART_Receive_IT(&huart2, rxcmd2, 1);
- ///这个既可以是满了的中断，也可以是空闲的中断，要在两个接收中断服务函数里面都写这个
-  HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rxcmd5_dma , RXCMD5_DMA_SIZE  );
-  memset(rxcmd5_dma,0, RXCMD5_DMA_SIZE);
+  /// 这个既可以是满了的中断，也可以是空闲的中断，要在两个接收中断服务函数里面都写这个
+  HAL_UART_Receive_DMA(&huart5, rxcmd5_dma, RXCMD5_DMA_SIZE);
 
+  // HAL_UART_Receive_IT(&huart5, &received_byte, 1);  // 启动接收中断
+
+  memset(rxcmd5_dma, 0, RXCMD5_DMA_SIZE);
 
   ////现在是我们不去接受，到时候这里会需要卡住
   ////while ( ! (packet2->taskID == 0x01 && packet2->taskstate == 0x00)  ) ;
 
-  //Emm_V5_Vel_Control_Self(0, 0, 2, 1);
-  
-  
+  // Emm_V5_Vel_Control_Self(0, 0, 2, 1);
+
   txcmd_2[0] = 0x00;
   txcmd_2[1] = 0x01;
 
   HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFFFF);
 
-  
-
   omega_zero();
 
   // packet2->taskID = 0x01;
   // packet2->taskstate = 0x00;
+  
 
+  memset(rxcmd5_dma, 0, RXCMD5_DMA_SIZE);
   
-  
+
   /* USER CODE END 2 */
 
   /* Init scheduler */
@@ -209,10 +225,9 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-    //假如开了线程之后就不会到这来啦
+    // 假如开了线程之后就不会到这来啦
 
     task_sum(packet2);
-    
   }
   /* USER CODE END 3 */
 }
@@ -264,59 +279,189 @@ void SystemClock_Config(void)
 
 /* USER CODE BEGIN 4 */
 
-//这个是imu的dma接收
-void  HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)
-{
-  if (huart == &huart5)
-  {
-    
-    
-    // 获取当前时间
-    lastReceiveTime = HAL_GetTick();
+// 这个是imu的dma接收
+// void  HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)
+//{
+//  if (huart == &huart5)
+//  {
 
-    for (int i = 0; i < 22; i++) {
-        rxcmd5_app[i] = rxcmd5_dma[i];
-    }
-    memset(rxcmd5_dma,0, RXCMD5_DMA_SIZE);
+//   // 获取当前时间
+//   lastReceiveTime = HAL_GetTick();
 
-    // 设置新数据可用标志
-    new_data_available = true;
+//   for (int i = 0; i < 22; i++) {
+//       rxcmd5_app[i] = rxcmd5_dma[i];
+//   }
+//   memset(rxcmd5_dma,  0  , RXCMD5_DMA_SIZE);
 
-    //HAL_UART_Transmit(&huart5, rxcmd5_app, 22 ,0xFF);
-    
-    HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rxcmd5_dma , RXCMD5_DMA_SIZE  );
-  }
-}
+//   // 设置新数据可用标志
+//   new_data_available = true;
 
+//   //HAL_UART_Transmit(&huart5, rxcmd5_app, 22 ,0xFF);
 
-
+//   HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rxcmd5_dma , RXCMD5_DMA_SIZE  );
+// }
 
 void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 {
 
   if (huart == &huart5)
   {
-    
-    
+    static int wrap_count = 0;   // 静态本地变量，记录圈数
+    static float prev_omega = 0; // 静态本地变量，记录上一次的角度
+    uint8_t txcmd_33[0] ={0};
+
     // 获取当前时间
     lastReceiveTime = HAL_GetTick();
 
-    for (int i = 0; i < 22; i++) {
-        rxcmd5_app[i] = rxcmd5_dma[i];
+    for (int i = 0; i < RXCMD5_DMA_SIZE ; i++)
+    {
+      rxcmd5_app[i] = rxcmd5_dma[i];
+
+    
+      
+    }
+    memset(rxcmd5_dma, 0, RXCMD5_DMA_SIZE);
+
+    
+
+
+    for (int i = 0; i < RXCMD5_DMA_SIZE ; i++)
+    {
+      if(rxcmd5_app[i] == 0x2E)
+      {
+        if(rxcmd5_app[i+1] == 0x2E && rxcmd5_app[i+2] == 0x2E)
+        {
+          memset(rxcmd5_app, 0, RXCMD5_DMA_SIZE);
+        }
+        
+      }
+      
+      
     }
 
-    memset(rxcmd5_dma,0, RXCMD5_DMA_SIZE);
+    
+    //memset(rxcmd5_dma, 0, RXCMD5_DMA_SIZE);
 
     // 设置新数据可用标志
-    new_data_available = true;
+    // new_data_available = true;
 
-    //HAL_UART_Transmit(&huart5, rxcmd5_app, 22 ,0xFF);
-    
-    HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rxcmd5_dma , RXCMD5_DMA_SIZE  );
+    // if (data_ready)//new_data_available
+    // {\// 检查新数据是否可用
+
+      for (int i = 0; i < RXCMD5_DMA_SIZE - 7; i++)
+      {
+
+
+
+        if (rxcmd5_app[i] == 0x55 && rxcmd5_app[i + 1] == 0x53)
+
+        {
+          //计算当前角度（ - 180 到 180 度）
+
+          omega_1 = ((float)((int16_t)(rxcmd5_app[i + 7] << 8) | rxcmd5_app[i + 6])) / 32768 * 180;
+          //omega_1 = ((float)((int16_t)(rx_buffer[5] << 8) | rx_buffer[6])) / 32768 * 180;
+
+          //new_data_available = false; // 清除标志
+
+          txcmd_33[0] = (uint8_t)(omega_1);
+
+          //HAL_UART_Transmit(&huart3, txcmd_33, 1, 0xFFFF);
+          HAL_UART_Transmit(&huart3, txcmd_33 , 1, 0xFFFF);
+
+          // 检测跳变并更新圈数
+          if (prev_omega < 180 && prev_omega > 90 && omega_1 < -90 && omega_1 > -180)
+          {
+            wrap_count++; // 正向跳变（经过 180 度）
+          }
+          else if (prev_omega < -90 && prev_omega > -180 && omega_1 > 90 && omega_1 < 180)
+          {
+            wrap_count--; // 负向跳变（经过 -180 度）
+          }
+          else
+          {
+            wrap_count = wrap_count;
+          }
+
+          if (omega_1 != 180 && omega_1 != -180)
+          {
+            // 计算实际角度
+            omega = omega_1 + wrap_count * 360.0f;
+
+            // uint8_t txcmd_33[1] = {0};
+
+            // txcmd_33[0] = (uint8_t)(omega);
+
+            // HAL_UART_Transmit(&huart3, txcmd_33, 1, 0xFF);
+
+            // 更新上一次的角度
+            prev_omega = omega_1;
+
+            // return omega;
+            //         }
+          }
+        }
+      }
+    // }
+
+    // HAL_UART_Transmit(&huart5, rxcmd5_app, 22 ,0xFF);
+
+    HAL_UART_Receive_DMA(&huart5, rxcmd5_dma, RXCMD5_DMA_SIZE);
   }
-  
+  // if (huart->Instance == UART5)
+  // {
+  //   static uint8_t header_index = 0; // 帧头索引
+  //                                                // 假设使用 USART1
+  //   uint8_t received_byte = (uint8_t)(huart->Instance->DR & 0xFF); // 读取接收到的字节
+
+  //   if (!frame_detected)
+  //   {
+  //     // 检测帧头
+  //     if (received_byte == 0x55)
+  //     {
+  //       frame_header[0] = received_byte;
+  //       header_index = 1;
+  //     }
+  //     else if (header_index == 1 && received_byte == 0x53)
+  //     {
+  //       frame_header[1] = received_byte;
+  //       frame_detected = 1; // 帧头检测完成
+  //       rx_index = 0;       // 重置数据缓冲区索引
+  //     }
+  //     else
+  //     {
+  //       header_index = 0; // 帧头检测失败，重置
+  //     }
+  //   }
+  //   else
+  //   {
+  //     // 接收数据位
+  //     if (rx_index < RX_BUFFER_SIZE)
+  //     {
+  //       rx_buffer[rx_index++] = received_byte;
+  //     }
+
+  //     // 数据接收完成
+  //     if (rx_index == RX_BUFFER_SIZE)
+  //     {
+  //       frame_detected = 0; // 重置帧头检测标志
+  //       data_ready = 1;     // 设置数据接收完成标志
+
+  //       omega_1 = ((float)((uint16_t)(rx_buffer[5] << 8) | rx_buffer[4])) / 32768 * 180;
+
+  //       // uint8_t txcmd_3[1] = {0};
+
+  //       // txcmd_3[0]  =(uint8_t)(omega_1);
+
+  //       // HAL_UART_Transmit(&huart3,txcmd_3 ,1, 0xFFFF);
+
+  //     }
+  //   }
+  //   HAL_UART_Receive_IT(huart, &received_byte, 1);
+  // }
+
   if (huart == &huart2)
   {
+
     if (receiveState == WAITING_FOR_HEADER)
     {
       // 检查帧头

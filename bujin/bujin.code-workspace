@@ -7,10 +7,6 @@
     "settings": {
         "files.readonlyInclude": {
             "{**/.c4z/.extsrcs/*.PROTSYM.cbl,**/.c4z/.extsrcs/*.PROTSYM.listing}": true
-        },
-        "files.associations": {
-            "cmsis_os.h": "c",
-            "freertos.h": "c"
         }
     },
     "extensions": {}

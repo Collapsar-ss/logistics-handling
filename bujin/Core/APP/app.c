@@ -1103,46 +1103,79 @@ void omega_calc()
 {
     static int wrap_count = 0;   // 静态本地变量，记录圈数
     static float prev_omega = 0; // 静态本地变量，记录上一次的角度
+    //float omega_1 = 0;
+    uint8_t txcmd_33[1] = {0};
 
-    if (new_data_available)
+//     uint8_t txcmd_3[1] = {0};
+
+//     txcmd_3[0]  =(uint8_t)(omega_1);
+
+//    HAL_UART_Transmit(&huart3,txcmd_3, 1 , 0xFFFF);
+    
+    txcmd_33[0] = (uint8_t)(omega_1);
+
+          //HAL_UART_Transmit(&huart3, txcmd_33, 1, 0xFFFF);
+    //HAL_UART_Transmit(&huart3, txcmd_33 , 1, 0xFFFF);
+
+
+    if (data_ready)//new_data_available
     {                               // 检查新数据是否可用
-        new_data_available = false; // 清除标志
+        
 
-        if (rxcmd5_app[12] == 0x53)
-        {
-            // 计算当前角度（-180 到 180 度）
-            float omega_1 = ((float)((int16_t)((rxcmd5_app[18] << 8) | rxcmd5_app[17]))) / 32768 * 180;
+        // for (int i = 0; i < 44 - 7; i++)
+        // {
+        //     if (rxcmd5_app[i] == 0x55 && rxcmd5_app[i + 1] == 0x53)
 
-            uint8_t txcmd_33[1] = {0};
+        //     {
+                // 计算当前角度（-180 到 180 度）
 
-            txcmd_33[0] = (uint8_t)(omega_1);
+                //omega_1 = ((float)((int16_t)(rxcmd5_app[i + 7] << 8) | rxcmd5_app[i + 6])) / 32768 * 180;
+                //omega_1 = ((float)((int16_t)(rx_buffer[5] << 8) | rx_buffer[6])) / 32768 * 180;
 
-            HAL_UART_Transmit(&huart3, txcmd_33, 1, 0xFF);
 
-            // 检测跳变并更新圈数
-            if (prev_omega < 180 && prev_omega > 90 && omega_1 < -90 && omega_1 > -180)
-            {
-                wrap_count++; // 正向跳变（经过 180 度）
-            }
-            else if (prev_omega < -90 && prev_omega > -180 && omega_1 > 90 && omega_1 < 180)
-            {
-                wrap_count--; // 负向跳变（经过 -180 度）
-            }
-            if (omega_1 != 180 && omega_1 != -180)
-            {
-                // 计算实际角度
-                omega = omega_1 + wrap_count * 360.0f;
+                //new_data_available = false; // 清除标志
 
-                // 更新上一次的角度
-                prev_omega = omega_1;
+                // txcmd_33[0] = (uint8_t)(omega_1);
 
-                // return omega;
-            }
-        }
+                // HAL_UART_Transmit(&huart3, txcmd_33, 1, 0xFFFF);
+                // HAL_UART_Transmit(&huart3, rxcmd5_app, 22, 0xFFFF);
+
+                // 检测跳变并更新圈数
+                if (prev_omega < 180 && prev_omega > 90 && omega_1 < -90 && omega_1 > -180)
+                {
+                    wrap_count++; // 正向跳变（经过 180 度）
+                }
+                else if (prev_omega < -90 && prev_omega > -180 && omega_1 > 90 && omega_1 < 180)
+                {
+                    wrap_count--; // 负向跳变（经过 -180 度）
+                }
+                else
+                {
+                    wrap_count = wrap_count;
+                }
+
+                if (omega_1 != 180 && omega_1 != -180)
+                {
+                    // 计算实际角度
+                    omega = omega_1 + wrap_count * 360.0f;
+
+                    // uint8_t txcmd_33[1] = {0};
+
+                    //txcmd_33[0] = (uint8_t)(omega);
+
+                    //HAL_UART_Transmit(&huart3, txcmd_33, 1, 0xFF);
+
+                    // 更新上一次的角度
+                    prev_omega = omega_1;
+
+                    // return omega;
+        //         }
+                }
     }
-
-    // return 0;  // 如果条件不满足，返回 0
+    
+        // return 0;  // 如果条件不满足，返回 0
 }
+
 
 // 在写一个z轴校零的函数
 void omega_zero() // 角度校准变成零
@@ -1158,7 +1191,7 @@ void omega_zero() // 角度校准变成零
 
 float outer_PID_omega(float target_position) // 这个还是给x,y调试使用,z单独用一个
 {                                            // 这里的current angle就是要输入的角度，从摄像头那边得来
-    float kp_outer = 0.0038, ki_outer = 0, kd_outer = 0.002;
+    float kp_outer = 3.8, ki_outer = 0, kd_outer = 0.2;
     float dt = 0.05;
     // 这里的接受不能使用那个recieveit，因为这样会打断整个程序，而在那个时候写入内存没有意义，算了通过参数和返回值传递信息
     // 有什么接受不了的，主程序里面有实时的角度输入有啥问题吗，
@@ -1177,7 +1210,7 @@ float outer_PID_omega(float target_position) // 这个还是给x,y调试使用,z
     float desired_angular_velocity = kp_outer * error_outer + ki_outer * integral_outer + kd_outer * derivative_outer;
 
     // 限幅输出，确保期望的角速度在合理范围内
-    float max_desired_velocity = 50.0; // 根据底盘特性设置
+    float max_desired_velocity = 300.0; // 根据底盘特性设置
     if (desired_angular_velocity > max_desired_velocity)
         desired_angular_velocity = max_desired_velocity;
     if (desired_angular_velocity < -max_desired_velocity)
@@ -1190,7 +1223,7 @@ float outer_PID_omega(float target_position) // 这个还是给x,y调试使用,z
 /// 这边默认的最大速度是1000，然后默认的加速度是20//这个加速度可以给大一点，
 
 // 这里只需要继续加上一个角度纠正偏转就好了，假如已经到达位置了，就继续角度纠偏
-uint8_t Move_To_Position(float target_x, float target_y, float target_omega, float acceleration_deceleration, float max_speed, float dt)
+uint8_t Move_To_Position(float target_x, float target_y, float target_omega, float acceleration_deceleration, float max_speed, float dt ,uint32_t TIMEOUT)
 {                                          // 这里需要把握好延时的，要在那个电机控制的函数里考虑好全部的延时，计算信号传输的过程，然后别的地方的延时就不准卡着
     float current_speed_x = 0;             // 当前 x 方向速度
     float current_speed_y = 0;             // 当前 y 方向速度
@@ -1278,10 +1311,10 @@ uint8_t Move_To_Position(float target_x, float target_y, float target_omega, flo
         float Car_W = 2.38f;
         // 然后速度的矫正要在这个基础上进行，通过omega这一个参数，对速度进行修改，然后还要修改distance_remaining
 
-        int16_t Vel1 = (int16_t)(K * (-current_w * (Car_H / 2 + Car_W / 2)) + K * current_speed_x - K * current_speed_y) ;
-        int16_t Vel2 = (int16_t)(K * (+current_w * (Car_H / 2 + Car_W / 2)) + K * current_speed_x + K * current_speed_y) ;
-        int16_t Vel3 = (int16_t)(K * (-current_w * (Car_H / 2 + Car_W / 2)) + K * current_speed_x + K * current_speed_y) ;
-        int16_t Vel4 = (int16_t)(K * (+current_w * (Car_H / 2 + Car_W / 2)) + K * current_speed_x - K * current_speed_y) ;
+        int16_t Vel1 = (int16_t)(K * (-current_w * (Car_H / 2 + Car_W / 2)) + K * current_speed_x - K * current_speed_y);
+        int16_t Vel2 = (int16_t)(K * (+current_w * (Car_H / 2 + Car_W / 2)) + K * current_speed_x + K * current_speed_y);
+        int16_t Vel3 = (int16_t)(K * (-current_w * (Car_H / 2 + Car_W / 2)) + K * current_speed_x + K * current_speed_y);
+        int16_t Vel4 = (int16_t)(K * (+current_w * (Car_H / 2 + Car_W / 2)) + K * current_speed_x - K * current_speed_y);
 
         // 电机控制
         uint8_t acc = (uint8_t)(acceleration_deceleration), snF = 1;
@@ -1307,7 +1340,7 @@ uint8_t Move_To_Position(float target_x, float target_y, float target_omega, flo
 
             break;
         }
-        if (HAL_GetTick() - basic_time >= 5000)
+        if (HAL_GetTick() - basic_time >= TIMEOUT)
         {
             Emm_V5_Vel_Control_Self(0, 0, 1, 1);
 
@@ -1412,27 +1445,27 @@ void Rotate_To_Angle(float target_angle, float dt)
     Reset_PID_State(); // 任务完成后重置 PID 状态
 }
 
+uint8_t Move_To_Position_Z(float target_omega, float acceleration_deceleration, float max_speed, float dt ,uint32_t TIMEOUT)
+{ // 这里需要把握好延时的，要在那个电机控制的函数里考虑好全部的延时，计算信号传输的过程，然后别的地方的延时就不准卡着
 
-uint8_t Move_To_Position_Z( float target_omega, float acceleration_deceleration, float max_speed, float dt)
-{                                          // 这里需要把握好延时的，要在那个电机控制的函数里考虑好全部的延时，计算信号传输的过程，然后别的地方的延时就不准卡着
-    
-    
-    float K = 1.0f;                        // 这就是一个参数，到时候就可以先修改这个来把实际的位移和之前的那个函数统一起来
-    
+    float K = 1.0f; // 这就是一个参数，到时候就可以先修改这个来把实际的位移和之前的那个函数统一起来
+
     float omega_basic = omega;
     float omega_ref = omega_basic + target_omega;
     uint32_t basic_time = HAL_GetTick();
+    float current_w = 0;
     // 计算总距离 //这个变量倒是不影响，不过也没啥用就是了
+    static last_omega = 0 ;
 
     // 运行循环
     while (1)
     {
         
-        float current_w = outer_PID_omega(omega_ref - omega);
+
+        current_w = outer_PID_omega(omega_ref - omega);
 
         // 然后还要有一个修正速度
 
-        
         // 调用电机驱动函数
         // 在这里调用电机驱动函数
         // 因为这个循环就在这个内部，所以只需要考虑信号传输的延迟就行
@@ -1442,10 +1475,10 @@ uint8_t Move_To_Position_Z( float target_omega, float acceleration_deceleration,
         float Car_W = 2.38f;
         // 然后速度的矫正要在这个基础上进行，通过omega这一个参数，对速度进行修改，然后还要修改distance_remaining
 
-        int16_t Vel1 = (int16_t)(K * (-current_w * (Car_H / 2 + Car_W / 2))) ;
-        int16_t Vel2 = (int16_t)(K * (+current_w * (Car_H / 2 + Car_W / 2))) ;
-        int16_t Vel3 = (int16_t)(K * (-current_w * (Car_H / 2 + Car_W / 2))) ;
-        int16_t Vel4 = (int16_t)(K * (+current_w * (Car_H / 2 + Car_W / 2))) ;
+        int16_t Vel1 = (int16_t)(K * (-current_w * (Car_H / 2 + Car_W / 2)));
+        int16_t Vel2 = (int16_t)(K * (+current_w * (Car_H / 2 + Car_W / 2)));
+        int16_t Vel3 = (int16_t)(K * (-current_w * (Car_H / 2 + Car_W / 2)));
+        int16_t Vel4 = (int16_t)(K * (+current_w * (Car_H / 2 + Car_W / 2)));
 
         // 电机控制
         uint8_t acc = (uint8_t)(acceleration_deceleration), snF = 1;
@@ -1463,19 +1496,26 @@ uint8_t Move_To_Position_Z( float target_omega, float acceleration_deceleration,
         // 输出当前状态（可选）
 
         // 检查是否完成
-        if (abs(target_omega - omega) < 3.0f)
+        if (abs(target_omega - omega) < 1e-3 ) //&& abs(omega - last_omega ) < 1e-2)
         {
             // printf("Movement Complete!\n");
             // 这个是每个轮子的速度设置为零，然后就相当于急停
-            Emm_V5_Vel_Control_Self(0, 0, 1, 1);
+            //Emm_V5_Vel_Control_Self(0, 0, 1, 1);
+            Emm_V5_Stop_Now(0x00, 0); // �õ������ֹͣ�˶�
+
+            
 
             break;
         }
-        if (HAL_GetTick() - basic_time >= 5000)
+        if (HAL_GetTick() - basic_time >= TIMEOUT)
         {
             Emm_V5_Vel_Control_Self(0, 0, 1, 1);
 
             break;
         }
+
+        last_omega = omega ;
+        
+
     }
 }

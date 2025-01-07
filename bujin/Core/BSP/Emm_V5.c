@@ -220,7 +220,8 @@ void Emm_V5_Stop_Now(uint8_t addr, bool snF)
   cmd[4] =  0x6B;                       // 校验字节
   
   // 发送命令
-  usart_SendCmd(cmd, 5);
+  HAL_UART_Transmit(&huart1, cmd, 5 , 0xFFFF);
+
 }
 
 /**
