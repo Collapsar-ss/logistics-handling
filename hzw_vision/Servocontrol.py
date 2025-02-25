@@ -4,31 +4,34 @@ import time
 
 #旋转轴-----Filter舵机1---------------------------- 
 ANGLE_CENTER=2048#正对前方(即首先在中间位置进行中文校准)
-ANLGE_STORE=48#正对储物盘
+ANLGE_STORE=3630#正对储物盘
 ANGLE_HALF=70
-#升降----Filter舵机2----从最低到最高对应180-0----------
-HEIGHT_1=173 #物料放地面高度
-HEIGHT_2=112 #码垛高度
+#升降----Filter舵机2----从最低到最高对应2048-5900----------
+HEIGHT_MIN=2048
+HEIGHT_MAX=5900
+HEIGHT_1=2100 #物料放地面高度
+HEIGHT_2=3550 #码垛高度
 HEIGHT_3= 104 #物料盘抓取高度(伸出时高度)
-HEIGHT_4=28#物料后抬升高度
-HEIGHT_5=20 #物料储存后抬升高度(折叠时高度)
-HEIGHT_6=49 #抓取储存的物料高度
+HEIGHT_4=5480#物料后抬升高度
+HEIGHT_5=5480 #物料储存后抬升高度(折叠时高度)
+HEIGHT_6=5180 #抓取储存的物料高度
 HEIGHT_7=143  #识别圆环高度
 #夹爪-----PWM舵机3---------------------------
-OPEN=70 #夹爪完全打开
-HALF=60 #夹爪半张开
-HOLD=42.5 #夹爪闭合
+LINE_OPEN=90#180du da kai
+OPEN=60 #夹爪打开
+HALF=50 #夹爪半张开
+HOLD=30 #夹爪闭合
 #储物盘-----PWM舵机9--------------------
-STORE_1=34#红色盘
-STORE_2=105 #绿色盘
-STORE_3=172 #蓝色盘
+STORE_1=20#红色盘
+STORE_2=95 #绿色盘
+STORE_3=169 #蓝色盘
 
 class Servocontrol:
     def __init__(self):
         # 配置PWM舵机串口
         self.pwm_ser = serial.Serial("/dev/ttyAMA0", 9600)
         # 配置Filter舵机串口
-        self.filter_ser = serial.Serial("/dev/ttyAMA1", 115200)
+        self.filter_ser = serial.Serial("/dev/ttyUSB1", 115200)
         
         self.cnt1 = 0
         self.cnt2 = 0
@@ -37,10 +40,10 @@ class Servocontrol:
         self.last_angle_dict = {}
         self.step_size_dict = {
             3: 2.5,  # 夹爪舵机
-            9: 3     # 储物盘舵机
+            16: 3     # 储物盘舵机
         }
         # 进行机械臂初始化操作
-        self.initialize_arm()
+        # self.initialize_arm()
                        
     def PWMServo(self, servonum, target_angle):
         """PWM舵机控制，仅用于夹爪(舵机3)和储物盘(舵机9)"""
@@ -62,14 +65,14 @@ class Servocontrol:
             date2 = int((current_angle % 100) / 10 + 48)
             date3 = int(current_angle % 10 + 48)
             cmd = bytearray([36, servonum, date1, date2, date3, 35])
-            self.ser.write(cmd)
+            self.pwm_ser.write(cmd)
             time.sleep(0.008)  # 适当缩短每次步进的间隔时间，可调整
         # 最后再设置一次目标角度，确保最终能准确到达
         date1 = int(target_angle / 100 + 48)
         date2 = int((target_angle % 100) / 10 + 48)
         date3 = int(target_angle % 10 + 48)
         cmd = bytearray([36, servonum, date1, date2, date3, 35])
-        self.ser.write(cmd)
+        self.pwm_ser.write(cmd)
         time.sleep(0.05)
 
     def calculate_checksum(self, data):
@@ -106,12 +109,12 @@ class Servocontrol:
         time.sleep(0.02)  # 等待指令执行
 
     
-    def FilterServo(self, id, target_position, acceleration=0, target_speed=1000):
+    def FilterServo(self, id, target_position, target_speed=1000, acceleration=0):
         """
         控制Filter舵机
         
         参数:
-            id: 舵机ID (0为旋转轴, 1为升降)
+            id: 舵机ID (1为旋转轴, 2为升降2048-5900)
             target_position: 目标位置 (一圈为0-4095)
             acceleration: 加速度 (0-255)
             target_speed: 目标速度 (0-3400)
@@ -157,13 +160,13 @@ class Servocontrol:
 
     def turn_storage(self,color_id):
         if color_id == 1:          #对应红号色储物盘
-            self.UARTServo(9, STORE_1)
+            self.PWMServo(9, STORE_1)
             time.sleep(0.5)
         elif color_id == 2:        #对应绿号色储物盘
-            self.UARTServo(9, STORE_2)
+            self.PWMServo(9, STORE_2)
             time.sleep(0.5)
         elif color_id == 3:         #对应蓝色储物盘
-            self.UARTServo(9, STORE_3)
+            self.PWMServo(9, STORE_3)
             time.sleep(0.5) 
 
     def extend_arm(self):     
