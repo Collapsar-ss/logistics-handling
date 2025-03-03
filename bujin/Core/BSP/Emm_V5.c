@@ -384,6 +384,9 @@ void Emm_V5_Pos_Control_Self(uint8_t addr,  uint16_t vel, uint8_t acc, int32_t c
           }
           clk2=(uint32_t)(-clk);
      }
+     //要好好理解这里的比例，这个最后换算出来的clk3的单位是mm
+     //假如我们默认在那个电机的控制中，这个mm和那个速度的mm是相同的
+     //数据的依据是，假设我们是16细分，那么给3200个脉冲，就能转一圈，
      uint32_t clk3=(uint32_t)(clk2*3200/(pi*diameter));
      Emm_V5_Pos_Control(addr, dir, vel, acc, clk3, raF, snF);//多级同步标志位设置为1，
      
@@ -437,7 +440,10 @@ void Emm_V5_Vel_Control_Self(uint8_t addr, int16_t vel, uint8_t acc, bool snF)//
           }
           vel2=(uint16_t)(-vel);
      }
-     uint16_t vel3 = vel2*pi*diameter/3200;//(换算成mm)
+     //原来乘以了0.0968，现在改成了除以0.0968，所以相同的vel2，输出变成了原来的106.72倍数，
+     ////我觉得这里是需要进行修改的，因为这样，我才能在输入pi*diamater的时候，得出的速度是3200，也就是1r/s，速度就是pi*diamater
+     //uint16_t vel3 = vel2*pi*diameter/3200;//(换算成mm)
+     uint16_t vel3 = vel2*3200/(pi*diameter);//(换算成mm)
      Emm_V5_Vel_Control(addr,  dir,  vel3,  acc, snF); //相比上面没有相对/绝对也就是raf，因为速度就是直接给的，也没有clk
 }
 
@@ -491,4 +497,72 @@ void Emm_V5_Solve_Stop(void)
   usart_SendCmd(cmd, 4);
 
 
+}
+
+void send_four_cmd(uint8_t addr, uint8_t dir, uint16_t vel, uint8_t acc, uint32_t clk, bool raF, bool snF)
+{
+  uint8_t cmd[64] = {0};
+
+// 第一次赋值
+cmd[0]  =  addr;                      // 地址
+cmd[1]  =  0xFD;                      // 功能码
+cmd[2]  =  dir;                       // 方向
+cmd[3]  =  (uint8_t)(vel >> 8);       // 速度(RPM)高8位字节
+cmd[4]  =  (uint8_t)(vel >> 0);       // 速度(RPM)低8位字节 
+cmd[5]  =  acc;                       // 加速度
+cmd[6]  =  (uint8_t)(clk >> 24);      // 脉冲数(bit24 - bit31)
+cmd[7]  =  (uint8_t)(clk >> 16);      // 脉冲数(bit16 - bit23)
+cmd[8]  =  (uint8_t)(clk >> 8);       // 脉冲数(bit8  - bit15)
+cmd[9]  =  (uint8_t)(clk >> 0);       // 脉冲数(bit0  - bit7 )
+cmd[10] =  raF;                       // 相位/绝对标志
+cmd[11] =  snF;                       // 多机同步运动标志
+cmd[12] =  0x6B;                      // 校验字节
+
+// //第二次赋值
+// cmd[13] =  addr + 1;                  // 地址（递增）
+// cmd[14] =  0xFD;                      // 功能码
+// cmd[15] =  dir;                       // 方向
+// cmd[16] =  (uint8_t)(vel >> 8);       // 速度(RPM)高8位字节
+// cmd[17] =  (uint8_t)(vel >> 0);       // 速度(RPM)低8位字节 
+// cmd[18] =  acc;                       // 加速度
+// cmd[19] =  (uint8_t)(clk >> 24);      // 脉冲数(bit24 - bit31)
+// cmd[20] =  (uint8_t)(clk >> 16);      // 脉冲数(bit16 - bit23)
+// cmd[21] =  (uint8_t)(clk >> 8);       // 脉冲数(bit8  - bit15)
+// cmd[22] =  (uint8_t)(clk >> 0);       // 脉冲数(bit0  - bit7 )
+// cmd[23] =  raF;                       // 相位/绝对标志
+// cmd[24] =  snF;                       // 多机同步运动标志
+// cmd[25] =  0x6B;                      // 校验字节
+
+// // 第三次赋值
+// cmd[26] =  addr + 2;                  // 地址（递增）
+// cmd[27] =  0xFD;                      // 功能码
+// cmd[28] =  dir;                       // 方向
+// cmd[29] =  (uint8_t)(vel >> 8);       // 速度(RPM)高8位字节
+// cmd[30] =  (uint8_t)(vel >> 0);       // 速度(RPM)低8位字节 
+// cmd[31] =  acc;                       // 加速度
+// cmd[32] =  (uint8_t)(clk >> 24);      // 脉冲数(bit24 - bit31)
+// cmd[33] =  (uint8_t)(clk >> 16);      // 脉冲数(bit16 - bit23)
+// cmd[34] =  (uint8_t)(clk >> 8);       // 脉冲数(bit8  - bit15)
+// cmd[35] =  (uint8_t)(clk >> 0);       // 脉冲数(bit0  - bit7 )
+// cmd[36] =  raF;                       // 相位/绝对标志
+// cmd[37] =  snF;                       // 多机同步运动标志
+// cmd[38] =  0x6B;                      // 校验字节
+
+// // 第四次赋值
+// cmd[39] =  addr + 3;                  // 地址（递增）
+// cmd[40] =  0xFD;                      // 功能码
+// cmd[41] =  dir;                       // 方向
+// cmd[42] =  (uint8_t)(vel >> 8);       // 速度(RPM)高8位字节
+// cmd[43] =  (uint8_t)(vel >> 0);       // 速度(RPM)低8位字节 
+// cmd[44] =  acc;                       // 加速度
+// cmd[45] =  (uint8_t)(clk >> 24);      // 脉冲数(bit24 - bit31)
+// cmd[46] =  (uint8_t)(clk >> 16);      // 脉冲数(bit16 - bit23)
+// cmd[47] =  (uint8_t)(clk >> 8);       // 脉冲数(bit8  - bit15)
+// cmd[48] =  (uint8_t)(clk >> 0);       // 脉冲数(bit0  - bit7 )
+// cmd[49] =  raF;                       // 相位/绝对标志
+// cmd[50] =  snF;                       // 多机同步运动标志
+// cmd[51] =  0x6B;                      // 校验字节
+
+HAL_UART_Transmit(&huart1, cmd, 13 ,  0xFFFF);
+  
 }

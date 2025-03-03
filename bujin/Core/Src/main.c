@@ -174,6 +174,7 @@ int main(void)
   MX_USART3_UART_Init();
   MX_UART5_Init();
   /* USER CODE BEGIN 2 */
+  app_init();
 
   ////
 
@@ -190,10 +191,9 @@ int main(void)
   memset(rxcmd5_dma, 0, RXCMD5_DMA_SIZE);
 
   ////现在是我们不去接受，到时候这里会需要卡住
-  ////while ( ! (packet2->taskID == 0x01 && packet2->taskstate == 0x00)  ) ;
+  /////////////while ( ! (packet2->taskID == 0x01 && packet2->taskstate == 0x00)  ) ;
 
-  // Emm_V5_Vel_Control_Self(0, 0, 2, 1);
-
+  // Emm_V5_Vel_Control_Self(0, 0, 2, 1);（这个好像是没有啥用的东西）
   txcmd_2[0] = 0x00;
   txcmd_2[1] = 0x01;
 
@@ -207,15 +207,15 @@ int main(void)
 
   memset(rxcmd5_dma, 0, RXCMD5_DMA_SIZE);
   
-
+  /////在这里之后的东西，都是和
   /* USER CODE END 2 */
 
   /* Init scheduler */
-  osKernelInitialize();  /* Call init function for freertos objects (in freertos.c) */
-  MX_FREERTOS_Init();
+  ///////osKernelInitialize();  /* Call init function for freertos objects (in freertos.c) */
+  //////MX_FREERTOS_Init();
 
   /* Start scheduler */
-  osKernelStart();
+  /////osKernelStart();
 
   /* We should never get here as control is now taken by the scheduler */
   /* Infinite loop */
@@ -227,7 +227,29 @@ int main(void)
     /* USER CODE BEGIN 3 */
     // 假如开了线程之后就不会到这来啦
 
-    task_sum(packet2);
+    //task_sum(packet2);
+    //这些地方就写下要测试的代码
+    //
+    //Move_To_Position(100, 0, 0, 200, 10 , 0.05, 500);
+    //Move_TransfromX(200);
+    //Emm_V5_Vel_Control_Self(0x00, 100, 20, 0);
+    //Emm_V5_Pos_Control(1, 1, 20, 10, 3200, 1, 0); // λ��ģʽ����
+    //Emm_V5_Pos_Control_Self(1, 100, 20,2000, 0, 0);
+    //PIDController_reset(outer_PID_omega_f);
+    Move_To_Position_Z(90,  50000000);
+    //send_four_cmd(1, 1 , 20, 10, 3200, 0, 1);
+    // Emm_V5_Pos_Control(1, 1, 20, 10, 3200, 0, 1);
+    // HAL_Delay(1);
+    // Emm_V5_Pos_Control(2, 1, 20, 10, 3200, 0, 1);
+    // HAL_Delay(1);
+    // Emm_V5_Pos_Control(3, 1, 20, 10, 3200, 0, 1);
+    // HAL_Delay(1);
+    // Emm_V5_Pos_Control(4, 1, 20, 10, 3200, 0, 1);
+    //HAL_Delay(10);
+    //Emm_V5_Synchronous_motion(0);
+
+    
+    HAL_Delay(1000000);
   }
   /* USER CODE END 3 */
 }
@@ -320,6 +342,9 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
     
       
     }
+    ///这里想写一个无线串口的转发，但是这是每次收到之后，不是按照“包”
+    HAL_UART_Transmit(&huart3, rxcmd5_app, RXCMD5_DMA_SIZE ,0xFFFF);
+    //
     memset(rxcmd5_dma, 0, RXCMD5_DMA_SIZE);
 
     

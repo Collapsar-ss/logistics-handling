@@ -65,6 +65,8 @@ void Emm_V5_Change_Subdivision_Up(void);
 void Emm_V5_Change_Subdivision_Up(void);
 void Emm_V5_Solve_Stop(void);
 
+void send_four_cmd(uint8_t addr, uint8_t dir, uint16_t vel, uint8_t acc, uint32_t clk, bool raF, bool snF);
+
 
 
 #endif

@@ -173,8 +173,8 @@ void StartTask02(void *argument)
   /* Infinite loop */
   for(;;)
   {//这里打算是创建一个全局变量，通过imu实时改变那个全局变量来，通过uart5来接受数据，然后巴拉巴拉
-    omega_calc();
-    osDelay(1);
+   //角度的解算放在回调函数里面了，说实话我觉得线程和回调其实是比较矛盾的，但是用了就保证不出问题得了
+    osDelay(1000);
   }
   /* USER CODE END StartTask02 */
 }
@@ -196,12 +196,12 @@ void StartTask03(void *argument)
 
     //Move_To_Position_Z(90, 100, 100, 0.05 ,100000);
 
-    Move_To_Position(3000, 0, 0 , 100 , 300, 0.05, 300000);
+    //Move_To_Position(3000, 0, 0 , 100 , 300, 0.05, 300000);
 
-    //Move_TransfromX(100);
+    Move_TransfromX(100);
 
     //osDelay(10);
-    osDelay(10000000);
+    osDelay(1000);
   }
   /* USER CODE END StartTask03 */
 }

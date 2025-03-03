@@ -24,7 +24,7 @@ extern uint8_t txcmd5[33];
 extern float omega;
 extern volatile bool new_data_available;
 extern uint8_t rxcmd5_dma[33];
-extern uint8_t rxcmd5_app[33];
+extern uint8_t rxcmd5_app[33];//这里之前想着要在接收的时候搞一个缓冲区，
 extern uint8_t data_ready ;
 extern uint8_t rx_buffer[6];  // 数据缓冲区
 extern float omega_1 ;
@@ -58,6 +58,27 @@ enum
   task_finished = 1,
 }; 
 
+typedef struct {
+  float kp;               // 比例系数
+  float ki;               // 积分系数
+  float kd;               // 微分系数
+  float dt;               // 时间间隔
+  float integral;         // 积分项
+  float prev_error;       // 上一次的误差
+  float max_output;       // 最大输出限制
+} PIDController;
+//之后需要什么类型的结构体，就直接在这里先声明，然后添加到app_init函数中进行“创造”
+//最后在main函数中被调用时候，真正创造出来
+//这里加上一个_f,有点像屎山的味道，总之就是为了区分函数和pid控制器
+extern PIDController* myPIDController1;
+extern PIDController* outer_PID_f;
+extern PIDController* outer_PID_Y_f;
+extern PIDController* outer_PID_Z_f;
+extern PIDController* outer_PID_omega_f;
+
+
+float PID_calc(float target_position , PIDController * PID);
+void PIDController_reset(PIDController* self);
 
 typedef struct
 {
@@ -136,14 +157,22 @@ void task_13(Packet2 *packet_2);
 void task_sum(   Packet2 *packet_2  );
 
 //通过全局变量接收到的数据算角度
-void omega_calc(void );
+//void omega_calc(void );     最终的计算函数在回调函数里面了，不应该在接收的外面进行这种操作
 void omega_zero();
+
+
+
+
 uint8_t Move_To_Position(float target_x, float target_y, float target_omega ,float acceleration_deceleration, float max_speed, float dt , uint32_t TIMEOUT);
-uint8_t Move_To_Position_Z( float target_omega, float acceleration_deceleration, float max_speed, float dt ,uint32_t TIMEOUT);
+uint8_t Move_To_Position_Z(float target_omega , uint32_t TIMEOUT);
 //然后参考别人的代码，实现速度模式控制位移，（角度纠偏）
 //角度的旋转
 //角度的精确调整（把精确调整都去掉//或者说直接让上位机发送默认的角度（不去修改他了））
 //可以在精确调整的同时用新的omega进行调整
+
+// 目前是只用实现pid控制器的初始化，之后要有别的初始化函数也写在这
+void app_init(void);
+
 
 
 #endif
