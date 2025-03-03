@@ -3,6 +3,7 @@
     "configurations": [
         
         
+        
         // {
         //     "cwd": "${workspaceFolder}",
         //     "executable": "build/Debug/bujin.elf",
@@ -22,7 +23,7 @@
             "executable": "build/Debug/bujin.elf",
             "runToEntryPoint": "main",
             "configFiles": [
-                "interface/cmsis-dap.cfg",
+                "interface/cmsis-dap-v1.cfg",
                 "target/stm32f4x.cfg"
             ],
             "toolchainPrefix": "arm-none-eabi"

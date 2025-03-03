@@ -32,6 +32,12 @@
 #ifndef PORTABLE_H
 #define PORTABLE_H
 
+/* 添加标准类型定义 */
+#include <stddef.h>     /* 为 size_t 定义 */
+#include <stdint.h>     /* 为 uint8_t 等定义 */
+
+#include "FreeRTOS.h"   /* 为 TaskFunction_t 定义 */
+
 /* Each FreeRTOS port has a unique portmacro.h header file.  Originally a
 pre-processor definition was used to ensure the pre-processor found the correct
 portmacro.h file for the port being used.  That scheme was deprecated in favour
