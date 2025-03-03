@@ -20,7 +20,7 @@ HEIGHT_7=143  #识别圆环高度
 LINE_OPEN=90#180du da kai
 OPEN=60 #夹爪打开
 HALF=50 #夹爪半张开
-HOLD=30 #夹爪闭合
+HOLD=28 #夹爪闭合
 #储物盘-----PWM舵机9--------------------
 STORE_1=20#红色盘
 STORE_2=95 #绿色盘
@@ -29,9 +29,9 @@ STORE_3=169 #蓝色盘
 class Servocontrol:
     def __init__(self):
         # 配置PWM舵机串口
-        self.pwm_ser = serial.Serial("/dev/ttyAMA0", 9600)
+        self.pwm_ser = serial.Serial("/dev/ttyUSB1", 9600)
         # 配置Filter舵机串口
-        self.filter_ser = serial.Serial("/dev/ttyUSB1", 115200)
+        self.filter_ser = serial.Serial("/dev/ttyUSB0", 115200)
         
         self.cnt1 = 0
         self.cnt2 = 0
