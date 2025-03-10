@@ -71,8 +71,13 @@ UART_ReceiveState receiveState;
 // 这个rxcmd1[4]目前没有使用，不会读取电机的反馈，到时候要看返回数据的话，就直接把数据通过串口3发送出去
 
 /// 电机控制串口
-uint8_t rxcmd1[4];  // 写在这看看串口有没有正确的返还数字，可以在调试的时候看全局变量
-uint8_t txcmd1[16]; // 和电机通信。//这里的信号格式就不知道咋搞//其实不会读取返回信号了
+// 这里接下来需要DMA接收数字型号，
+
+#define RXCMD1_DMA_SIZE 31
+uint8_t txcmd1[16];                  // 这个是用于给点击发送信号的，所以只要求16位数         // 要可能在开机的时候需要发送指令再次校准，这个到时候写一个专门的函数进行通讯协议
+uint8_t rxcmd1_dma[RXCMD1_DMA_SIZE]; //   实际上不需要使用这个，只要在。。。期间不打开DMA 就行了DMA 写入的缓冲区
+uint8_t rxcmd1_app[RXCMD1_DMA_SIZE]; // 应用程序读取的缓冲区
+
 //
 // 数据通信格式(任务码，x,y,z,状态)
 // 发送格式(状态，完成状态)
@@ -98,7 +103,7 @@ uint8_t rxcmd5_app[RXCMD5_DMA_SIZE];      // 应用程序读取的缓冲区
 volatile bool new_data_available = false; // 标志位，表示新数据是否可用
 
 uint8_t received_byte;
-
+// 用于检测跳变的omega
 float omega_1 = 0;
 
 //  uint8_t taskID=0x01,taskstate=0x00;//任务码的顺序，完成状态。
@@ -119,11 +124,12 @@ Packet2 *packet2 = &packet_var2;
 bool flag_jump = 0; // 这里记录一个用于函数自动跳转的变量，假设这个变量是1，那么在主程序中就不执行人物的更新
 // 这个变量是陀螺仪返回的角度。会在线程中循环读取和解算
 float omega = 0;
+float current_angle_speed = 0;
 static uint32_t lastReceiveTime = 0;
+
 // #define RECEIVE_INTERVAL_MS  500  // 设定时间间隔阈值（毫秒）
 //  int i=0;
 //  uint8_t rxdata2,txdata2;
-
 
 /* USER CODE END PV */
 
@@ -155,7 +161,8 @@ int main(void)
   HAL_Init();
 
   /* USER CODE BEGIN Init */
-  // USART_Cmd(USART1, ENABLE);//这就是先使能咯，不过就是这个？
+  bsp_Init();
+  app_init();
 
   /* USER CODE END Init */
 
@@ -174,7 +181,6 @@ int main(void)
   MX_USART3_UART_Init();
   MX_UART5_Init();
   /* USER CODE BEGIN 2 */
-  app_init();
 
   ////
 
@@ -182,13 +188,20 @@ int main(void)
   // HAL_UART_Transmit(&huart3, txcmd3, 16, 100);
 
   __HAL_UART_ENABLE_IT(&huart5, UART_IT_IDLE);
+
   HAL_UART_Receive_IT(&huart2, rxcmd2, 1);
   /// 这个既可以是满了的中断，也可以是空闲的中断，要在两个接收中断服务函数里面都写这个
   HAL_UART_Receive_DMA(&huart5, rxcmd5_dma, RXCMD5_DMA_SIZE);
 
+  HAL_UART_Receive_DMA(&huart1, rxcmd1_dma, RXCMD1_DMA_SIZE);
+
+  __HAL_UART_ENABLE_IT(&huart1, UART_IT_IDLE);
+
   // HAL_UART_Receive_IT(&huart5, &received_byte, 1);  // 启动接收中断
 
   memset(rxcmd5_dma, 0, RXCMD5_DMA_SIZE);
+
+  memset(rxcmd1_dma, 0, RXCMD1_DMA_SIZE);
 
   ////现在是我们不去接受，到时候这里会需要卡住
   /////////////while ( ! (packet2->taskID == 0x01 && packet2->taskstate == 0x00)  ) ;
@@ -203,23 +216,25 @@ int main(void)
 
   // packet2->taskID = 0x01;
   // packet2->taskstate = 0x00;
-  
 
-  memset(rxcmd5_dma, 0, RXCMD5_DMA_SIZE);
-  
   /////在这里之后的东西，都是和
   /* USER CODE END 2 */
 
   /* Init scheduler */
-  ///////osKernelInitialize();  /* Call init function for freertos objects (in freertos.c) */
-  //////MX_FREERTOS_Init();
+  //osKernelInitialize();  /* Call init function for freertos objects (in freertos.c) */
+  //MX_FREERTOS_Init();
 
   /* Start scheduler */
-  /////osKernelStart();
+  //osKernelStart();
 
   /* We should never get here as control is now taken by the scheduler */
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
+
+  /// 在这里写一个速度的指令，看能不能正确获取电机信息
+  // Emm_V5_Vel_Control_Self(0x00, 0 , 10 , 1);
+  HAL_Delay(2000);
+
   while (1)
   {
     /* USER CODE END WHILE */
@@ -227,29 +242,57 @@ int main(void)
     /* USER CODE BEGIN 3 */
     // 假如开了线程之后就不会到这来啦
 
-    //task_sum(packet2);
-    //这些地方就写下要测试的代码
+    // task_sum(packet2);
+    // 这些地方就写下要测试的代码
     //
-    //Move_To_Position(100, 0, 0, 200, 10 , 0.05, 500);
-    //Move_TransfromX(200);
-    //Emm_V5_Vel_Control_Self(0x00, 100, 20, 0);
-    //Emm_V5_Pos_Control(1, 1, 20, 10, 3200, 1, 0); // λ��ģʽ����
-    //Emm_V5_Pos_Control_Self(1, 100, 20,2000, 0, 0);
-    //PIDController_reset(outer_PID_omega_f);
-    Move_To_Position_Z(90,  50000000);
-    //send_four_cmd(1, 1 , 20, 10, 3200, 0, 1);
-    // Emm_V5_Pos_Control(1, 1, 20, 10, 3200, 0, 1);
-    // HAL_Delay(1);
-    // Emm_V5_Pos_Control(2, 1, 20, 10, 3200, 0, 1);
-    // HAL_Delay(1);
-    // Emm_V5_Pos_Control(3, 1, 20, 10, 3200, 0, 1);
-    // HAL_Delay(1);
-    // Emm_V5_Pos_Control(4, 1, 20, 10, 3200, 0, 1);
-    //HAL_Delay(10);
-    //Emm_V5_Synchronous_motion(0);
+    // Move_To_Position(100, 0, 0, 200, 10 , 0.05, 500);
+    // Move_TransfromX(2000);
+    // Emm_V5_Vel_Control_Self(0x00, 100, 20, 0);
+    // Emm_V5_Pos_Control(1, 1, 20, 10, 3200, 1, 0); // λ��ģʽ����
+    // Emm_V5_Pos_Control_Self(1, 100, 20,2000, 0, 0);
+    // PIDController_reset(inner_PID_X);
+    // Move_To_Position_Z(  90,  50000000);
+    // send_four_cmd(1, 1 , 20, 10, 3200, 0, 1);
+    //  Emm_V5_Pos_Control(1, 1, 20, 10, 3200, 0, 1);
+    //  HAL_Delay(1);
+    //  Emm_V5_Pos_Control(2, 1, 20, 10, 3200, 0, 1);
+    //  HAL_Delay(1);
+    //  Emm_V5_Pos_Control(3, 1, 20, 10, 3200, 0, 1);
+    //  HAL_Delay(1);
+    //  Emm_V5_Pos_Control(4, 1, 20, 10, 3200, 0, 1);
+    // HAL_Delay(10);
+    // Emm_V5_Synchronous_motion(0);
 
-    
-    HAL_Delay(1000000);
+    // PIDController_reset(inner_PID_X);
+
+    // Move_To_Position_X(-2100, 500000);
+
+    // Emm_V5_Vel_Control_Self(0, 20, 5, 1);
+
+    // Move_To_Position_X(100, 500000000);
+
+    //Move_TransfromX(2000);
+
+    // Emm_V5_GetMotor_Status(1) ;
+
+    // 这里只向那个地址是1的地方读取了数据，有点幽默了
+
+    // Emm_V5_GetFOURMotor_Status(10);
+    // Emm_V5_Clear_All_Angel();
+
+    // Move_To_Position_XZ(500,0,500000);
+
+    // Move_To_Position_X( 1000, 0);
+
+    // Move_To_Position_Y( -2000, 0);
+
+    // Move_To_Position_Z(180 , 5000);
+
+    Move_To_Position_XZ(1450, 0, 100000);
+
+    // Move_To_Position_Z(-180 , 5000000);
+
+    HAL_Delay(100000);
   }
   /* USER CODE END 3 */
 }
@@ -325,47 +368,96 @@ void SystemClock_Config(void)
 
 void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 {
+  if (huart == &huart1  )
+  {
+    // 停止 DMA 接收
+    //HAL_UART_DMAStop(&huart1);
+
+    // 获取接收到的数据长度
+    //uint16_t data_length = RXCMD1_DMA_SIZE - __HAL_DMA_GET_COUNTER(huart1.hdmarx);
+
+    // 根据地址判断是哪个电机的数据
+    uint8_t motor_id = rxcmd1_dma[0]; // 假设第一个字节是电机 ID
+    switch (motor_id)
+    {
+    case 1:
+      ParseMotor_Status(rxcmd1_dma, motor1_status);
+      break;
+    case 2:
+      ParseMotor_Status(rxcmd1_dma, motor2_status);
+      break;
+    case 3:
+      ParseMotor_Status(rxcmd1_dma, motor3_status);
+      break;
+    case 4:
+      ParseMotor_Status(rxcmd1_dma, motor4_status);
+      break;
+    default:
+
+      break;
+    }
+
+
+    HAL_UART_Transmit(&huart2, rxcmd1_dma, 33, 0xFFFF);
+    
+
+  
+
+    
+
+    // HAL_UART_Transmit(&huart3, txBuffer_35, 4 , 0xFFFF);
+
+
+
+    //ConvertStatusToRawData(motor1_status, txBuffer_35 , 31);
+
+    //memcpy(txBuffer_35 ,motor1_status , sizeof(motor1_status));
+
+    //HAL_UART_Transmit(&huart3, txBuffer_35, 1, 0xFFFF);
+
+    memset(rxcmd1_dma,  0  , RXCMD1_DMA_SIZE);
+
+    
+
+    
+
+
+    HAL_UART_Receive_DMA(&huart1, rxcmd1_dma, RXCMD1_DMA_SIZE);
+
+  }
 
   if (huart == &huart5)
   {
     static int wrap_count = 0;   // 静态本地变量，记录圈数
     static float prev_omega = 0; // 静态本地变量，记录上一次的角度
-    uint8_t txcmd_33[0] ={0};
+    uint8_t txcmd_33[0] = {0};
 
     // 获取当前时间
     lastReceiveTime = HAL_GetTick();
 
-    for (int i = 0; i < RXCMD5_DMA_SIZE ; i++)
+    for (int i = 0; i < RXCMD5_DMA_SIZE; i++)
     {
       rxcmd5_app[i] = rxcmd5_dma[i];
-
-    
-      
     }
-    ///这里想写一个无线串口的转发，但是这是每次收到之后，不是按照“包”
-    HAL_UART_Transmit(&huart3, rxcmd5_app, RXCMD5_DMA_SIZE ,0xFFFF);
+
+    //
+    /// 这里想写一个无线串口的转发，但是这是每次收到之后，不是按照“包”
+    ////HAL_UART_Transmit(&huart3, rxcmd5_app, RXCMD5_DMA_SIZE ,0xFFFF);
     //
     memset(rxcmd5_dma, 0, RXCMD5_DMA_SIZE);
 
-    
-
-
-    for (int i = 0; i < RXCMD5_DMA_SIZE ; i++)
+    for (int i = 0; i < RXCMD5_DMA_SIZE; i++)
     {
-      if(rxcmd5_app[i] == 0x2E)
+      if (rxcmd5_app[i] == 0x2E)
       {
-        if(rxcmd5_app[i+1] == 0x2E && rxcmd5_app[i+2] == 0x2E)
+        if (rxcmd5_app[i + 1] == 0x2E && rxcmd5_app[i + 2] == 0x2E)
         {
           memset(rxcmd5_app, 0, RXCMD5_DMA_SIZE);
         }
-        
       }
-      
-      
     }
 
-    
-    //memset(rxcmd5_dma, 0, RXCMD5_DMA_SIZE);
+    // memset(rxcmd5_dma, 0, RXCMD5_DMA_SIZE);
 
     // 设置新数据可用标志
     // new_data_available = true;
@@ -373,116 +465,77 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
     // if (data_ready)//new_data_available
     // {\// 检查新数据是否可用
 
-      for (int i = 0; i < RXCMD5_DMA_SIZE - 7; i++)
+    for (int i = 0; i < RXCMD5_DMA_SIZE - 7; i++)
+    {
+
+      if (rxcmd5_app[i] == 0x55 && rxcmd5_app[i + 1] == 0x53)
+
       {
+        // 计算当前角度（ - 180 到 180 度）
 
+        omega_1 = ((float)((int16_t)(rxcmd5_app[i + 7] << 8) | rxcmd5_app[i + 6])) / 32768 * 180;
+        // omega_1 = ((float)((int16_t)(rx_buffer[5] << 8) | rx_buffer[6])) / 32768 * 180;
 
+        // new_data_available = false; // 清除标志
 
-        if (rxcmd5_app[i] == 0x55 && rxcmd5_app[i + 1] == 0x53)
+        // txcmd_33[0] = (uint8_t)(omega_1);
 
+        // HAL_UART_Transmit(&huart3, txcmd_33, 1, 0xFFFF);
+        // HAL_UART_Transmit(&huart3, txcmd_33 , 1, 0xFFFF);
+
+        // 检测跳变并更新圈数
+        if (prev_omega < 180 && prev_omega > 90 && omega_1 < -90 && omega_1 > -180)
         {
-          //计算当前角度（ - 180 到 180 度）
+          wrap_count++; // 正向跳变（经过 180 度）
+        }
+        else if (prev_omega < -90 && prev_omega > -180 && omega_1 > 90 && omega_1 < 180)
+        {
+          wrap_count--; // 负向跳变（经过 -180 度）
+        }
+        else
+        {
+          wrap_count = wrap_count;
+        }
 
-          omega_1 = ((float)((int16_t)(rxcmd5_app[i + 7] << 8) | rxcmd5_app[i + 6])) / 32768 * 180;
-          //omega_1 = ((float)((int16_t)(rx_buffer[5] << 8) | rx_buffer[6])) / 32768 * 180;
+        if (omega_1 != 180 && omega_1 != -180)
+        {
+          // 计算实际角度
+          omega = omega_1 + wrap_count * 360.0f;
 
-          //new_data_available = false; // 清除标志
+          // uint8_t txcmd_33[1] = {0};
 
-          txcmd_33[0] = (uint8_t)(omega_1);
+          // txcmd_33[0] = (uint8_t)(omega);
 
-          //HAL_UART_Transmit(&huart3, txcmd_33, 1, 0xFFFF);
-          HAL_UART_Transmit(&huart3, txcmd_33 , 1, 0xFFFF);
+          // HAL_UART_Transmit(&huart3, txcmd_33, 1, 0xFF);
 
-          // 检测跳变并更新圈数
-          if (prev_omega < 180 && prev_omega > 90 && omega_1 < -90 && omega_1 > -180)
-          {
-            wrap_count++; // 正向跳变（经过 180 度）
-          }
-          else if (prev_omega < -90 && prev_omega > -180 && omega_1 > 90 && omega_1 < 180)
-          {
-            wrap_count--; // 负向跳变（经过 -180 度）
-          }
-          else
-          {
-            wrap_count = wrap_count;
-          }
+          // 更新上一次的角度
+          prev_omega = omega_1;
 
-          if (omega_1 != 180 && omega_1 != -180)
-          {
-            // 计算实际角度
-            omega = omega_1 + wrap_count * 360.0f;
-
-            // uint8_t txcmd_33[1] = {0};
-
-            // txcmd_33[0] = (uint8_t)(omega);
-
-            // HAL_UART_Transmit(&huart3, txcmd_33, 1, 0xFF);
-
-            // 更新上一次的角度
-            prev_omega = omega_1;
-
-            // return omega;
-            //         }
-          }
+          // return omega;
+          //         }
         }
       }
+
+      if (rxcmd5_app[i] == 0x55 && rxcmd5_app[i + 1] == 0x52)
+      {
+        current_angle_speed = ((float)((int16_t)(rxcmd5_app[i + 7] << 8) | rxcmd5_app[i + 6])) / 32768 * 2000;
+        // omega_1 = ((float)((int16_t)(rx_buffer[5] << 8) | rx_buffer[6])) / 32768 * 180;
+
+        // float ceshi[2] = {0};
+
+        // ceshi[0] = current_angle_speed;
+        // ceshi[1] = omega ;
+
+        // // new_data_available = false; // 清除标志
+        // SendMultiFloat2Vofa(ceshi, 2);
+      }
+    }
     // }
 
     // HAL_UART_Transmit(&huart5, rxcmd5_app, 22 ,0xFF);
 
     HAL_UART_Receive_DMA(&huart5, rxcmd5_dma, RXCMD5_DMA_SIZE);
   }
-  // if (huart->Instance == UART5)
-  // {
-  //   static uint8_t header_index = 0; // 帧头索引
-  //                                                // 假设使用 USART1
-  //   uint8_t received_byte = (uint8_t)(huart->Instance->DR & 0xFF); // 读取接收到的字节
-
-  //   if (!frame_detected)
-  //   {
-  //     // 检测帧头
-  //     if (received_byte == 0x55)
-  //     {
-  //       frame_header[0] = received_byte;
-  //       header_index = 1;
-  //     }
-  //     else if (header_index == 1 && received_byte == 0x53)
-  //     {
-  //       frame_header[1] = received_byte;
-  //       frame_detected = 1; // 帧头检测完成
-  //       rx_index = 0;       // 重置数据缓冲区索引
-  //     }
-  //     else
-  //     {
-  //       header_index = 0; // 帧头检测失败，重置
-  //     }
-  //   }
-  //   else
-  //   {
-  //     // 接收数据位
-  //     if (rx_index < RX_BUFFER_SIZE)
-  //     {
-  //       rx_buffer[rx_index++] = received_byte;
-  //     }
-
-  //     // 数据接收完成
-  //     if (rx_index == RX_BUFFER_SIZE)
-  //     {
-  //       frame_detected = 0; // 重置帧头检测标志
-  //       data_ready = 1;     // 设置数据接收完成标志
-
-  //       omega_1 = ((float)((uint16_t)(rx_buffer[5] << 8) | rx_buffer[4])) / 32768 * 180;
-
-  //       // uint8_t txcmd_3[1] = {0};
-
-  //       // txcmd_3[0]  =(uint8_t)(omega_1);
-
-  //       // HAL_UART_Transmit(&huart3,txcmd_3 ,1, 0xFFFF);
-
-  //     }
-  //   }
-  //   HAL_UART_Receive_IT(huart, &received_byte, 1);
-  // }
 
   if (huart == &huart2)
   {
@@ -569,12 +622,12 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
         /// 这里有个重大修改，和树莓派定义的xy方向相反，所以在输入的时候互相调整
         /// 写代码的时候不需要考虑
         packet2->Identifier = rxcmd2[0];
-        packet2->ref_y = (rxcmd2[1] << 8) | rxcmd2[2];
+        packet2->ref_y = (float)((rxcmd2[1] << 8) | rxcmd2[2]);
         // 注意：下面的修正逻辑可能不正确，因为它依赖于未定义的变量和可能的错误假设。
         // 你应该根据你的具体应用场景来修正这些值。
-        packet2->ref_y = packet2->ref_y - 510; // 这个修正逻辑看起来是有问题的，因为ref_x还没有被赋值。
-        packet2->ref_x = (rxcmd2[3] << 8) | rxcmd2[4];
-        packet2->ref_x = packet2->ref_x - 445; // 同样，这个修正逻辑也是有问题的。
+        packet2->ref_y = packet2->ref_y * 640 / 1000; // 这个修正逻辑看起来是有问题的，因为ref_x还没有被赋值。
+        packet2->ref_x = (float)((rxcmd2[3] << 8) | rxcmd2[4]);
+        packet2->ref_x = packet2->ref_x * 480 / 1000; // 同样，这个修正逻辑也是有问题的。
         packet2->ref_z = (int32_t)((rxcmd2[5] << 8) | rxcmd2[6]);
         packet2->ref_z = packet2->ref_z - 26946; // 这个修正逻辑可能也是不正确的，取决于你的具体需求。
         packet2->taskID = rxcmd2[7];

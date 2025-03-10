@@ -19,16 +19,19 @@
 
 
 
+
+
 extern uint8_t txcmd_2[16];
 extern uint8_t txcmd5[33];
-extern float omega;
+extern float current_angle_speed ;
+extern float current_w ;
 extern volatile bool new_data_available;
 extern uint8_t rxcmd5_dma[33];
 extern uint8_t rxcmd5_app[33];//这里之前想着要在接收的时候搞一个缓冲区，
 extern uint8_t data_ready ;
 extern uint8_t rx_buffer[6];  // 数据缓冲区
 extern float omega_1 ;
-
+extern float omega ;
 enum Color
 {
   RED = 1,
@@ -67,6 +70,61 @@ typedef struct {
   float prev_error;       // 上一次的误差
   float max_output;       // 最大输出限制
 } PIDController;
+
+// 在文件头部添加补偿器结构体定义
+typedef struct {
+  float last_derivative;  // 上一次微分项
+  float comp_hist;        // 相位补偿历史值
+  float last_error;       // 用于计算误差变化率
+  float last_output;      // 加速度限制使用
+} AdvancedCompensator;
+
+typedef struct {
+
+
+  float current_car_Vx ;  // x方向速度(相对于车身自身坐标系)
+  float current_car_Vy ;  // 
+  float target_car_Vx ;
+  float target_car_Vy ;
+  
+  float delta_car_position_x  ; //车每次相对自身x方向移动量
+  float delta_car_position_y  ; 
+
+  float target_car_position_x  ;  
+  float target_car_position_y  ; 
+
+  int16_t target_Vel1 ;
+  int16_t target_Vel2 ;
+  int16_t target_Vel3 ;
+  int16_t target_Vel4 ;
+
+  int16_t current_Vel1 ;
+  int16_t current_Vel2 ;
+  int16_t current_Vel3 ;
+  int16_t current_Vel4 ;
+
+  float current_map_Vx ;  //绝对速度，指令刚发出时候为绝对坐标系，也就是不同于车身
+  float current_map_Vy ;  // 
+  float target_map_Vx ;
+  float target_map_Vy ;
+
+  float  current_map_position_x ; //绝对位置，指令发出时刻为绝对坐标系的位置
+  float  current_map_position_y ; 
+  float  target_map_position_x ;
+  float  target_map_position_y ;
+
+  float target_angle_speed ;//目标角速度，逆时针为正，单位°/s
+
+
+
+} Car_Status;
+
+
+
+
+
+
+
 //之后需要什么类型的结构体，就直接在这里先声明，然后添加到app_init函数中进行“创造”
 //最后在main函数中被调用时候，真正创造出来
 //这里加上一个_f,有点像屎山的味道，总之就是为了区分函数和pid控制器
@@ -75,6 +133,9 @@ extern PIDController* outer_PID_f;
 extern PIDController* outer_PID_Y_f;
 extern PIDController* outer_PID_Z_f;
 extern PIDController* outer_PID_omega_f;
+extern PIDController *inner_PID_X ;
+extern PIDController *inner_PID_Y ;
+extern Car_Status * car ;
 
 
 float PID_calc(float target_position , PIDController * PID);
@@ -92,15 +153,20 @@ typedef struct
 typedef struct
 {
   uint8_t Identifier; //(0x02)
-  int16_t ref_x;     // -500到500//后面要改pid参数，因为尺度不太一样
-  int16_t ref_y;     // -500到500
+  float ref_x;     // -500到500//后面要改pid参数，因为尺度不太一样
+  float ref_y;     // -500到500
   int32_t ref_z;      // （本来传过来的应该是uint16_t 转换之后我自己留一个int32_t）（-26946，36108）
   uint8_t taskID;     // 还在哪个任务·
   uint8_t taskstate;  //
   uint8_t order1[3];//有道理欸，解析完成后，就直接放在packet2里面
   uint8_t order2[3];
   uint8_t Terminator; //(0xFF)
+  float vision_current_position_x ;
+  float vision_current_position_y ;
 } Packet2;
+
+extern Packet2 *packet2  ;
+
 
 typedef enum {
     STOP = 0,
@@ -165,6 +231,11 @@ void omega_zero();
 
 uint8_t Move_To_Position(float target_x, float target_y, float target_omega ,float acceleration_deceleration, float max_speed, float dt , uint32_t TIMEOUT);
 uint8_t Move_To_Position_Z(float target_omega , uint32_t TIMEOUT);
+uint8_t Move_To_Position_Y(float target_position_y, uint32_t TIMEOUT);
+uint8_t Move_To_Position_X(float target_position_x, uint32_t TIMEOUT);
+uint8_t Move_To_Position_XYZ(float target_omega, float target_x, float target_y  ,uint32_t TIMEOUT);
+
+void Move_To_Position_XZ(float target_distance_x, float target_omega_z, uint32_t TIMEOUT);
 //然后参考别人的代码，实现速度模式控制位移，（角度纠偏）
 //角度的旋转
 //角度的精确调整（把精确调整都去掉//或者说直接让上位机发送默认的角度（不去修改他了））
@@ -172,7 +243,13 @@ uint8_t Move_To_Position_Z(float target_omega , uint32_t TIMEOUT);
 
 // 目前是只用实现pid控制器的初始化，之后要有别的初始化函数也写在这
 void app_init(void);
+//调试时候的东西
+void SendMultiFloat2Vofa(float *values, uint8_t num);
 
+
+void Emm_V5_GetFOURMotor_Status(uint32_t delay_ms) ;
+void Reset_Car_Status(void);
+void Publish_motor_speed(void);
 
 
 #endif

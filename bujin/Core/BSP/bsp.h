@@ -7,6 +7,8 @@
 
 
 
+void bsp_Init(void);
+
 
 
 #endif

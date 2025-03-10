@@ -37,7 +37,7 @@
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
-extern  packet2;
+extern  Packet2* packet2;
 extern  uint8_t rxcmd5_app[33];
 extern  uint8_t rxcmd5_dma[33];
 /* USER CODE END PD */
