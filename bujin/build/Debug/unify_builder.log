@@ -1877,3 +1877,1346 @@ These source files will be recompiled
 [2025-03-12 14:35:30]	[done]
 	build successfully !
 
+[2025-03-12 18:13:17]	[info] incremental build: 41 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\bsp.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\delay.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\fifo.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\dma.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\freertos.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\gpio.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_timebase_tim.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_it.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\system_stm32f4xx.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\usart.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_cortex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_exti.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ramfunc.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_gpio.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_uart.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS_V2\cmsis_os2.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\croutine.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\event_groups.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\list.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\GCC\ARM_CM4F\port.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\MemMang\heap_4.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\queue.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\stream_buffer.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\tasks.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\timers.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\startup_stm32f407xx copy.s': compiler options has been changed.
+
+[2025-03-12 18:13:18]	compilation failed at : "c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\usart.c", exit code: 1
+command: 
+  "C:\Users\HZW\.eide\tools\gcc_arm\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/Src/usart.o -MMD ./Core/Src/usart.c
+   at unify_builder.Program.compileByMulThread(Int32 thrNum, CmdInfo[] cmds_, List`1 errLogs)
+   at unify_builder.Program.Main(String[] args_)
+---
+In file included from Core/Inc/usart.h:29,
+                 from ./Core/BSP/Emm_V5.h:7,
+                 from ./Core/BSP/bsp.h:5,
+                 from ./Core/BSP/bsp.c:1:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from Core/Inc/dma.h:29,
+                 from ./Core/Src/dma.c:22:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+./Core/Src/freertos.c:21:10: fatal error: FreeRTOS.h: No such file or directory
+   21 | #include "FreeRTOS.h"
+      |          ^~~~~~~~~~~~
+compilation terminated.
+In file included from ./Core/APP/app.c:1:
+./Core/APP/app.h:3:10: fatal error: bsp.h: No such file or directory
+    3 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from Core/Inc/usart.h:29,
+                 from ./Core/BSP/Emm_V5.h:7,
+                 from ./Core/BSP/Emm_V5.c:1:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from Core/Inc/gpio.h:29,
+                 from ./Core/Src/gpio.c:22:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from ./Core/Src/main.c:20:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from ./Core/Src/stm32f4xx_hal_msp.c:22:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from ./Core/Src/stm32f4xx_it.c:21:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from Core/Inc/usart.h:29,
+                 from ./Core/Src/usart.c:5:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+
+[2025-03-12 18:14:00]	[info] incremental build: 35 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\bsp.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\dma.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\freertos.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\gpio.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_it.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\usart.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_exti.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ramfunc.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_gpio.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_uart.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS_V2\cmsis_os2.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\croutine.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\event_groups.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\list.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\GCC\ARM_CM4F\port.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\MemMang\heap_4.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\queue.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\stream_buffer.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\tasks.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\timers.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\startup_stm32f407xx copy.s': compiler options has been changed.
+
+[2025-03-12 18:14:01]	compilation failed at : "c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c", exit code: 1
+command: 
+  "C:\Users\HZW\.eide\tools\gcc_arm\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/Src/stm32f4xx_hal_msp.o -MMD ./Core/Src/stm32f4xx_hal_msp.c
+   at unify_builder.Program.compileByMulThread(Int32 thrNum, CmdInfo[] cmds_, List`1 errLogs)
+   at unify_builder.Program.Main(String[] args_)
+---
+In file included from Core/Inc/gpio.h:29,
+                 from ./Core/Src/gpio.c:22:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from ./Core/APP/app.c:1:
+./Core/APP/app.h:3:10: fatal error: bsp.h: No such file or directory
+    3 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from Core/Inc/usart.h:29,
+                 from ./Core/BSP/Emm_V5.h:7,
+                 from ./Core/BSP/bsp.h:5,
+                 from ./Core/BSP/bsp.c:1:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from Core/Inc/dma.h:29,
+                 from ./Core/Src/dma.c:22:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from ./Core/Src/stm32f4xx_it.c:21:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+./Core/Src/freertos.c:21:10: fatal error: FreeRTOS.h: No such file or directory
+   21 | #include "FreeRTOS.h"
+      |          ^~~~~~~~~~~~
+compilation terminated.
+In file included from Core/Inc/usart.h:29,
+                 from ./Core/BSP/Emm_V5.h:7,
+                 from ./Core/BSP/Emm_V5.c:1:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from ./Core/Src/main.c:20:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from Core/Inc/usart.h:29,
+                 from ./Core/Src/usart.c:5:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from ./Core/Src/stm32f4xx_hal_msp.c:22:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+
+[2025-03-12 18:15:13]	[info] incremental build: 29 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\bsp.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\dma.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\freertos.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\gpio.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_it.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\usart.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_gpio.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_uart.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS_V2\cmsis_os2.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\croutine.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\event_groups.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\list.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\GCC\ARM_CM4F\port.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\MemMang\heap_4.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\queue.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\stream_buffer.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\tasks.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\timers.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\startup_stm32f407xx copy.s': compiler options has been changed.
+
+[2025-03-12 18:15:13]	compilation failed at : "c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c", exit code: 1
+command: 
+  "C:\Users\HZW\.eide\tools\gcc_arm\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/Src/stm32f4xx_hal_msp.o -MMD ./Core/Src/stm32f4xx_hal_msp.c
+   at unify_builder.Program.compileByMulThread(Int32 thrNum, CmdInfo[] cmds_, List`1 errLogs)
+   at unify_builder.Program.Main(String[] args_)
+---
+In file included from ./Core/APP/app.c:1:
+./Core/APP/app.h:3:10: fatal error: bsp.h: No such file or directory
+    3 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+./Core/Src/freertos.c:21:10: fatal error: FreeRTOS.h: No such file or directory
+   21 | #include "FreeRTOS.h"
+      |          ^~~~~~~~~~~~
+compilation terminated.
+In file included from Core/Inc/usart.h:29,
+                 from ./Core/BSP/Emm_V5.h:7,
+                 from ./Core/BSP/Emm_V5.c:1:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from Core/Inc/dma.h:29,
+                 from ./Core/Src/dma.c:22:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from Core/Inc/usart.h:29,
+                 from ./Core/BSP/Emm_V5.h:7,
+                 from ./Core/BSP/bsp.h:5,
+                 from ./Core/BSP/bsp.c:1:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from Core/Inc/gpio.h:29,
+                 from ./Core/Src/gpio.c:22:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from ./Core/Src/main.c:20:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from ./Core/Src/stm32f4xx_hal_msp.c:22:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+
+[2025-03-12 18:16:16]	[info] incremental build: 29 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\bsp.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\dma.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\freertos.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\gpio.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_it.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\usart.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_gpio.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_uart.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS_V2\cmsis_os2.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\croutine.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\event_groups.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\list.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\GCC\ARM_CM4F\port.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\MemMang\heap_4.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\queue.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\stream_buffer.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\tasks.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\timers.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\startup_stm32f407xx copy.s': compiler options has been changed.
+
+[2025-03-12 18:16:16]	compilation failed at : "c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c", exit code: 1
+command: 
+  "C:\Users\HZW\.eide\tools\gcc_arm\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/Src/stm32f4xx_hal_msp.o -MMD ./Core/Src/stm32f4xx_hal_msp.c
+   at unify_builder.Program.compileByMulThread(Int32 thrNum, CmdInfo[] cmds_, List`1 errLogs)
+   at unify_builder.Program.Main(String[] args_)
+---
+In file included from ./Core/APP/app.c:1:
+./Core/APP/app.h:3:10: fatal error: bsp.h: No such file or directory
+    3 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from Core/Inc/usart.h:29,
+                 from ./Core/BSP/Emm_V5.h:7,
+                 from ./Core/BSP/Emm_V5.c:1:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+./Core/Src/freertos.c:21:10: fatal error: FreeRTOS.h: No such file or directory
+   21 | #include "FreeRTOS.h"
+      |          ^~~~~~~~~~~~
+compilation terminated.
+In file included from Core/Inc/usart.h:29,
+                 from ./Core/BSP/Emm_V5.h:7,
+                 from ./Core/BSP/bsp.h:5,
+                 from ./Core/BSP/bsp.c:1:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from Core/Inc/dma.h:29,
+                 from ./Core/Src/dma.c:22:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from ./Core/Src/main.c:20:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from Core/Inc/gpio.h:29,
+                 from ./Core/Src/gpio.c:22:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from ./Core/Src/stm32f4xx_hal_msp.c:22:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+
+[2025-03-12 18:16:27]	[info] incremental build: 29 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\bsp.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\dma.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\freertos.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\gpio.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_it.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\usart.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_gpio.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_uart.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS_V2\cmsis_os2.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\croutine.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\event_groups.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\list.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\GCC\ARM_CM4F\port.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\MemMang\heap_4.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\queue.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\stream_buffer.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\tasks.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\timers.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\startup_stm32f407xx copy.s': compiler options has been changed.
+
+[2025-03-12 18:16:27]	compilation failed at : "c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c", exit code: 1
+command: 
+  "C:\Users\HZW\.eide\tools\gcc_arm\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/Src/stm32f4xx_hal_msp.o -MMD ./Core/Src/stm32f4xx_hal_msp.c
+   at unify_builder.Program.compileByMulThread(Int32 thrNum, CmdInfo[] cmds_, List`1 errLogs)
+   at unify_builder.Program.Main(String[] args_)
+---
+In file included from ./Core/APP/app.c:1:
+./Core/APP/app.h:3:10: fatal error: bsp.h: No such file or directory
+    3 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+./Core/Src/freertos.c:21:10: fatal error: FreeRTOS.h: No such file or directory
+   21 | #include "FreeRTOS.h"
+      |          ^~~~~~~~~~~~
+compilation terminated.
+In file included from Core/Inc/dma.h:29,
+                 from ./Core/Src/dma.c:22:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from Core/Inc/usart.h:29,
+                 from ./Core/BSP/Emm_V5.h:7,
+                 from ./Core/BSP/Emm_V5.c:1:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from Core/Inc/usart.h:29,
+                 from ./Core/BSP/Emm_V5.h:7,
+                 from ./Core/BSP/bsp.h:5,
+                 from ./Core/BSP/bsp.c:1:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from Core/Inc/gpio.h:29,
+                 from ./Core/Src/gpio.c:22:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from ./Core/Src/main.c:20:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from ./Core/Src/stm32f4xx_hal_msp.c:22:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+
+[2025-03-12 18:17:53]	compilation failed at : "c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\usart.c", exit code: 1
+command: 
+  "C:\Users\HZW\.eide\tools\gcc_arm\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/Src/usart.o -MMD ./Core/Src/usart.c
+   at unify_builder.Program.compileByMulThread(Int32 thrNum, CmdInfo[] cmds_, List`1 errLogs)
+   at unify_builder.Program.Main(String[] args_)
+---
+In file included from Core/Inc/usart.h:29,
+                 from ./Core/BSP/Emm_V5.h:7,
+                 from ./Core/BSP/bsp.h:5,
+                 from ./Core/BSP/bsp.c:1:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from Core/Inc/usart.h:29,
+                 from ./Core/BSP/Emm_V5.h:7,
+                 from ./Core/BSP/Emm_V5.c:1:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from ./Core/APP/app.c:1:
+./Core/APP/app.h:3:10: fatal error: bsp.h: No such file or directory
+    3 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from Core/Inc/dma.h:29,
+                 from ./Core/Src/dma.c:22:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from ./Core/Src/main.c:20:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+./Core/Src/freertos.c:21:10: fatal error: FreeRTOS.h: No such file or directory
+   21 | #include "FreeRTOS.h"
+      |          ^~~~~~~~~~~~
+compilation terminated.
+In file included from ./Core/Src/stm32f4xx_hal_msp.c:22:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from Core/Inc/gpio.h:29,
+                 from ./Core/Src/gpio.c:22:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from ./Core/Src/stm32f4xx_it.c:21:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from Core/Inc/usart.h:29,
+                 from ./Core/Src/usart.c:5:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+
+[2025-03-12 18:17:55]	[info] incremental build: 29 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\bsp.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\dma.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\freertos.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\gpio.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_it.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\usart.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_gpio.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_uart.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS_V2\cmsis_os2.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\croutine.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\event_groups.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\list.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\GCC\ARM_CM4F\port.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\MemMang\heap_4.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\queue.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\stream_buffer.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\tasks.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\timers.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\startup_stm32f407xx copy.s': compiler options has been changed.
+
+[2025-03-12 18:17:56]	compilation failed at : "c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c", exit code: 1
+command: 
+  "C:\Users\HZW\.eide\tools\gcc_arm\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/Src/stm32f4xx_hal_msp.o -MMD ./Core/Src/stm32f4xx_hal_msp.c
+   at unify_builder.Program.compileByMulThread(Int32 thrNum, CmdInfo[] cmds_, List`1 errLogs)
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/Src/freertos.c:21:10: fatal error: FreeRTOS.h: No such file or directory
+   21 | #include "FreeRTOS.h"
+      |          ^~~~~~~~~~~~
+compilation terminated.
+In file included from ./Core/APP/app.c:1:
+./Core/APP/app.h:3:10: fatal error: bsp.h: No such file or directory
+    3 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from Core/Inc/usart.h:29,
+                 from ./Core/BSP/Emm_V5.h:7,
+                 from ./Core/BSP/bsp.h:5,
+                 from ./Core/BSP/bsp.c:1:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from Core/Inc/usart.h:29,
+                 from ./Core/BSP/Emm_V5.h:7,
+                 from ./Core/BSP/Emm_V5.c:1:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from ./Core/Src/main.c:20:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from Core/Inc/gpio.h:29,
+                 from ./Core/Src/gpio.c:22:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from Core/Inc/dma.h:29,
+                 from ./Core/Src/dma.c:22:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from ./Core/Src/stm32f4xx_hal_msp.c:22:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+
+[2025-03-12 18:18:16]	[info] incremental build: 29 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\bsp.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\dma.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\freertos.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\gpio.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_it.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\usart.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_gpio.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_uart.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS_V2\cmsis_os2.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\croutine.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\event_groups.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\list.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\GCC\ARM_CM4F\port.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\MemMang\heap_4.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\queue.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\stream_buffer.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\tasks.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\timers.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\startup_stm32f407xx copy.s': compiler options has been changed.
+
+[2025-03-12 18:18:16]	compilation failed at : "c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c", exit code: 1
+command: 
+  "C:\Users\HZW\.eide\tools\gcc_arm\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/Src/stm32f4xx_hal_msp.o -MMD ./Core/Src/stm32f4xx_hal_msp.c
+   at unify_builder.Program.compileByMulThread(Int32 thrNum, CmdInfo[] cmds_, List`1 errLogs)
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/Src/freertos.c:21:10: fatal error: FreeRTOS.h: No such file or directory
+   21 | #include "FreeRTOS.h"
+      |          ^~~~~~~~~~~~
+compilation terminated.
+In file included from ./Core/APP/app.c:1:
+./Core/APP/app.h:3:10: fatal error: bsp.h: No such file or directory
+    3 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from Core/Inc/usart.h:29,
+                 from ./Core/BSP/Emm_V5.h:7,
+                 from ./Core/BSP/bsp.h:5,
+                 from ./Core/BSP/bsp.c:1:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from Core/Inc/dma.h:29,
+                 from ./Core/Src/dma.c:22:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from Core/Inc/usart.h:29,
+                 from ./Core/BSP/Emm_V5.h:7,
+                 from ./Core/BSP/Emm_V5.c:1:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from Core/Inc/gpio.h:29,
+                 from ./Core/Src/gpio.c:22:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from ./Core/Src/main.c:20:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from ./Core/Src/stm32f4xx_hal_msp.c:22:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+
+[2025-03-12 18:19:44]	[info] incremental build: 29 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\bsp.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\dma.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\freertos.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\gpio.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_it.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\usart.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_gpio.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_uart.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS_V2\cmsis_os2.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\croutine.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\event_groups.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\list.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\GCC\ARM_CM4F\port.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\MemMang\heap_4.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\queue.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\stream_buffer.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\tasks.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\timers.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\startup_stm32f407xx copy.s': compiler options has been changed.
+
+[2025-03-12 18:19:44]	compilation failed at : "c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c", exit code: 1
+command: 
+  "C:\Users\HZW\.eide\tools\gcc_arm\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/Src/stm32f4xx_hal_msp.o -MMD ./Core/Src/stm32f4xx_hal_msp.c
+   at unify_builder.Program.compileByMulThread(Int32 thrNum, CmdInfo[] cmds_, List`1 errLogs)
+   at unify_builder.Program.Main(String[] args_)
+---
+In file included from ./Core/APP/app.c:1:
+./Core/APP/app.h:3:10: fatal error: bsp.h: No such file or directory
+    3 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+./Core/Src/freertos.c:21:10: fatal error: FreeRTOS.h: No such file or directory
+   21 | #include "FreeRTOS.h"
+      |          ^~~~~~~~~~~~
+compilation terminated.
+In file included from Core/Inc/usart.h:29,
+                 from ./Core/BSP/Emm_V5.h:7,
+                 from ./Core/BSP/Emm_V5.c:1:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from Core/Inc/usart.h:29,
+                 from ./Core/BSP/Emm_V5.h:7,
+                 from ./Core/BSP/bsp.h:5,
+                 from ./Core/BSP/bsp.c:1:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from Core/Inc/dma.h:29,
+                 from ./Core/Src/dma.c:22:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from Core/Inc/gpio.h:29,
+                 from ./Core/Src/gpio.c:22:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from ./Core/Src/main.c:20:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from ./Core/Src/stm32f4xx_hal_msp.c:22:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+
+[2025-03-12 18:19:58]	[info] incremental build: 29 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\bsp.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\dma.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\freertos.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\gpio.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_it.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\usart.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_gpio.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_uart.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS_V2\cmsis_os2.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\croutine.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\event_groups.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\list.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\GCC\ARM_CM4F\port.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\MemMang\heap_4.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\queue.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\stream_buffer.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\tasks.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\timers.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\startup_stm32f407xx copy.s': compiler options has been changed.
+
+[2025-03-12 18:19:58]	compilation failed at : "c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c", exit code: 1
+command: 
+  "C:\Users\HZW\.eide\tools\gcc_arm\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/Src/stm32f4xx_hal_msp.o -MMD ./Core/Src/stm32f4xx_hal_msp.c
+   at unify_builder.Program.compileByMulThread(Int32 thrNum, CmdInfo[] cmds_, List`1 errLogs)
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/Src/freertos.c:21:10: fatal error: FreeRTOS.h: No such file or directory
+   21 | #include "FreeRTOS.h"
+      |          ^~~~~~~~~~~~
+compilation terminated.
+In file included from ./Core/APP/app.c:1:
+./Core/APP/app.h:3:10: fatal error: bsp.h: No such file or directory
+    3 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from Core/Inc/dma.h:29,
+                 from ./Core/Src/dma.c:22:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from Core/Inc/usart.h:29,
+                 from ./Core/BSP/Emm_V5.h:7,
+                 from ./Core/BSP/bsp.h:5,
+                 from ./Core/BSP/bsp.c:1:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from Core/Inc/usart.h:29,
+                 from ./Core/BSP/Emm_V5.h:7,
+                 from ./Core/BSP/Emm_V5.c:1:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from ./Core/Src/main.c:20:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from Core/Inc/gpio.h:29,
+                 from ./Core/Src/gpio.c:22:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from ./Core/Src/stm32f4xx_hal_msp.c:22:
+Core/Inc/main.h:34:10: fatal error: bsp.h: No such file or directory
+   34 | #include "bsp.h"
+      |          ^~~~~~~
+compilation terminated.
+
+[2025-03-12 18:20:14]	[info] incremental build: 41 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\bsp.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\delay.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\fifo.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\dma.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\freertos.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\gpio.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_timebase_tim.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_it.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\system_stm32f4xx.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\usart.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_cortex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_exti.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ramfunc.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_gpio.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_uart.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS_V2\cmsis_os2.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\croutine.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\event_groups.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\list.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\GCC\ARM_CM4F\port.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\MemMang\heap_4.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\queue.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\stream_buffer.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\tasks.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\timers.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\startup_stm32f407xx copy.s': compiler options has been changed.
+
+[2025-03-12 18:20:14]	compilation failed at : "c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c", exit code: 1
+command: 
+  "C:\Users\HZW\.eide\tools\gcc_arm\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/BSP/Emm_V5.o -MMD ./Core/BSP/Emm_V5.c
+   at unify_builder.Program.compileByMulThread(Int32 thrNum, CmdInfo[] cmds_, List`1 errLogs)
+   at unify_builder.Program.Main(String[] args_)
+---
+In file included from Core/Inc/dma.h:29,
+                 from ./Core/Src/dma.c:22:
+Core/Inc/main.h:36:10: fatal error: app.h: No such file or directory
+   36 | #include "app.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from ./Core/Src/stm32f4xx_hal_msp.c:22:
+Core/Inc/main.h:36:10: fatal error: app.h: No such file or directory
+   36 | #include "app.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from Core/Inc/usart.h:29,
+                 from Core/BSP/Emm_V5.h:7,
+                 from Core/BSP/bsp.h:5,
+                 from ./Core/APP/app.h:3,
+                 from ./Core/APP/app.c:1:
+Core/Inc/main.h:36:10: fatal error: app.h: No such file or directory
+   36 | #include "app.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from ./Core/Src/main.c:20:
+Core/Inc/main.h:36:10: fatal error: app.h: No such file or directory
+   36 | #include "app.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from ./Core/Src/stm32f4xx_it.c:21:
+Core/Inc/main.h:36:10: fatal error: app.h: No such file or directory
+   36 | #include "app.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from Core/Inc/usart.h:29,
+                 from ./Core/BSP/Emm_V5.h:7,
+                 from ./Core/BSP/bsp.h:5,
+                 from ./Core/BSP/bsp.c:1:
+Core/Inc/main.h:36:10: fatal error: app.h: No such file or directory
+   36 | #include "app.h"
+      |          ^~~~~~~
+compilation terminated.
+./Core/Src/freertos.c:21:10: fatal error: FreeRTOS.h: No such file or directory
+   21 | #include "FreeRTOS.h"
+      |          ^~~~~~~~~~~~
+compilation terminated.
+In file included from Core/Inc/gpio.h:29,
+                 from ./Core/Src/gpio.c:22:
+Core/Inc/main.h:36:10: fatal error: app.h: No such file or directory
+   36 | #include "app.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from Core/Inc/usart.h:29,
+                 from ./Core/Src/usart.c:5:
+Core/Inc/main.h:36:10: fatal error: app.h: No such file or directory
+   36 | #include "app.h"
+      |          ^~~~~~~
+compilation terminated.
+In file included from Core/Inc/usart.h:29,
+                 from ./Core/BSP/Emm_V5.h:7,
+                 from ./Core/BSP/Emm_V5.c:1:
+Core/Inc/main.h:36:10: fatal error: app.h: No such file or directory
+   36 | #include "app.h"
+      |          ^~~~~~~
+compilation terminated.
+
+[2025-03-12 18:20:45]	[info] incremental build: 41 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\bsp.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\delay.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\fifo.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\dma.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\freertos.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\gpio.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_timebase_tim.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_it.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\system_stm32f4xx.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\usart.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_cortex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_exti.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ramfunc.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_gpio.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_uart.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS_V2\cmsis_os2.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\croutine.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\event_groups.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\list.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\GCC\ARM_CM4F\port.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\MemMang\heap_4.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\queue.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\stream_buffer.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\tasks.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\timers.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\startup_stm32f407xx copy.s': compiler options has been changed.
+
+[2025-03-12 18:20:46]	compilation failed at : "c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\freertos.c", exit code: 1
+command: 
+  "C:\Users\HZW\.eide\tools\gcc_arm\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/Src/freertos.o -MMD ./Core/Src/freertos.c
+   at unify_builder.Program.compileByMulThread(Int32 thrNum, CmdInfo[] cmds_, List`1 errLogs)
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/Src/main.c:21:10: fatal error: cmsis_os.h: No such file or directory
+   21 | #include "cmsis_os.h"
+      |          ^~~~~~~~~~~~
+compilation terminated.
+./Core/Src/freertos.c:21:10: fatal error: FreeRTOS.h: No such file or directory
+   21 | #include "FreeRTOS.h"
+      |          ^~~~~~~~~~~~
+compilation terminated.
+
+[2025-03-12 18:21:05]	[info] incremental build: 41 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\bsp.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\delay.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\fifo.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\dma.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\freertos.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\gpio.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_timebase_tim.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_it.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\system_stm32f4xx.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\usart.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_cortex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_exti.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ramfunc.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_gpio.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_uart.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS_V2\cmsis_os2.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\croutine.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\event_groups.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\list.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\GCC\ARM_CM4F\port.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\MemMang\heap_4.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\queue.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\stream_buffer.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\tasks.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\timers.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\startup_stm32f407xx copy.s': compiler options has been changed.
+
+[2025-03-12 18:21:05]	compilation failed at : "c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c", exit code: 1
+command: 
+  "C:\Users\HZW\.eide\tools\gcc_arm\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IMiddlewares/Third_Party/FreeRTOS/Source/include -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/Src/main.o -MMD ./Core/Src/main.c
+   at unify_builder.Program.compileByMulThread(Int32 thrNum, CmdInfo[] cmds_, List`1 errLogs)
+   at unify_builder.Program.Main(String[] args_)
+---
+In file included from Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h:62,
+                 from ./Core/Src/freertos.c:21:
+Middlewares/Third_Party/FreeRTOS/Source/include/portable.h:52:11: fatal error: portmacro.h: No such file or directory
+   52 |  #include "portmacro.h"
+      |           ^~~~~~~~~~~~~
+compilation terminated.
+./Core/Src/main.c:21:10: fatal error: cmsis_os.h: No such file or directory
+   21 | #include "cmsis_os.h"
+      |          ^~~~~~~~~~~~
+compilation terminated.
+
+[2025-03-12 18:22:00]	[info] incremental build: 41 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\bsp.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\delay.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\fifo.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\dma.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\freertos.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\gpio.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_timebase_tim.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_it.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\system_stm32f4xx.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\usart.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_cortex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_exti.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ramfunc.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_gpio.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_uart.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS_V2\cmsis_os2.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\croutine.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\event_groups.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\list.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\GCC\ARM_CM4F\port.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\MemMang\heap_4.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\queue.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\stream_buffer.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\tasks.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\timers.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\startup_stm32f407xx copy.s': compiler options has been changed.
+
+[2025-03-12 18:22:01]	compilation failed at : "c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c", exit code: 1
+command: 
+  "C:\Users\HZW\.eide\tools\gcc_arm\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/Src/main.o -MMD ./Core/Src/main.c
+   at unify_builder.Program.compileByMulThread(Int32 thrNum, CmdInfo[] cmds_, List`1 errLogs)
+   at unify_builder.Program.Main(String[] args_)
+---
+In file included from Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h:62,
+                 from ./Core/Src/freertos.c:21:
+Middlewares/Third_Party/FreeRTOS/Source/include/portable.h:52:11: fatal error: portmacro.h: No such file or directory
+   52 |  #include "portmacro.h"
+      |           ^~~~~~~~~~~~~
+compilation terminated.
+In file included from Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h:62,
+                 from Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os.h:126,
+                 from ./Core/Src/main.c:21:
+Middlewares/Third_Party/FreeRTOS/Source/include/portable.h:52:11: fatal error: portmacro.h: No such file or directory
+   52 |  #include "portmacro.h"
+      |           ^~~~~~~~~~~~~
+compilation terminated.
+
+[2025-03-12 18:22:24]	[info] incremental build: 41 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\bsp.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\delay.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\fifo.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\dma.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\freertos.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\gpio.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_timebase_tim.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_it.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\system_stm32f4xx.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\usart.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_cortex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_exti.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ramfunc.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_gpio.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_uart.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS_V2\cmsis_os2.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\croutine.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\event_groups.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\list.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\GCC\ARM_CM4F\port.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\MemMang\heap_4.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\queue.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\stream_buffer.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\tasks.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\timers.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\startup_stm32f407xx copy.s': compiler options has been changed.
+
+[2025-03-12 18:22:25]	[done]
+	build successfully !
+
+[2025-03-12 18:30:17]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': source file has been changed.
+
+[2025-03-12 18:30:17]	[done]
+	build successfully !
+
+[2025-03-12 18:33:24]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-12 18:33:24]	[done]
+	build successfully !
+
+[2025-03-12 18:44:35]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2025-03-12 18:44:35]	compilation failed at : "c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c", exit code: 1
+command: 
+  "C:\Users\HZW\.eide\tools\gcc_arm\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -IMiddlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/app.o -MMD ./Core/APP/app.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/APP/app.c: In function 'task_sum':
+./Core/APP/app.c:954:16: warning: 'return' with a value, in function returning void [-Wreturn-type]
+  954 |         return 1;
+      |                ^
+./Core/APP/app.c:940:6: note: declared here
+  940 | void task_sum(Packet2 *packet_2)
+      |      ^~~~~~~~
+./Core/APP/app.c:1013:16: warning: 'return' with a value, in function returning void [-Wreturn-type]
+ 1013 |         return 0;
+      |                ^
+./Core/APP/app.c:940:6: note: declared here
+  940 | void task_sum(Packet2 *packet_2)
+      |      ^~~~~~~~
+./Core/APP/app.c:1020:12: warning: 'return' with a value, in function returning void [-Wreturn-type]
+ 1020 |     return 1;
+      |            ^
+./Core/APP/app.c:940:6: note: declared here
+  940 | void task_sum(Packet2 *packet_2)
+      |      ^~~~~~~~
+./Core/APP/app.c: In function 'Move_To_Position':
+./Core/APP/app.c:1785:11: warning: unused variable 'omega_ref' [-Wunused-variable]
+ 1785 |     float omega_ref = omega_basic + target_omega;
+      |           ^~~~~~~~~
+./Core/APP/app.c: In function 'Move_To_Position_Z':
+./Core/APP/app.c:1931:18: warning: variable 'last_omega' set but not used [-Wunused-but-set-variable]
+ 1931 |     static float last_omega = 0;
+      |                  ^~~~~~~~~~
+./Core/APP/app.c: In function 'SendMultiFloat2Vofa':
+./Core/APP/app.c:1992:9: warning: implicit declaration of function 'memcpy' [-Wimplicit-function-declaration]
+ 1992 |         memcpy(buffer + 4 * i, &values[i], 4);
+      |         ^~~~~~
+./Core/APP/app.c:1992:9: warning: incompatible implicit declaration of built-in function 'memcpy'
+./Core/APP/app.c:2:1: note: include '<string.h>' or provide a declaration of 'memcpy'
+    1 | #include "app.h"
+  +++ |+#include <string.h>
+    2 | //
+./Core/APP/app.c: In function 'Move_To_Position_XZ':
+./Core/APP/app.c:2453:49: error: stray '\343' in program
+ 2453 |         txBuffer_35_x[11] = car->current_car_Vy;ã€?      |                                                 ^~
+./Core/APP/app.c:2412:14: warning: unused variable 'start_time' [-Wunused-variable]
+ 2412 |     uint32_t start_time = HAL_GetTick();
+      |              ^~~~~~~~~~
+./Core/APP/app.c: In function 'Move_To_Position_XYZ':
+./Core/APP/app.c:2573:12: warning: type defaults to 'int' in declaration of 'last_omega' [-Wimplicit-int]
+ 2573 |     static last_omega = 0;
+      |            ^~~~~~~~~~
+./Core/APP/app.c:2573:12: warning: variable 'last_omega' set but not used [-Wunused-but-set-variable]
+./Core/APP/app.c:2570:14: warning: unused variable 'basic_time' [-Wunused-variable]
+ 2570 |     uint32_t basic_time = HAL_GetTick();
+      |              ^~~~~~~~~~
+./Core/APP/app.c: In function 'Move_To_Position':
+./Core/APP/app.c:1917:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1917 | }
+      | ^
+./Core/APP/app.c: In function 'Move_To_Position_Z':
+./Core/APP/app.c:1965:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1965 | }
+      | ^
+./Core/APP/app.c: In function 'Move_To_Position_X':
+./Core/APP/app.c:2402:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 2402 | }
+      | ^
+./Core/APP/app.c: In function 'Move_To_Position_Y':
+./Core/APP/app.c:2561:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 2561 | }
+      | ^
+
+[2025-03-12 18:44:53]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2025-03-12 18:44:53]	[done]
+	build successfully !
+
+[2025-03-12 18:47:54]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2025-03-12 18:47:55]	[done]
+	build successfully !
+
+[2025-03-12 18:48:31]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2025-03-12 18:48:32]	[done]
+	build successfully !
+

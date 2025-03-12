@@ -66,6 +66,7 @@ typedef struct {
     float position_error_angle; // 电机位置误差（角度），单位：度（°）
     float distance_traveled; // 电机走过的路程，单位：毫米（mm）
     float last_distance_traveled;//上一次获取的电机走过的路程，单位：毫米（mm）
+    float last_last_distance_traveled;//上上一次获取的电机走过的路程，单位：毫米（mm）//避免电机重上电编码器归零重转
     float delta_distance_traveled;//上一次获取的电机走过的路程和本次获取的电机走过的路程之差，单位：毫米（mm）
     float current_speed;    // 电机当前的速度，单位：毫米/秒（mm/s）
     bool first_run ;

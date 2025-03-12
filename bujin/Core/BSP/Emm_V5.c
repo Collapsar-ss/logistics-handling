@@ -630,7 +630,13 @@ Motor_Status *init_motor_status(uint8_t address)
   motor_status->ready_status = 0;
   motor_status->motor_status = 0;
   motor_status->check_bit = 0;
+  motor_status->target_angle = 0;
+  motor_status->real_rpm = 0;
+  motor_status->real_angle = 0;
+  motor_status->position_error_angle = 0;
   motor_status->last_distance_traveled = 0;
+  motor_status->last_last_distance_traveled = 0;
+  motor_status->distance_traveled = 0;
   motor_status->delta_distance_traveled = 0;
   motor_status->current_speed = 0 ;
   motor_status->first_run = true ;
@@ -730,16 +736,21 @@ void ParseMotor_Status(uint8_t *data, Motor_Status *status) {
     
   }
 
-  status->delta_distance_traveled = status->distance_traveled- status->last_distance_traveled;
   status->current_speed = (float)status->real_speed * (pi * diameter) / 60.0f;
 
   // 解析状态标志
   status->ready_status = data[28];
   status->motor_status = data[29];
   status->check_bit = data[30];
-
   //更新lastdistance
+  status->delta_distance_traveled = status->distance_traveled- status->last_distance_traveled;
+  // status->last_last_distance_traveled = status->last_distance_traveled;
   status->last_distance_traveled = status->distance_traveled;
+  if(abs(status->delta_distance_traveled) > 300)
+  {
+    status->delta_distance_traveled = 0;
+  }
+
 }
 
 // void ParseMotor_Status(uint8_t *data, Motor_Status *status) {

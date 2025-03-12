@@ -2433,7 +2433,7 @@ void Move_To_Position_XZ(float target_position_x, float target_omega, uint32_t T
 
 
         //vofa监测
-        float txBuffer_35_x[14] = {0};
+        float txBuffer_35_x[29] = {0};
         //计算出来的位移差值
         txBuffer_35_x[0] = target_position_x - car->current_map_position_x;
         //角度差值
@@ -2447,34 +2447,35 @@ void Move_To_Position_XZ(float target_position_x, float target_omega, uint32_t T
         txBuffer_35_x[5] = car->current_map_Vx;
         txBuffer_35_x[6] = car->target_map_Vx;
         txBuffer_35_x[7] = car->current_car_Vx;
+        txBuffer_35_x[8] = car->current_map_position_y;
+        txBuffer_35_x[9] = car->current_map_Vy;
+        txBuffer_35_x[10] = car->target_map_Vy;
+        txBuffer_35_x[11] = car->current_car_Vy;
 
-        txBuffer_35_x[8] = car->current_Vel1;
-        txBuffer_35_x[9] = car->current_Vel2;
-        txBuffer_35_x[10] = car->current_Vel3;
-        txBuffer_35_x[11] = car->current_Vel4;
+        txBuffer_35_x[12] = car->current_map_position_y;
+        txBuffer_35_x[13] = car->current_map_Vy;
+        txBuffer_35_x[14] = car->target_map_Vy;
+        txBuffer_35_x[15] = car->current_car_Vy;
 
-        txBuffer_35_x[12] = car->delta_car_position_x;  
+        txBuffer_35_x[16] = car->delta_car_position_x;  
+        txBuffer_35_x[17] = car->delta_car_position_y;
+
+        txBuffer_35_x[18] = car->current_Vel1;
+        txBuffer_35_x[19] = car->current_Vel2;
+        txBuffer_35_x[20] = car->current_Vel3;
+        txBuffer_35_x[21] = car->current_Vel4;
+
+        txBuffer_35_x[22] = car->delta_car_position_x;  
+        txBuffer_35_x[23] = car->delta_car_position_y;
         
-        txBuffer_35_x[13] = car->current_map_position_y;
 
-        txBuffer_35_x[14] = motor1_status->distance_traveled;
-        txBuffer_35_x[15] = motor2_status->distance_traveled;
-        txBuffer_35_x[16] = motor3_status->distance_traveled;
-        txBuffer_35_x[17] = motor4_status->distance_traveled;
+        txBuffer_35_x[24] = motor1_status->distance_traveled;
+        txBuffer_35_x[25] = motor2_status->distance_traveled;
+        txBuffer_35_x[26] = motor3_status->distance_traveled;
+        txBuffer_35_x[27] = motor4_status->distance_traveled;
 
-        txBuffer_35_x[18] = motor1_status->real_angle;
-
-
-
-
-    
-
-
-
-
-
-
-        SendMultiFloat2Vofa(txBuffer_35_x, 18);
+        txBuffer_35_x[28] = motor1_status->real_angle;
+        SendMultiFloat2Vofa(txBuffer_35_x, 29);
 
         //水平target_map_speed计算
         PID_calc(target_position_x, inner_PID_X);    

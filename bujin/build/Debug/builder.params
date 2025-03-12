@@ -2,12 +2,12 @@
     "name": "bujin",
     "target": "Debug",
     "toolchain": "GCC",
-    "toolchainLocation": "C:\\Program Files (x86)\\Arm GNU Toolchain arm-none-eabi\\13.2 Rel1",
-    "toolchainCfgFile": "c:\\Users\\liyiqun\\.vscode\\extensions\\cl.eide-3.21.1\\res\\data\\models\\win32/arm.gcc.model.json",
+    "toolchainLocation": "C:\\Users\\HZW\\.eide\\tools\\gcc_arm",
+    "toolchainCfgFile": "c:\\Users\\HZW\\.vscode\\extensions\\cl.eide-3.21.1\\res\\data\\models\\win32/arm.gcc.model.json",
     "buildMode": "fast|multhread",
     "showRepathOnLog": true,
-    "threadNum": 12,
-    "rootDir": "c:\\Users\\liyiqun\\Desktop\\logistics-handling\\bujin",
+    "threadNum": 16,
+    "rootDir": "c:\\Users\\HZW\\Desktop\\logistics-handling\\bujin",
     "dumpPath": "build\\Debug",
     "outDir": "build\\Debug",
     "incDirs": [
@@ -16,17 +16,17 @@
         "Drivers/STM32F4xx_HAL_Driver/Inc/Legacy",
         "Drivers/CMSIS/Device/ST/STM32F4xx/Include",
         "Drivers/CMSIS/Include",
-        "Core/Src",
         "Core/BSP",
         "Core/APP",
-        "Drivers/STM32F4xx_HAL_Driver/Src",
-        "Middlewares/Third_Party/FreeRTOS/Source",
-        "Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang",
-        "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F",
+        "Core/Src",
         "Middlewares/Third_Party/FreeRTOS/Source/include",
-        "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2"
+        "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2",
+        "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F"
     ],
-    "libDirs": [],
+    "libDirs": [
+        "Core",
+        "Core/BSP"
+    ],
     "defines": [
         "USE_HAL_DRIVER",
         "STM32F407xx"
@@ -109,20 +109,20 @@
             "LIB_FLAGS": "-lm",
             "$toolName": "gcc",
             "link-scatter": [
-                "\"c:/Users/liyiqun/Desktop/logistics-handling/bujin/STM32F407VETx_FLASH.ld\""
+                "\"c:/Users/HZW/Desktop/logistics-handling/bujin/STM32F407VETx_FLASH.ld\""
             ]
         }
     },
     "env": {
-        "workspaceFolder": "c:\\Users\\liyiqun\\Desktop\\logistics-handling\\bujin",
+        "workspaceFolder": "c:\\Users\\HZW\\Desktop\\logistics-handling\\bujin",
         "workspaceFolderBasename": "bujin",
-        "OutDir": "c:\\Users\\liyiqun\\Desktop\\logistics-handling\\bujin\\build\\Debug",
+        "OutDir": "c:\\Users\\HZW\\Desktop\\logistics-handling\\bujin\\build\\Debug",
         "OutDirRoot": "build",
         "OutDirBase": "build\\Debug",
         "ProjectName": "bujin",
         "ConfigName": "Debug",
-        "ProjectRoot": "c:\\Users\\liyiqun\\Desktop\\logistics-handling\\bujin",
-        "ExecutableName": "c:\\Users\\liyiqun\\Desktop\\logistics-handling\\bujin\\build\\Debug\\bujin",
+        "ProjectRoot": "c:\\Users\\HZW\\Desktop\\logistics-handling\\bujin",
+        "ExecutableName": "c:\\Users\\HZW\\Desktop\\logistics-handling\\bujin\\build\\Debug\\bujin",
         "ChipPackDir": "",
         "ChipName": "",
         "SYS_Platform": "win32",
@@ -131,10 +131,10 @@
         "SYS_PathSep": ";",
         "SYS_PathSeparator": ";",
         "SYS_EOL": "\r\n",
-        "EIDE_BUILDER_DIR": "c:\\Users\\liyiqun\\.vscode\\extensions\\cl.eide-3.21.1\\res\\tools\\win32\\unify_builder",
+        "EIDE_BUILDER_DIR": "c:\\Users\\HZW\\.vscode\\extensions\\cl.eide-3.21.1\\res\\tools\\win32\\unify_builder",
         "EIDE_BINARIES_VER": "12.0.1",
-        "EIDE_MSYS": "C:\\Users\\liyiqun\\.eide\\bin\\builder\\msys\\bin",
-        "ToolchainRoot": "C:\\Program Files (x86)\\Arm GNU Toolchain arm-none-eabi\\13.2 Rel1"
+        "EIDE_MSYS": "C:\\Users\\HZW\\.eide\\bin\\builder\\msys\\bin",
+        "ToolchainRoot": "C:\\Users\\HZW\\.eide\\tools\\gcc_arm"
     },
     "sysPaths": []
 }
