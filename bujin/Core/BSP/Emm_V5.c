@@ -656,6 +656,8 @@ void Emm_V5_Init(void)
 /// @param data
 /// @param status
 void ParseMotor_Status(uint8_t *data, Motor_Status *status) {
+  //  // 检查是否长时间没有接收到有效数据
+
   // 解析地址
   status->address = data[0];
 
@@ -742,6 +744,8 @@ void ParseMotor_Status(uint8_t *data, Motor_Status *status) {
   status->ready_status = data[28];
   status->motor_status = data[29];
   status->check_bit = data[30];
+
+
   //更新lastdistance
   status->delta_distance_traveled = status->distance_traveled- status->last_distance_traveled;
   // status->last_last_distance_traveled = status->last_distance_traveled;

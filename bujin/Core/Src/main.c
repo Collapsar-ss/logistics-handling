@@ -125,7 +125,8 @@ bool flag_jump = 0; // 这里记录一个用于函数自动跳转的变量，假
 // 这个变量是陀螺仪返回的角度。会在线程中循环读取和解算
 float omega = 0;
 float current_angle_speed = 0;
-static uint32_t lastReceiveTime = 0;
+uint32_t last_receive_hwt_time = 0;
+uint32_t last_reveive_motor_time = 0;//上一次接收电机数据的时间
 
 // #define RECEIVE_INTERVAL_MS  500  // 设定时间间隔阈值（毫秒）
 //  int i=0;
@@ -288,7 +289,7 @@ int main(void)
 
     // Move_To_Position_Z(180 , 5000);
 
-    Move_To_Position_XZ(2000 , 90 , 100000);
+    Move_To_Position_XZ(500 , 0 , 100000);
 
     // Move_To_Position_Z(-180 , 5000000);
 
@@ -385,6 +386,8 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 
     if (rxcmd1_app[0] >= 0x00 && rxcmd1_app[30] == 0x6B)
     {
+      //超时检测变量
+      last_reveive_motor_time = HAL_GetTick();
       // 根据地址判断是哪个电机的数据
       uint8_t motor_id = rxcmd1_app[0]; // 假设第一个字节是电机 ID
       switch (motor_id)
@@ -434,7 +437,7 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
     uint8_t txcmd_33[0] = {0};
 
     // 获取当前时间
-    lastReceiveTime = HAL_GetTick();
+    last_receive_hwt_time = HAL_GetTick();
 
     for (int i = 0; i < RXCMD5_DMA_SIZE; i++)
     {

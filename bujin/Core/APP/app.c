@@ -1311,7 +1311,7 @@ void initializeCar(void)
 
 // 目前这个在原来的修改上，并没有什么别的新东西进行了修改，所有新的变量都是在函数里里面进行添加的，在调试的时候，注意调整哪些目前还不在结构体里面的
 
-float PID_calc(float target_position, PIDController *PID)
+float PID_calc(float error_position, PIDController *PID)
 {
     // 定义 PID 控制器（静态变量，确保状态持久化）
     static uint32_t last_call_time = 0;
@@ -1333,7 +1333,8 @@ float PID_calc(float target_position, PIDController *PID)
 
 
         // 计算误差
-    float error = target_position - car->current_map_position_x;
+    // float error = target_position - car->current_map_position_x;
+    float error = error_position;
 
     
 
@@ -1439,7 +1440,7 @@ float PID_calc(float target_position, PIDController *PID)
     // 更新上一次的误差
     PID->prev_error = error;
 
-    car->target_map_Vx = output;
+    // car->target_map_Vx = output;
 
     return output;
 }
@@ -2433,7 +2434,7 @@ void Move_To_Position_XZ(float target_position_x, float target_omega, uint32_t T
 
 
         //vofa监测
-        float txBuffer_35_x[29] = {0};
+        float txBuffer_35_x[24] = {0};
         //计算出来的位移差值
         txBuffer_35_x[0] = target_position_x - car->current_map_position_x;
         //角度差值
@@ -2447,38 +2448,34 @@ void Move_To_Position_XZ(float target_position_x, float target_omega, uint32_t T
         txBuffer_35_x[5] = car->current_map_Vx;
         txBuffer_35_x[6] = car->target_map_Vx;
         txBuffer_35_x[7] = car->current_car_Vx;
+
         txBuffer_35_x[8] = car->current_map_position_y;
         txBuffer_35_x[9] = car->current_map_Vy;
         txBuffer_35_x[10] = car->target_map_Vy;
         txBuffer_35_x[11] = car->current_car_Vy;
 
-        txBuffer_35_x[12] = car->current_map_position_y;
-        txBuffer_35_x[13] = car->current_map_Vy;
-        txBuffer_35_x[14] = car->target_map_Vy;
-        txBuffer_35_x[15] = car->current_car_Vy;
 
-        txBuffer_35_x[16] = car->delta_car_position_x;  
-        txBuffer_35_x[17] = car->delta_car_position_y;
 
-        txBuffer_35_x[18] = car->current_Vel1;
-        txBuffer_35_x[19] = car->current_Vel2;
-        txBuffer_35_x[20] = car->current_Vel3;
-        txBuffer_35_x[21] = car->current_Vel4;
+        txBuffer_35_x[12] = car->delta_car_position_x;  
+        txBuffer_35_x[13] = car->delta_car_position_y;
 
-        txBuffer_35_x[22] = car->delta_car_position_x;  
-        txBuffer_35_x[23] = car->delta_car_position_y;
-        
+        txBuffer_35_x[14] = car->current_Vel1;
+        txBuffer_35_x[15] = car->current_Vel2;
+        txBuffer_35_x[16] = car->current_Vel3;
+        txBuffer_35_x[17] = car->current_Vel4;
 
-        txBuffer_35_x[24] = motor1_status->distance_traveled;
-        txBuffer_35_x[25] = motor2_status->distance_traveled;
-        txBuffer_35_x[26] = motor3_status->distance_traveled;
-        txBuffer_35_x[27] = motor4_status->distance_traveled;
+    
+        txBuffer_35_x[18] = motor1_status->distance_traveled;
+        txBuffer_35_x[19] = motor2_status->distance_traveled;
+        txBuffer_35_x[20] = motor3_status->distance_traveled;
+        txBuffer_35_x[21] = motor4_status->distance_traveled;
 
-        txBuffer_35_x[28] = motor1_status->real_angle;
-        SendMultiFloat2Vofa(txBuffer_35_x, 29);
+        txBuffer_35_x[22] = motor1_status->real_angle;
+        txBuffer_35_x[23] = inner_PID_X->dt;
+        SendMultiFloat2Vofa(txBuffer_35_x, 24);
 
         //水平target_map_speed计算
-        PID_calc(target_position_x, inner_PID_X);    
+        car->target_map_Vx = PID_calc(target_position_x - car->current_map_position_x, inner_PID_X);    
         // target_angle_speed计算
         PID_calc_z(target_omega, outer_PID_omega_f); 
 
@@ -2696,6 +2693,14 @@ void Update_car_status(void)
     car->delta_car_position_x = ( + motor1_status->delta_distance_traveled + motor2_status->delta_distance_traveled + motor3_status->delta_distance_traveled + motor4_status->delta_distance_traveled ) / 4;
     car->delta_car_position_y = ( - motor1_status->delta_distance_traveled + motor2_status->delta_distance_traveled + motor3_status->delta_distance_traveled - motor4_status->delta_distance_traveled ) / 4;
     
+    uint32_t current_time = HAL_GetTick();
+    //如果两次接收的时间超过2s，那么就认为这个时候是没有接收到数据的
+    if(current_time - last_reveive_motor_time > 2000)
+    {
+        car->delta_car_position_x = 0;
+        car->delta_car_position_y = 0;
+    }
+
     car->current_map_position_x += car->delta_car_position_x * cos(angle ) - car->delta_car_position_y * sin(angle);
     car->current_map_position_y += car->delta_car_position_x * sin(angle) + car->delta_car_position_y * cos(angle);
 }
@@ -2726,7 +2731,7 @@ void Publish_motor_speed(void)
     float Car_W = 2.38f;//左右轮心距
     float Kx = 1;
     float Ky = 0;
-    float Kz = 0;
+    float Kz = 5;
     car->target_Vel1 = Kx * car->target_car_Vx  - Ky * car->target_car_Vy+ Kz* (-car->target_angle_speed * (Car_H / 2 + Car_W / 2)) ;
     car->target_Vel2 = Kx * car->target_car_Vx  + Ky * car->target_car_Vy+ Kz* (+car->target_angle_speed * (Car_H / 2 + Car_W / 2)) ;
     car->target_Vel3 = Kx * car->target_car_Vx  + Ky * car->target_car_Vy+ Kz* (-car->target_angle_speed * (Car_H / 2 + Car_W / 2)) ;

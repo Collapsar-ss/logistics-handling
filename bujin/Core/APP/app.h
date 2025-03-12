@@ -136,9 +136,10 @@ extern PIDController* outer_PID_omega_f;
 extern PIDController *inner_PID_X ;
 extern PIDController *inner_PID_Y ;
 extern Car_Status * car ;
+extern uint32_t last_reveive_motor_time;
+extern uint32_t last_receive_hwt_time;
 
-
-float PID_calc(float target_position , PIDController * PID);
+float PID_calc(float error_position , PIDController * PID);
 void PIDController_reset(PIDController* self);
 
 typedef struct
@@ -250,6 +251,7 @@ void SendMultiFloat2Vofa(float *values, uint8_t num);
 void Emm_V5_GetFOURMotor_Status(uint32_t delay_ms) ;
 void Reset_Car_Status(void);
 void Publish_motor_speed(void);
+
 
 
 #endif
