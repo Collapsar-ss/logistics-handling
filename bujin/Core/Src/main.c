@@ -146,9 +146,9 @@ void MX_FREERTOS_Init(void);
 /* USER CODE END 0 */
 
 /**
-  * @brief  The application entry point.
-  * @retval int
-  */
+ * @brief  The application entry point.
+ * @retval int
+ */
 int main(void)
 {
   /* USER CODE BEGIN 1 */
@@ -221,18 +221,18 @@ int main(void)
   /* USER CODE END 2 */
 
   /* Init scheduler */
-  //osKernelInitialize();  /* Call init function for freertos objects (in freertos.c) */
-  //MX_FREERTOS_Init();
+  // osKernelInitialize();  /* Call init function for freertos objects (in freertos.c) */
+  // MX_FREERTOS_Init();
 
   /* Start scheduler */
-  //osKernelStart();
+  // osKernelStart();
 
   /* We should never get here as control is now taken by the scheduler */
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
 
   /// 在这里写一个速度的指令，看能不能正确获取电机信息
-  // Emm_V5_Vel_Control_Self(0x00, 0 , 10 , 1);
+  Emm_V5_Vel_Control_Self(0x00, 0, 10, 1);
   HAL_Delay(2000);
 
   while (1)
@@ -271,7 +271,7 @@ int main(void)
 
     // Move_To_Position_X(100, 500000000);
 
-    //Move_TransfromX(2000);
+    // Move_TransfromX(2000);
 
     // Emm_V5_GetMotor_Status(1) ;
 
@@ -288,32 +288,34 @@ int main(void)
 
     // Move_To_Position_Z(180 , 5000);
 
-    Move_To_Position_XZ(1450, 0, 100000);
+    Move_To_Position_XZ(-2000 , 0 , 100000);
 
     // Move_To_Position_Z(-180 , 5000000);
 
-    HAL_Delay(100000);
+    
+
+    HAL_Delay(10000000);
   }
   /* USER CODE END 3 */
 }
 
 /**
-  * @brief System Clock Configuration
-  * @retval None
-  */
+ * @brief System Clock Configuration
+ * @retval None
+ */
 void SystemClock_Config(void)
 {
   RCC_OscInitTypeDef RCC_OscInitStruct = {0};
   RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
 
   /** Configure the main internal regulator output voltage
-  */
+   */
   __HAL_RCC_PWR_CLK_ENABLE();
   __HAL_PWR_VOLTAGESCALING_CONFIG(PWR_REGULATOR_VOLTAGE_SCALE1);
 
   /** Initializes the RCC Oscillators according to the specified parameters
-  * in the RCC_OscInitTypeDef structure.
-  */
+   * in the RCC_OscInitTypeDef structure.
+   */
   RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSE;
   RCC_OscInitStruct.HSEState = RCC_HSE_ON;
   RCC_OscInitStruct.PLL.PLLState = RCC_PLL_ON;
@@ -328,9 +330,8 @@ void SystemClock_Config(void)
   }
 
   /** Initializes the CPU, AHB and APB buses clocks
-  */
-  RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK|RCC_CLOCKTYPE_SYSCLK
-                              |RCC_CLOCKTYPE_PCLK1|RCC_CLOCKTYPE_PCLK2;
+   */
+  RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK | RCC_CLOCKTYPE_SYSCLK | RCC_CLOCKTYPE_PCLK1 | RCC_CLOCKTYPE_PCLK2;
   RCC_ClkInitStruct.SYSCLKSource = RCC_SYSCLKSOURCE_PLLCLK;
   RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV1;
   RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV4;
@@ -368,59 +369,59 @@ void SystemClock_Config(void)
 
 void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 {
-  if (huart == &huart1  )
+  if (huart == &huart1)
   {
     // 停止 DMA 接收
-    //HAL_UART_DMAStop(&huart1);
+    // HAL_UART_DMAStop(&huart1);
 
     // 获取接收到的数据长度
-    //uint16_t data_length = RXCMD1_DMA_SIZE - __HAL_DMA_GET_COUNTER(huart1.hdmarx);
-
-    // 根据地址判断是哪个电机的数据
-    uint8_t motor_id = rxcmd1_dma[0]; // 假设第一个字节是电机 ID
-    switch (motor_id)
+    // uint16_t data_length = RXCMD1_DMA_SIZE - __HAL_DMA_GET_COUNTER(huart1.hdmarx);
+    for (int i = 0; i < RXCMD1_DMA_SIZE; i++)
     {
-    case 1:
-      ParseMotor_Status(rxcmd1_dma, motor1_status);
-      break;
-    case 2:
-      ParseMotor_Status(rxcmd1_dma, motor2_status);
-      break;
-    case 3:
-      ParseMotor_Status(rxcmd1_dma, motor3_status);
-      break;
-    case 4:
-      ParseMotor_Status(rxcmd1_dma, motor4_status);
-      break;
-    default:
-
-      break;
+      rxcmd1_app[i] = rxcmd1_dma[i];
     }
 
+    memset(rxcmd1_dma, 0, RXCMD1_DMA_SIZE);
 
-    HAL_UART_Transmit(&huart2, rxcmd1_dma, 33, 0xFFFF);
-    
+    if (rxcmd1_app[0] >= 0x00 && rxcmd1_app[30] == 0x6B)
+    {
+      // 根据地址判断是哪个电机的数据
+      uint8_t motor_id = rxcmd1_app[0]; // 假设第一个字节是电机 ID
+      switch (motor_id)
+      {
+      case 1:
+        ParseMotor_Status(rxcmd1_app, motor1_status);
+        break;
+      case 2:
+        ParseMotor_Status(rxcmd1_app, motor2_status);
+        break;
+      case 3:
+        ParseMotor_Status(rxcmd1_app, motor3_status);
+        break;
+      case 4:
+        ParseMotor_Status(rxcmd1_app, motor4_status);
+        break;
+      default:
 
-  
+        break;
+      }
+    }
+    else
+    {
+      memset(rxcmd1_app, 0, RXCMD1_DMA_SIZE);
+    }
 
-    
+    HAL_UART_Transmit(&huart5, rxcmd1_app, 1, 0xFFFF);
 
     // HAL_UART_Transmit(&huart3, txBuffer_35, 4 , 0xFFFF);
 
+    // ConvertStatusToRawData(motor1_status, txBuffer_35 , 31);
 
+    // memcpy(txBuffer_35 ,motor1_status , sizeof(motor1_status));
 
-    //ConvertStatusToRawData(motor1_status, txBuffer_35 , 31);
+    // HAL_UART_Transmit(&huart3, txBuffer_35, 1, 0xFFFF);
 
-    //memcpy(txBuffer_35 ,motor1_status , sizeof(motor1_status));
-
-    //HAL_UART_Transmit(&huart3, txBuffer_35, 1, 0xFFFF);
-
-    memset(rxcmd1_dma,  0  , RXCMD1_DMA_SIZE);
-
-    
-
-    
-
+    memset(rxcmd1_app, 0, RXCMD1_DMA_SIZE);
 
     HAL_UART_Receive_DMA(&huart1, rxcmd1_dma, RXCMD1_DMA_SIZE);
 
@@ -663,19 +664,20 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 /* USER CODE END 4 */
 
 /**
-  * @brief  Period elapsed callback in non blocking mode
-  * @note   This function is called  when TIM7 interrupt took place, inside
-  * HAL_TIM_IRQHandler(). It makes a direct call to HAL_IncTick() to increment
-  * a global variable "uwTick" used as application time base.
-  * @param  htim : TIM handle
-  * @retval None
-  */
+ * @brief  Period elapsed callback in non blocking mode
+ * @note   This function is called  when TIM7 interrupt took place, inside
+ * HAL_TIM_IRQHandler(). It makes a direct call to HAL_IncTick() to increment
+ * a global variable "uwTick" used as application time base.
+ * @param  htim : TIM handle
+ * @retval None
+ */
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 {
   /* USER CODE BEGIN Callback 0 */
 
   /* USER CODE END Callback 0 */
-  if (htim->Instance == TIM7) {
+  if (htim->Instance == TIM7)
+  {
     HAL_IncTick();
   }
   /* USER CODE BEGIN Callback 1 */
@@ -684,9 +686,9 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 }
 
 /**
-  * @brief  This function is executed in case of error occurrence.
-  * @retval None
-  */
+ * @brief  This function is executed in case of error occurrence.
+ * @retval None
+ */
 void Error_Handler(void)
 {
   /* USER CODE BEGIN Error_Handler_Debug */
@@ -698,14 +700,14 @@ void Error_Handler(void)
   /* USER CODE END Error_Handler_Debug */
 }
 
-#ifdef  USE_FULL_ASSERT
+#ifdef USE_FULL_ASSERT
 /**
-  * @brief  Reports the name of the source file and the source line number
-  *         where the assert_param error has occurred.
-  * @param  file: pointer to the source file name
-  * @param  line: assert_param error line source number
-  * @retval None
-  */
+ * @brief  Reports the name of the source file and the source line number
+ *         where the assert_param error has occurred.
+ * @param  file: pointer to the source file name
+ * @param  line: assert_param error line source number
+ * @retval None
+ */
 void assert_failed(uint8_t *file, uint32_t line)
 {
   /* USER CODE BEGIN 6 */

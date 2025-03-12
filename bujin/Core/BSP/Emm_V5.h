@@ -53,10 +53,10 @@ typedef struct {
     uint16_t bus_voltage;    // 总线电压，表示当前系统总线的电压值（2 字节，大端序）
     uint16_t bus_current;    // 总线电流，表示当前系统总线的电流值（2 字节，大端序）
     uint16_t encoder_value;  // 编码器值，表示电机编码器的当前读数（2 字节，大端序）
-    int32_t target_position; // 目标位置，表示电机需要达到的目标位置（4 字节，大端序，带符号）
-    int16_t real_speed;      // 实时转速，表示电机的当前转速（2 字节，大端序，带符号）
-    int32_t real_position;   // 实时位置，表示电机的当前位置（4 字节，大端序，带符号）
-    int32_t position_error;  // 位置误差，表示目标位置与当前位置的差值（4 字节，大端序，带符号）
+    int64_t target_position; // 目标位置，表示电机需要达到的目标位置（4 字节，大端序，带符号）
+    int32_t real_speed;      // 实时转速，表示电机的当前转速（2 字节，大端序，带符号）
+    int64_t real_position;   // 实时位置，表示电机的当前位置（4 字节，大端序，带符号）
+    int64_t position_error;  // 位置误差，表示目标位置与当前位置的差值（4 字节，大端序，带符号）
     uint8_t ready_status;    // 就绪状态标志，表示设备是否处于就绪状态（1 字节）
     uint8_t motor_status;    // 电机状态标志，表示电机的当前运行状态（1 字节）
     uint8_t check_bit;      // 校验位，用于验证数据包的完整性（1 字节）
@@ -68,6 +68,7 @@ typedef struct {
     float last_distance_traveled;//上一次获取的电机走过的路程，单位：毫米（mm）
     float delta_distance_traveled;//上一次获取的电机走过的路程和本次获取的电机走过的路程之差，单位：毫米（mm）
     float current_speed;    // 电机当前的速度，单位：毫米/秒（mm/s）
+    bool first_run ;
 } Motor_Status;
 
 // 声明四个全局变量，分别用于存储四个电机的信息
@@ -83,8 +84,8 @@ void Emm_V5_GetMotor_Status(uint8_t address);
 void ParseMotor_Status(uint8_t *data, Motor_Status *status);
 
 void ConvertStatusToRawData(const Motor_Status *status, uint8_t *data, size_t data_size);
-void Emm_V5_Send_Four_Vel_Control( int16_t Vel1, int16_t Vel2, int16_t Vel3, int16_t Vel4, uint8_t acc, bool snF ,uint32_t delay_ms);
-
+void Emm_V5_Send_Four_Vel_Control( float Vel1, float Vel2, float Vel3, float Vel4, uint8_t acc, bool snF ,uint32_t delay_ms);
+void Emm_V5_GetMotor_Status(uint8_t address);
 
 
 
@@ -114,7 +115,7 @@ void Emm_V5_Origin_Interrupt(uint8_t addr); // ǿ���жϲ��˳����
 //自己改的位置控制函数，不同轮子正方向设置，还有clk可以给负数然后反向转
 void Emm_V5_Pos_Control_Self(uint8_t addr,  uint16_t vel, uint8_t acc, int32_t clk, bool raF, bool snF);
 //速度控制函数，预处理正方向和vel为负数的情况
-void Emm_V5_Vel_Control_Self(uint8_t addr, int16_t vel, uint8_t acc, bool snF);
+void Emm_V5_Vel_Control_Self(uint8_t addr, float  vel, uint8_t acc, bool snF);
 //修改细分为160，在进入微调模式使用
 void Emm_V5_Change_Subdivision_Up(void);
 //修改细分为16，大范围位移使用

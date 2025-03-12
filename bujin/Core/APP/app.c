@@ -1192,32 +1192,37 @@ void initializeCar(void)
     car = (Car_Status *)malloc(sizeof(Car_Status));
     if (car != NULL)
     {
-        car->current_car_Vx = 0.0f; // x方向速度
+        //反馈加上计算得出的车身实时速度，最好是需要与target保持良好的跟随性
+        car->current_car_Vx = 0.0f; // 车身的x方向速度，通过反馈的电机速度计算得来
         car->current_car_Vy = 0.0f; //
         car->target_car_Vx = 0.0f;
         car->target_car_Vy = 0.0f;
-
-        car->delta_car_position_x = 0.0f; // 上一次微分项
+        //这个数据是电机返还的，是准确的
+        car->delta_car_position_x = 0.0f; // 上一次微分项（每一次传回来数据，运行的delta数值）
         car->delta_car_position_y = 0.0f; // 上一次微分项
         car->target_car_position_x = 0.0f;  // 上一次微分项
         car->target_car_position_y = 0.0f;  // 上一次微分项
 
-        car->target_Vel1 = 0;
+        car->target_Vel1 = 0;//通过pid解算出目标速度之后，分解到各个轮子的目标速度
         car->target_Vel2 = 0;
         car->target_Vel3 = 0;
         car->target_Vel4 = 0;
 
-        car->current_Vel1 = 0;
+        car->current_Vel1 = 0;//这个是电机速度的记录函数，
         car->current_Vel2 = 0;
         car->current_Vel3 = 0;
         car->current_Vel4 = 0;
 
-        car->current_map_Vx = 0.0f; // x方向速度
+        car->current_map_Vx = 0.0f; // 这个是根据current_car_Vx计算出来的，是实际执行的X方向速度
         car->current_map_Vy = 0.0f; //
         car->target_map_Vx = 0.0f;
         car->target_map_Vy = 0.0f;
 
-        car->current_map_position_x = 0.0f; // x方向速度
+        //这个变量的偏差是受到即时性影响最大的，因为这个map_position是通过delta积分计算出来的
+        //最后可能需要加上一个（补偿），也就是补偿时间间隔之间的“角度变换”误差？
+        //今天调试，要测试单独走的current_map_position_x和合起来走的current_map_position_x是否存在稳定的偏差
+        //测试结果：（应该会有一个比例系数）
+        car->current_map_position_x = 0.0f; // 这个就是通过积分计算出来的了，
         car->current_map_position_y = 0.0f; //
         car->target_map_position_x = 0.0f;
         car->target_map_position_y  = 0.0f;
@@ -1433,6 +1438,7 @@ float PID_calc(float target_position, PIDController *PID)
 
     // 更新上一次的误差
     PID->prev_error = error;
+
     car->target_map_Vx = output;
 
     return output;
@@ -1741,6 +1747,7 @@ float PID_calc_z(float target_position, PIDController *PID)
 
     // 更新上一次的误差
     PID->prev_error = error;
+    //通过pid计算出车身需要达到的目标角速度
     car->target_angle_speed = output;
 
     return output;
@@ -2397,14 +2404,16 @@ uint8_t Move_To_Position_X(float target_distance_x, uint32_t TIMEOUT_x)
 void Move_To_Position_XZ(float target_position_x, float target_omega, uint32_t TIMEOUT)
 {
     Reset_Car_Status();
-    Emm_V5_GetFOURMotor_Status(10);
+    Emm_V5_GetFOURMotor_Status(5);
+    PIDController_reset(inner_PID_X);
+    PIDController_reset(outer_PID_omega_f);
 
     // 公共参数
     uint32_t start_time = HAL_GetTick();
 
     while (1)
     {
-        Emm_V5_GetFOURMotor_Status(10);
+        Emm_V5_GetFOURMotor_Status(5);
         // /* 双轴收敛检测 */
         // const float X_TOLERANCE = 1.0f; // X轴允许误差±2mm
         // const float Z_TOLERANCE = 0.15f; // Z轴允许误差±0.5度
@@ -2424,8 +2433,10 @@ void Move_To_Position_XZ(float target_position_x, float target_omega, uint32_t T
 
 
         //vofa监测
-        float txBuffer_35_x[8] = {0};
+        float txBuffer_35_x[14] = {0};
+        //计算出来的位移差值
         txBuffer_35_x[0] = target_position_x - car->current_map_position_x;
+        //角度差值
         txBuffer_35_x[1] = target_omega - omega;
         
         txBuffer_35_x[2] = current_angle_speed ;
@@ -2446,6 +2457,16 @@ void Move_To_Position_XZ(float target_position_x, float target_omega, uint32_t T
         
         txBuffer_35_x[13] = car->current_map_position_y;
 
+        txBuffer_35_x[14] = motor1_status->distance_traveled;
+        txBuffer_35_x[15] = motor2_status->distance_traveled;
+        txBuffer_35_x[16] = motor3_status->distance_traveled;
+        txBuffer_35_x[17] = motor4_status->distance_traveled;
+
+        txBuffer_35_x[18] = motor1_status->real_angle;
+
+
+
+
     
 
 
@@ -2453,7 +2474,7 @@ void Move_To_Position_XZ(float target_position_x, float target_omega, uint32_t T
 
 
 
-        SendMultiFloat2Vofa(txBuffer_35_x, 14);
+        SendMultiFloat2Vofa(txBuffer_35_x, 18);
 
         //水平target_map_speed计算
         PID_calc(target_position_x, inner_PID_X);    
@@ -2461,6 +2482,7 @@ void Move_To_Position_XZ(float target_position_x, float target_omega, uint32_t T
         PID_calc_z(target_omega, outer_PID_omega_f); 
 
         Publish_motor_speed();
+        
     }
     PIDController_reset(outer_PID_omega_f);
     PIDController_reset(inner_PID_X);
@@ -2666,10 +2688,13 @@ void Update_car_status(void)
 
     car->current_car_Vx = ( motor1_status->current_speed + motor2_status->current_speed + motor3_status->current_speed + motor4_status->current_speed ) / 4;
     car->current_car_Vy = (-motor1_status->current_speed + motor2_status->current_speed + motor3_status->current_speed - motor4_status->current_speed ) / 4;
+    //这里的map那就应该是全局坐标的方向
     car->current_map_Vx = car->current_car_Vx* cos(angle) - car->current_car_Vy * sin(angle);
     car->current_map_Vy = car->current_car_Vx * sin(angle) + car->current_car_Vy * cos(angle);
+    //
     car->delta_car_position_x = ( + motor1_status->delta_distance_traveled + motor2_status->delta_distance_traveled + motor3_status->delta_distance_traveled + motor4_status->delta_distance_traveled ) / 4;
     car->delta_car_position_y = ( - motor1_status->delta_distance_traveled + motor2_status->delta_distance_traveled + motor3_status->delta_distance_traveled - motor4_status->delta_distance_traveled ) / 4;
+    
     car->current_map_position_x += car->delta_car_position_x * cos(angle ) - car->delta_car_position_y * sin(angle);
     car->current_map_position_y += car->delta_car_position_x * sin(angle) + car->delta_car_position_y * cos(angle);
 }
@@ -2709,9 +2734,9 @@ void Publish_motor_speed(void)
 
 
     uint8_t acc =150 ; 
-    bool snF = true ;
-    uint32_t delay_ms = 3 ;
-    Emm_V5_Send_Four_Vel_Control(car->target_Vel1 ,car->target_Vel2 ,car->target_Vel3 ,car->target_Vel4 , acc, snF, 3 );
+    bool snF = true ; 
+    uint32_t delay_ms = 5 ; 
+    Emm_V5_Send_Four_Vel_Control(car->target_Vel1 ,car->target_Vel2 ,car->target_Vel3 ,car->target_Vel4 , acc, snF, delay_ms  );
 
 }
 

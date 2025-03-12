@@ -1087,3 +1087,793 @@ These source files will be recompiled
 [2025-03-11 04:59:46]	[done]
 	build successfully !
 
+[2025-03-11 05:14:32]	[info] incremental build: 28 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\bsp.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\delay.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\fifo.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\gpio.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_it.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\system_stm32f4xx.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\usart.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_cortex.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma_ex.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_exti.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ex.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ramfunc.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_gpio.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr_ex.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc_ex.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim_ex.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_uart.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\startup_stm32f407xx copy.s': compiler options has been changed.
+
+[2025-03-11 05:14:33]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/Src -ICore/APP -IDrivers/STM32F4xx_HAL_Driver/Src -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/Src/main.o -MMD ./Core/Src/main.c
+   at unify_builder.Program.compileByMulThread(Int32 thrNum, CmdInfo[] cmds_, List`1 errLogs)
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/Src/main.c:21:10: fatal error: cmsis_os.h: No such file or directory
+   21 | #include "cmsis_os.h"
+      |          ^~~~~~~~~~~~
+compilation terminated.
+
+[2025-03-11 05:15:03]	[info] incremental build: 41 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\bsp.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\delay.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\fifo.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\dma.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\freertos.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\gpio.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_timebase_tim.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_it.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\system_stm32f4xx.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\usart.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_cortex.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma_ex.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_exti.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ex.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ramfunc.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_gpio.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr_ex.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc_ex.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim_ex.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_uart.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS_V2\cmsis_os2.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\croutine.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\event_groups.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\list.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\GCC\ARM_CM4F\port.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\MemMang\heap_4.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\queue.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\stream_buffer.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\tasks.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\timers.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\startup_stm32f407xx copy.s': compiler options has been changed.
+
+[2025-03-11 05:15:06]	[done]
+	build successfully !
+
+[2025-03-11 05:18:09]	[info] incremental build: 41 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\bsp.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\delay.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\fifo.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\dma.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\freertos.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\gpio.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_timebase_tim.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_it.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\system_stm32f4xx.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\usart.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_cortex.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma_ex.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_exti.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ex.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ramfunc.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_gpio.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr_ex.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc_ex.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim_ex.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_uart.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS_V2\cmsis_os2.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\croutine.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\event_groups.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\list.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\GCC\ARM_CM4F\port.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\MemMang\heap_4.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\queue.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\stream_buffer.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\tasks.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\timers.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\startup_stm32f407xx copy.s': compiler options has been changed.
+
+[2025-03-11 05:18:11]	[done]
+	build successfully !
+
+[2025-03-11 05:19:44]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-11 05:19:48]	[done]
+	build successfully !
+
+[2025-03-11 05:20:13]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-11 05:20:15]	[done]
+	build successfully !
+
+[2025-03-11 05:30:00]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-11 05:30:01]	[done]
+	build successfully !
+
+[2025-03-11 05:30:18]	[done]
+	build successfully !
+
+[2025-03-11 05:36:16]	[info] incremental build: 3 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_it.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\usart.c': source file has been changed.
+
+[2025-03-11 05:36:19]	[done]
+	build successfully !
+
+[2025-03-11 05:36:58]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-11 05:37:00]	[done]
+	build successfully !
+
+[2025-03-11 05:37:21]	[done]
+	build successfully !
+
+[2025-03-11 05:39:53]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-11 05:39:55]	[done]
+	build successfully !
+
+[2025-03-11 05:42:40]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-11 05:42:42]	[done]
+	build successfully !
+
+[2025-03-11 05:42:55]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-11 05:42:57]	[done]
+	build successfully !
+
+[2025-03-11 05:43:50]	[done]
+	build successfully !
+
+[2025-03-11 05:44:40]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2025-03-11 05:44:42]	[done]
+	build successfully !
+
+[2025-03-11 06:04:18]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': source file has been changed.
+
+[2025-03-11 06:04:18]	[done]
+	build successfully !
+
+[2025-03-11 06:07:36]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-11 06:07:36]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IDrivers/STM32F4xx_HAL_Driver/Src -IMiddlewares/Third_Party/FreeRTOS/Source -IMiddlewares/Third_Party/FreeRTOS/Source/portable/MemMang -IMiddlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/Src/main.o -MMD ./Core/Src/main.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/Src/main.c: In function 'main':
+./Core/Src/main.c:202:3: warning: implicit declaration of function 'memset' [-Wimplicit-function-declaration]
+  202 |   memset(rxcmd5_dma, 0, RXCMD5_DMA_SIZE);
+      |   ^~~~~~
+./Core/Src/main.c:25:1: note: include '<string.h>' or provide a declaration of 'memset'
+   24 | #include "gpio.h"
+  +++ |+#include <string.h>
+   25 | 
+./Core/Src/main.c:202:3: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  202 |   memset(rxcmd5_dma, 0, RXCMD5_DMA_SIZE);
+      |   ^~~~~~
+./Core/Src/main.c:202:3: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/Src/main.c:291:5: error: too few arguments to function 'Move_To_Position_XZ'
+  291 |     Move_To_Position_XZ(1000 , 100000);
+      |     ^~~~~~~~~~~~~~~~~~~
+In file included from Core/Inc/main.h:36,
+                 from ./Core/Src/main.c:20:
+Core/APP/app.h:238:6: note: declared here
+  238 | void Move_To_Position_XZ(float target_distance_x, float target_omega_z, uint32_t TIMEOUT);
+      |      ^~~~~~~~~~~~~~~~~~~
+./Core/Src/main.c: In function 'HAL_UART_RxCpltCallback':
+./Core/Src/main.c:418:5: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  418 |     memset(rxcmd1_dma,  0  , RXCMD1_DMA_SIZE);
+      |     ^~~~~~
+./Core/Src/main.c:418:5: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/Src/main.c:433:28: warning: excess elements in array initializer
+  433 |     uint8_t txcmd_33[0] = {0};
+      |                            ^
+./Core/Src/main.c:433:28: note: (near initialization for 'txcmd_33')
+./Core/Src/main.c:447:5: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  447 |     memset(rxcmd5_dma, 0, RXCMD5_DMA_SIZE);
+      |     ^~~~~~
+./Core/Src/main.c:447:5: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/Src/main.c:433:13: warning: unused variable 'txcmd_33' [-Wunused-variable]
+  433 |     uint8_t txcmd_33[0] = {0};
+      |             ^~~~~~~~
+
+[2025-03-11 06:07:54]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-11 06:07:55]	[done]
+	build successfully !
+
+[2025-03-11 06:32:00]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': source file has been changed.
+
+[2025-03-11 06:32:00]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IDrivers/STM32F4xx_HAL_Driver/Src -IMiddlewares/Third_Party/FreeRTOS/Source -IMiddlewares/Third_Party/FreeRTOS/Source/portable/MemMang -IMiddlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/BSP/Emm_V5.o -MMD ./Core/BSP/Emm_V5.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/BSP/Emm_V5.c:436:6: error: conflicting types for 'Emm_V5_Vel_Control_Self'; have 'void(uint8_t,  float,  uint8_t,  _Bool)' {aka 'void(unsigned char,  float,  unsigned char,  _Bool)'}
+  436 | void Emm_V5_Vel_Control_Self(uint8_t addr, float  vel, uint8_t acc, bool snF) // ͬ��dir���ڲ���ַ��clk����
+      |      ^~~~~~~~~~~~~~~~~~~~~~~
+In file included from ./Core/BSP/Emm_V5.c:1:
+./Core/BSP/Emm_V5.h:117:6: note: previous declaration of 'Emm_V5_Vel_Control_Self' with type 'void(uint8_t,  int16_t,  uint8_t,  _Bool)' {aka 'void(unsigned char,  short int,  unsigned char,  _Bool)'}
+  117 | void Emm_V5_Vel_Control_Self(uint8_t addr, int16_t vel, uint8_t acc, bool snF);
+      |      ^~~~~~~~~~~~~~~~~~~~~~~
+./Core/BSP/Emm_V5.c: In function 'Emm_V5_Vel_Control_Self':
+./Core/BSP/Emm_V5.c:453:12: warning: 'return' with a value, in function returning void [-Wreturn-type]
+  453 |     return 0;
+      |            ^
+./Core/BSP/Emm_V5.c:436:6: note: declared here
+  436 | void Emm_V5_Vel_Control_Self(uint8_t addr, float  vel, uint8_t acc, bool snF) // ͬ��dir���ڲ���ַ��clk����
+      |      ^~~~~~~~~~~~~~~~~~~~~~~
+./Core/BSP/Emm_V5.c: At top level:
+./Core/BSP/Emm_V5.c:915:6: error: conflicting types for 'Emm_V5_Send_Four_Vel_Control'; have 'void(float,  float,  float,  float,  uint8_t,  _Bool,  uint32_t)' {aka 'void(float,  float,  float,  float,  unsigned char,  _Bool,  long unsigned int)'}
+  915 | void Emm_V5_Send_Four_Vel_Control( float Vel1, float Vel2, float Vel3, float Vel4, uint8_t acc, bool snF ,uint32_t delay_ms)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./Core/BSP/Emm_V5.h:86:6: note: previous declaration of 'Emm_V5_Send_Four_Vel_Control' with type 'void(int16_t,  int16_t,  int16_t,  int16_t,  uint8_t,  _Bool,  uint32_t)' {aka 'void(short int,  short int,  short int,  short int,  unsigned char,  _Bool,  long unsigned int)'}
+   86 | void Emm_V5_Send_Four_Vel_Control( int16_t Vel1, int16_t Vel2, int16_t Vel3, int16_t Vel4, uint8_t acc, bool snF ,uint32_t delay_ms);
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+[2025-03-11 06:32:40]	[info] incremental build: 10 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\bsp.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\dma.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\freertos.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\gpio.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_it.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\usart.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
+
+[2025-03-11 06:32:40]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IDrivers/STM32F4xx_HAL_Driver/Src -IMiddlewares/Third_Party/FreeRTOS/Source -IMiddlewares/Third_Party/FreeRTOS/Source/portable/MemMang -IMiddlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/BSP/Emm_V5.o -MMD ./Core/BSP/Emm_V5.c
+   at unify_builder.Program.compileByMulThread(Int32 thrNum, CmdInfo[] cmds_, List`1 errLogs)
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/BSP/Emm_V5.c:436:6: error: conflicting types for 'Emm_V5_Vel_Control_Self'; have 'void(uint8_t,  float,  uint8_t,  _Bool)' {aka 'void(unsigned char,  float,  unsigned char,  _Bool)'}
+  436 | void Emm_V5_Vel_Control_Self(uint8_t addr, float  vel, uint8_t acc, bool snF) // ͬ��dir���ڲ���ַ��clk����
+      |      ^~~~~~~~~~~~~~~~~~~~~~~
+In file included from ./Core/BSP/Emm_V5.c:1:
+./Core/BSP/Emm_V5.h:116:6: note: previous declaration of 'Emm_V5_Vel_Control_Self' with type 'void(uint8_t,  int16_t,  uint8_t,  _Bool)' {aka 'void(unsigned char,  short int,  unsigned char,  _Bool)'}
+  116 | void Emm_V5_Vel_Control_Self(uint8_t addr, int16_t vel, uint8_t acc, bool snF);
+      |      ^~~~~~~~~~~~~~~~~~~~~~~
+./Core/BSP/Emm_V5.c: In function 'Emm_V5_Vel_Control_Self':
+./Core/BSP/Emm_V5.c:453:12: warning: 'return' with a value, in function returning void [-Wreturn-type]
+  453 |     return 0;
+      |            ^
+./Core/BSP/Emm_V5.c:436:6: note: declared here
+  436 | void Emm_V5_Vel_Control_Self(uint8_t addr, float  vel, uint8_t acc, bool snF) // ͬ��dir���ڲ���ַ��clk����
+      |      ^~~~~~~~~~~~~~~~~~~~~~~
+
+[2025-03-11 06:33:30]	[info] incremental build: 10 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\bsp.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\dma.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\freertos.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\gpio.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_it.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\usart.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
+
+[2025-03-11 06:33:31]	[done]
+	build successfully !
+
+[2025-03-11 06:36:22]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-11 06:36:22]	[done]
+	build successfully !
+
+[2025-03-11 07:17:40]	[info] incremental build: 10 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\bsp.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\dma.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\freertos.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\gpio.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_it.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\usart.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
+
+[2025-03-11 07:17:43]	[done]
+	build successfully !
+
+[2025-03-11 07:28:07]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2025-03-11 07:28:08]	[done]
+	build successfully !
+
+[2025-03-11 07:33:39]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-11 07:33:40]	[done]
+	build successfully !
+
+[2025-03-11 07:34:09]	[done]
+	build successfully !
+
+[2025-03-11 07:34:35]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-11 07:34:36]	[done]
+	build successfully !
+
+[2025-03-11 07:36:28]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-11 07:36:29]	[done]
+	build successfully !
+
+[2025-03-11 07:46:42]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-11 07:46:43]	[done]
+	build successfully !
+
+[2025-03-11 08:20:51]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-11 08:20:52]	[done]
+	build successfully !
+
+[2025-03-11 08:29:23]	[done]
+	build successfully !
+
+[2025-03-11 08:37:51]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-11 08:37:52]	[done]
+	build successfully !
+
+[2025-03-11 08:39:03]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-11 08:39:04]	[done]
+	build successfully !
+
+[2025-03-11 08:39:42]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-11 08:39:43]	[done]
+	build successfully !
+
+[2025-03-11 08:40:52]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-11 08:40:53]	[done]
+	build successfully !
+
+[2025-03-11 08:41:31]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-11 08:41:32]	[done]
+	build successfully !
+
+[2025-03-11 09:02:37]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-11 09:02:38]	[done]
+	build successfully !
+
+[2025-03-11 09:03:31]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-11 09:03:32]	[done]
+	build successfully !
+
+[2025-03-11 09:13:13]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': source file has been changed.
+
+[2025-03-11 09:13:14]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IDrivers/STM32F4xx_HAL_Driver/Src -IMiddlewares/Third_Party/FreeRTOS/Source -IMiddlewares/Third_Party/FreeRTOS/Source/portable/MemMang -IMiddlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/BSP/Emm_V5.o -MMD ./Core/BSP/Emm_V5.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/BSP/Emm_V5.c: In function 'Emm_V5_Vel_Control_Self':
+./Core/BSP/Emm_V5.c:453:12: warning: 'return' with a value, in function returning void [-Wreturn-type]
+  453 |     return 0;
+      |            ^
+./Core/BSP/Emm_V5.c:436:6: note: declared here
+  436 | void Emm_V5_Vel_Control_Self(uint8_t addr, float  vel, uint8_t acc, bool snF) // ͬ��dir���ڲ���ַ��clk����
+      |      ^~~~~~~~~~~~~~~~~~~~~~~
+./Core/BSP/Emm_V5.c: In function 'ParseMotor_Status':
+./Core/BSP/Emm_V5.c:753:66: error: subscripted value is neither array nor pointer nor vector
+  753 |       for (int i = 0; i < bytes; i++) raw = (raw << 8) | data_ptr[i]; \
+      |                                                                  ^
+./Core/BSP/Emm_V5.c:761:29: note: in expansion of macro 'PARSE_SIGNED_VALUE'
+  761 |   status->target_position = PARSE_SIGNED_VALUE(&data[11], 4, data[10]);
+      |                             ^~~~~~~~~~~~~~~~~~
+./Core/BSP/Emm_V5.c:753:66: error: subscripted value is neither array nor pointer nor vector
+  753 |       for (int i = 0; i < bytes; i++) raw = (raw << 8) | data_ptr[i]; \
+      |                                                                  ^
+./Core/BSP/Emm_V5.c:764:24: note: in expansion of macro 'PARSE_SIGNED_VALUE'
+  764 |   status->real_speed = PARSE_SIGNED_VALUE(&data[16], 2, data[15]);
+      |                        ^~~~~~~~~~~~~~~~~~
+./Core/BSP/Emm_V5.c:753:66: error: subscripted value is neither array nor pointer nor vector
+  753 |       for (int i = 0; i < bytes; i++) raw = (raw << 8) | data_ptr[i]; \
+      |                                                                  ^
+./Core/BSP/Emm_V5.c:767:27: note: in expansion of macro 'PARSE_SIGNED_VALUE'
+  767 |   status->real_position = PARSE_SIGNED_VALUE(&data[19], 4, data[18]);
+      |                           ^~~~~~~~~~~~~~~~~~
+./Core/BSP/Emm_V5.c:753:66: error: subscripted value is neither array nor pointer nor vector
+  753 |       for (int i = 0; i < bytes; i++) raw = (raw << 8) | data_ptr[i]; \
+      |                                                                  ^
+./Core/BSP/Emm_V5.c:770:28: note: in expansion of macro 'PARSE_SIGNED_VALUE'
+  770 |   status->position_error = PARSE_SIGNED_VALUE(&data[24], 4, data[23]);
+      |                            ^~~~~~~~~~~~~~~~~~
+
+[2025-03-11 09:18:07]	[info] incremental build: 3 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-11 09:18:10]	link failed !, exit code: 1
+   at unify_builder.Program.Main(String[] args_)
+---
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-closer.o): in function `_close_r':
+closer.c:(.text._close_r+0xc): warning: _close is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-lseekr.o): in function `_lseek_r':
+lseekr.c:(.text._lseek_r+0x10): warning: _lseek is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-readr.o): in function `_read_r':
+readr.c:(.text._read_r+0x10): warning: _read is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-writer.o): in function `_write_r':
+writer.c:(.text._write_r+0x10): warning: _write is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: warning: ./build/Debug/bujin.elf has a LOAD segment with RWX permissions
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/Core/APP/app.o: in function `Emm_V5_GetFOURMotor_Status':
+c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:2693:(.text.Emm_V5_GetFOURMotor_Status+0x6): undefined reference to `Emm_V5_GetMotor_Status'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:2695:(.text.Emm_V5_GetFOURMotor_Status+0x12): undefined reference to `Emm_V5_GetMotor_Status'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:2697:(.text.Emm_V5_GetFOURMotor_Status+0x1e): undefined reference to `Emm_V5_GetMotor_Status'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:2699:(.text.Emm_V5_GetFOURMotor_Status+0x2a): undefined reference to `Emm_V5_GetMotor_Status'
+Memory region         Used Size  Region Size  %age Used
+             RAM:        4000 B       128 KB      3.05%
+          CCMRAM:          0 GB        64 KB      0.00%
+           FLASH:       25612 B       512 KB      4.89%
+collect2.exe: error: ld returned 1 exit status
+
+
+[2025-03-11 09:18:42]	link failed !, exit code: 1
+   at unify_builder.Program.Main(String[] args_)
+---
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-closer.o): in function `_close_r':
+closer.c:(.text._close_r+0xc): warning: _close is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-lseekr.o): in function `_lseek_r':
+lseekr.c:(.text._lseek_r+0x10): warning: _lseek is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-readr.o): in function `_read_r':
+readr.c:(.text._read_r+0x10): warning: _read is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-writer.o): in function `_write_r':
+writer.c:(.text._write_r+0x10): warning: _write is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: warning: ./build/Debug/bujin.elf has a LOAD segment with RWX permissions
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/Core/APP/app.o: in function `Emm_V5_GetFOURMotor_Status':
+c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:2693:(.text.Emm_V5_GetFOURMotor_Status+0x6): undefined reference to `Emm_V5_GetMotor_Status'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:2695:(.text.Emm_V5_GetFOURMotor_Status+0x12): undefined reference to `Emm_V5_GetMotor_Status'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:2697:(.text.Emm_V5_GetFOURMotor_Status+0x1e): undefined reference to `Emm_V5_GetMotor_Status'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:2699:(.text.Emm_V5_GetFOURMotor_Status+0x2a): undefined reference to `Emm_V5_GetMotor_Status'
+Memory region         Used Size  Region Size  %age Used
+             RAM:        4000 B       128 KB      3.05%
+          CCMRAM:          0 GB        64 KB      0.00%
+           FLASH:       25612 B       512 KB      4.89%
+collect2.exe: error: ld returned 1 exit status
+
+
+[2025-03-11 09:23:52]	[info] incremental build: 10 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\bsp.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\dma.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\freertos.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\gpio.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_it.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\usart.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
+
+[2025-03-11 09:23:56]	link failed !, exit code: 1
+   at unify_builder.Program.Main(String[] args_)
+---
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-closer.o): in function `_close_r':
+closer.c:(.text._close_r+0xc): warning: _close is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-lseekr.o): in function `_lseek_r':
+lseekr.c:(.text._lseek_r+0x10): warning: _lseek is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-readr.o): in function `_read_r':
+readr.c:(.text._read_r+0x10): warning: _read is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-writer.o): in function `_write_r':
+writer.c:(.text._write_r+0x10): warning: _write is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: warning: ./build/Debug/bujin.elf has a LOAD segment with RWX permissions
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/Core/APP/app.o: in function `Emm_V5_GetFOURMotor_Status':
+c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:2693:(.text.Emm_V5_GetFOURMotor_Status+0x6): undefined reference to `Emm_V5_GetMotor_Status'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:2695:(.text.Emm_V5_GetFOURMotor_Status+0x12): undefined reference to `Emm_V5_GetMotor_Status'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:2697:(.text.Emm_V5_GetFOURMotor_Status+0x1e): undefined reference to `Emm_V5_GetMotor_Status'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:2699:(.text.Emm_V5_GetFOURMotor_Status+0x2a): undefined reference to `Emm_V5_GetMotor_Status'
+Memory region         Used Size  Region Size  %age Used
+             RAM:        4000 B       128 KB      3.05%
+          CCMRAM:          0 GB        64 KB      0.00%
+           FLASH:       25612 B       512 KB      4.89%
+collect2.exe: error: ld returned 1 exit status
+
+
+[2025-03-11 09:24:22]	link failed !, exit code: 1
+   at unify_builder.Program.Main(String[] args_)
+---
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-closer.o): in function `_close_r':
+closer.c:(.text._close_r+0xc): warning: _close is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-lseekr.o): in function `_lseek_r':
+lseekr.c:(.text._lseek_r+0x10): warning: _lseek is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-readr.o): in function `_read_r':
+readr.c:(.text._read_r+0x10): warning: _read is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-writer.o): in function `_write_r':
+writer.c:(.text._write_r+0x10): warning: _write is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: warning: ./build/Debug/bujin.elf has a LOAD segment with RWX permissions
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/Core/APP/app.o: in function `Emm_V5_GetFOURMotor_Status':
+c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:2693:(.text.Emm_V5_GetFOURMotor_Status+0x6): undefined reference to `Emm_V5_GetMotor_Status'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:2695:(.text.Emm_V5_GetFOURMotor_Status+0x12): undefined reference to `Emm_V5_GetMotor_Status'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:2697:(.text.Emm_V5_GetFOURMotor_Status+0x1e): undefined reference to `Emm_V5_GetMotor_Status'
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/app.c:2699:(.text.Emm_V5_GetFOURMotor_Status+0x2a): undefined reference to `Emm_V5_GetMotor_Status'
+Memory region         Used Size  Region Size  %age Used
+             RAM:        4000 B       128 KB      3.05%
+          CCMRAM:          0 GB        64 KB      0.00%
+           FLASH:       25612 B       512 KB      4.89%
+collect2.exe: error: ld returned 1 exit status
+
+
+[2025-03-11 09:26:22]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': source file has been changed.
+
+[2025-03-11 09:26:24]	[done]
+	build successfully !
+
+[2025-03-11 09:28:44]	[done]
+	build successfully !
+
+[2025-03-11 09:53:07]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': source file has been changed.
+
+[2025-03-11 09:53:07]	[done]
+	build successfully !
+
+[2025-03-11 10:05:32]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': source file has been changed.
+
+[2025-03-11 10:05:33]	[done]
+	build successfully !
+
+[2025-03-11 10:09:12]	[done]
+	build successfully !
+
+[2025-03-11 10:18:17]	[done]
+	build successfully !
+
+[2025-03-11 10:18:37]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-11 10:18:38]	[done]
+	build successfully !
+
+[2025-03-11 10:20:02]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-11 10:20:04]	[done]
+	build successfully !
+
+[2025-03-11 10:21:28]	[done]
+	build successfully !
+
+[2025-03-11 10:26:00]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2025-03-11 10:26:02]	[done]
+	build successfully !
+
+[2025-03-11 10:42:37]	[info] incremental build: 10 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\bsp.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\dma.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\freertos.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\gpio.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_it.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\usart.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.h' has been changed.
+
+[2025-03-11 10:42:40]	[done]
+	build successfully !
+
+[2025-03-12 14:34:06]	[info] incremental build: 41 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\bsp.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\delay.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\fifo.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\dma.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\freertos.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\gpio.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_timebase_tim.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_it.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\system_stm32f4xx.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\usart.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_cortex.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma_ex.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_exti.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ex.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ramfunc.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_gpio.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr_ex.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc_ex.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim_ex.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_uart.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS_V2\cmsis_os2.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\croutine.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\event_groups.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\list.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\GCC\ARM_CM4F\port.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\MemMang\heap_4.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\queue.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\stream_buffer.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\tasks.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\timers.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\startup_stm32f407xx copy.s': compiler options has been changed.
+
+[2025-03-12 14:35:30]	[done]
+	build successfully !
+

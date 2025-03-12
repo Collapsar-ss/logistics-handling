@@ -433,10 +433,10 @@ void Emm_V5_Pos_Control_Self(uint8_t addr, uint16_t vel, uint8_t acc, int32_t cl
   Emm_V5_Pos_Control(addr, dir, vel, acc, clk3, raF, snF); // 多级同步标志位设置为1，
 }
 
-void Emm_V5_Vel_Control_Self(uint8_t addr, int16_t vel, uint8_t acc, bool snF) // 同样dir由内部地址和clk决定
+void Emm_V5_Vel_Control_Self(uint8_t addr, float  vel, uint8_t acc, bool snF) // 同样dir由内部地址和clk决定
 {
   uint8_t dir = 0;
-  uint16_t vel2 = 0; // 因为格式问题进行的转换
+  float  vel2 = 0.0f ; // 因为格式问题进行的转换
   if (addr == 0)
   {
     Emm_V5_Vel_Control_Self(1, vel, acc, 1); // 多级同步信号设置成1，再统一修改
@@ -464,7 +464,7 @@ void Emm_V5_Vel_Control_Self(uint8_t addr, int16_t vel, uint8_t acc, bool snF) /
   // 之后在根据输入数值的正负  决定要正方向转还是反方向转。
   if (vel >= 0)
   {
-    vel2 = (uint16_t)(vel);
+    vel2 =   vel ;
   }
   else if (vel < 0) // 你这里没有修改clk的数值啊，还是没有实现反向。
   {
@@ -476,13 +476,14 @@ void Emm_V5_Vel_Control_Self(uint8_t addr, int16_t vel, uint8_t acc, bool snF) /
     {
       dir = 0;
     }
-    vel2 = (uint16_t)(-vel);
+    vel2 =  -vel;
   }
   // 原来乘以了0.0968，现在改成了除以0.0968，所以相同的vel2，输出变成了原来的106.72倍数，
   ////我觉得这里是需要进行修改的，因为这样，我才能在输入pi*diamater的时候，得出的速度是3200，也就是1r/s，速度就是pi*diamater
   // uint16_t vel3 = vel2*pi*diameter/3200;//(换算成mm)
+  // uint16_t vel3 = vel2*pi*diameter/3200;//(换算成mm)
   //  uint16_t vel3 = vel2*3200/(pi*diameter);//(换算成mm)
-  uint16_t vel3 = vel2;                          //(换算成rpm)
+   uint16_t vel3 = (uint16_t)(vel2 * 60 / (pi * diameter)) ;                          //(换算成mm/s)
   Emm_V5_Vel_Control(addr, dir, vel3, acc, snF); // 相比上面没有相对/绝对也就是raf，因为速度就是直接给的，也没有clk
 }
 
@@ -631,6 +632,8 @@ Motor_Status *init_motor_status(uint8_t address)
   motor_status->check_bit = 0;
   motor_status->last_distance_traveled = 0;
   motor_status->delta_distance_traveled = 0;
+  motor_status->current_speed = 0 ;
+  motor_status->first_run = true ;
   return motor_status;
 }
 
@@ -640,6 +643,7 @@ void Emm_V5_Init(void)
   motor2_status = init_motor_status(2);
   motor3_status = init_motor_status(3);
   motor4_status = init_motor_status(4);
+
 }
 
 /// @brief 这个是在回调函数中被调用，用于解析收到的信息
@@ -671,24 +675,31 @@ void ParseMotor_Status(uint8_t *data, Motor_Status *status) {
   status->encoder_value = (data[8] << 8) | data[9];
 
   // ---------- 符号修正部分开始 ----------
-  // 解析目标位置（4字节大端序）
-  int32_t target_position = (data[11] << 24) | (data[12] << 16) | (data[13] << 8) | data[14];
-  status->target_position = (data[10] == 0x01) ? -target_position : target_position;
+  // 解析目标位置（4字节大端序）  //这里大概就是那个意思，使用一个更大的int取接收这个函数
+  uint32_t target_position = (data[11] << 24) | (data[12] << 16) | (data[13] << 8) | data[14];
+  int64_t target_position_int = (int64_t)(target_position);
+  
+  status->target_position = (data[10] == 0x01) ? -target_position_int : target_position_int ;
   status->target_position *= invert_sign; // 符号翻转
 
   // 解析实时转速（2字节大端序）
-  int16_t real_speed = (data[16] << 8) | data[17];
-  status->real_speed = (data[15] == 0x01) ? -real_speed : real_speed;
+  uint16_t real_speed = (data[16] << 8) | data[17];
+  int32_t real_speed_int = (int32_t)(real_speed);
+
+  status->real_speed = (data[15] == 0x01) ? -real_speed_int : real_speed_int ;
   status->real_speed *= invert_sign; // 符号翻转
 
   // 解析实时位置（4字节大端序）
-  int32_t real_position = (data[19] << 24) | (data[20] << 16) | (data[21] << 8) | data[22];
-  status->real_position = (data[18] == 0x01) ? -real_position : real_position;
+  uint32_t real_position = (data[19] << 24) | (data[20] << 16) | (data[21] << 8) | data[22];
+  int64_t real_position_int = (int64_t)(real_position);
+  status->real_position = (data[18] == 0x01) ? -real_position_int : real_position_int ;
   status->real_position *= invert_sign; // 符号翻转
+  //status->real_position *= 360.0f / 65535.0f ;
 
   // 解析位置误差（4字节大端序）
-  int32_t position_error = (data[24] << 24) | (data[25] << 16) | (data[26] << 8) | data[27];
-  status->position_error = (data[23] == 0x01) ? -position_error : position_error;
+  uint32_t position_error = (data[24] << 24) | (data[25] << 16) | (data[26] << 8) | data[27];
+  int64_t position_error_int = (int64_t)(position_error);
+  status->position_error = (data[23] == 0x01) ? -position_error_int : position_error_int ;
   status->position_error *= invert_sign; // 符号翻转
   // ---------- 符号修正部分结束 ----------
 
@@ -704,8 +715,21 @@ void ParseMotor_Status(uint8_t *data, Motor_Status *status) {
   // 计算位置误差角度（自动继承符号）
   status->position_error_angle = (float)status->position_error * 360.0f / 65536.0f;
 
+  
+
   // 计算路程和速度（自动继承符号）
   status->distance_traveled = (float)status->real_position * (pi * diameter) / 65536.0f;
+
+  if(status->first_run == true)
+  {
+    status->first_run = false;
+
+    status->last_distance_traveled =  status->distance_traveled   ;
+
+
+    
+  }
+
   status->delta_distance_traveled = status->distance_traveled- status->last_distance_traveled;
   status->current_speed = (float)status->real_speed * (pi * diameter) / 60.0f;
 
@@ -717,78 +741,105 @@ void ParseMotor_Status(uint8_t *data, Motor_Status *status) {
   //更新lastdistance
   status->last_distance_traveled = status->distance_traveled;
 }
-// void ParseMotor_Status(uint8_t *data, Motor_Status *status)
-// {
-//     // 解析地址
-//     status->address = data[0];
 
-//     // 解析命令
-//     status->command = data[1];
+// void ParseMotor_Status(uint8_t *data, Motor_Status *status) {
+//   // 解析地址
+//   status->address = data[0];
 
-//     // 解析数据长度
-//     status->data_length = data[2];
+//   // 判断是否需要翻转符号（地址2或4时触发）
+//   const int8_t invert_sign = (status->address == 2 || status->address == 4) ? -1 : 1;
 
-//     // 解析参数个数
-//     status->param_count = data[3];
+//   // 解析命令
+//   status->command = data[1];
 
-//     // 解析总线电压（2 字节，大端序）
-//     status->bus_voltage = (uint16_t)((data[4] << 8) | data[5]);
+//   // 解析数据长度
+//   status->data_length = data[2];
 
-//     // 解析总线电流（2 字节，大端序）
-//     status->bus_current = (uint16_t)((data[6] << 8) | data[7]);
+//   // 解析参数个数
+//   status->param_count = data[3];
 
-//     // 解析编码器值（2 字节，大端序）
-//     status->encoder_value = (uint16_t)((data[8] << 8) | data[9]);
+//   // 解析总线电压（2字节大端序）
+//   status->bus_voltage = (data[4] << 8) | data[5];
 
-//     // 解析目标位置（4 字节，大端序）及其符号
-//     uint32_t raw_target = ((uint32_t)data[11] << 24) | ((uint32_t)data[12] << 16) | ((uint32_t)data[13] << 8) | data[14];
-//     status->target_position = (data[10] == 0x01) ? -(int32_t)raw_target : (int32_t)raw_target;
+//   // 解析总线电流（2字节大端序）
+//   status->bus_current = (data[6] << 8) | data[7];
 
-//     // 解析实时转速（2 字节，大端序）及其符号
-//     uint16_t raw_speed = (uint16_t)((data[16] << 8) | data[17]);
-//     status->real_speed = (data[15] == 0x01) ? -(int16_t)raw_speed : (int16_t)raw_speed;
+//   // 解析编码器值（2字节大端序）
+//   status->encoder_value = (data[8] << 8) | data[9];
 
-//     // 解析实时位置（4 字节，大端序）及其符号
-//     uint32_t raw_position = ((uint32_t)data[19] << 24) | ((uint32_t)data[20] << 16) | ((uint32_t)data[21] << 8) | data[22];
-//     status->real_position = (data[18] == 0x01) ? -(int32_t)raw_position : (int32_t)raw_position;
+//   // ---------- 符号修正部分开始 ----------
+//   // 安全符号解析函数
+//   #define PARSE_SIGNED_VALUE(data_ptr, bytes, sign_byte) \
+//     ({ \
+//       uint32_t raw = 0; \
+//       for (int i = 0; i < bytes; i++) raw = (raw << 8) | data_ptr[i]; \
+//       int64_t val = (int64_t)raw; \
+//       if (sign_byte == 0x01) val = -val; \
+//       val *= invert_sign; \
+//       (int32_t)((val > INT32_MAX) ? INT32_MAX : (val < INT32_MIN) ? INT32_MIN : val); \
+//     })
 
-//     // 解析位置误差（4 字节，大端序）及其符号
-//     uint32_t raw_error = ((uint32_t)data[24] << 24) | ((uint32_t)data[25] << 16) | ((uint32_t)data[26] << 8) | data[27];
-//     status->position_error = (data[23] == 0x01) ? -(int32_t)raw_error : (int32_t)raw_error;
+//   // 解析目标位置（4字节大端序）
+//   status->target_position = PARSE_SIGNED_VALUE(&data[11], 4, data[10]);
 
-//     // 解析就绪状态标志
-//     status->ready_status = data[28];
+//   // 解析实时转速（2字节大端序）
+//   status->real_speed = PARSE_SIGNED_VALUE(&data[16], 2, data[15]);
 
-//     // 解析电机状态标志
-//     status->motor_status = data[29];
+//   // 解析实时位置（4字节大端序）
+//   status->real_position = PARSE_SIGNED_VALUE(&data[19], 4, data[18]);
 
-//     // 结束位
-//     status->check_bit = data[30];
+//   // 解析位置误差（4字节大端序）
+//   status->position_error = PARSE_SIGNED_VALUE(&data[24], 4, data[23]);
+
+//   // ---------- 符号修正部分结束 ----------
+
+//   // 角度计算（自动继承符号）
+//   const float encoder_to_deg = 360.0f / 65536.0f;
+//   status->target_angle = status->target_position * encoder_to_deg;
+//   status->real_angle = status->real_position * encoder_to_deg;
+//   status->position_error_angle = status->position_error * encoder_to_deg;
+
+//   // 速度计算（RPM直接使用带符号值）
+//   status->real_rpm = (float)status->real_speed;
+
+//   // 运动学计算（带符号运算）
+//   const float position_to_distance = (float)( pi * diameter) / 65536.0f;
+//   status->distance_traveled = status->real_position * position_to_distance;
+//   status->delta_distance_traveled = status->distance_traveled - status->last_distance_traveled;
+//   status->current_speed = (float)status->real_speed * ( pi * diameter) / 60.0f;
+
+//   // 解析状态标志
+//   status->ready_status = data[28];
+//   status->motor_status = data[29];
+//   status->check_bit = data[30];
+
+//   // 更新上次位置
+//   status->last_distance_traveled = status->distance_traveled;
 // }
 
-// 函数作用是发送想要收到反馈信号的指令，然后等待回调函数接收
-void Emm_V5_GetMotor_Status(uint8_t address)
-{
-  uint8_t cmd[4] = {0}; // 命令缓冲区
+// // 函数作用是发送想要收到反馈信号的指令，然后等待回调函数接收
+// void Emm_V5_GetMotor_Status(uint8_t address)
+// {
+//   uint8_t cmd[4] = {0}; // 命令缓冲区
 
-  // 填充命令
-  cmd[0] = address; // 地址
-  cmd[1] = 0x43;    // 功能码
-  cmd[2] = 0x7A;    // 子功能码
-  cmd[3] = 0x6B;    // 固定校验字节
+//   // 填充命令
+//   cmd[0] = address; // 地址
+//   cmd[1] = 0x43;    // 功能码
+//   cmd[2] = 0x7A;    // 子功能码
+//   cmd[3] = 0x6B;    // 固定校验字节
 
-  // 发送命令
-  HAL_UART_Transmit(&huart1, cmd, sizeof(cmd) ,0xFFFF);
-}
+//   // 发送命令
+//   HAL_UART_Transmit(&huart1, cmd, sizeof(cmd) ,0xFFFF);
+// }
 
 
 
-void UART_SendField(const char *field_name, uint32_t value)
-{
-  char buffer[50];
-  int length = snprintf(buffer, sizeof(buffer), "%s: %lu\r\n", field_name, value);
-  HAL_UART_Transmit(&huart3, (uint8_t *)buffer, length, HAL_MAX_DELAY);
-}
+// void UART_SendField(const char *field_name, uint32_t value)
+// {
+//   char buffer[50];
+//   int length = snprintf(buffer, sizeof(buffer), "%s: %lu\r\n", field_name, value);
+//   HAL_UART_Transmit(&huart3, (uint8_t *)buffer, length, HAL_MAX_DELAY);
+// }
 
 void UART_SendMotor_Status(Motor_Status *status)
 {
@@ -910,7 +961,7 @@ void ConvertStatusToRawData(const Motor_Status *status, uint8_t *data, size_t da
   data[30] = status->check_bit;
 }
 
-void Emm_V5_Send_Four_Vel_Control( int16_t Vel1, int16_t Vel2, int16_t Vel3, int16_t Vel4, uint8_t acc, bool snF ,uint32_t delay_ms)
+void Emm_V5_Send_Four_Vel_Control( float Vel1, float Vel2, float Vel3, float Vel4, uint8_t acc, bool snF ,uint32_t delay_ms)
 {
   Emm_V5_Vel_Control_Self(1, Vel1, acc, snF);
   HAL_Delay(delay_ms);
@@ -953,5 +1004,22 @@ void Emm_V5_Clear_All_Angel(void)
   HAL_Delay(1000);
   Emm_V5_Clear_Angel(0x04);
   HAL_Delay(1000);
+
+}
+
+void Emm_V5_GetMotor_Status(uint8_t addr)
+{
+  uint8_t cmd[16] = {0};
+
+  // 装载命令
+  cmd[0] = addr; // 地址
+  cmd[1] = 0x43; // 功能码
+  cmd[2] = 0x7A; // 辅助码
+  cmd[3] = 0x6B; // 校验字节
+
+  // 发送命令
+  // usart_SendCmd(cmd, 5);
+
+  HAL_UART_Transmit(&huart1, cmd, 4  ,0xFFFF);
 
 }
