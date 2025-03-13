@@ -236,7 +236,7 @@ uint8_t Move_To_Position_Y(float target_position_y, uint32_t TIMEOUT);
 uint8_t Move_To_Position_X(float target_position_x, uint32_t TIMEOUT);
 uint8_t Move_To_Position_XYZ(float target_omega, float target_x, float target_y  ,uint32_t TIMEOUT);
 
-void Move_To_Position_XZ(float target_distance_x, float target_omega_z, uint32_t TIMEOUT);
+void Move_To_Position_XZ(float target_position_x, float target_position_y, float target_omega, uint32_t TIMEOUT);
 //然后参考别人的代码，实现速度模式控制位移，（角度纠偏）
 //角度的旋转
 //角度的精确调整（把精确调整都去掉//或者说直接让上位机发送默认的角度（不去修改他了））

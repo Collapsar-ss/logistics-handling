@@ -281,7 +281,7 @@ int main(void)
     // Emm_V5_GetFOURMotor_Status(10);
     // Emm_V5_Clear_All_Angel();
 
-    // Move_To_Position_XZ(500,0,500000);
+    // Move_To_Position_XZ(1000,0,500000);
 
     // Move_To_Position_X( 1000, 0);
 
@@ -289,7 +289,7 @@ int main(void)
 
     // Move_To_Position_Z(180 , 5000);
 
-    Move_To_Position_XZ(500 , 0 , 100000);
+    Move_To_Position_XZ(-1400 , 0, 90, 1000000);
 
     // Move_To_Position_Z(-180 , 5000000);
 

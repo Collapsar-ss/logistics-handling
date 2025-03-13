@@ -1175,13 +1175,13 @@ void initializePIDController(void)
     if (inner_PID_Y != NULL)
     {
         // 初始化 PID 参数
-        inner_PID_Y->kp = 2.0f / 10.345f;                         // 比例增益
-        inner_PID_Y->ki = 0.1f / 10.345f;                         // 积分增益
-        inner_PID_Y->kd = 0.01f / 10.345f;                        // 微分增益
+        inner_PID_Y->kp = 6.0f / 10.345f;                         // 比例增益
+        inner_PID_Y->ki = 0.0f / 10.345f;                         // 积分增益
+        inner_PID_Y->kd = 2.0f / 10.345f;                        // 微分增益
         inner_PID_Y->dt = 0.05f;                                  // 采样时间
         inner_PID_Y->integral = 0.0f;                             // 积分项初始值
         inner_PID_Y->prev_error = 0.0f;                           // 上一次误差初始值
-        inner_PID_Y->max_output = 400.0f * pi * diameter / 60.0f; // 输出限幅
+        inner_PID_Y->max_output = 800.0f ;// 输出限幅
     }
 }
 
@@ -1444,7 +1444,139 @@ float PID_calc(float error_position, PIDController *PID)
 
     return output;
 }
+float PID_calc_Y(float error_position, PIDController *PID)
+{
+    // 定义 PID 控制器（静态变量，确保状态持久化）
+    static uint32_t last_call_time = 0;
+    uint32_t current_time = HAL_GetTick();
 
+    // 如果是第一次调用
+    if (last_call_time == 0)
+    {
+        last_call_time = current_time;
+        return 0;
+    }
+
+    // 计算实际dt并用于PID计算
+    float actual_dt = (current_time - last_call_time) / 1000.0f;
+    last_call_time = current_time;
+    PID->dt = actual_dt;
+
+    //car->current_map_position_x = 0 ;
+
+
+        // 计算误差
+    // float error = target_position - car->current_map_position_x;
+    float error = error_position;
+
+    
+
+
+    if (fabs(error) > 300.0f)
+    { // 大误差区不积分
+        PID->integral += 0;
+    }
+    else
+    {
+        // 添加速度方向判断（减速阶段停止积分）
+        if (error * PID->prev_error > 0)
+        { // 误差方向未变
+            PID->integral += error * PID->dt * 0.3f;
+        }
+    }
+    // 添加积分限幅
+    if (PID->ki != 0.0f)
+    { // 避免除零错误
+        float integral_limit = PID->max_output / PID->ki;
+        if (PID->integral > integral_limit)
+            PID->integral = integral_limit;
+        else if (PID->integral < -integral_limit)
+            PID->integral = -integral_limit;
+    }
+    // 积分增益动态调整
+    float i_gain = PID->ki;
+    if (fabs(error) < 50.0f && fabs(error) > 10.0f) /// 小误差范围也需要进行修改     3  0.3
+    {
+        // 在小误差范围内增强积分作用
+        i_gain = PID->ki * 1.5f;
+    }
+    // 计算微分项（含滤波）
+    static float last_derivative = 0;
+    float derivative = (error - PID->prev_error) / PID->dt;
+    derivative = 0.5f * derivative + 0.5f * last_derivative;
+    last_derivative = derivative;
+
+    // 根据误差大小动态调整参数
+    float abs_error = fabs(error);
+    float dynamic_kp, dynamic_kd;
+
+    if (abs_error > 800.0f) /// 这里的“大”误差范围需要得到去欸的那个   5.0
+    {
+        // 大误差区域
+        dynamic_kp = PID->kp * 0.8f;  // 保持原始P
+        dynamic_kd = PID->kd * 1.15f; // 保持原始D
+    }
+    else if (abs_error > 300.0f) /// 这里的“大”误差范围需要得到去欸的那个   5.0
+    {
+        // 大误差区域
+        dynamic_kp = PID->kp * 0.9f;  // 保持原始P
+        dynamic_kd = PID->kd * 1.10f; // 保持原始D
+    }
+    // 修改中等误差区参数（100~300mm）
+    else if (abs_error > 100.0f)
+    {
+        dynamic_kp = PID->kp * 0.8f; // 原1.1→0.8 （降低比例增益）
+        dynamic_kd = PID->kd * 1.5f; // 原1.0→1.5 （增强微分阻尼）
+    }
+
+    // 调整减速预备区（50~100mm）
+    else if (abs_error > 50.0f)
+    {
+        dynamic_kp = PID->kp * 0.6f; // 原1.2→0.6
+        dynamic_kd = PID->kd * 2.0f; // 原0.9→2.0
+    }
+    else if (abs_error > 5.0f) /// 这里“中”误差范围     3.0
+    {
+        //     // 中等误差区域
+        dynamic_kp = PID->kp * 1.2f; // 0.9
+        dynamic_kd = PID->kd * 0.9f; // 1.1
+    }
+    else
+    {
+        // 小误差区域 - 增强积分作用
+        dynamic_kp = PID->kp * 1.25f;
+        dynamic_kd = PID->kd * 0.8f;
+    }
+
+    // 使用动态参数计算输出
+    float output = dynamic_kp * error + i_gain * PID->integral + dynamic_kd * derivative;
+
+    // 计算 PID 输出
+    // float output = PID->kp * error + PID->ki * PID->integral + PID->kd * derivative;
+
+    // 限幅输出，确保输出在合理范围内
+    if (output > PID->max_output)
+    {
+        output = PID->max_output;
+    }
+    else if (output < -PID->max_output)
+    {
+        output = -PID->max_output;
+    }
+    // 添加死区补偿
+    if (fabs(output) <  10.0f && fabs(error) > 3.0f)        ///死区限制，这个也要考虑
+    {
+        // 如果输出很小但误差存在，给一个最小输出
+        output = (error > 0) ?  5.0f :  -5.0f ;
+    }
+
+    // 更新上一次的误差
+    PID->prev_error = error;
+
+    // car->target_map_Vx = output;
+
+    return output;
+}
 // float PID_calc(float target_position, PIDController *PID) {
 //     static AdvancedCompensator comp = {0};
 //     static uint32_t last_call_time = 0;
@@ -1945,13 +2077,13 @@ uint8_t Move_To_Position_Z(float target_omega, uint32_t TIMEOUT)
         float Car_W = 2.38f;
 
         // 修改点2-5：K → K_z
-        int16_t Vel1 = (int16_t)(K_z * (-current_w * (Car_H / 2 + Car_W / 2)));
-        int16_t Vel2 = (int16_t)(K_z * (+current_w * (Car_H / 2 + Car_W / 2)));
-        int16_t Vel3 = (int16_t)(K_z * (-current_w * (Car_H / 2 + Car_W / 2)));
-        int16_t Vel4 = (int16_t)(K_z * (+current_w * (Car_H / 2 + Car_W / 2)));
+        int16_t Vel1 = 4*(int16_t)(K_z * (-current_w * (Car_H / 2 + Car_W / 2)));
+        int16_t Vel2 = 4*(int16_t)(K_z * (+current_w * (Car_H / 2 + Car_W / 2)));
+        int16_t Vel3 = 4*(int16_t)(K_z * (-current_w * (Car_H / 2 + Car_W / 2)));
+        int16_t Vel4 = 4*(int16_t)(K_z * (+current_w * (Car_H / 2 + Car_W / 2)));
 
         // 后续代码完全不变
-        uint8_t acc = 20, snF = 1;
+        uint8_t acc = 50, snF = 1;
 
         Emm_V5_Send_Four_Vel_Control(Vel1, Vel2, Vel3, Vel4, acc, snF, 5);
 
@@ -2402,19 +2534,20 @@ uint8_t Move_To_Position_X(float target_distance_x, uint32_t TIMEOUT_x)
     }
 }
 
-void Move_To_Position_XZ(float target_position_x, float target_omega, uint32_t TIMEOUT)
+void Move_To_Position_XZ(float target_position_x,float target_position_y, float target_omega, uint32_t TIMEOUT)
 {
     Reset_Car_Status();
     Emm_V5_GetFOURMotor_Status(5);
     PIDController_reset(inner_PID_X);
     PIDController_reset(outer_PID_omega_f);
+    PIDController_reset(inner_PID_Y);
 
     // 公共参数
     uint32_t start_time = HAL_GetTick();
 
     while (1)
     {
-        Emm_V5_GetFOURMotor_Status(5);
+        Emm_V5_GetFOURMotor_Status(4);
         // /* 双轴收敛检测 */
         // const float X_TOLERANCE = 1.0f; // X轴允许误差±2mm
         // const float Z_TOLERANCE = 0.15f; // Z轴允许误差±0.5度
@@ -2434,7 +2567,7 @@ void Move_To_Position_XZ(float target_position_x, float target_omega, uint32_t T
 
 
         //vofa监测
-        float txBuffer_35_x[24] = {0};
+        float txBuffer_35_x[26] = {0};
         //计算出来的位移差值
         txBuffer_35_x[0] = target_position_x - car->current_map_position_x;
         //角度差值
@@ -2472,10 +2605,13 @@ void Move_To_Position_XZ(float target_position_x, float target_omega, uint32_t T
 
         txBuffer_35_x[22] = motor1_status->real_angle;
         txBuffer_35_x[23] = inner_PID_X->dt;
-        SendMultiFloat2Vofa(txBuffer_35_x, 24);
+        txBuffer_35_x[24] = car->target_car_Vx;
+        txBuffer_35_x[25] = car->target_car_Vy;
+        SendMultiFloat2Vofa(txBuffer_35_x, 26);
 
         //水平target_map_speed计算
-        car->target_map_Vx = PID_calc(target_position_x - car->current_map_position_x, inner_PID_X);    
+        car->target_map_Vx = PID_calc(target_position_x - car->current_map_position_x, inner_PID_X);  
+        car->target_map_Vy = PID_calc_Y(target_position_y - car->current_map_position_y, inner_PID_Y);  
         // target_angle_speed计算
         PID_calc_z(target_omega, outer_PID_omega_f); 
 
@@ -2484,6 +2620,7 @@ void Move_To_Position_XZ(float target_position_x, float target_omega, uint32_t T
     }
     PIDController_reset(outer_PID_omega_f);
     PIDController_reset(inner_PID_X);
+    PIDController_reset(inner_PID_Y);
 
 
 }
@@ -2687,8 +2824,8 @@ void Update_car_status(void)
     car->current_car_Vx = ( motor1_status->current_speed + motor2_status->current_speed + motor3_status->current_speed + motor4_status->current_speed ) / 4;
     car->current_car_Vy = (-motor1_status->current_speed + motor2_status->current_speed + motor3_status->current_speed - motor4_status->current_speed ) / 4;
     //这里的map那就应该是全局坐标的方向
-    car->current_map_Vx = car->current_car_Vx* cos(angle) - car->current_car_Vy * sin(angle);
-    car->current_map_Vy = car->current_car_Vx * sin(angle) + car->current_car_Vy * cos(angle);
+    car->current_map_Vx = car->current_car_Vx* cosf(angle) - car->current_car_Vy * sinf(angle);
+    car->current_map_Vy = car->current_car_Vx * sinf(angle) + car->current_car_Vy * cosf(angle);
     //
     car->delta_car_position_x = ( + motor1_status->delta_distance_traveled + motor2_status->delta_distance_traveled + motor3_status->delta_distance_traveled + motor4_status->delta_distance_traveled ) / 4;
     car->delta_car_position_y = ( - motor1_status->delta_distance_traveled + motor2_status->delta_distance_traveled + motor3_status->delta_distance_traveled - motor4_status->delta_distance_traveled ) / 4;
@@ -2701,8 +2838,9 @@ void Update_car_status(void)
         car->delta_car_position_y = 0;
     }
 
-    car->current_map_position_x += car->delta_car_position_x * cos(angle ) - car->delta_car_position_y * sin(angle);
-    car->current_map_position_y += car->delta_car_position_x * sin(angle) + car->delta_car_position_y * cos(angle);
+    car->current_map_position_x += car->delta_car_position_x * cosf(angle) - car->delta_car_position_y * sinf(angle);
+    car->current_map_position_y += car->delta_car_position_x * sinf(angle) + car->delta_car_position_y * cosf(angle);
+
 }
 
 //发送信息给电机之后，获取到了每个电机的状态，并且计算出车的状态
@@ -2724,24 +2862,28 @@ void Emm_V5_GetFOURMotor_Status(uint32_t delay_ms)
 void Publish_motor_speed(void)
 {   
     //根据map_speed计算car_speed
-    car->target_car_Vx = car->target_map_Vx * cos(omega) + car->target_map_Vy * sin(omega);
-    car->target_car_Vy = -car->target_map_Vx * sin(omega) + car->target_map_Vy * cos(omega);
+    car->target_car_Vx = car->target_map_Vx * cosf(omega) + car->target_map_Vy * sinf(omega);
+    car->target_car_Vy = -car->target_map_Vx * sinf(omega) + car->target_map_Vy * cosf(omega);
     //根据car_speed计算motor_speed
-    float Car_H = 1.67f;//前后轮心距
-    float Car_W = 2.38f;//左右轮心距
+    float Car_H = 1.670f;//前后轮心距
+    float Car_W = 2.380f;//左右轮心距
     float Kx = 1;
-    float Ky = 0;
-    float Kz = 5;
+    float Ky = 1;
+    float Kz = 3;
     car->target_Vel1 = Kx * car->target_car_Vx  - Ky * car->target_car_Vy+ Kz* (-car->target_angle_speed * (Car_H / 2 + Car_W / 2)) ;
     car->target_Vel2 = Kx * car->target_car_Vx  + Ky * car->target_car_Vy+ Kz* (+car->target_angle_speed * (Car_H / 2 + Car_W / 2)) ;
     car->target_Vel3 = Kx * car->target_car_Vx  + Ky * car->target_car_Vy+ Kz* (-car->target_angle_speed * (Car_H / 2 + Car_W / 2)) ;
     car->target_Vel4 = Kx * car->target_car_Vx  - Ky * car->target_car_Vy+ Kz* (+car->target_angle_speed * (Car_H / 2 + Car_W / 2)) ;
 
 
+    car->target_Vel1 = car->target_Vel1 *0.85 + car->current_Vel1 * 0.15;
+    car->target_Vel2 = car->target_Vel2 *0.85 + car->current_Vel2 * 0.15;
+    car->target_Vel3 = car->target_Vel3 *0.85 + car->current_Vel3 * 0.15;
+    car->target_Vel4 = car->target_Vel4 *0.85 + car->current_Vel4 * 0.15;
 
     uint8_t acc =150 ; 
     bool snF = true ; 
-    uint32_t delay_ms = 5 ; 
+    uint32_t delay_ms = 10 ; 
     Emm_V5_Send_Four_Vel_Control(car->target_Vel1 ,car->target_Vel2 ,car->target_Vel3 ,car->target_Vel4 , acc, snF, delay_ms  );
 
 }
