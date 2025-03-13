@@ -2614,6 +2614,8 @@ void Move_To_Position_XZ(float target_position_x,float target_position_y, float 
         car->target_map_Vy = PID_calc_Y(target_position_y - car->current_map_position_y, inner_PID_Y);  
         // target_angle_speed计算
         PID_calc_z(target_omega, outer_PID_omega_f); 
+        // car->target_map_Vx = 500;
+        // car->target_map_Vy =0;
 
         Publish_motor_speed();
         
@@ -2860,30 +2862,33 @@ void Emm_V5_GetFOURMotor_Status(uint32_t delay_ms)
 }
 
 void Publish_motor_speed(void)
-{   
+{   float angle =  omega * pi / 180 ; // 角度转弧度
     //根据map_speed计算car_speed
-    car->target_car_Vx = car->target_map_Vx * cosf(omega) + car->target_map_Vy * sinf(omega);
-    car->target_car_Vy = -car->target_map_Vx * sinf(omega) + car->target_map_Vy * cosf(omega);
+    car->target_car_Vx = car->target_map_Vx * cosf(angle) + car->target_map_Vy * sinf(angle);
+    car->target_car_Vy = -car->target_map_Vx * sinf(angle) + car->target_map_Vy * cosf(angle);
     //根据car_speed计算motor_speed
     float Car_H = 1.670f;//前后轮心距
     float Car_W = 2.380f;//左右轮心距
     float Kx = 1;
     float Ky = 1;
-    float Kz = 3;
+    float Kz = 1.74;
+    
+    // car->target_angle_speed = 0;
+    // car->target_car_Vx = 100;
     car->target_Vel1 = Kx * car->target_car_Vx  - Ky * car->target_car_Vy+ Kz* (-car->target_angle_speed * (Car_H / 2 + Car_W / 2)) ;
     car->target_Vel2 = Kx * car->target_car_Vx  + Ky * car->target_car_Vy+ Kz* (+car->target_angle_speed * (Car_H / 2 + Car_W / 2)) ;
     car->target_Vel3 = Kx * car->target_car_Vx  + Ky * car->target_car_Vy+ Kz* (-car->target_angle_speed * (Car_H / 2 + Car_W / 2)) ;
     car->target_Vel4 = Kx * car->target_car_Vx  - Ky * car->target_car_Vy+ Kz* (+car->target_angle_speed * (Car_H / 2 + Car_W / 2)) ;
 
 
-    car->target_Vel1 = car->target_Vel1 *0.85 + car->current_Vel1 * 0.15;
-    car->target_Vel2 = car->target_Vel2 *0.85 + car->current_Vel2 * 0.15;
-    car->target_Vel3 = car->target_Vel3 *0.85 + car->current_Vel3 * 0.15;
-    car->target_Vel4 = car->target_Vel4 *0.85 + car->current_Vel4 * 0.15;
+    // car->target_Vel1 = car->target_Vel1 *0.85 + car->current_Vel1 * 0.15;
+    // car->target_Vel2 = car->target_Vel2 *0.85 + car->current_Vel2 * 0.15;
+    // car->target_Vel3 = car->target_Vel3 *0.85 + car->current_Vel3 * 0.15;
+    // car->target_Vel4 = car->target_Vel4 *0.85 + car->current_Vel4 * 0.15;
 
     uint8_t acc =150 ; 
     bool snF = true ; 
-    uint32_t delay_ms = 10 ; 
+    uint32_t delay_ms = 5 ; 
     Emm_V5_Send_Four_Vel_Control(car->target_Vel1 ,car->target_Vel2 ,car->target_Vel3 ,car->target_Vel4 , acc, snF, delay_ms  );
 
 }

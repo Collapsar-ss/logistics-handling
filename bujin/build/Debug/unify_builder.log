@@ -4527,3 +4527,409 @@ These source files will be recompiled
 [2025-03-13 04:33:20]	[done]
 	build successfully !
 
+[2025-03-13 22:26:08]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-13 22:26:10]	[done]
+	build successfully !
+
+[2025-03-13 22:27:55]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-13 22:27:56]	[done]
+	build successfully !
+
+[2025-03-13 22:28:29]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2025-03-13 22:28:30]	[done]
+	build successfully !
+
+[2025-03-13 22:28:50]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2025-03-13 22:28:51]	[done]
+	build successfully !
+
+[2025-03-13 22:30:02]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-13 22:30:03]	[done]
+	build successfully !
+
+[2025-03-13 22:30:20]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2025-03-13 22:30:20]	[done]
+	build successfully !
+
+[2025-03-13 22:30:32]	[done]
+	build successfully !
+
+[2025-03-13 22:30:46]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2025-03-13 22:30:47]	[done]
+	build successfully !
+
+[2025-03-13 22:30:51]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2025-03-13 22:30:52]	[done]
+	build successfully !
+
+[2025-03-13 22:32:10]	[done]
+	build successfully !
+
+[2025-03-13 22:32:59]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2025-03-13 22:33:00]	[done]
+	build successfully !
+
+[2025-03-13 22:35:30]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2025-03-13 22:35:31]	[done]
+	build successfully !
+
+[2025-03-13 22:35:58]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-13 22:35:59]	[done]
+	build successfully !
+
+[2025-03-13 22:36:13]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2025-03-13 22:36:14]	[done]
+	build successfully !
+
+[2025-03-13 22:38:35]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2025-03-13 22:38:36]	[done]
+	build successfully !
+
+[2025-03-13 22:38:52]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2025-03-13 22:38:53]	[done]
+	build successfully !
+
+[2025-03-13 22:39:20]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2025-03-13 22:39:21]	[done]
+	build successfully !
+
+[2025-03-13 22:39:43]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2025-03-13 22:39:44]	[done]
+	build successfully !
+
+[2025-03-13 22:40:12]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2025-03-13 22:40:13]	[done]
+	build successfully !
+
+[2025-03-13 22:43:07]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-13 22:43:08]	[done]
+	build successfully !
+
+[2025-03-13 22:49:15]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-13 22:49:17]	[done]
+	build successfully !
+
+[2025-03-13 22:56:20]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-13 22:56:21]	[done]
+	build successfully !
+
+[2025-03-13 22:57:01]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2025-03-13 22:57:02]	[done]
+	build successfully !
+
+[2025-03-13 22:59:10]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2025-03-13 22:59:11]	[done]
+	build successfully !
+
+[2025-03-13 23:01:43]	[done]
+	build successfully !
+
+[2025-03-13 23:04:06]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2025-03-13 23:04:07]	[done]
+	build successfully !
+
+[2025-03-13 23:05:40]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2025-03-13 23:05:41]	[done]
+	build successfully !
+
+[2025-03-13 23:07:00]	[done]
+	build successfully !
+
+[2025-03-13 23:09:31]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2025-03-13 23:09:32]	[done]
+	build successfully !
+
+[2025-03-13 23:11:47]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2025-03-13 23:11:48]	[done]
+	build successfully !
+
+[2025-03-13 23:14:36]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2025-03-13 23:14:37]	[done]
+	build successfully !
+
+[2025-03-13 23:15:21]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2025-03-13 23:15:22]	[done]
+	build successfully !
+
+[2025-03-13 23:20:22]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-13 23:20:23]	[done]
+	build successfully !
+
+[2025-03-13 23:21:14]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2025-03-13 23:21:15]	[done]
+	build successfully !
+
+[2025-03-13 23:28:37]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2025-03-13 23:28:38]	[done]
+	build successfully !
+
+[2025-03-13 23:29:20]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2025-03-13 23:29:20]	compilation failed at : "c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c", exit code: 1
+command: 
+  "C:\Users\HZW\.eide\tools\gcc_arm\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -IMiddlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/app.o -MMD ./Core/APP/app.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/APP/app.c: In function 'task_sum':
+./Core/APP/app.c:954:16: warning: 'return' with a value, in function returning void [-Wreturn-type]
+  954 |         return 1;
+      |                ^
+./Core/APP/app.c:940:6: note: declared here
+  940 | void task_sum(Packet2 *packet_2)
+      |      ^~~~~~~~
+./Core/APP/app.c:1013:16: warning: 'return' with a value, in function returning void [-Wreturn-type]
+ 1013 |         return 0;
+      |                ^
+./Core/APP/app.c:940:6: note: declared here
+  940 | void task_sum(Packet2 *packet_2)
+      |      ^~~~~~~~
+./Core/APP/app.c:1020:12: warning: 'return' with a value, in function returning void [-Wreturn-type]
+ 1020 |     return 1;
+      |            ^
+./Core/APP/app.c:940:6: note: declared here
+  940 | void task_sum(Packet2 *packet_2)
+      |      ^~~~~~~~
+./Core/APP/app.c: In function 'Move_To_Position':
+./Core/APP/app.c:1918:11: warning: unused variable 'omega_ref' [-Wunused-variable]
+ 1918 |     float omega_ref = omega_basic + target_omega;
+      |           ^~~~~~~~~
+./Core/APP/app.c: In function 'Move_To_Position_Z':
+./Core/APP/app.c:2064:18: warning: variable 'last_omega' set but not used [-Wunused-but-set-variable]
+ 2064 |     static float last_omega = 0;
+      |                  ^~~~~~~~~~
+./Core/APP/app.c: In function 'SendMultiFloat2Vofa':
+./Core/APP/app.c:2125:9: warning: implicit declaration of function 'memcpy' [-Wimplicit-function-declaration]
+ 2125 |         memcpy(buffer + 4 * i, &values[i], 4);
+      |         ^~~~~~
+./Core/APP/app.c:2125:9: warning: incompatible implicit declaration of built-in function 'memcpy'
+./Core/APP/app.c:2:1: note: include '<string.h>' or provide a declaration of 'memcpy'
+    1 | #include "app.h"
+  +++ |+#include <string.h>
+    2 | //
+./Core/APP/app.c: In function 'Move_To_Position_XZ':
+./Core/APP/app.c:2546:14: warning: unused variable 'start_time' [-Wunused-variable]
+ 2546 |     uint32_t start_time = HAL_GetTick();
+      |              ^~~~~~~~~~
+./Core/APP/app.c: In function 'Move_To_Position_XYZ':
+./Core/APP/app.c:2709:12: warning: type defaults to 'int' in declaration of 'last_omega' [-Wimplicit-int]
+ 2709 |     static last_omega = 0;
+      |            ^~~~~~~~~~
+./Core/APP/app.c:2709:12: warning: variable 'last_omega' set but not used [-Wunused-but-set-variable]
+./Core/APP/app.c:2706:14: warning: unused variable 'basic_time' [-Wunused-variable]
+ 2706 |     uint32_t basic_time = HAL_GetTick();
+      |              ^~~~~~~~~~
+./Core/APP/app.c: In function 'Publish_motor_speed':
+./Core/APP/app.c:2876:33: error: expected ';' before 'car'
+ 2876 |     car->target_angle_speed = 40
+      |                                 ^
+      |                                 ;
+ 2877 |     // car->target_car_Vx = 100;
+ 2878 |     car->target_Vel1 = Kx * car->target_car_Vx  - Ky * car->target_car_Vy+ Kz* (-car->target_angle_speed * (Car_H / 2 + Car_W / 2)) ;
+      |     ~~~                          
+./Core/APP/app.c: In function 'Move_To_Position':
+./Core/APP/app.c:2050:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 2050 | }
+      | ^
+./Core/APP/app.c: In function 'Move_To_Position_Z':
+./Core/APP/app.c:2098:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 2098 | }
+      | ^
+./Core/APP/app.c: In function 'Move_To_Position_X':
+./Core/APP/app.c:2535:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 2535 | }
+      | ^
+./Core/APP/app.c: In function 'Move_To_Position_Y':
+./Core/APP/app.c:2697:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 2697 | }
+      | ^
+
+[2025-03-13 23:29:28]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2025-03-13 23:29:29]	[done]
+	build successfully !
+
+[2025-03-13 23:30:08]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-13 23:30:10]	[done]
+	build successfully !
+
+[2025-03-13 23:30:59]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2025-03-13 23:30:59]	[done]
+	build successfully !
+
+[2025-03-13 23:37:28]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2025-03-13 23:37:29]	[done]
+	build successfully !
+
+[2025-03-13 23:38:42]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2025-03-13 23:38:43]	[done]
+	build successfully !
+
+[2025-03-13 23:41:04]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2025-03-13 23:41:05]	[done]
+	build successfully !
+
+[2025-03-13 23:42:58]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2025-03-13 23:42:59]	[done]
+	build successfully !
+
