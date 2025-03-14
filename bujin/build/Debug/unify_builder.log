@@ -16049,3 +16049,1168 @@ These source files will be recompiled
 [2025-03-15 02:29:43]	[done]
 	build successfully !
 
+[2025-03-15 02:49:08]	[info] incremental build: 12 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\task.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\bsp.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\dma.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\freertos.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\gpio.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_it.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\usart.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+
+[2025-03-15 02:49:08]	compilation failed at : "c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c", exit code: 1
+command: 
+  "C:\Users\HZW\.eide\tools\gcc_arm\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -IMiddlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/app.o -MMD ./Core/APP/app.c
+   at unify_builder.Program.compileByMulThread(Int32 thrNum, CmdInfo[] cmds_, List`1 errLogs)
+   at unify_builder.Program.Main(String[] args_)
+---
+In file included from Core/APP/task.h:3,
+                 from Core/APP/app.h:7,
+                 from Core/Inc/main.h:36,
+                 from Core/Inc/usart.h:29,
+                 from ./Core/BSP/Emm_V5.h:7,
+                 from ./Core/BSP/Emm_V5.c:1:
+Core/APP/car.h:51:5: error: unknown type name 'Car_Mode'
+   51 |     Car_Mode car_mode ;//杞﹁締妯″紡
+      |     ^~~~~~~~
+./Core/BSP/Emm_V5.c: In function 'Emm_V5_Vel_Control_Self':
+./Core/BSP/Emm_V5.c:343:12: warning: 'return' with a value, in function returning void [-Wreturn-type]
+  343 |     return 0;
+      |            ^
+./Core/BSP/Emm_V5.c:326:6: note: declared here
+  326 | void Emm_V5_Vel_Control_Self(uint8_t addr, float  vel, uint8_t acc, bool snF) // 同样dir由内部地址和clk决定
+      |      ^~~~~~~~~~~~~~~~~~~~~~~
+In file included from ./Core/APP/car.c:1:
+./Core/APP/car.h:51:5: error: unknown type name 'Car_Mode'
+   51 |     Car_Mode car_mode ;//杞﹁締妯″紡
+      |     ^~~~~~~~
+./Core/APP/car.c: In function 'Move_To_Position_Z':
+./Core/APP/car.c:1013:18: warning: variable 'last_omega' set but not used [-Wunused-but-set-variable]
+ 1013 |     static float last_omega = 0;
+      |                  ^~~~~~~~~~
+./Core/APP/car.c: In function 'Move_To_Position_XZ':
+./Core/APP/car.c:1203:14: warning: unused variable 'start_time' [-Wunused-variable]
+ 1203 |     uint32_t start_time = HAL_GetTick();
+      |              ^~~~~~~~~~
+./Core/APP/car.c: In function 'Move_To_Position_Z':
+./Core/APP/car.c:1047:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1047 | }
+      | ^
+./Core/APP/car.c: In function 'Move_To_Position_X':
+./Core/APP/car.c:1121:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1121 | }
+      | ^
+./Core/APP/car.c: In function 'Move_To_Position_Y':
+./Core/APP/car.c:1191:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1191 | }
+      | ^
+In file included from ./Core/APP/task.h:3,
+                 from ./Core/APP/task.c:1:
+./Core/APP/car.h:51:5: error: unknown type name 'Car_Mode'
+   51 |     Car_Mode car_mode ;//杞﹁締妯″紡
+      |     ^~~~~~~~
+./Core/APP/task.c: In function 'task_13':
+./Core/APP/task.c:551:5: warning: implicit declaration of function 'Move_TransfromXY_After'; did you mean 'Move_TransfromXY'? [-Wimplicit-function-declaration]
+  551 |     Move_TransfromXY_After(130);
+      |     ^~~~~~~~~~~~~~~~~~~~~~
+      |     Move_TransfromXY
+./Core/APP/task.c: In function 'task_sum':
+./Core/APP/task.c:573:16: warning: 'return' with a value, in function returning void [-Wreturn-type]
+  573 |         return 1;
+      |                ^
+./Core/APP/task.c:559:6: note: declared here
+  559 | void task_sum(void)
+      |      ^~~~~~~~
+./Core/APP/task.c:631:16: warning: 'return' with a value, in function returning void [-Wreturn-type]
+  631 |         return 0;
+      |                ^
+./Core/APP/task.c:559:6: note: declared here
+  559 | void task_sum(void)
+      |      ^~~~~~~~
+./Core/APP/task.c:638:12: warning: 'return' with a value, in function returning void [-Wreturn-type]
+  638 |     return 1;
+      |            ^
+./Core/APP/task.c:559:6: note: declared here
+  559 | void task_sum(void)
+      |      ^~~~~~~~
+In file included from ./Core/APP/task.h:3,
+                 from ./Core/APP/app.h:7,
+                 from ./Core/APP/app.c:1:
+./Core/APP/car.h:51:5: error: unknown type name 'Car_Mode'
+   51 |     Car_Mode car_mode ;//杞﹁締妯″紡
+      |     ^~~~~~~~
+./Core/APP/app.c: In function 'app_init':
+./Core/APP/app.c:9:5: warning: implicit declaration of function 'initializePIDController' [-Wimplicit-function-declaration]
+    9 |     initializePIDController();
+      |     ^~~~~~~~~~~~~~~~~~~~~~~
+./Core/APP/app.c:10:5: warning: implicit declaration of function 'initializeCar' [-Wimplicit-function-declaration]
+   10 |     initializeCar();
+      |     ^~~~~~~~~~~~~
+
+[2025-03-15 02:49:38]	[info] incremental build: 12 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\task.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\bsp.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\dma.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\freertos.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\gpio.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_it.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\usart.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+
+[2025-03-15 02:49:38]	compilation failed at : "c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c", exit code: 1
+command: 
+  "C:\Users\HZW\.eide\tools\gcc_arm\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -IMiddlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/app.o -MMD ./Core/APP/app.c
+   at unify_builder.Program.compileByMulThread(Int32 thrNum, CmdInfo[] cmds_, List`1 errLogs)
+   at unify_builder.Program.Main(String[] args_)
+---
+In file included from Core/APP/task.h:3,
+                 from Core/APP/app.h:7,
+                 from Core/Inc/main.h:36,
+                 from Core/Inc/usart.h:29,
+                 from ./Core/BSP/Emm_V5.h:7,
+                 from ./Core/BSP/Emm_V5.c:1:
+Core/APP/car.h:62:5: error: unknown type name 'Car_Mode'
+   62 |     Car_Mode car_mode ;//杞﹁締妯″紡
+      |     ^~~~~~~~
+./Core/BSP/Emm_V5.c: In function 'Emm_V5_Vel_Control_Self':
+./Core/BSP/Emm_V5.c:343:12: warning: 'return' with a value, in function returning void [-Wreturn-type]
+  343 |     return 0;
+      |            ^
+./Core/BSP/Emm_V5.c:326:6: note: declared here
+  326 | void Emm_V5_Vel_Control_Self(uint8_t addr, float  vel, uint8_t acc, bool snF) // 同样dir由内部地址和clk决定
+      |      ^~~~~~~~~~~~~~~~~~~~~~~
+In file included from ./Core/APP/car.c:1:
+./Core/APP/car.h:62:5: error: unknown type name 'Car_Mode'
+   62 |     Car_Mode car_mode ;//杞﹁締妯″紡
+      |     ^~~~~~~~
+./Core/APP/car.c: In function 'Move_To_Position_Z':
+./Core/APP/car.c:1013:18: warning: variable 'last_omega' set but not used [-Wunused-but-set-variable]
+ 1013 |     static float last_omega = 0;
+      |                  ^~~~~~~~~~
+./Core/APP/car.c: In function 'Move_To_Position_XZ':
+./Core/APP/car.c:1203:14: warning: unused variable 'start_time' [-Wunused-variable]
+ 1203 |     uint32_t start_time = HAL_GetTick();
+      |              ^~~~~~~~~~
+./Core/APP/car.c: In function 'Move_To_Position_Z':
+./Core/APP/car.c:1047:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1047 | }
+      | ^
+./Core/APP/car.c: In function 'Move_To_Position_X':
+./Core/APP/car.c:1121:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1121 | }
+      | ^
+./Core/APP/car.c: In function 'Move_To_Position_Y':
+./Core/APP/car.c:1191:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1191 | }
+      | ^
+In file included from ./Core/APP/task.h:3,
+                 from ./Core/APP/task.c:1:
+./Core/APP/car.h:62:5: error: unknown type name 'Car_Mode'
+   62 |     Car_Mode car_mode ;//杞﹁締妯″紡
+      |     ^~~~~~~~
+./Core/APP/task.c: In function 'task_13':
+./Core/APP/task.c:551:5: warning: implicit declaration of function 'Move_TransfromXY_After'; did you mean 'Move_TransfromXY'? [-Wimplicit-function-declaration]
+  551 |     Move_TransfromXY_After(130);
+      |     ^~~~~~~~~~~~~~~~~~~~~~
+      |     Move_TransfromXY
+./Core/APP/task.c: In function 'task_sum':
+./Core/APP/task.c:573:16: warning: 'return' with a value, in function returning void [-Wreturn-type]
+  573 |         return 1;
+      |                ^
+./Core/APP/task.c:559:6: note: declared here
+  559 | void task_sum(void)
+      |      ^~~~~~~~
+./Core/APP/task.c:631:16: warning: 'return' with a value, in function returning void [-Wreturn-type]
+  631 |         return 0;
+      |                ^
+./Core/APP/task.c:559:6: note: declared here
+  559 | void task_sum(void)
+      |      ^~~~~~~~
+./Core/APP/task.c:638:12: warning: 'return' with a value, in function returning void [-Wreturn-type]
+  638 |     return 1;
+      |            ^
+./Core/APP/task.c:559:6: note: declared here
+  559 | void task_sum(void)
+      |      ^~~~~~~~
+In file included from ./Core/APP/task.h:3,
+                 from ./Core/APP/app.h:7,
+                 from ./Core/APP/app.c:1:
+./Core/APP/car.h:62:5: error: unknown type name 'Car_Mode'
+   62 |     Car_Mode car_mode ;//杞﹁締妯″紡
+      |     ^~~~~~~~
+./Core/APP/app.c: In function 'app_init':
+./Core/APP/app.c:9:5: warning: implicit declaration of function 'initializePIDController' [-Wimplicit-function-declaration]
+    9 |     initializePIDController();
+      |     ^~~~~~~~~~~~~~~~~~~~~~~
+./Core/APP/app.c:10:5: warning: implicit declaration of function 'initializeCar' [-Wimplicit-function-declaration]
+   10 |     initializeCar();
+      |     ^~~~~~~~~~~~~
+
+[2025-03-15 02:51:18]	[info] incremental build: 12 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\task.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\bsp.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\dma.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\freertos.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\gpio.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_it.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\usart.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+
+[2025-03-15 02:51:18]	compilation failed at : "c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c", exit code: 1
+command: 
+  "C:\Users\HZW\.eide\tools\gcc_arm\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -IMiddlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/app.o -MMD ./Core/APP/app.c
+   at unify_builder.Program.compileByMulThread(Int32 thrNum, CmdInfo[] cmds_, List`1 errLogs)
+   at unify_builder.Program.Main(String[] args_)
+---
+In file included from Core/APP/task.h:3,
+                 from Core/APP/app.h:7,
+                 from Core/Inc/main.h:36,
+                 from Core/Inc/usart.h:29,
+                 from ./Core/BSP/Emm_V5.h:7,
+                 from ./Core/BSP/Emm_V5.c:1:
+Core/APP/car.h:62:5: error: unknown type name 'Car_Mode'
+   62 |     Car_Mode car_mode ;//杞﹁締妯″紡
+      |     ^~~~~~~~
+./Core/BSP/Emm_V5.c: In function 'Emm_V5_Vel_Control_Self':
+./Core/BSP/Emm_V5.c:343:12: warning: 'return' with a value, in function returning void [-Wreturn-type]
+  343 |     return 0;
+      |            ^
+./Core/BSP/Emm_V5.c:326:6: note: declared here
+  326 | void Emm_V5_Vel_Control_Self(uint8_t addr, float  vel, uint8_t acc, bool snF) // 同样dir由内部地址和clk决定
+      |      ^~~~~~~~~~~~~~~~~~~~~~~
+In file included from ./Core/APP/car.c:1:
+./Core/APP/car.h:62:5: error: unknown type name 'Car_Mode'
+   62 |     Car_Mode car_mode ;//杞﹁締妯″紡
+      |     ^~~~~~~~
+./Core/APP/car.c: In function 'Move_To_Position_Z':
+./Core/APP/car.c:1013:18: warning: variable 'last_omega' set but not used [-Wunused-but-set-variable]
+ 1013 |     static float last_omega = 0;
+      |                  ^~~~~~~~~~
+./Core/APP/car.c: In function 'Move_To_Position_XZ':
+./Core/APP/car.c:1203:14: warning: unused variable 'start_time' [-Wunused-variable]
+ 1203 |     uint32_t start_time = HAL_GetTick();
+      |              ^~~~~~~~~~
+./Core/APP/car.c: In function 'Move_To_Position_Z':
+./Core/APP/car.c:1047:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1047 | }
+      | ^
+./Core/APP/car.c: In function 'Move_To_Position_X':
+./Core/APP/car.c:1121:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1121 | }
+      | ^
+./Core/APP/car.c: In function 'Move_To_Position_Y':
+./Core/APP/car.c:1191:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1191 | }
+      | ^
+In file included from ./Core/APP/task.h:3,
+                 from ./Core/APP/task.c:1:
+./Core/APP/car.h:62:5: error: unknown type name 'Car_Mode'
+   62 |     Car_Mode car_mode ;//杞﹁締妯″紡
+      |     ^~~~~~~~
+./Core/APP/task.c: In function 'task_13':
+./Core/APP/task.c:551:5: warning: implicit declaration of function 'Move_TransfromXY_After'; did you mean 'Move_TransfromXY'? [-Wimplicit-function-declaration]
+  551 |     Move_TransfromXY_After(130);
+      |     ^~~~~~~~~~~~~~~~~~~~~~
+      |     Move_TransfromXY
+./Core/APP/task.c: In function 'task_sum':
+./Core/APP/task.c:573:16: warning: 'return' with a value, in function returning void [-Wreturn-type]
+  573 |         return 1;
+      |                ^
+./Core/APP/task.c:559:6: note: declared here
+  559 | void task_sum(void)
+      |      ^~~~~~~~
+./Core/APP/task.c:631:16: warning: 'return' with a value, in function returning void [-Wreturn-type]
+  631 |         return 0;
+      |                ^
+./Core/APP/task.c:559:6: note: declared here
+  559 | void task_sum(void)
+      |      ^~~~~~~~
+./Core/APP/task.c:638:12: warning: 'return' with a value, in function returning void [-Wreturn-type]
+  638 |     return 1;
+      |            ^
+./Core/APP/task.c:559:6: note: declared here
+  559 | void task_sum(void)
+      |      ^~~~~~~~
+In file included from ./Core/APP/task.h:3,
+                 from ./Core/APP/app.h:7,
+                 from ./Core/APP/app.c:1:
+./Core/APP/car.h:62:5: error: unknown type name 'Car_Mode'
+   62 |     Car_Mode car_mode ;//杞﹁締妯″紡
+      |     ^~~~~~~~
+./Core/APP/app.c: In function 'app_init':
+./Core/APP/app.c:9:5: warning: implicit declaration of function 'initializePIDController' [-Wimplicit-function-declaration]
+    9 |     initializePIDController();
+      |     ^~~~~~~~~~~~~~~~~~~~~~~
+./Core/APP/app.c:10:5: warning: implicit declaration of function 'initializeCar' [-Wimplicit-function-declaration]
+   10 |     initializeCar();
+      |     ^~~~~~~~~~~~~
+
+[2025-03-15 02:52:27]	[info] incremental build: 12 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\task.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\bsp.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\dma.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\freertos.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\gpio.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_it.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\usart.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+
+[2025-03-15 02:52:28]	[done]
+	build successfully !
+
+[2025-03-15 03:15:21]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-15 03:15:21]	[done]
+	build successfully !
+
+[2025-03-15 03:32:49]	[info] incremental build: 12 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\task.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\bsp.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\dma.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\freertos.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\gpio.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_it.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\usart.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+
+[2025-03-15 03:32:50]	[done]
+	build successfully !
+
+[2025-03-15 03:44:31]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-15 03:44:31]	[done]
+	build successfully !
+
+[2025-03-15 03:46:38]	[done]
+	build successfully !
+
+[2025-03-15 03:48:51]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-15 03:48:51]	[done]
+	build successfully !
+
+[2025-03-15 03:49:22]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-15 03:49:22]	[done]
+	build successfully !
+
+[2025-03-15 03:49:48]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-15 03:49:48]	[done]
+	build successfully !
+
+[2025-03-15 03:50:57]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-15 03:50:58]	[done]
+	build successfully !
+
+[2025-03-15 03:51:26]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-15 03:51:27]	[done]
+	build successfully !
+
+[2025-03-15 03:56:30]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-15 03:56:31]	[done]
+	build successfully !
+
+[2025-03-15 03:58:59]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\bsp.c': source file has been changed.
+
+[2025-03-15 03:58:59]	[done]
+	build successfully !
+
+[2025-03-15 03:59:56]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-15 03:59:56]	[done]
+	build successfully !
+
+[2025-03-15 04:01:02]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-15 04:01:02]	[done]
+	build successfully !
+
+[2025-03-15 04:01:21]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-15 04:01:21]	[done]
+	build successfully !
+
+[2025-03-15 04:01:26]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-15 04:01:27]	[done]
+	build successfully !
+
+[2025-03-15 04:02:17]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-15 04:02:17]	[done]
+	build successfully !
+
+[2025-03-15 04:02:29]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-15 04:02:30]	[done]
+	build successfully !
+
+[2025-03-15 04:03:24]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-15 04:03:24]	[done]
+	build successfully !
+
+[2025-03-15 04:06:20]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-15 04:06:21]	[done]
+	build successfully !
+
+[2025-03-15 04:07:58]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-15 04:07:58]	[done]
+	build successfully !
+
+[2025-03-15 04:09:22]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-15 04:09:22]	[done]
+	build successfully !
+
+[2025-03-15 04:09:45]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-15 04:09:45]	[done]
+	build successfully !
+
+[2025-03-15 04:10:00]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-15 04:10:00]	[done]
+	build successfully !
+
+[2025-03-15 04:10:45]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-15 04:10:45]	[done]
+	build successfully !
+
+[2025-03-15 04:11:29]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-15 04:11:30]	[done]
+	build successfully !
+
+[2025-03-15 04:12:09]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-15 04:12:10]	[done]
+	build successfully !
+
+[2025-03-15 04:14:02]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-15 04:14:03]	[done]
+	build successfully !
+
+[2025-03-15 04:14:50]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-15 04:14:50]	[done]
+	build successfully !
+
+[2025-03-15 04:16:06]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-15 04:16:07]	[done]
+	build successfully !
+
+[2025-03-15 04:16:31]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-15 04:16:32]	[done]
+	build successfully !
+
+[2025-03-15 04:18:09]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-15 04:18:09]	[done]
+	build successfully !
+
+[2025-03-15 04:18:37]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-15 04:18:38]	[done]
+	build successfully !
+
+[2025-03-15 04:19:17]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-15 04:19:18]	[done]
+	build successfully !
+
+[2025-03-15 04:22:43]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-15 04:22:44]	[done]
+	build successfully !
+
+[2025-03-15 04:23:21]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-15 04:23:22]	[done]
+	build successfully !
+
+[2025-03-15 04:25:01]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-15 04:25:01]	[done]
+	build successfully !
+
+[2025-03-15 04:25:15]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-15 04:25:16]	[done]
+	build successfully !
+
+[2025-03-15 04:33:34]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-15 04:33:34]	[done]
+	build successfully !
+
+[2025-03-15 04:34:04]	[done]
+	build successfully !
+
+[2025-03-15 04:35:17]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-15 04:35:17]	[done]
+	build successfully !
+
+[2025-03-15 04:36:05]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-15 04:36:05]	[done]
+	build successfully !
+
+[2025-03-15 04:38:58]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-15 04:38:58]	[done]
+	build successfully !
+
+[2025-03-15 04:40:48]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-15 04:40:49]	[done]
+	build successfully !
+
+[2025-03-15 04:43:05]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-15 04:43:06]	[done]
+	build successfully !
+
+[2025-03-15 04:45:22]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-15 04:45:22]	[done]
+	build successfully !
+
+[2025-03-15 04:47:40]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-15 04:47:40]	[done]
+	build successfully !
+
+[2025-03-15 04:48:49]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-15 04:48:49]	[done]
+	build successfully !
+
+[2025-03-15 04:51:11]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-15 04:51:11]	[done]
+	build successfully !
+
+[2025-03-15 04:52:09]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-15 04:52:10]	[done]
+	build successfully !
+
+[2025-03-15 04:52:21]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-15 04:52:21]	[done]
+	build successfully !
+
+[2025-03-15 04:52:52]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-15 04:52:52]	[done]
+	build successfully !
+
+[2025-03-15 04:54:12]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-15 04:54:12]	[done]
+	build successfully !
+
+[2025-03-15 04:55:24]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-15 04:55:24]	[done]
+	build successfully !
+
+[2025-03-15 04:56:53]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-15 04:56:53]	[done]
+	build successfully !
+
+[2025-03-15 04:57:01]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-15 04:57:02]	[done]
+	build successfully !
+
+[2025-03-15 05:00:42]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-15 05:00:43]	[done]
+	build successfully !
+
+[2025-03-15 05:02:34]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-15 05:02:34]	[done]
+	build successfully !
+
+[2025-03-15 05:04:23]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-15 05:04:23]	[done]
+	build successfully !
+
+[2025-03-15 05:04:30]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-15 05:04:30]	[done]
+	build successfully !
+
+[2025-03-15 05:10:39]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-15 05:10:39]	[done]
+	build successfully !
+
+[2025-03-15 05:13:16]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-15 05:13:17]	[done]
+	build successfully !
+
+[2025-03-15 05:16:20]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-15 05:16:21]	[done]
+	build successfully !
+
+[2025-03-15 05:16:25]	[done]
+	build successfully !
+
+[2025-03-15 05:16:45]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-15 05:16:46]	[done]
+	build successfully !
+
+[2025-03-15 05:16:50]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-15 05:16:50]	[done]
+	build successfully !
+
+[2025-03-15 05:17:08]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-15 05:17:09]	[done]
+	build successfully !
+
+[2025-03-15 05:18:34]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-15 05:18:35]	[done]
+	build successfully !
+
+[2025-03-15 05:19:07]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-15 05:19:08]	[done]
+	build successfully !
+
+[2025-03-15 05:21:16]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-15 05:21:16]	[done]
+	build successfully !
+
+[2025-03-15 05:21:21]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-15 05:21:21]	[done]
+	build successfully !
+
+[2025-03-15 05:22:58]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-15 05:22:58]	[done]
+	build successfully !
+
+[2025-03-15 05:25:37]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-15 05:25:37]	[done]
+	build successfully !
+
+[2025-03-15 05:25:42]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-15 05:25:42]	[done]
+	build successfully !
+
+[2025-03-15 05:28:23]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-15 05:28:23]	compilation failed at : "c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c", exit code: 1
+command: 
+  "C:\Users\HZW\.eide\tools\gcc_arm\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -IMiddlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/car.o -MMD ./Core/APP/car.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/APP/car.c: In function 'Move_To_Position_Z':
+./Core/APP/car.c:1017:18: warning: variable 'last_omega' set but not used [-Wunused-but-set-variable]
+ 1017 |     static float last_omega = 0;
+      |                  ^~~~~~~~~~
+./Core/APP/car.c: In function 'Move_To_Position_XZ':
+./Core/APP/car.c:1207:14: warning: unused variable 'start_time' [-Wunused-variable]
+ 1207 |     uint32_t start_time = HAL_GetTick();
+      |              ^~~~~~~~~~
+./Core/APP/car.c: In function 'CarMoveTo':
+./Core/APP/car.c:1343:29: error: expected ';' before 'Car_Stop'
+ 1343 |                 HAL_Delay(2)
+      |                             ^
+      |                             ;
+ 1344 |                 // 鍋滄灏忚溅
+ 1345 |                 Car_Stop();
+      |                 ~~~~~~~~     
+./Core/APP/car.c:1312:11: warning: unused variable 'stop' [-Wunused-variable]
+ 1312 |     float stop = 0.0f;
+      |           ^~~~
+./Core/APP/car.c: In function 'Move_To_Position_Z':
+./Core/APP/car.c:1051:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1051 | }
+      | ^
+./Core/APP/car.c: In function 'Move_To_Position_X':
+./Core/APP/car.c:1125:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1125 | }
+      | ^
+./Core/APP/car.c: In function 'Move_To_Position_Y':
+./Core/APP/car.c:1195:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1195 | }
+      | ^
+
+[2025-03-15 05:28:35]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-15 05:28:35]	[done]
+	build successfully !
+
+[2025-03-15 05:29:28]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-15 05:29:29]	[done]
+	build successfully !
+
+[2025-03-15 05:30:23]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-15 05:30:23]	[done]
+	build successfully !
+
+[2025-03-15 05:49:37]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-15 05:49:37]	[done]
+	build successfully !
+
+[2025-03-15 05:51:29]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-15 05:51:30]	[done]
+	build successfully !
+
+[2025-03-15 05:52:30]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-15 05:52:30]	[done]
+	build successfully !
+
+[2025-03-15 05:53:28]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-15 05:53:29]	[done]
+	build successfully !
+
+[2025-03-15 05:53:58]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-15 05:53:59]	[done]
+	build successfully !
+
+[2025-03-15 05:59:29]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': source file has been changed.
+
+[2025-03-15 05:59:29]	compilation failed at : "c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c", exit code: 1
+command: 
+  "C:\Users\HZW\.eide\tools\gcc_arm\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -IMiddlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/car.o -MMD ./Core/APP/car.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/APP/car.c: In function 'Move_To_Position_Z':
+./Core/APP/car.c:1017:18: warning: variable 'last_omega' set but not used [-Wunused-but-set-variable]
+ 1017 |     static float last_omega = 0;
+      |                  ^~~~~~~~~~
+./Core/APP/car.c: In function 'Move_To_Position_XZ':
+./Core/APP/car.c:1207:14: warning: unused variable 'start_time' [-Wunused-variable]
+ 1207 |     uint32_t start_time = HAL_GetTick();
+      |              ^~~~~~~~~~
+./Core/APP/car.c: In function 'CarMoveTo':
+./Core/APP/car.c:1349:5: error: too many arguments to function 'Emm_V5_Send_Four_Vel_Control'
+ 1349 |     Emm_V5_Send_Four_Vel_Control(0,0,0,0,4 , acc, snF, delay_ms  );
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from Core/BSP/bsp.h:5,
+                 from ./Core/APP/car.h:3,
+                 from ./Core/APP/car.c:1:
+Core/BSP/Emm_V5.h:88:6: note: declared here
+   88 | void Emm_V5_Send_Four_Vel_Control( float Vel1, float Vel2, float Vel3, float Vel4, uint8_t acc, bool snF ,uint32_t delay_ms);
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./Core/APP/car.c:1312:11: warning: unused variable 'stop' [-Wunused-variable]
+ 1312 |     float stop = 0.0f;
+      |           ^~~~
+./Core/APP/car.c: In function 'Move_To_Position_Z':
+./Core/APP/car.c:1051:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1051 | }
+      | ^
+./Core/APP/car.c: In function 'Move_To_Position_X':
+./Core/APP/car.c:1125:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1125 | }
+      | ^
+./Core/APP/car.c: In function 'Move_To_Position_Y':
+./Core/APP/car.c:1195:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1195 | }
+      | ^
+
+[2025-03-15 06:00:16]	[info] incremental build: 3 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-15 06:00:16]	[done]
+	build successfully !
+
+[2025-03-15 06:01:20]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-15 06:01:20]	[done]
+	build successfully !
+
+[2025-03-15 06:09:07]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-15 06:09:07]	compilation failed at : "c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c", exit code: 1
+command: 
+  "C:\Users\HZW\.eide\tools\gcc_arm\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -IMiddlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/car.o -MMD ./Core/APP/car.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/APP/car.c: In function 'Move_To_Position_Z':
+./Core/APP/car.c:1017:18: warning: variable 'last_omega' set but not used [-Wunused-but-set-variable]
+ 1017 |     static float last_omega = 0;
+      |                  ^~~~~~~~~~
+./Core/APP/car.c: In function 'Move_To_Position_XZ':
+./Core/APP/car.c:1207:14: warning: unused variable 'start_time' [-Wunused-variable]
+ 1207 |     uint32_t start_time = HAL_GetTick();
+      |              ^~~~~~~~~~
+./Core/APP/car.c: In function 'CarMoveTo':
+./Core/APP/car.c:1349:43: error: expected ';' before 'while'
+ 1349 |     Emm_V5_Vel_Control_Self(0,0.0,acc,snF)
+      |                                           ^
+      |                                           ;
+......
+ 1354 |                 while(1)
+      |                 ~~~~~                      
+./Core/APP/car.c:1348:14: warning: unused variable 'delay_ms' [-Wunused-variable]
+ 1348 |     uint32_t delay_ms = 5 ;
+      |              ^~~~~~~~
+./Core/APP/car.c:1312:11: warning: unused variable 'stop' [-Wunused-variable]
+ 1312 |     float stop = 0.0f;
+      |           ^~~~
+./Core/APP/car.c: In function 'Move_To_Position_Z':
+./Core/APP/car.c:1051:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1051 | }
+      | ^
+./Core/APP/car.c: In function 'Move_To_Position_X':
+./Core/APP/car.c:1125:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1125 | }
+      | ^
+./Core/APP/car.c: In function 'Move_To_Position_Y':
+./Core/APP/car.c:1195:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1195 | }
+      | ^
+
+[2025-03-15 06:09:26]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-15 06:09:26]	[done]
+	build successfully !
+
+[2025-03-15 06:09:59]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-15 06:09:59]	[done]
+	build successfully !
+
+[2025-03-15 06:10:05]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-15 06:10:06]	[done]
+	build successfully !
+

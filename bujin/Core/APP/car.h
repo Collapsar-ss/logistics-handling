@@ -2,6 +2,17 @@
 #define CAR_H
 #include "bsp.h"
 //**********************************结构体声明*******************************************//
+//车辆模式
+enum Car_Mode
+{
+    CAR_ACC = 0,//加速过程
+    CAR_AVE =1 ,//匀速过程
+    CAR_DEC = 2,//减速过程
+    CAR_RUNNING = 3,//运行中
+    CAR_STOP = 4,//停止
+    CAR_ERROR = 5//错误
+
+};
 // PID控制器
 typedef struct {
     float kp;               // 比例系数
@@ -48,21 +59,10 @@ typedef struct {
     float  target_map_position_y ;
   
     float target_angle_speed ;//目标角速度，逆时针为正，单位°/s
-  
+    enum Car_Mode car_mode ;//车辆模式
   
   } Car_Status;
 
-
-enum Car_Mode
-{
-    CAR_ACC = 0,//加速过程
-    CAR_AVE =1 ,//匀速过程
-    CAR_DEC = 2,//减速过程
-    CAR_RUNNING = 3,//运行中
-    CAR_STOP = 4,//停止
-    CAR_ERROR = 5,//错误
-
-};
 
 
 //**********************************全局变量声明*******************************************//
@@ -111,7 +111,13 @@ void Update_Car_Status(uint32_t delay_ms) ;
 void Reset_Car_Status(void);
 void Publish_motor_speed(void);
 
-
+/**
+ * @brief 小车位姿闭环控制函数
+ * @param x 目标世界坐标x，单位mm
+ * @param y 目标世界坐标y，单位mm
+ * @param angle 目标方向角，单位deg
+ */
+void CarMoveTo(float x, float y, float angle);
 
 
 

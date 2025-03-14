@@ -327,21 +327,6 @@ void Emm_V5_Vel_Control_Self(uint8_t addr, float  vel, uint8_t acc, bool snF) //
 {
   uint8_t dir = 0;
   float  vel2 = 0.0f ; // 因为格式问题进行的转换
-  if (addr == 0)
-  {
-    Emm_V5_Vel_Control_Self(1, vel, acc, 1); // 多级同步信号设置成1，再统一修改
-    HAL_Delay(10);
-    Emm_V5_Vel_Control_Self(2, vel, acc, 1); // 多级同步信号设置成1，再统一修改
-    HAL_Delay(10);
-    Emm_V5_Vel_Control_Self(3, vel, acc, 1); // 多级同步信号设置成1，再统一修改
-    HAL_Delay(10);
-    Emm_V5_Vel_Control_Self(4, vel, acc, 1); // 多级同步信号设置成1，再统一修改
-    HAL_Delay(10);
-
-    Emm_V5_Synchronous_motion(0); // tongbu
-    HAL_Delay(10);
-    return 0;
-  }
 
   if (addr == 1 || addr == 3) // 这里先根据位号确定正方向
   {

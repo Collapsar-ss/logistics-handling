@@ -179,7 +179,7 @@ void initializeCar(void)
         car->target_map_position_x = 0.0f;
         car->target_map_position_y  = 0.0f;
         car->target_angle_speed = 0.0f;//角速度
-
+        car->car_mode = CAR_STOP;
     }
 }
 void Reset_Car_Status(void) 
@@ -215,6 +215,7 @@ void Reset_Car_Status(void)
         car->target_map_position_y  = 0.0f;
 
         car->target_angle_speed = 0.0f;//重置目标角速度
+        car->car_mode = CAR_STOP;
 
 }
 void From_Motor_to_Car_Status(void)
@@ -300,8 +301,12 @@ void Publish_motor_speed(void)
 
 
 
-
-
+//停车  
+void Car_Stop(void)
+{
+    Emm_V5_Stop_Now(0,false);
+    car->car_mode = CAR_STOP;
+}
 
 
 
@@ -1263,3 +1268,188 @@ void Move_To_Position_XZ(float target_position_x,float target_position_y, float 
 }
 
 
+// 定义指数非线性控制所需常量
+#define PI 3.14159265358979323846f
+#define POS_PRECISION_X 10.0f  // 位置精度阈值X，单位mm
+#define POS_PRECISION_Y 10.0f  // 位置精度阈值Y，单位mm
+#define ANG_PRECISION 0.25f   // 角度精度阈值，单位deg
+
+// 控制增益参数
+#define PVX1 6.0f   // X方向初始增益
+#define PVX2 0.10f   // X方向终止增益
+#define PVY1 4.0f   // Y方向初始增益
+#define PVY2 0.1f   // Y方向终止增益
+#define PVA1 0.80f   // 角度初始增益
+#define PVA2 0.05f   // 角度终止增益
+
+/**
+ * @brief 小车位姿闭环控制函数
+ * @param x 目标世界坐标x，单位mm
+ * @param y 目标世界坐标y，单位mm
+ * @param angle 目标方向角，单位度(deg)
+ */
+void CarMoveTo(float x, float y, float angle)
+{
+    // 不再需要单位转换，因为直接使用mm为单位
+    float targetX = x;  
+    float targetY = y;
+    float targetA = angle; // 单位是度
+
+    // 定义精度阈值
+    float eX = POS_PRECISION_X * 1.0f;  // mm，保持原来的阈值大小
+    float eY = POS_PRECISION_Y * 1.0f;  // mm，保持原来的阈值大小
+    float eA = ANG_PRECISION;  // 转换为度的阈值
+    // 连续满足条件的计数器
+    uint16_t stability_counter = 0;
+    uint16_t stability_threshold = 3;
+    // 重置PID控制器
+    PIDController_reset(inner_PID_X);
+    PIDController_reset(inner_PID_Y);
+    PIDController_reset(outer_PID_omega_f);
+    Reset_Car_Status();
+    uint32_t startTime = HAL_GetTick();
+    uint32_t timeout = 10000000;  // 5秒超时
+    float stop = 0.0f;
+
+    while (1)
+    {
+        // 获取当前位置数据
+        Update_Car_Status(4);
+        
+        // 计算误差
+        float lossX = targetX - car->current_map_position_x;
+        float lossY = targetY - car->current_map_position_y;
+        float lossA = targetA - omega;  // 直接使用度作为单位
+
+        
+        // 调试信息
+        float txBuffer[6] = {
+            lossX, lossY, lossA, 
+            car->current_map_position_x, car->current_map_position_y, omega
+        };
+        SendMultiFloat2Vofa(txBuffer, 6);
+        
+        // 检查是否达到目标精度
+        if (fabs(lossX) < eX && fabs(lossY) < eY && fabs(lossA) < eA)
+        {
+            // 使用静态计数器记录连续满足条件的次数
+            stability_counter++;
+            
+            // 当连续满足精度要求的次数达到阈值后，才认为真正到达目标位置
+            if (stability_counter >= stability_threshold)  // 假设连续10次检测都满足条件
+            {
+
+                SendMultiFloat2Vofa(txBuffer, 6);
+                HAL_Delay(5)    ;
+                // 停止小车
+                Car_Stop();
+
+                uint8_t acc =150 ; 
+                bool snF = true ; 
+                uint32_t delay_ms = 5 ; 
+                Emm_V5_Vel_Control_Self(0,0.0,acc,snF);
+
+                // car->target_map_Vx = 0;
+                // car->target_map_Vy = 0;
+                // Publish_motor_speed();
+                while(1)
+                {
+                    Update_Car_Status(10);
+
+                    SendMultiFloat2Vofa(txBuffer, 6);
+                    HAL_Delay(10);
+                    // if (HAL_GetTick() - startTime > timeout)
+                    // {
+                        
+                    //     break;
+                    // }
+                }
+                
+                // 重置计数器供下次使用
+                stability_counter = 0;
+                break;
+            }
+        }
+        else
+        {
+            // 一旦不满足条件，立即重置计数器
+            stability_counter = 0;
+        }
+        
+        // 检查是否超时
+        if (HAL_GetTick() - startTime > timeout)
+        {
+            Car_Stop();
+            break;
+        }
+        
+        // 计算X方向控制速度
+        float vx = 0;
+        if (fabs(lossX) > eX)
+        {
+            if (targetX != 0)
+            {
+                float sign = (lossX > 0) ? 1.0f : -1.0f;
+                vx = sign * PVX1 * fabs(targetX) * powf(PVX2/PVX1, (targetX-sign*fabs(lossX))/targetX);
+            }
+            else
+            {
+                vx = PVX1 * lossX;
+            }
+        }
+        
+        // 计算Y方向控制速度
+        float vy = 0;
+        if (fabs(lossY) > eY)
+        {
+            if (targetY != 0)
+            {
+                float sign = (lossY > 0) ? 1.0f : -1.0f;
+                vy = sign * PVY1 * fabs(targetY) * powf(PVY2/PVY1, (targetY-sign*fabs(lossY))/targetY);
+            }
+            else
+            {
+                vy = PVY1 * lossY;
+            }
+        }
+        
+        // 计算角速度控制
+        float vSpin = 0;
+        if (fabs(lossA) > eA)
+        {
+            // 角度计算时不需要转换单位
+            if (targetA != 0)
+            {
+                float sign = (targetA*lossA > 0) ? 1.0f : -1.0f;
+                vSpin = sign * PVA1 * fabs(targetA) * 
+                       powf(PVA2/PVA1, (fabs(targetA)-fabs(lossA))/fabs(targetA));
+            }
+            else
+            {
+                vSpin = PVA1 * lossA;
+            }
+        }
+        
+        // 转换到车体坐标系
+        float angle_rad = omega * PI / 180.0f; // 转换为弧度用于三角函数计算
+        car->target_map_Vx = vx * cosf(angle_rad) + vy * sinf(angle_rad);
+        car->target_map_Vy = -vx * sinf(angle_rad) + vy * cosf(angle_rad);
+        car->target_angle_speed = vSpin; // 已经是度/秒，不需要转换
+        
+        // 限幅
+        car->target_map_Vx = fmaxf(-500.0f, fminf(500.0f, car->target_map_Vx));
+        car->target_map_Vy = fmaxf(-500.0f, fminf(500.0f, car->target_map_Vy));
+        car->target_angle_speed = fmaxf(-70.0f, fminf(70.0f, car->target_angle_speed));
+        
+        // 发布控制命令
+        Publish_motor_speed();
+        
+        // 控制周期
+        // HAL_Delay(10);
+    }
+    
+    // 重置PID控制器
+    PIDController_reset(inner_PID_X);
+    PIDController_reset(inner_PID_Y);
+    PIDController_reset(outer_PID_omega_f);
+}
