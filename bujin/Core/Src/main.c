@@ -289,7 +289,7 @@ int main(void)
 
     // Move_To_Position_Z(180 , 5000);
 
-    Move_To_Position_XZ(1400 , 0, 0, 1000000);
+    Move_To_Position_XZ(0 , 0, 90, 1000000);
 
     // Move_To_Position_Z(-180 , 5000000);
 

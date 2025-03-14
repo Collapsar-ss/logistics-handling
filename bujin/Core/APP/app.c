@@ -1153,7 +1153,7 @@ void initializePIDController(void)
         outer_PID_omega_f->dt = 0.032f;         // dt 不需要调整
         outer_PID_omega_f->integral = 0.0f;     // 积分项初始值
         outer_PID_omega_f->prev_error = 0.0f;   // 上一次误差初始值
-        outer_PID_omega_f->max_output = 50.0f;  // 原值: 300.0f
+        outer_PID_omega_f->max_output = 90.0f;  // 原值: 300.0f
     }
 
     // 为inner_PID_X分配内存并初始化
@@ -1872,16 +1872,15 @@ float PID_calc_z(float target_position, PIDController *PID)
         output = -PID->max_output;
     }
     // 添加死区补偿
-    if (fabs(output) < 0.493827f && fabs(error) > 0.15f)
+    if (fabs(output) < 0.53827f && fabs(error) > 0.25f)
     {
         // 如果输出很小但误差存在，给一个最小输出
-        output = (error > 0) ? 0.493827f : -0.493827f;
+        output = (error > 0) ? 0.53827f : -0.53827f;
     }
 
     // 更新上一次的误差
     PID->prev_error = error;
     //通过pid计算出车身需要达到的目标角速度
-    car->target_angle_speed = output;
 
     return output;
 }
@@ -2613,7 +2612,7 @@ void Move_To_Position_XZ(float target_position_x,float target_position_y, float 
         car->target_map_Vx = PID_calc(target_position_x - car->current_map_position_x, inner_PID_X);  
         car->target_map_Vy = PID_calc_Y(target_position_y - car->current_map_position_y, inner_PID_Y);  
         // target_angle_speed计算
-        PID_calc_z(target_omega, outer_PID_omega_f); 
+        car->target_angle_speed = PID_calc_z(target_omega, outer_PID_omega_f); 
         // car->target_map_Vx = 500;
         // car->target_map_Vy =0;
 
@@ -2871,20 +2870,18 @@ void Publish_motor_speed(void)
     float Car_W = 2.380f;//左右轮心距
     float Kx = 1;
     float Ky = 1;
-    float Kz = 1.74;
+    float Kz = 1.74*3;//1.74将target和current单位统一
     
-    // car->target_angle_speed = 0;
-    // car->target_car_Vx = 100;
     car->target_Vel1 = Kx * car->target_car_Vx  - Ky * car->target_car_Vy+ Kz* (-car->target_angle_speed * (Car_H / 2 + Car_W / 2)) ;
     car->target_Vel2 = Kx * car->target_car_Vx  + Ky * car->target_car_Vy+ Kz* (+car->target_angle_speed * (Car_H / 2 + Car_W / 2)) ;
     car->target_Vel3 = Kx * car->target_car_Vx  + Ky * car->target_car_Vy+ Kz* (-car->target_angle_speed * (Car_H / 2 + Car_W / 2)) ;
     car->target_Vel4 = Kx * car->target_car_Vx  - Ky * car->target_car_Vy+ Kz* (+car->target_angle_speed * (Car_H / 2 + Car_W / 2)) ;
 
-
-    // car->target_Vel1 = car->target_Vel1 *0.85 + car->current_Vel1 * 0.15;
-    // car->target_Vel2 = car->target_Vel2 *0.85 + car->current_Vel2 * 0.15;
-    // car->target_Vel3 = car->target_Vel3 *0.85 + car->current_Vel3 * 0.15;
-    // car->target_Vel4 = car->target_Vel4 *0.85 + car->current_Vel4 * 0.15;
+    //线性平滑
+    car->target_Vel1 = car->target_Vel1 *0.85 + car->current_Vel1 * 0.15;
+    car->target_Vel2 = car->target_Vel2 *0.85 + car->current_Vel2 * 0.15;
+    car->target_Vel3 = car->target_Vel3 *0.85 + car->current_Vel3 * 0.15;
+    car->target_Vel4 = car->target_Vel4 *0.85 + car->current_Vel4 * 0.15;
 
     uint8_t acc =150 ; 
     bool snF = true ; 
