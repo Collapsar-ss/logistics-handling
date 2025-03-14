@@ -1,4 +1,6 @@
 ./build/Debug/.obj/Core/APP/app.o
+./build/Debug/.obj/Core/APP/car.o
+./build/Debug/.obj/Core/APP/task.o
 ./build/Debug/.obj/Core/BSP/Emm_V5.o
 ./build/Debug/.obj/Core/BSP/bsp.o
 ./build/Debug/.obj/Core/BSP/delay.o

@@ -37,7 +37,7 @@
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
-extern  Packet2* packet2;
+extern  Raspi_Date* raspi_date;
 extern  uint8_t rxcmd5_app[33];
 extern  uint8_t rxcmd5_dma[33];
 /* USER CODE END PD */
@@ -192,7 +192,7 @@ void StartTask03(void *argument)
   /* Infinite loop */
   for(;;)
   {
-    //task_sum(packet2);
+    //task_sum(raspi_date);
 
     //Move_To_Position_Z(90, 100, 100, 0.05 ,100000);
 

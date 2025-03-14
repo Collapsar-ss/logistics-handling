@@ -1,5 +1,5 @@
 build/Debug/.obj/Core/APP/app.o: Core/APP/app.c Core/APP/app.h \
- Core/BSP/bsp.h Core/BSP/delay.h \
+ Core/APP/task.h Core/APP/car.h Core/BSP/bsp.h Core/BSP/delay.h \
  Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f4xx.h \
  Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f407xx.h \
  Drivers/CMSIS/Include/core_cm4.h Drivers/CMSIS/Include/cmsis_version.h \

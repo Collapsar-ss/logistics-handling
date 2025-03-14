@@ -1,0 +1,118 @@
+#ifndef CAR_H
+#define CAR_H
+#include "bsp.h"
+//**********************************结构体声明*******************************************//
+// PID控制器
+typedef struct {
+    float kp;               // 比例系数
+    float ki;               // 积分系数
+    float kd;               // 微分系数
+    float dt;               // 时间间隔
+    float integral;         // 积分项
+    float prev_error;       // 上一次的误差
+    float max_output;       // 最大输出限制
+  } PIDController;
+  
+  // 车辆状态
+typedef struct {
+  
+    float current_car_Vx ;  // x方向速度(相对于车身自身坐标系)
+    float current_car_Vy ;  // 
+    float target_car_Vx ;
+    float target_car_Vy ;
+    
+    float delta_car_position_x  ; //车每次相对自身x方向移动量
+    float delta_car_position_y  ; 
+  
+    float target_car_position_x  ;  
+    float target_car_position_y  ; 
+  
+    int16_t target_Vel1 ;
+    int16_t target_Vel2 ;
+    int16_t target_Vel3 ;
+    int16_t target_Vel4 ;
+  
+    int16_t current_Vel1 ;
+    int16_t current_Vel2 ;
+    int16_t current_Vel3 ;
+    int16_t current_Vel4 ;
+  
+    float current_map_Vx ;  //绝对速度，指令刚发出时候为绝对坐标系，也就是不同于车身
+    float current_map_Vy ;  // 
+    float target_map_Vx ;
+    float target_map_Vy ;
+  
+    float  current_map_position_x ; //绝对位置，指令发出时刻为绝对坐标系的位置
+    float  current_map_position_y ; 
+    float  target_map_position_x ;
+    float  target_map_position_y ;
+  
+    float target_angle_speed ;//目标角速度，逆时针为正，单位°/s
+  
+  
+  } Car_Status;
+
+
+enum Car_Mode
+{
+    CAR_ACC = 0,//加速过程
+    CAR_AVE =1 ,//匀速过程
+    CAR_DEC = 2,//减速过程
+    CAR_RUNNING = 3,//运行中
+    CAR_STOP = 4,//停止
+    CAR_ERROR = 5,//错误
+
+};
+
+
+//**********************************全局变量声明*******************************************//
+
+extern uint8_t txcmd_2[16];
+extern uint8_t txcmd5[33];
+extern uint8_t rxcmd5_dma[33];
+extern uint8_t rxcmd5_app[33];
+extern float omega_1 ;
+extern float omega ;
+extern float current_angle_speed ;
+extern PIDController* outer_PID_f;
+extern PIDController* outer_PID_Y_f;
+extern PIDController* outer_PID_Z_f;
+extern PIDController* outer_PID_omega_f;
+extern PIDController *inner_PID_X ;
+extern PIDController *inner_PID_Y ;
+extern Car_Status * car ;
+extern uint32_t last_reveive_motor_time;
+extern uint32_t last_receive_hwt_time;
+
+//**********************************函数声明*******************************************//
+void omega_zero();
+float PID_calc(float error_position , PIDController * PID);
+void PIDController_reset(PIDController* self);
+//位置模式
+void Move_TransfromX(int32_t X);
+void Move_TransfromY(int32_t Y);
+void Move_TransfromZ(int32_t Z);
+void Move_TransfromXY(int32_t XY);//刚开始的向左前，不过改版之后需要向左后
+//视觉闭环
+void Move_TransformZ_Micro(void);//用于角度纠偏的函数
+void Move_TransformX_Micro(void);//加入要把三个合并在一起的话，把输出合成就好。但是角度和位置应该pid要不同
+void Move_TransformY_Micro(void);//
+uint8_t Move_TransformXYZ_Micro(uint32_t TIMEOUT ,float ref_omega);
+//速度-位置闭环
+uint8_t Move_To_Position(float target_x, float target_y, float target_omega ,float acceleration_deceleration, float max_speed, float dt , uint32_t TIMEOUT);
+uint8_t Move_To_Position_Z(float target_omega , uint32_t TIMEOUT);
+uint8_t Move_To_Position_Y(float target_position_y, uint32_t TIMEOUT);
+uint8_t Move_To_Position_X(float target_position_x, uint32_t TIMEOUT);
+uint8_t Move_To_Position_XYZ(float target_omega, float target_x, float target_y  ,uint32_t TIMEOUT);
+void Move_To_Position_XZ(float target_position_x, float target_position_y, float target_omega, uint32_t TIMEOUT);
+//获取电机状态
+void From_Motor_to_Car_Status(void);
+void Update_Car_Status(uint32_t delay_ms) ;
+void Reset_Car_Status(void);
+void Publish_motor_speed(void);
+
+
+
+
+
+#endif

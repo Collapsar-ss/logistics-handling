@@ -8,6 +8,7 @@
 
 
 void bsp_Init(void);
+void SendMultiFloat2Vofa(float *values, uint8_t num);
 
 
 

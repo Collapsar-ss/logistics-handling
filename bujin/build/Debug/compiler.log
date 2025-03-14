@@ -1,73 +1,48 @@
 >>> cc
 
-./Core/APP/app.c: In function 'task_sum':
-./Core/APP/app.c:954:16: warning: 'return' with a value, in function returning void [-Wreturn-type]
-  954 |         return 1;
-      |                ^
-./Core/APP/app.c:940:6: note: declared here
-  940 | void task_sum(Packet2 *packet_2)
-      |      ^~~~~~~~
-./Core/APP/app.c:1013:16: warning: 'return' with a value, in function returning void [-Wreturn-type]
- 1013 |         return 0;
-      |                ^
-./Core/APP/app.c:940:6: note: declared here
-  940 | void task_sum(Packet2 *packet_2)
-      |      ^~~~~~~~
-./Core/APP/app.c:1020:12: warning: 'return' with a value, in function returning void [-Wreturn-type]
- 1020 |     return 1;
-      |            ^
-./Core/APP/app.c:940:6: note: declared here
-  940 | void task_sum(Packet2 *packet_2)
-      |      ^~~~~~~~
-./Core/APP/app.c: In function 'Move_To_Position':
-./Core/APP/app.c:1917:11: warning: unused variable 'omega_ref' [-Wunused-variable]
- 1917 |     float omega_ref = omega_basic + target_omega;
-      |           ^~~~~~~~~
-./Core/APP/app.c: In function 'Move_To_Position_Z':
-./Core/APP/app.c:2063:18: warning: variable 'last_omega' set but not used [-Wunused-but-set-variable]
- 2063 |     static float last_omega = 0;
-      |                  ^~~~~~~~~~
-./Core/APP/app.c: In function 'SendMultiFloat2Vofa':
-./Core/APP/app.c:2124:9: warning: implicit declaration of function 'memcpy' [-Wimplicit-function-declaration]
- 2124 |         memcpy(buffer + 4 * i, &values[i], 4);
-      |         ^~~~~~
-./Core/APP/app.c:2124:9: warning: incompatible implicit declaration of built-in function 'memcpy'
-./Core/APP/app.c:2:1: note: include '<string.h>' or provide a declaration of 'memcpy'
-    1 | #include "app.h"
+./Core/Src/main.c: In function 'main':
+./Core/Src/main.c:176:3: warning: implicit declaration of function 'memset' [-Wimplicit-function-declaration]
+  176 |   memset(rxcmd5_dma, 0, RXCMD5_DMA_SIZE);
+      |   ^~~~~~
+./Core/Src/main.c:176:3: warning: incompatible implicit declaration of built-in function 'memset'
+./Core/Src/main.c:32:1: note: include '<string.h>' or provide a declaration of 'memset'
+   31 | #include "Emm_V5.h"
   +++ |+#include <string.h>
-    2 | //
-./Core/APP/app.c: In function 'Move_To_Position_XZ':
-./Core/APP/app.c:2545:14: warning: unused variable 'start_time' [-Wunused-variable]
- 2545 |     uint32_t start_time = HAL_GetTick();
-      |              ^~~~~~~~~~
-./Core/APP/app.c: In function 'Move_To_Position_XYZ':
-./Core/APP/app.c:2708:12: warning: type defaults to 'int' in declaration of 'last_omega' [-Wimplicit-int]
- 2708 |     static last_omega = 0;
-      |            ^~~~~~~~~~
-./Core/APP/app.c:2708:12: warning: variable 'last_omega' set but not used [-Wunused-but-set-variable]
-./Core/APP/app.c:2705:14: warning: unused variable 'basic_time' [-Wunused-variable]
- 2705 |     uint32_t basic_time = HAL_GetTick();
-      |              ^~~~~~~~~~
-./Core/APP/app.c: In function 'Move_To_Position':
-./Core/APP/app.c:2049:1: warning: control reaches end of non-void function [-Wreturn-type]
- 2049 | }
-      | ^
-./Core/APP/app.c: In function 'Move_To_Position_Z':
-./Core/APP/app.c:2097:1: warning: control reaches end of non-void function [-Wreturn-type]
- 2097 | }
-      | ^
-./Core/APP/app.c: In function 'Move_To_Position_X':
-./Core/APP/app.c:2534:1: warning: control reaches end of non-void function [-Wreturn-type]
- 2534 | }
-      | ^
-./Core/APP/app.c: In function 'Move_To_Position_Y':
-./Core/APP/app.c:2696:1: warning: control reaches end of non-void function [-Wreturn-type]
- 2696 | }
-      | ^
+   32 | /* USER CODE END Includes */
+./Core/Src/main.c: In function 'HAL_UART_RxCpltCallback':
+./Core/Src/main.c:304:5: warning: incompatible implicit declaration of built-in function 'memset'
+  304 |     memset(rxcmd1_dma, 0, RXCMD1_DMA_SIZE);
+      |     ^~~~~~
+./Core/Src/main.c:304:5: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/Src/main.c:346:28: warning: excess elements in array initializer
+  346 |     uint8_t txcmd_33[0] = {0};
+      |                            ^
+./Core/Src/main.c:346:28: note: (near initialization for 'txcmd_33')
+./Core/Src/main.c:360:5: warning: incompatible implicit declaration of built-in function 'memset'
+  360 |     memset(rxcmd5_dma, 0, RXCMD5_DMA_SIZE);
+      |     ^~~~~~
+./Core/Src/main.c:360:5: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/Src/main.c:346:13: warning: unused variable 'txcmd_33' [-Wunused-variable]
+  346 |     uint8_t txcmd_33[0] = {0};
+      |             ^~~~~~~~
+./Core/Src/main.c:489:22: warning: unused variable 'ref_order2_recieved_original' [-Wunused-variable]
+  489 |             uint16_t ref_order2_recieved_original = ref_order2_recieved;
+      |                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./Core/Src/main.c:488:22: warning: unused variable 'ref_order1_recieved_original' [-Wunused-variable]
+  488 |             uint16_t ref_order1_recieved_original = ref_order1_recieved;
+      |                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./Core/Src/main.c:505:13: warning: incompatible implicit declaration of built-in function 'memset'
+  505 |             memset(rxcmd2, 0, sizeof(rxcmd2));
+      |             ^~~~~~
+./Core/Src/main.c:505:13: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/Src/main.c:527:13: warning: incompatible implicit declaration of built-in function 'memset'
+  527 |             memset(rxcmd2, 0, sizeof(rxcmd2));
+      |             ^~~~~~
+./Core/Src/main.c:527:13: note: include '<string.h>' or provide a declaration of 'memset'
 
 >>> ld
 
 Memory region         Used Size  Region Size  %age Used
-             RAM:        3728 B       128 KB      2.84%
+             RAM:        3704 B       128 KB      2.83%
           CCMRAM:          0 GB        64 KB      0.00%
-           FLASH:       24904 B       512 KB      4.75%
+           FLASH:       24452 B       512 KB      4.66%

@@ -284,119 +284,9 @@ void Emm_V5_Synchronous_motion(uint8_t addr) // 进行多机同步指令的发送。
   cmd[3] = 0x6B; // 校验字节
 
   // 发送命令
-  //usart_SendCmd(cmd, 4);
   HAL_UART_Transmit(&huart1, cmd, 4 ,0xFFFF);
 }
 
-/**
- * @brief    设置单圈回零的零点位置
- * @param    addr  ：电机地址
- * @param    svF   ：是否存储标志，false为不存储，true为存储
- * @retval   地址 + 功能码 + 命令状态 + 校验字节
- */
-void Emm_V5_Origin_Set_O(uint8_t addr, bool svF)
-{
-  uint8_t cmd[16] = {0};
-
-  // 装载命令
-  cmd[0] = addr; // 地址
-  cmd[1] = 0x93; // 功能码
-  cmd[2] = 0x88; // 辅助码
-  cmd[3] = svF;  // 是否存储标志，false为不存储，true为存储
-  cmd[4] = 0x6B; // 校验字节
-
-  // 发送命令
-  // usart_SendCmd(cmd, 5);
-
-  HAL_UART_Transmit(&huart1, cmd, 5 ,0xFFFF);
-}
-
-/**
- * @brief    修改回零参数
- * @param    addr  ：电机地址
- * @param    svF   ：是否存储标志，false为不存储，true为存储
- * @param    o_mode ：回零模式，0为单圈就近回零，1为单圈方向回零，2为多圈无限位碰撞回零，3为多圈有限位开关回零
- * @param    o_dir  ：回零方向，0为CW，其余值为CCW
- * @param    o_vel  ：回零速度，单位：RPM（转/分钟）
- * @param    o_tm   ：回零超时时间，单位：毫秒
- * @param    sl_vel ：无限位碰撞回零检测转速，单位：RPM（转/分钟）
- * @param    sl_ma  ：无限位碰撞回零检测电流，单位：Ma（毫安）
- * @param    sl_ms  ：无限位碰撞回零检测时间，单位：Ms（毫秒）
- * @param    potF   ：上电自动触发回零，false为不使能，true为使能
- * @retval   地址 + 功能码 + 命令状态 + 校验字节
- */
-void Emm_V5_Origin_Modify_Params(uint8_t addr, bool svF, uint8_t o_mode, uint8_t o_dir, uint16_t o_vel, uint32_t o_tm, uint16_t sl_vel, uint16_t sl_ma, uint16_t sl_ms, bool potF)
-{
-  uint8_t cmd[32] = {0};
-
-  // 装载命令
-  cmd[0] = addr;                    // 地址
-  cmd[1] = 0x4C;                    // 功能码
-  cmd[2] = 0xAE;                    // 辅助码
-  cmd[3] = svF;                     // 是否存储标志，false为不存储，true为存储
-  cmd[4] = o_mode;                  // 回零模式，0为单圈就近回零，1为单圈方向回零，2为多圈无限位碰撞回零，3为多圈有限位开关回零
-  cmd[5] = o_dir;                   // 回零方向
-  cmd[6] = (uint8_t)(o_vel >> 8);   // 回零速度(RPM)高8位字节
-  cmd[7] = (uint8_t)(o_vel >> 0);   // 回零速度(RPM)低8位字节
-  cmd[8] = (uint8_t)(o_tm >> 24);   // 回零超时时间(bit24 - bit31)
-  cmd[9] = (uint8_t)(o_tm >> 16);   // 回零超时时间(bit16 - bit23)
-  cmd[10] = (uint8_t)(o_tm >> 8);   // 回零超时时间(bit8  - bit15)
-  cmd[11] = (uint8_t)(o_tm >> 0);   // 回零超时时间(bit0  - bit7 )
-  cmd[12] = (uint8_t)(sl_vel >> 8); // 无限位碰撞回零检测转速(RPM)高8位字节
-  cmd[13] = (uint8_t)(sl_vel >> 0); // 无限位碰撞回零检测转速(RPM)低8位字节
-  cmd[14] = (uint8_t)(sl_ma >> 8);  // 无限位碰撞回零检测电流(Ma)高8位字节
-  cmd[15] = (uint8_t)(sl_ma >> 0);  // 无限位碰撞回零检测电流(Ma)低8位字节
-  cmd[16] = (uint8_t)(sl_ms >> 8);  // 无限位碰撞回零检测时间(Ms)高8位字节
-  cmd[17] = (uint8_t)(sl_ms >> 0);  // 无限位碰撞回零检测时间(Ms)低8位字节
-  cmd[18] = potF;                   // 上电自动触发回零，false为不使能，true为使能
-  cmd[19] = 0x6B;                   // 校验字节
-
-  // 发送命令
-  usart_SendCmd(cmd, 20);
-}
-
-/**
- * @brief    触发回零
- * @param    addr   ：电机地址
- * @param    o_mode ：回零模式，0为单圈就近回零，1为单圈方向回零，2为多圈无限位碰撞回零，3为多圈有限位开关回零
- * @param    snF   ：多机同步标志，false为不启用，true为启用
- * @retval   地址 + 功能码 + 命令状态 + 校验字节
- */
-void Emm_V5_Origin_Trigger_Return(uint8_t addr, uint8_t o_mode, bool snF)
-{
-  uint8_t cmd[16] = {0};
-
-  // 装载命令
-  cmd[0] = addr;   // 地址
-  cmd[1] = 0x9A;   // 功能码
-  cmd[2] = o_mode; // 回零模式，0为单圈就近回零，1为单圈方向回零，2为多圈无限位碰撞回零，3为多圈有限位开关回零
-  cmd[3] = snF;    // 多机同步运动标志，false为不启用，true为启用
-  cmd[4] = 0x6B;   // 校验字节
-
-  // 发送命令
-  usart_SendCmd(cmd, 5);
-}
-
-/**
- * @brief    强制中断并退出回零
- * @param    addr  ：电机地址
- * @retval   地址 + 功能码 + 命令状态 + 校验字节
- */
-void Emm_V5_Origin_Interrupt(uint8_t addr)
-{
-  uint8_t cmd[16] = {0};
-
-  // 装载命令
-  cmd[0] = addr; // 地址
-  cmd[1] = 0x9C; // 功能码
-  cmd[2] = 0x48; // 辅助码
-  cmd[3] = 0x6B; // 校验字节
-
-  // 发送命令
-  usart_SendCmd(cmd, 4);
-}
-
-// 自己在他的基础上改正的
 void Emm_V5_Pos_Control_Self(uint8_t addr, uint16_t vel, uint8_t acc, int32_t clk, bool raF, bool snF) // 这中间原来一个dir的参数在函数自己内部计算
 {
   uint8_t dir = 0;
@@ -478,18 +368,13 @@ void Emm_V5_Vel_Control_Self(uint8_t addr, float  vel, uint8_t acc, bool snF) //
     }
     vel2 =  -vel;
   }
-  // 原来乘以了0.0968，现在改成了除以0.0968，所以相同的vel2，输出变成了原来的106.72倍数，
-  ////我觉得这里是需要进行修改的，因为这样，我才能在输入pi*diamater的时候，得出的速度是3200，也就是1r/s，速度就是pi*diamater
-  // uint16_t vel3 = vel2*pi*diameter/3200;//(换算成mm)
-  // uint16_t vel3 = vel2*pi*diameter/3200;//(换算成mm)
-  //  uint16_t vel3 = vel2*3200/(pi*diameter);//(换算成mm)
-   uint16_t vel3 = (uint16_t)(vel2 * 60 / (pi * diameter)) ;                          //(换算成mm/s)
+
+  uint16_t vel3 = (uint16_t)(vel2 * 60 / (pi * diameter)) ; //(换算成mm/s)
   Emm_V5_Vel_Control(addr, dir, vel3, acc, snF); // 相比上面没有相对/绝对也就是raf，因为速度就是直接给的，也没有clk
 }
 
-// 这里再自己定义一个函数，修改细分，在微调底盘的时候使用。
 
-// 这两个函数我觉得是可以在收到接下来需要微调的指令后，就先修改细分，之后完成了任务，就改回来
+//修改细分
 void Emm_V5_Change_Subdivision_Up(void)
 {
 
@@ -504,7 +389,7 @@ void Emm_V5_Change_Subdivision_Up(void)
   cmd[5] = 0X6B; // 标志位
 
   // 发送命令
-  usart_SendCmd(cmd, 6);
+  HAL_UART_Transmit(&huart1, cmd, 6 ,0xFFFF);
 }
 
 void Emm_V5_Change_Subdivision_Down(void)
@@ -521,7 +406,7 @@ void Emm_V5_Change_Subdivision_Down(void)
   cmd[5] = 0X6B; // 标志位
 
   // 发送命令
-  usart_SendCmd(cmd, 6);
+  HAL_UART_Transmit(&huart1, cmd, 6 ,0xFFFF);
 }
 
 void Emm_V5_Solve_Stop(void)
@@ -642,7 +527,7 @@ Motor_Status *init_motor_status(uint8_t address)
   motor_status->first_run = true ;
   return motor_status;
 }
-
+//初始化电机状态
 void Emm_V5_Init(void)
 {
   motor1_status = init_motor_status(1);
@@ -745,132 +630,16 @@ void ParseMotor_Status(uint8_t *data, Motor_Status *status) {
   status->motor_status = data[29];
   status->check_bit = data[30];
 
-
+  float current_time = HAL_GetTick();
   //更新lastdistance
+  if(current_time - last_reveive_motor_time > 1000)
+  {
+    status->last_distance_traveled = 0;
+  }
+
   status->delta_distance_traveled = status->distance_traveled- status->last_distance_traveled;
   // status->last_last_distance_traveled = status->last_distance_traveled;
   status->last_distance_traveled = status->distance_traveled;
-  if(abs(status->delta_distance_traveled) > 300)
-  {
-    status->delta_distance_traveled = 0;
-  }
-
-}
-
-// void ParseMotor_Status(uint8_t *data, Motor_Status *status) {
-//   // 解析地址
-//   status->address = data[0];
-
-//   // 判断是否需要翻转符号（地址2或4时触发）
-//   const int8_t invert_sign = (status->address == 2 || status->address == 4) ? -1 : 1;
-
-//   // 解析命令
-//   status->command = data[1];
-
-//   // 解析数据长度
-//   status->data_length = data[2];
-
-//   // 解析参数个数
-//   status->param_count = data[3];
-
-//   // 解析总线电压（2字节大端序）
-//   status->bus_voltage = (data[4] << 8) | data[5];
-
-//   // 解析总线电流（2字节大端序）
-//   status->bus_current = (data[6] << 8) | data[7];
-
-//   // 解析编码器值（2字节大端序）
-//   status->encoder_value = (data[8] << 8) | data[9];
-
-//   // ---------- 符号修正部分开始 ----------
-//   // 安全符号解析函数
-//   #define PARSE_SIGNED_VALUE(data_ptr, bytes, sign_byte) \
-//     ({ \
-//       uint32_t raw = 0; \
-//       for (int i = 0; i < bytes; i++) raw = (raw << 8) | data_ptr[i]; \
-//       int64_t val = (int64_t)raw; \
-//       if (sign_byte == 0x01) val = -val; \
-//       val *= invert_sign; \
-//       (int32_t)((val > INT32_MAX) ? INT32_MAX : (val < INT32_MIN) ? INT32_MIN : val); \
-//     })
-
-//   // 解析目标位置（4字节大端序）
-//   status->target_position = PARSE_SIGNED_VALUE(&data[11], 4, data[10]);
-
-//   // 解析实时转速（2字节大端序）
-//   status->real_speed = PARSE_SIGNED_VALUE(&data[16], 2, data[15]);
-
-//   // 解析实时位置（4字节大端序）
-//   status->real_position = PARSE_SIGNED_VALUE(&data[19], 4, data[18]);
-
-//   // 解析位置误差（4字节大端序）
-//   status->position_error = PARSE_SIGNED_VALUE(&data[24], 4, data[23]);
-
-//   // ---------- 符号修正部分结束 ----------
-
-//   // 角度计算（自动继承符号）
-//   const float encoder_to_deg = 360.0f / 65536.0f;
-//   status->target_angle = status->target_position * encoder_to_deg;
-//   status->real_angle = status->real_position * encoder_to_deg;
-//   status->position_error_angle = status->position_error * encoder_to_deg;
-
-//   // 速度计算（RPM直接使用带符号值）
-//   status->real_rpm = (float)status->real_speed;
-
-//   // 运动学计算（带符号运算）
-//   const float position_to_distance = (float)( pi * diameter) / 65536.0f;
-//   status->distance_traveled = status->real_position * position_to_distance;
-//   status->delta_distance_traveled = status->distance_traveled - status->last_distance_traveled;
-//   status->current_speed = (float)status->real_speed * ( pi * diameter) / 60.0f;
-
-//   // 解析状态标志
-//   status->ready_status = data[28];
-//   status->motor_status = data[29];
-//   status->check_bit = data[30];
-
-//   // 更新上次位置
-//   status->last_distance_traveled = status->distance_traveled;
-// }
-
-// // 函数作用是发送想要收到反馈信号的指令，然后等待回调函数接收
-// void Emm_V5_GetMotor_Status(uint8_t address)
-// {
-//   uint8_t cmd[4] = {0}; // 命令缓冲区
-
-//   // 填充命令
-//   cmd[0] = address; // 地址
-//   cmd[1] = 0x43;    // 功能码
-//   cmd[2] = 0x7A;    // 子功能码
-//   cmd[3] = 0x6B;    // 固定校验字节
-
-//   // 发送命令
-//   HAL_UART_Transmit(&huart1, cmd, sizeof(cmd) ,0xFFFF);
-// }
-
-
-
-// void UART_SendField(const char *field_name, uint32_t value)
-// {
-//   char buffer[50];
-//   int length = snprintf(buffer, sizeof(buffer), "%s: %lu\r\n", field_name, value);
-//   HAL_UART_Transmit(&huart3, (uint8_t *)buffer, length, HAL_MAX_DELAY);
-// }
-
-void UART_SendMotor_Status(Motor_Status *status)
-{
-  UART_SendField("Address", status->address);
-  UART_SendField("Command", status->command);
-  UART_SendField("Data Length", status->data_length);
-  UART_SendField("Param Count", status->param_count);
-  UART_SendField("Bus Voltage", status->bus_voltage);
-  UART_SendField("Bus Current", status->bus_current);
-  UART_SendField("Encoder Value", status->encoder_value);
-  UART_SendField("Target Position", status->target_position);
-  UART_SendField("Real Speed", status->real_speed);
-  UART_SendField("Real Position", status->real_position);
-  UART_SendField("Position Error", status->position_error);
-  UART_SendField("Ready Status", status->ready_status);
-  UART_SendField("Motor Status", status->motor_status);
 }
 
 void ConvertStatusToRawData(const Motor_Status *status, uint8_t *data, size_t data_size)
@@ -988,9 +757,7 @@ void Emm_V5_Send_Four_Vel_Control( float Vel1, float Vel2, float Vel3, float Vel
   HAL_Delay(delay_ms);
   Emm_V5_Synchronous_motion(0);
   HAL_Delay(delay_ms);
-
 }
-
 
 void Emm_V5_Clear_Angel(uint8_t addr)
 {
@@ -1003,22 +770,19 @@ void Emm_V5_Clear_Angel(uint8_t addr)
   cmd[3] = 0x6B; // 校验字节
 
   // 发送命令
-  // usart_SendCmd(cmd, 5);
-
   HAL_UART_Transmit(&huart1, cmd, 4  ,0xFFFF);
 }
-
 
 void Emm_V5_Clear_All_Angel(void)
 {
   Emm_V5_Clear_Angel(0x01);
-  HAL_Delay(1000);
+  HAL_Delay(10);
   Emm_V5_Clear_Angel(0x02);
-  HAL_Delay(1000);
+  HAL_Delay(10);
   Emm_V5_Clear_Angel(0x03);
-  HAL_Delay(1000);
+  HAL_Delay(10);
   Emm_V5_Clear_Angel(0x04);
-  HAL_Delay(1000);
+  HAL_Delay(10);
 
 }
 
@@ -1033,7 +797,6 @@ void Emm_V5_GetMotor_Status(uint8_t addr)
   cmd[3] = 0x6B; // 校验字节
 
   // 发送命令
-  // usart_SendCmd(cmd, 5);
 
   HAL_UART_Transmit(&huart1, cmd, 4  ,0xFFFF);
 

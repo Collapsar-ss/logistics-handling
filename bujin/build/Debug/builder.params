@@ -33,6 +33,8 @@
     ],
     "sourceList": [
         "Core/APP/app.c",
+        "Core/APP/car.c",
+        "Core/APP/task.c",
         "Core/BSP/Emm_V5.c",
         "Core/BSP/bsp.c",
         "Core/BSP/delay.c",

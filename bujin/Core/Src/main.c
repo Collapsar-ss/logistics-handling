@@ -28,9 +28,7 @@
 #include "stdio.h"
 #include "bsp.h"
 #include "app.h"
-
-// #include "stdio.h"
-
+#include "Emm_V5.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -43,10 +41,9 @@
 
 #define PACKET_TYPE_SHORT_HEADER 0x01
 #define PACKET_TYPE_LONG_HEADER 0x02
-
 #define SHORT_PACKET_LENGTH 6
 #define LONG_PACKET_LENGTH 10
-
+#define RASPI_DATE_TERMINATOR 0xFF
 #define RX_BUFFER_SIZE 6 // 数据位长度
 
 typedef enum
@@ -71,31 +68,25 @@ UART_ReceiveState receiveState;
 // 这个rxcmd1[4]目前没有使用，不会读取电机的反馈，到时候要看返回数据的话，就直接把数据通过串口3发送出去
 
 /// 电机控制串口
-// 这里接下来需要DMA接收数字型号，
 
 #define RXCMD1_DMA_SIZE 31
 uint8_t txcmd1[16];                  // 这个是用于给点击发送信号的，所以只要求16位数         // 要可能在开机的时候需要发送指令再次校准，这个到时候写一个专门的函数进行通讯协议
 uint8_t rxcmd1_dma[RXCMD1_DMA_SIZE]; //   实际上不需要使用这个，只要在。。。期间不打开DMA 就行了DMA 写入的缓冲区
 uint8_t rxcmd1_app[RXCMD1_DMA_SIZE]; // 应用程序读取的缓冲区
 
-//
 // 数据通信格式(任务码，x,y,z,状态)
 // 发送格式(状态，完成状态)
 // 上位机通信串口
-uint8_t rxcmd2[16];  // 串口2的数据 主要是不知道要接收什么数据，传输的数据就已经知道了，那就看看是不是没有使能吧（本来是uint6_t 4个，现在改一下）
-uint8_t txcmd_2[16]; // 和树莓派通信的。//最后还是要统一数据格式
-/// 远程调试川酷
-uint8_t rxcmd3[16];       // 测试远程串口的数据发送
-uint8_t txcmd3[16] = {0}; //
-// 我们这个没有串口4，串口5是imu
-// uint8_t rxcmd5[16];//陀螺仪的数据，主要是看角度
+uint8_t rxcmd2[16];  // 接收树莓派的数据
+uint8_t txcmd_2[16]; // 发送给树莓派的数据
 
-uint8_t rx_buffer[RX_BUFFER_SIZE]; // 数据缓冲区
-uint8_t rx_index = 0;              // 缓冲区索引
-uint8_t frame_header[2] = {0};     // 帧头缓冲区
-uint8_t frame_detected = 0;        // 帧头检测标志
-uint8_t data_ready = 0;            // 数据接收完成标志
 
+/// 远程调试串口
+uint8_t rxcmd3[16];       //接收远程串口的数据
+uint8_t txcmd3[16] = {0}; //发送给远程串口的数据
+
+
+// 陀螺仪串口
 #define RXCMD5_DMA_SIZE 33
 uint8_t txcmd5[RXCMD5_DMA_SIZE];          // 要可能在开机的时候需要发送指令再次校准，这个到时候写一个专门的函数进行通讯协议
 uint8_t rxcmd5_dma[RXCMD5_DMA_SIZE];      // DMA 写入的缓冲区
@@ -103,34 +94,16 @@ uint8_t rxcmd5_app[RXCMD5_DMA_SIZE];      // 应用程序读取的缓冲区
 volatile bool new_data_available = false; // 标志位，表示新数据是否可用
 
 uint8_t received_byte;
+Raspi_Date packet_var2; // 这就是设置一个中间变量，最后反正只要用packet1
+Raspi_Date *raspi_date = &packet_var2;
+
 // 用于检测跳变的omega
 float omega_1 = 0;
-
-//  uint8_t taskID=0x01,taskstate=0x00;//任务码的顺序，完成状态。
-//  txcmd2[0]=0x01;
-//  txcmd2[1]=taskID;
-//  txcmd2[2]=taskstate;
-//  txcmd2[3]=0xFF;//其实这个数据格式，就是直接模仿，格式完全一样，名字差异
-// uint8_t flag_reach[1] = {0};
-
-// int i = 0;
-//  int i = 0;
-// uint16_t rxcmd1Size = sizeof(rxcmd1);
-
-Packet1 packet_var1; // 这就是设置一个中间变量，最后反正只要用packet1
-Packet1 *packet1 = &packet_var1;
-Packet2 packet_var2; // 这就是设置一个中间变量，最后反正只要用packet1
-Packet2 *packet2 = &packet_var2;
-bool flag_jump = 0; // 这里记录一个用于函数自动跳转的变量，假设这个变量是1，那么在主程序中就不执行人物的更新
-// 这个变量是陀螺仪返回的角度。会在线程中循环读取和解算
-float omega = 0;
-float current_angle_speed = 0;
-uint32_t last_receive_hwt_time = 0;
+float omega = 0;//陀螺仪反馈的角度
+float current_angle_speed = 0;//陀螺仪反馈的角速度
+uint32_t last_receive_hwt_time = 0;//上一次接收陀螺仪数据的时间
 uint32_t last_reveive_motor_time = 0;//上一次接收电机数据的时间
 
-// #define RECEIVE_INTERVAL_MS  500  // 设定时间间隔阈值（毫秒）
-//  int i=0;
-//  uint8_t rxdata2,txdata2;
 
 /* USER CODE END PV */
 
@@ -204,21 +177,16 @@ int main(void)
 
   memset(rxcmd1_dma, 0, RXCMD1_DMA_SIZE);
 
-  ////现在是我们不去接受，到时候这里会需要卡住
-  /////////////while ( ! (packet2->taskID == 0x01 && packet2->taskstate == 0x00)  ) ;
 
-  // Emm_V5_Vel_Control_Self(0, 0, 2, 1);（这个好像是没有啥用的东西）
+
+  //stm32启动指令（发给树莓派）
   txcmd_2[0] = 0x00;
   txcmd_2[1] = 0x01;
-
   HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFFFF);
 
+  //归零陀螺仪
   omega_zero();
 
-  // packet2->taskID = 0x01;
-  // packet2->taskstate = 0x00;
-
-  /////在这里之后的东西，都是和
   /* USER CODE END 2 */
 
   /* Init scheduler */
@@ -232,10 +200,6 @@ int main(void)
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
 
-  /// 在这里写一个速度的指令，看能不能正确获取电机信息
-  Emm_V5_Vel_Control_Self(0x00, 0, 10, 1);
-  HAL_Delay(2000);
-
   while (1)
   {
     /* USER CODE END WHILE */
@@ -243,51 +207,6 @@ int main(void)
     /* USER CODE BEGIN 3 */
     // 假如开了线程之后就不会到这来啦
 
-    // task_sum(packet2);
-    // 这些地方就写下要测试的代码
-    //
-    // Move_To_Position(100, 0, 0, 200, 10 , 0.05, 500);
-    // Move_TransfromX(2000);
-    // Emm_V5_Vel_Control_Self(0x00, 100, 20, 0);
-    // Emm_V5_Pos_Control(1, 1, 20, 10, 3200, 1, 0); // λ��ģʽ����
-    // Emm_V5_Pos_Control_Self(1, 100, 20,2000, 0, 0);
-    // PIDController_reset(inner_PID_X);
-    // Move_To_Position_Z(  90,  50000000);
-    // send_four_cmd(1, 1 , 20, 10, 3200, 0, 1);
-    //  Emm_V5_Pos_Control(1, 1, 20, 10, 3200, 0, 1);
-    //  HAL_Delay(1);
-    //  Emm_V5_Pos_Control(2, 1, 20, 10, 3200, 0, 1);
-    //  HAL_Delay(1);
-    //  Emm_V5_Pos_Control(3, 1, 20, 10, 3200, 0, 1);
-    //  HAL_Delay(1);
-    //  Emm_V5_Pos_Control(4, 1, 20, 10, 3200, 0, 1);
-    // HAL_Delay(10);
-    // Emm_V5_Synchronous_motion(0);
-
-    // PIDController_reset(inner_PID_X);
-
-    // Move_To_Position_X(-2100, 500000);
-
-    // Emm_V5_Vel_Control_Self(0, 20, 5, 1);
-
-    // Move_To_Position_X(100, 500000000);
-
-    // Move_TransfromX(2000);
-
-    // Emm_V5_GetMotor_Status(1) ;
-
-    // 这里只向那个地址是1的地方读取了数据，有点幽默了
-
-    // Emm_V5_GetFOURMotor_Status(10);
-    // Emm_V5_Clear_All_Angel();
-
-    // Move_To_Position_XZ(1000,0,500000);
-
-    // Move_To_Position_X( 1000, 0);
-
-    // Move_To_Position_Y( -2000, 0);
-
-    // Move_To_Position_Z(180 , 5000);
 
     Move_To_Position_XZ(0 , 0, 90, 1000000);
 
@@ -415,17 +334,7 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
     }
 
     HAL_UART_Transmit(&huart5, rxcmd1_app, 1, 0xFFFF);
-
-    // HAL_UART_Transmit(&huart3, txBuffer_35, 4 , 0xFFFF);
-
-    // ConvertStatusToRawData(motor1_status, txBuffer_35 , 31);
-
-    // memcpy(txBuffer_35 ,motor1_status , sizeof(motor1_status));
-
-    // HAL_UART_Transmit(&huart3, txBuffer_35, 1, 0xFFFF);
-
     memset(rxcmd1_app, 0, RXCMD1_DMA_SIZE);
-
     HAL_UART_Receive_DMA(&huart1, rxcmd1_dma, RXCMD1_DMA_SIZE);
 
   }
@@ -461,13 +370,6 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
       }
     }
 
-    // memset(rxcmd5_dma, 0, RXCMD5_DMA_SIZE);
-
-    // 设置新数据可用标志
-    // new_data_available = true;
-
-    // if (data_ready)//new_data_available
-    // {\// 检查新数据是否可用
 
     for (int i = 0; i < RXCMD5_DMA_SIZE - 7; i++)
     {
@@ -574,73 +476,57 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
       // 在这里处理接收到的数据包
       if (rxcmd2[0] == PACKET_TYPE_SHORT_HEADER)
       {
-        // 处理短数据包
-        // 假设packet1结构体用于存储短数据包的信息
-        packet1->Identifier = rxcmd2[0];
-        packet1->order1_recieved = (rxcmd2[1] << 8) | rxcmd2[2];
-        packet1->order2_recieved = (rxcmd2[3] << 8) | rxcmd2[4];
+        if(rxcmd2[SHORT_PACKET_LENGTH -1] ==RASPI_DATE_TERMINATOR)
+        {   //收到回复
+            uint8_t Reply[1] = {0x00};
+            Reply[0] = 0xFF ;
+            HAL_UART_Transmit(&huart2, Reply,1,0xFFFF);
+            //解算order
+            uint16_t ref_order1_recieved = (rxcmd2[1] << 8) | rxcmd2[2];
+            uint16_t ref_order2_recieved = (rxcmd2[3] << 8) | rxcmd2[4];
 
-        // 解算逻辑（示例）
-        uint16_t ref_order1_recieved = packet1->order1_recieved;
-        uint16_t ref_order2_recieved = packet1->order2_recieved;
+            uint16_t ref_order1_recieved_original = ref_order1_recieved;
+            uint16_t ref_order2_recieved_original = ref_order2_recieved;
 
-        uint16_t ref_order1_recieved_original = ref_order1_recieved;
-        uint16_t ref_order2_recieved_original = ref_order2_recieved;
+            raspi_date->order1[2] = ref_order1_recieved % 10;
+            ref_order1_recieved /= 10;
+            raspi_date->order1[1] = ref_order1_recieved % 10;
+            ref_order1_recieved /= 10;
+            raspi_date->order1[0] = ref_order1_recieved;
 
-        // 假设要将订单号拆分成单个数字并存储到另一个结构体中
-        // 这里只是一个示例，实际解算逻辑可能不同
-        packet2->order1[2] = ref_order1_recieved % 10;
-        ref_order1_recieved /= 10;
-        packet2->order1[1] = ref_order1_recieved % 10;
-        ref_order1_recieved /= 10;
-        packet2->order1[0] = ref_order1_recieved;
-
-        packet2->order2[2] = ref_order2_recieved % 10;
-        ref_order2_recieved /= 10;
-        packet2->order2[1] = ref_order2_recieved % 10;
-        ref_order2_recieved /= 10;
-        packet2->order2[0] = ref_order2_recieved;
-
-        // 恢复原始的订单号
-        packet1->order1_recieved = ref_order1_recieved_original; // 注意：这里需要保存原始的ref_order1_recieved值，但在示例中未展示如何保存
-        packet1->order2_recieved = ref_order2_recieved_original;
-        // 由于我们在这里只是演示，所以实际上没有保存原始的ref_order1_recieved值，这会导致错误。
-        // 在实际应用中，你应该在解算之前保存原始值，或者在解算后不使用原始值。
-        // ��了简化示例，我们省略了保存和恢复原始值的步骤，并假设解算逻辑不需要它们。
-
-        // 注意：上面的代码存在逻辑错误，因为ref_order1_recieved_original并未在代码中定义或赋值。
-        // 正确的做法是在解算之前不使用任何会改变原始数据的操作，或者在使用后恢复原始数据。
-        // 但由于这里的重点是展示如何在中断中处理数据包，所以我们忽略了这些细节。
-
-        // 在实际应用中，你应该根据具体需求来处理这些数据，并确保数据的正确性和完整性。
-
-        // 设置终止符（如果需要的话）
-        packet1->Terminator = 0xFF; // 这取决于你的协议和数据包结构
+            raspi_date->order2[2] = ref_order2_recieved % 10;
+            ref_order2_recieved /= 10;
+            raspi_date->order2[1] = ref_order2_recieved % 10;
+            ref_order2_recieved /= 10;
+            raspi_date->order2[0] = ref_order2_recieved;
+        }
+        else
+        {
+            memset(rxcmd2, 0, sizeof(rxcmd2));
+        }
       }
       else if (rxcmd2[0] == PACKET_TYPE_LONG_HEADER)
       {
-        // 处理长数据包
-        // 假设packet2结构体用于存储长数据包的信息
-        ///
-        ///
-        /// 这里有个重大修改，和树莓派定义的xy方向相反，所以在输入的时候互相调整
-        /// 写代码的时候不需要考虑
-        packet2->Identifier = rxcmd2[0];
-        packet2->ref_y = (float)((rxcmd2[1] << 8) | rxcmd2[2]);
-        // 注意：下面的修正逻辑可能不正确，因为它依赖于未定义的变量和可能的错误假设。
-        // 你应该根据你的具体应用场景来修正这些值。
-        packet2->ref_y = packet2->ref_y * 640 / 1000; // 这个修正逻辑看起来是有问题的，因为ref_x还没有被赋值。
-        packet2->ref_x = (float)((rxcmd2[3] << 8) | rxcmd2[4]);
-        packet2->ref_x = packet2->ref_x * 480 / 1000; // 同样，这个修正逻辑也是有问题的。
-        packet2->ref_z = (int32_t)((rxcmd2[5] << 8) | rxcmd2[6]);
-        packet2->ref_z = packet2->ref_z - 26946; // 这个修正逻辑可能也是不正确的，取决于你的具体需求。
-        packet2->taskID = rxcmd2[7];
-        packet2->taskstate = rxcmd2[8];
-
-        // 设置���止符（如果需要的话）
-        packet2->Terminator = 0xFF; // 这取决于你的协议和数据包结构
+        if(rxcmd2[LONG_PACKET_LENGTH -1] ==RASPI_DATE_TERMINATOR)
+        {   //收到回复
+            uint8_t Reply[1] = {0x00};
+            Reply[0] = 0xFF ;
+            HAL_UART_Transmit(&huart2, Reply,1,0xFFFF);
+            //解算树莓派cmd数据
+            raspi_date->ref_y = (float)((rxcmd2[1] << 8) | rxcmd2[2]);
+            raspi_date->ref_y = raspi_date->ref_y * 640 / 1000; // 这个修正逻辑看起来是有问题的，因为ref_x还没有被赋值。
+            raspi_date->ref_x = (float)((rxcmd2[3] << 8) | rxcmd2[4]);
+            raspi_date->ref_x = raspi_date->ref_x * 480 / 1000; // 同样，这个修正逻辑也是有问题的。
+            raspi_date->ref_z = (int32_t)((rxcmd2[5] << 8) | rxcmd2[6]);
+            raspi_date->ref_z = raspi_date->ref_z - 26946; // 这个修正逻辑可能也是不正确的，取决于你的具体需求。
+            raspi_date->taskID = rxcmd2[7];
+            raspi_date->taskstate = rxcmd2[8];
+        }
+        else
+        {
+            memset(rxcmd2, 0, sizeof(rxcmd2));
+        }
       }
-
       // 准备接收下一个数据包
       receiveState = WAITING_FOR_HEADER;
       HAL_UART_Receive_IT(&huart2, rxcmd2, 1); // 开始等待新的帧头
@@ -648,21 +534,7 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
   }
 }
 
-// 这个函数没有啥必要，因为是接收指令后执行，很久之后才会传回去;
-// 所以串口2的触发应该就是一个动作指令循环执行完之后，进行txdata传输完成的指令
-//
-//
-//  之后动作执行完之后在直接在加上一个数据发送的指令就行txdata，也就是一个数字
-//  void HAL_UART_TxCpltCallback(UART_HandleTypeDef *huart)//有可能上�?个没玩，下一个就�?始了，所以要通过这个判断是否是发送完毕的
-//  {
 
-//   while(haurt2.gstate == HAL_UART_STATE_READY);//这里可以进行�?些防止锁死操�?
-//   if(huart->Instance == USART2)//但是商家自己的函数好像是直接修改了寄存器，所以应该是自动发�?�？
-//   {
-//     HAL_UART_Transmit_IT(&huart2,txdata,1);//这里应该要改成商家自己的出队函数，接受到的数据也不知道是个啥，就先不管了，只要发送数据了就行
-//   }
-
-// }
 
 /* USER CODE END 4 */
 
