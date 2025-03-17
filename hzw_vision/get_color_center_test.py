@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 from Cameracontrol import Cameracontrol
 import cv2
-from Servocontrol import Servocontrol
+# from Servocontrol import Servocontrol
 import time
 
 def test_get_color_center():
@@ -13,7 +13,7 @@ def test_get_color_center():
         
         while True:
             # 测试 get_color_center 功能
-            result = camera.get_color_center(2, duration=0.1)
+            result = camera.get_color_center(2, duration=0.02,MIN_AREA=32000,MAX_AREA=65000)
             
             # 打印返回结果
             print(f"结果: {result}")
@@ -32,5 +32,5 @@ def test_get_color_center():
         cv2.destroyAllWindows()
 
 if __name__ == "__main__":
-    servocontrol = Servocontrol()
+    # servocontrol = Servocontrol()
     test_get_color_center()

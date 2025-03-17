@@ -20,12 +20,12 @@ class Cameracontrol:
         self.frame=None
         if cam_mode == 0:
             try:
-                self.cap = cv2.VideoCapture(0, cv2.CAP_V4L2) 
+                self.cap = cv2.VideoCapture(0,cv2.CAP_DSHOW) 
                 if not self.cap.isOpened():
                     raise ValueError("camera not open")
                 self.cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc('M', 'J', 'P', 'G')) 
-                self.cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
-                self.cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)  
+                # self.cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
+                # self.cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)  
                 for _ in range(5):
                     ret, _ = self.cap.read()
                     time.sleep(0.1)
@@ -183,8 +183,8 @@ class Cameracontrol:
                 time.sleep(0.01)
                 continue    
             frame = cv2.cvtColor(image_array, cv2.COLOR_RGB2BGR)
-            alpha = 1.2  # �Աȶ�
-            beta = 10    # ����
+            alpha = 1.2  # 调整对比度
+            beta = 10    # 调整亮度
             frame = cv2.convertScaleAbs(frame, alpha=alpha, beta=beta)
             # 使用pyzbar库解码图像中的条码信息    
             # ret, frame = self.cap.read()
@@ -205,10 +205,11 @@ class Cameracontrol:
             for obj in decoded_objects:
                 data = obj.data.decode('utf-8')
                 self.Csi_cam.stop()
+                self.close_windows()
                 # 如果成功解码到条码，则返回识别到的字符串数据
                 return data
             # 查看扫码时的实时画面
-            # cv2.imshow('Camera Feed', frame)
+            cv2.imshow('Camera Feed', frame)
             if cv2.waitKey(1) & 0xFF == ord('q'):
                 break
 
@@ -238,13 +239,13 @@ class Cameracontrol:
         ret, frame = self.cap.read()
 
         if not ret or frame is None:
-            print("Failed to grab frame")
+            print("Failed to grab frame_1")
             return None, None, None, 0     
         while time.time() - start_time < duration:
             ret, frame = self.cap.read()
 
             if not ret or frame is None:
-                print("Failed to grab frame")
+                print("Failed to grab frame_2")
                 return None, None, None, 0
 
             frame = cv2.resize(frame, (640, 480))  # 设置分辨率
@@ -263,35 +264,28 @@ class Cameracontrol:
             red_opened = cv2.morphologyEx(red_blurred, cv2.MORPH_OPEN, red_kernel)
             red_closed = cv2.morphologyEx(red_opened, cv2.MORPH_CLOSE, red_kernel)
             # 查找红色物块轮廓
-            red_contours, _ = cv2.findContours(red_closed, method=cv2.RETR_TREE, mode=cv2.CHAIN_APPROX_SIMPLE)
+            red_contours, _ = cv2.findContours(red_closed, method=cv2.RETR_TREE, mode=cv2.CHAIN_APPROX_NONE)
             red_boxes = []
             red_scores = []
             for cnt in red_contours:
                 area = cv2.contourArea(cnt)
                 # print("red_area:",area)
-
-                if MIN_AREA < area < MAX_AREA:  # 过滤小和大的轮廓
+                # 计算轮廓的周长
+                if (MIN_AREA < area < MAX_AREA) :  # 过滤小和大的轮廓，并确保轮廓接近圆形
                     x, y, w, h = cv2.boundingRect(cnt)
                     x_center = (x + w / 2) / 640
                     y_center = (y + h / 2) / 480
                     color_coords_dict["red"].append((x_center, y_center))
 
-                    red_boxes.append([x, y, x + w, y + h])
-                    red_scores.append(area)
-
-            red_keep = self.non_max_suppression(np.array(red_boxes), np.array(red_scores), 0.5)
-            for i in red_keep:
-                x, y, xw, yh = red_boxes[i]
-                cv2.rectangle(frame, (x, y), (xw, yh), (0, 0, 255), 2)
-
-                # 在红色物块中心绘制小十字
-                x_center = (x + xw) / 2
-                y_center = (y + yh) / 2
-                cross_length = 5
-                cv2.line(frame, (int(x_center - cross_length), int(y_center)),
-                         (int(x_center + cross_length), int(y_center)), (0, 0, 255), 1)
-                cv2.line(frame, (int(x_center), int(y_center - cross_length)),
-                         (int(x_center), int(y_center + cross_length)), (0, 0, 255), 1)
+                    # 绘制轮廓而不是矩形框
+                    cv2.drawContours(frame, [cnt], 0, (0, 0, 255), 2)
+                    
+                    # # 在轮廓中心绘制小十字
+                    # cross_length = 5
+                    # cv2.line(frame, (int(x_center * 640 - cross_length), int(y_center * 480)),
+                    #          (int(x_center * 640 + cross_length), int(y_center * 480)), (0, 0, 255), 1)
+                    # cv2.line(frame, (int(x_center * 640), int(y_center * 480 - cross_length)),
+                    #          (int(x_center * 640), int(y_center * 480 + cross_length)), (0, 0, 255), 1)
 
             # 创建颜色掩膜并处理绿色物块
             green_mask = cv2.inRange(hsv, np.array(dim_green_min), np.array(dim_green_max))
@@ -309,7 +303,7 @@ class Cameracontrol:
             green_closed = (cv2.morphologyEx(sharpened_image, cv2.MORPH_CLOSE, green_kernel))
             # green_closed = (cv2.morphologyEx(green_closed, cv2.MORPH_CLOSE, green_kernel_2))
             # 查找绿色物块轮廓
-            green_contours, _ = cv2.findContours(green_closed, method=cv2.RETR_TREE, mode=cv2.CHAIN_APPROX_SIMPLE)
+            green_contours, _ = cv2.findContours(green_closed, method=cv2.RETR_TREE, mode=cv2.CHAIN_APPROX_NONE)
 
             green_boxes = []
             green_scores = []
@@ -321,23 +315,30 @@ class Cameracontrol:
                     x_center = (x + w / 2) / 640
                     y_center = (y + h / 2) / 480
                     color_coords_dict["green"].append((x_center, y_center))
-
+                    cv2.drawContours(frame, [cnt], 0, (0, 0, 255), 2)
+                    
+                    # 在轮廓中心绘制小十字
+                    # cross_length = 5
+                    # cv2.line(frame, (int(x_center * 640 - cross_length), int(y_center * 480)),
+                    #          (int(x_center * 640 + cross_length), int(y_center * 480)), (0, 0, 255), 1)
+                    # cv2.line(frame, (int(x_center * 640), int(y_center * 480 - cross_length)),
+                    #          (int(x_center * 640), int(y_center * 480 + cross_length)), (0, 0, 255), 1)
                     green_boxes.append([x, y, x + w, y + h])
                     green_scores.append(area)
 
             green_keep = self.non_max_suppression(np.array(green_boxes), np.array(green_scores), 0.5)
             for i in green_keep:
                 x, y, xw, yh = green_boxes[i]
-                cv2.rectangle(frame, (x, y), (xw, yh), (0, 128, 0), 2)
+                # cv2.rectangle(frame, (x, y), (xw, yh), (0, 128, 0), 2)
 
                 # 在绿色物块中心绘制小十字
                 x_center = (x + xw) / 2
                 y_center = (y + yh) / 2
                 cross_length = 5
-                cv2.line(frame, (int(x_center - cross_length), int(y_center)),
-                         (int(x_center + cross_length), int(y_center)), (0, 0, 255), 1)
-                cv2.line(frame, (int(x_center), int(y_center - cross_length)),
-                         (int(x_center), int(y_center + cross_length)), (0, 0, 255), 1)
+                # cv2.line(frame, (int(x_center - cross_length), int(y_center)),
+                #          (int(x_center + cross_length), int(y_center)), (0, 0, 255), 1)
+                # cv2.line(frame, (int(x_center), int(y_center - cross_length)),
+                #          (int(x_center), int(y_center + cross_length)), (0, 0, 255), 1)
 
             # 创建颜色掩膜并处理蓝色物块
             blue_mask = cv2.inRange(hsv, np.array(dim_blue_min), np.array(dim_blue_max))
@@ -365,23 +366,30 @@ class Cameracontrol:
                     x_center = (x + w / 2) / 640
                     y_center = (y + h / 2) / 480
                     color_coords_dict["blue"].append((x_center, y_center))
-
+                    cv2.drawContours(frame, [cnt], 0, (0, 0, 255), 2)
+                    
+                    # # 在轮廓中心绘制小十字
+                    # cross_length = 5
+                    # cv2.line(frame, (int(x_center * 640 - cross_length), int(y_center * 480)),
+                    #          (int(x_center * 640 + cross_length), int(y_center * 480)), (0, 0, 255), 1)
+                    # cv2.line(frame, (int(x_center * 640), int(y_center * 480 - cross_length)),
+                    #          (int(x_center * 640), int(y_center * 480 + cross_length)), (0, 0, 255), 1)
                     blue_boxes.append([x, y, x + w, y + h])
                     blue_scores.append(area)
 
             blue_keep = self.non_max_suppression(np.array(blue_boxes), np.array(blue_scores), 0.5)
             for i in blue_keep:
                 x, y, xw, yh = blue_boxes[i]
-                cv2.rectangle(frame, (x, y), (xw, yh), (255, 0, 0), 2)
+                # cv2.rectangle(frame, (x, y), (xw, yh), (255, 0, 0), 2)
 
                 # 在蓝色物块中心绘制小十字
                 x_center = (x + xw) / 2
                 y_center = (y + yh) / 2
                 cross_length = 5
-                cv2.line(frame, (int(x_center - cross_length), int(y_center)),
-                         (int(x_center + cross_length), int(y_center)), (0, 0, 255), )
-                cv2.line(frame, (int(x_center), int(y_center - cross_length)),
-                         (int(x_center), int(y_center + cross_length)), (0, 0, 255), 1)
+                # cv2.line(frame, (int(x_center - cross_length), int(y_center)),
+                #          (int(x_center + cross_length), int(y_center)), (0, 0, 255), )
+                # cv2.line(frame, (int(x_center), int(y_center - cross_length)),
+                #          (int(x_center), int(y_center + cross_length)), (0, 0, 255), 1)
 
             # cv2.imshow("Processed Frame", frame)
             if cv2.waitKey(1) & 0xFF == ord('q'):
@@ -398,6 +406,10 @@ class Cameracontrol:
                 avg_x = sum(x_coords) / len(x_coords)
                 avg_y = sum(y_coords) / len(y_coords)
                 average_coords_dict[color] = (avg_x, avg_y)
+                cv2.line(frame, (int(avg_x * 640 - cross_length), int(avg_y * 480)),
+                (int(avg_x * 640 + cross_length), int(avg_y * 480)), (0, 0, 255), 1)
+                cv2.line(frame, (int(avg_x * 640), int(avg_y * 480 - cross_length)),
+                (int(avg_x * 640), int(avg_y * 480 + cross_length)), (0, 0, 255), 1)     
 
         # 判断有没有识别到
         found_flag = 0
@@ -464,8 +476,9 @@ class Cameracontrol:
         包含指定颜色的坐标列表（如果检测到指定颜色）、found_flag（是否检测到指定颜色）、still_flag（是否有静止物块）
         """
         color_coords_dict, frame, found_flag, still_flag = self.get_center(duration, still_threshold, MIN_AREA, MAX_AREA)
-        # cv2.imshow("colorcenter",frame)
-        # cv2.waitKey(1)
+        if(frame is not None):
+            cv2.imshow("colorcenter",frame)
+            cv2.waitKey(1)
         color_mapping = {
             1: "red",
             2: "green",
