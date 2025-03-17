@@ -120,5 +120,25 @@ void Publish_motor_speed(void);
 void CarMoveTo(float x, float y, float angle);
 
 
+/**
+ * @brief 实现小车在指定方向上的平移运动
+ * @param dirc：平移方向，机器人坐标系，0=X方向，1=Y方向
+ * @param v：平移速度，单位mm/s
+ * @param distance：平移距离，单位mm
+ * @param eA：角度控制精度，单位度
+ * @param pA：角度控制比例系数
+ */
+void CarTrans(int dirc, float v, float distance, float eA, float pA);
+
+
+/**
+ * @brief 实现小车的侧向漂移运动
+ * @param r：漂移半径，单位mm
+ * @param angle：漂移角度，单位度，正值为朝外漂移
+ * @param v：漂移速度，左为正，单位mm/s
+ */
+void CarDrift(float r, float angle, float v);
+// 辅助函数：符号函数
+float sign(float val);
 
 #endif

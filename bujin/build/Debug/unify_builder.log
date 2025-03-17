@@ -17214,3 +17214,1105 @@ These source files will be recompiled
 [2025-03-15 06:10:06]	[done]
 	build successfully !
 
+[2025-03-17 20:55:30]	[info] incremental build: 43 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\task.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\bsp.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\delay.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\fifo.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\dma.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\freertos.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\gpio.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_timebase_tim.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_it.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\system_stm32f4xx.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\usart.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_cortex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_exti.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ramfunc.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_gpio.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim_ex.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_uart.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS_V2\cmsis_os2.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\croutine.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\event_groups.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\list.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\GCC\ARM_CM4F\port.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\MemMang\heap_4.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\queue.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\stream_buffer.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\tasks.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\timers.c': compiler options has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\startup_stm32f407xx copy.s': compiler options has been changed.
+
+[2025-03-17 20:55:32]	compilation failed at : "c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\stream_buffer.c", exit code: 1
+command: 
+  "C:\Users\HZW\.eide\tools\gcc_arm\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -IDrivers/CMSIS -IMiddlewares -IMiddlewares/Third_Party/FreeRTOS -IMiddlewares/Third_Party -IMiddlewares/Third_Party/FreeRTOS/Source -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/portable -IMiddlewares/Third_Party/FreeRTOS/Source/portable/GCC -IMiddlewares/Third_Party/FreeRTOS/Source/portable/MemMang -IDrivers/STM32F4xx_HAL_Driver -IMiddlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.o -MMD ./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c
+   at unify_builder.Program.compileByMulThread(Int32 thrNum, CmdInfo[] cmds_, List`1 errLogs)
+   at unify_builder.Program.Main(String[] args_)
+---
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:147:11: error: unknown type name 'TaskHandle_t'
+  147 |  volatile TaskHandle_t xTaskWaitingToReceive; /* Holds the handle of a task waiting for data, or NULL if no tasks are waiting. */
+      |           ^~~~~~~~~~~~
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:148:11: error: unknown type name 'TaskHandle_t'
+  148 |  volatile TaskHandle_t xTaskWaitingToSend; /* Holds the handle of a task waiting to send data to a message buffer that is full. */
+      |           ^~~~~~~~~~~~
+In file included from Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h:56,
+                 from ./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:38:
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c: In function 'xStreamBufferGenericCreate':
+Core/Inc/FreeRTOSConfig.h:154:42: warning: implicit declaration of function 'taskDISABLE_INTERRUPTS'; did you mean 'portDISABLE_INTERRUPTS'? [-Wimplicit-function-declaration]
+  154 | #define configASSERT( x ) if ((x) == 0) {taskDISABLE_INTERRUPTS(); for( ;; );}
+      |                                          ^~~~~~~~~~~~~~~~~~~~~~
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:232:4: note: in expansion of macro 'configASSERT'
+  232 |    configASSERT( xBufferSizeBytes > sbBYTES_TO_STORE_MESSAGE_LENGTH );
+      |    ^~~~~~~~~~~~
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c: In function 'xStreamBufferReset':
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:412:2: warning: implicit declaration of function 'taskENTER_CRITICAL'; did you mean 'portENTER_CRITICAL'? [-Wimplicit-function-declaration]
+  412 |  taskENTER_CRITICAL();
+      |  ^~~~~~~~~~~~~~~~~~
+      |  portENTER_CRITICAL
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:414:45: warning: comparison between pointer and integer
+  414 |   if( pxStreamBuffer->xTaskWaitingToReceive == NULL )
+      |                                             ^~
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:416:43: warning: comparison between pointer and integer
+  416 |    if( pxStreamBuffer->xTaskWaitingToSend == NULL )
+      |                                           ^~
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:435:2: warning: implicit declaration of function 'taskEXIT_CRITICAL'; did you mean 'portEXIT_CRITICAL'? [-Wimplicit-function-declaration]
+  435 |  taskEXIT_CRITICAL();
+      |  ^~~~~~~~~~~~~~~~~
+      |  portEXIT_CRITICAL
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c: In function 'xStreamBufferSend':
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:514:1: error: unknown type name 'TimeOut_t'
+  514 | TimeOut_t xTimeOut;
+      | ^~~~~~~~~
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:537:3: warning: implicit declaration of function 'vTaskSetTimeOutState' [-Wimplicit-function-declaration]
+  537 |   vTaskSetTimeOutState( &xTimeOut );
+      |   ^~~~~~~~~~~~~~~~~~~~
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:550:15: warning: implicit declaration of function 'xTaskNotifyStateClear' [-Wimplicit-function-declaration]
+  550 |      ( void ) xTaskNotifyStateClear( NULL );
+      |               ^~~~~~~~~~~~~~~~~~~~~
+In file included from Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h:56,
+                 from ./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:38:
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:553:55: warning: comparison between pointer and integer
+  553 |      configASSERT( pxStreamBuffer->xTaskWaitingToSend == NULL );
+      |                                                       ^~
+Core/Inc/FreeRTOSConfig.h:154:32: note: in definition of macro 'configASSERT'
+  154 | #define configASSERT( x ) if ((x) == 0) {taskDISABLE_INTERRUPTS(); for( ;; );}
+      |                                ^
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:554:43: warning: implicit declaration of function 'xTaskGetCurrentTaskHandle'; did you mean 'INCLUDE_xTaskGetCurrentTaskHandle'? [-Wimplicit-function-declaration]
+  554 |      pxStreamBuffer->xTaskWaitingToSend = xTaskGetCurrentTaskHandle();
+      |                                           ^~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                           INCLUDE_xTaskGetCurrentTaskHandle
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:565:13: warning: implicit declaration of function 'xTaskNotifyWait' [-Wimplicit-function-declaration]
+  565 |    ( void ) xTaskNotifyWait( ( uint32_t ) 0, ( uint32_t ) 0, NULL, xTicksToWait );
+      |             ^~~~~~~~~~~~~~~
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:566:39: warning: assignment to 'int' from 'void *' makes integer from pointer without a cast [-Wint-conversion]
+  566 |    pxStreamBuffer->xTaskWaitingToSend = NULL;
+      |                                       ^
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:568:12: warning: implicit declaration of function 'xTaskCheckForTimeOut' [-Wimplicit-function-declaration]
+  568 |   } while( xTaskCheckForTimeOut( &xTimeOut, &xTicksToWait ) == pdFALSE );
+      |            ^~~~~~~~~~~~~~~~~~~~
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:97:3: warning: implicit declaration of function 'vTaskSuspendAll' [-Wimplicit-function-declaration]
+   97 |   vTaskSuspendAll();                \
+      |   ^~~~~~~~~~~~~~~
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:593:4: note: in expansion of macro 'sbSEND_COMPLETED'
+  593 |    sbSEND_COMPLETED( pxStreamBuffer );
+      |    ^~~~~~~~~~~~~~~~
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:99:50: warning: comparison between pointer and integer
+   99 |    if( ( pxStreamBuffer )->xTaskWaitingToReceive != NULL )      \
+      |                                                  ^~
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:593:4: note: in expansion of macro 'sbSEND_COMPLETED'
+  593 |    sbSEND_COMPLETED( pxStreamBuffer );
+      |    ^~~~~~~~~~~~~~~~
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:101:14: warning: implicit declaration of function 'xTaskNotify' [-Wimplicit-function-declaration]
+  101 |     ( void ) xTaskNotify( ( pxStreamBuffer )->xTaskWaitingToReceive,  \
+      |              ^~~~~~~~~~~
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:593:4: note: in expansion of macro 'sbSEND_COMPLETED'
+  593 |    sbSEND_COMPLETED( pxStreamBuffer );
+      |    ^~~~~~~~~~~~~~~~
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:103:12: error: 'eNoAction' undeclared (first use in this function)
+  103 |            eNoAction );          \
+      |            ^~~~~~~~~
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:593:4: note: in expansion of macro 'sbSEND_COMPLETED'
+  593 |    sbSEND_COMPLETED( pxStreamBuffer );
+      |    ^~~~~~~~~~~~~~~~
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:103:12: note: each undeclared identifier is reported only once for each function it appears in
+  103 |            eNoAction );          \
+      |            ^~~~~~~~~
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:593:4: note: in expansion of macro 'sbSEND_COMPLETED'
+  593 |    sbSEND_COMPLETED( pxStreamBuffer );
+      |    ^~~~~~~~~~~~~~~~
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:104:47: warning: assignment to 'int' from 'void *' makes integer from pointer without a cast [-Wint-conversion]
+  104 |     ( pxStreamBuffer )->xTaskWaitingToReceive = NULL;      \
+      |                                               ^
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:593:4: note: in expansion of macro 'sbSEND_COMPLETED'
+  593 |    sbSEND_COMPLETED( pxStreamBuffer );
+      |    ^~~~~~~~~~~~~~~~
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:107:12: warning: implicit declaration of function 'xTaskResumeAll' [-Wimplicit-function-declaration]
+  107 |   ( void ) xTaskResumeAll();
+      |            ^~~~~~~~~~~~~~
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:593:4: note: in expansion of macro 'sbSEND_COMPLETED'
+  593 |    sbSEND_COMPLETED( pxStreamBuffer );
+      |    ^~~~~~~~~~~~~~~~
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c: In function 'xStreamBufferSendFromISR':
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:117:50: warning: comparison between pointer and integer
+  117 |    if( ( pxStreamBuffer )->xTaskWaitingToReceive != NULL )      \
+      |                                                  ^~
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:643:4: note: in expansion of macro 'sbSEND_COMPLETE_FROM_ISR'
+  643 |    sbSEND_COMPLETE_FROM_ISR( pxStreamBuffer, pxHigherPriorityTaskWoken );
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:119:14: warning: implicit declaration of function 'xTaskNotifyFromISR' [-Wimplicit-function-declaration]
+  119 |     ( void ) xTaskNotifyFromISR( ( pxStreamBuffer )->xTaskWaitingToReceive, \
+      |              ^~~~~~~~~~~~~~~~~~
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:643:4: note: in expansion of macro 'sbSEND_COMPLETE_FROM_ISR'
+  643 |    sbSEND_COMPLETE_FROM_ISR( pxStreamBuffer, pxHigherPriorityTaskWoken );
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:121:13: error: 'eNoAction' undeclared (first use in this function)
+  121 |             eNoAction,         \
+      |             ^~~~~~~~~
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:643:4: note: in expansion of macro 'sbSEND_COMPLETE_FROM_ISR'
+  643 |    sbSEND_COMPLETE_FROM_ISR( pxStreamBuffer, pxHigherPriorityTaskWoken );
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:123:47: warning: assignment to 'int' from 'void *' makes integer from pointer without a cast [-Wint-conversion]
+  123 |     ( pxStreamBuffer )->xTaskWaitingToReceive = NULL;      \
+      |                                               ^
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:643:4: note: in expansion of macro 'sbSEND_COMPLETE_FROM_ISR'
+  643 |    sbSEND_COMPLETE_FROM_ISR( pxStreamBuffer, pxHigherPriorityTaskWoken );
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~
+In file included from Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h:56,
+                 from ./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:38:
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c: In function 'xStreamBufferReceive':
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:757:57: warning: comparison between pointer and integer
+  757 |     configASSERT( pxStreamBuffer->xTaskWaitingToReceive == NULL );
+      |                                                         ^~
+Core/Inc/FreeRTOSConfig.h:154:32: note: in definition of macro 'configASSERT'
+  154 | #define configASSERT( x ) if ((x) == 0) {taskDISABLE_INTERRUPTS(); for( ;; );}
+      |                                ^
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:772:42: warning: assignment to 'int' from 'void *' makes integer from pointer without a cast [-Wint-conversion]
+  772 |    pxStreamBuffer->xTaskWaitingToReceive = NULL;
+      |                                          ^
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:60:47: warning: comparison between pointer and integer
+   60 |    if( ( pxStreamBuffer )->xTaskWaitingToSend != NULL )      \
+      |                                               ^~
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:800:4: note: in expansion of macro 'sbRECEIVE_COMPLETED'
+  800 |    sbRECEIVE_COMPLETED( pxStreamBuffer );
+      |    ^~~~~~~~~~~~~~~~~~~
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:64:12: error: 'eNoAction' undeclared (first use in this function)
+   64 |            eNoAction );          \
+      |            ^~~~~~~~~
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:800:4: note: in expansion of macro 'sbRECEIVE_COMPLETED'
+  800 |    sbRECEIVE_COMPLETED( pxStreamBuffer );
+      |    ^~~~~~~~~~~~~~~~~~~
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:65:44: warning: assignment to 'int' from 'void *' makes integer from pointer without a cast [-Wint-conversion]
+   65 |     ( pxStreamBuffer )->xTaskWaitingToSend = NULL;       \
+      |                                            ^
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:800:4: note: in expansion of macro 'sbRECEIVE_COMPLETED'
+  800 |    sbRECEIVE_COMPLETED( pxStreamBuffer );
+      |    ^~~~~~~~~~~~~~~~~~~
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c: In function 'xStreamBufferReceiveFromISR':
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:79:47: warning: comparison between pointer and integer
+   79 |    if( ( pxStreamBuffer )->xTaskWaitingToSend != NULL )      \
+      |                                               ^~
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:900:4: note: in expansion of macro 'sbRECEIVE_COMPLETED_FROM_ISR'
+  900 |    sbRECEIVE_COMPLETED_FROM_ISR( pxStreamBuffer, pxHigherPriorityTaskWoken );
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:83:13: error: 'eNoAction' undeclared (first use in this function)
+   83 |             eNoAction,         \
+      |             ^~~~~~~~~
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:900:4: note: in expansion of macro 'sbRECEIVE_COMPLETED_FROM_ISR'
+  900 |    sbRECEIVE_COMPLETED_FROM_ISR( pxStreamBuffer, pxHigherPriorityTaskWoken );
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:85:44: warning: assignment to 'int' from 'void *' makes integer from pointer without a cast [-Wint-conversion]
+   85 |     ( pxStreamBuffer )->xTaskWaitingToSend = NULL;       \
+      |                                            ^
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:900:4: note: in expansion of macro 'sbRECEIVE_COMPLETED_FROM_ISR'
+  900 |    sbRECEIVE_COMPLETED_FROM_ISR( pxStreamBuffer, pxHigherPriorityTaskWoken );
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c: In function 'xStreamBufferSendCompletedFromISR':
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:1038:49: warning: comparison between pointer and integer
+ 1038 |   if( ( pxStreamBuffer )->xTaskWaitingToReceive != NULL )
+      |                                                 ^~
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:1042:12: error: 'eNoAction' undeclared (first use in this function)
+ 1042 |            eNoAction,
+      |            ^~~~~~~~~
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:1044:46: warning: assignment to 'int' from 'void *' makes integer from pointer without a cast [-Wint-conversion]
+ 1044 |    ( pxStreamBuffer )->xTaskWaitingToReceive = NULL;
+      |                                              ^
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c: In function 'xStreamBufferReceiveCompletedFromISR':
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:1068:46: warning: comparison between pointer and integer
+ 1068 |   if( ( pxStreamBuffer )->xTaskWaitingToSend != NULL )
+      |                                              ^~
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:1072:12: error: 'eNoAction' undeclared (first use in this function)
+ 1072 |            eNoAction,
+      |            ^~~~~~~~~
+./Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c:1074:43: warning: assignment to 'int' from 'void *' makes integer from pointer without a cast [-Wint-conversion]
+ 1074 |    ( pxStreamBuffer )->xTaskWaitingToSend = NULL;
+      |                                           ^
+
+[2025-03-17 20:56:50]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\stream_buffer.c': source file has been changed.
+
+[2025-03-17 20:56:51]	[done]
+	build successfully !
+
+[2025-03-17 20:57:45]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 20:57:46]	[done]
+	build successfully !
+
+[2025-03-17 20:59:15]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 20:59:15]	[done]
+	build successfully !
+
+[2025-03-17 20:59:30]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 20:59:31]	[done]
+	build successfully !
+
+[2025-03-17 20:59:51]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 20:59:52]	[done]
+	build successfully !
+
+[2025-03-17 21:00:10]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 21:00:11]	[done]
+	build successfully !
+
+[2025-03-17 21:00:55]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 21:00:56]	[done]
+	build successfully !
+
+[2025-03-17 21:01:50]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 21:01:51]	[done]
+	build successfully !
+
+[2025-03-17 21:04:19]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-17 21:04:20]	[done]
+	build successfully !
+
+[2025-03-17 21:06:49]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 21:06:49]	[done]
+	build successfully !
+
+[2025-03-17 21:07:44]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 21:07:45]	[done]
+	build successfully !
+
+[2025-03-17 21:09:16]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 21:09:17]	[done]
+	build successfully !
+
+[2025-03-17 21:10:04]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 21:10:04]	[done]
+	build successfully !
+
+[2025-03-17 21:10:53]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 21:10:53]	link failed !, exit code: 1
+   at unify_builder.Program.Main(String[] args_)
+---
+c:/users/hzw/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/Core/APP/car.o: in function `CarDrift':
+c:\Users\HZW\Desktop\logistics-handling\bujin/./Core/APP/car.c:1589: undefined reference to `sign'
+Memory region         Used Size  Region Size  %age Used
+             RAM:        3680 B       128 KB      2.81%
+          CCMRAM:          0 GB        64 KB      0.00%
+           FLASH:       23440 B       512 KB      4.47%
+collect2.exe: error: ld returned 1 exit status
+
+
+[2025-03-17 21:10:57]	link failed !, exit code: 1
+   at unify_builder.Program.Main(String[] args_)
+---
+c:/users/hzw/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/Core/APP/car.o: in function `CarDrift':
+c:\Users\HZW\Desktop\logistics-handling\bujin/./Core/APP/car.c:1589: undefined reference to `sign'
+Memory region         Used Size  Region Size  %age Used
+             RAM:        3680 B       128 KB      2.81%
+          CCMRAM:          0 GB        64 KB      0.00%
+           FLASH:       23440 B       512 KB      4.47%
+collect2.exe: error: ld returned 1 exit status
+
+
+[2025-03-17 21:11:07]	link failed !, exit code: 1
+   at unify_builder.Program.Main(String[] args_)
+---
+c:/users/hzw/.eide/tools/gcc_arm/bin/../lib/gcc/arm-none-eabi/10.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/Core/APP/car.o: in function `CarDrift':
+c:\Users\HZW\Desktop\logistics-handling\bujin/./Core/APP/car.c:1589: undefined reference to `sign'
+Memory region         Used Size  Region Size  %age Used
+             RAM:        3680 B       128 KB      2.81%
+          CCMRAM:          0 GB        64 KB      0.00%
+           FLASH:       23440 B       512 KB      4.47%
+collect2.exe: error: ld returned 1 exit status
+
+
+[2025-03-17 21:13:16]	[info] incremental build: 21 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\app.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\task.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\BSP\bsp.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\dma.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\freertos.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\gpio.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_it.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\usart.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS_V2\cmsis_os2.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\croutine.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\event_groups.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\GCC\ARM_CM4F\port.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\MemMang\heap_4.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\queue.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\stream_buffer.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\tasks.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\timers.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+
+[2025-03-17 21:13:18]	[done]
+	build successfully !
+
+[2025-03-17 21:13:55]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 21:13:56]	[done]
+	build successfully !
+
+[2025-03-17 21:14:03]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 21:14:03]	[done]
+	build successfully !
+
+[2025-03-17 21:14:19]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 21:14:20]	[done]
+	build successfully !
+
+[2025-03-17 21:14:45]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 21:14:46]	[done]
+	build successfully !
+
+[2025-03-17 21:15:11]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 21:15:11]	[done]
+	build successfully !
+
+[2025-03-17 21:15:55]	[done]
+	build successfully !
+
+[2025-03-17 21:40:59]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 21:41:00]	[done]
+	build successfully !
+
+[2025-03-17 21:43:27]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-17 21:43:28]	[done]
+	build successfully !
+
+[2025-03-17 21:47:23]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 21:47:24]	[done]
+	build successfully !
+
+[2025-03-17 21:47:44]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 21:47:44]	[done]
+	build successfully !
+
+[2025-03-17 21:47:50]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 21:47:51]	[done]
+	build successfully !
+
+[2025-03-17 21:52:09]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 21:52:10]	[done]
+	build successfully !
+
+[2025-03-17 21:52:26]	[done]
+	build successfully !
+
+[2025-03-17 21:54:04]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-17 21:54:05]	[done]
+	build successfully !
+
+[2025-03-17 21:55:57]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 21:55:57]	[done]
+	build successfully !
+
+[2025-03-17 21:56:30]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 21:56:31]	[done]
+	build successfully !
+
+[2025-03-17 21:57:40]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 21:57:41]	[done]
+	build successfully !
+
+[2025-03-17 21:59:09]	[done]
+	build successfully !
+
+[2025-03-17 21:59:52]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-17 21:59:53]	[done]
+	build successfully !
+
+[2025-03-17 22:01:35]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-17 22:01:36]	[done]
+	build successfully !
+
+[2025-03-17 22:03:15]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-17 22:03:15]	[done]
+	build successfully !
+
+[2025-03-17 22:03:45]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-17 22:03:45]	[done]
+	build successfully !
+
+[2025-03-17 22:06:29]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-17 22:06:30]	[done]
+	build successfully !
+
+[2025-03-17 22:07:03]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-17 22:07:04]	[done]
+	build successfully !
+
+[2025-03-17 22:07:53]	[done]
+	build successfully !
+
+[2025-03-17 22:08:20]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-17 22:08:21]	[done]
+	build successfully !
+
+[2025-03-17 22:09:59]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-17 22:10:00]	[done]
+	build successfully !
+
+[2025-03-17 22:11:26]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-17 22:11:27]	[done]
+	build successfully !
+
+[2025-03-17 22:12:35]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 22:12:35]	[done]
+	build successfully !
+
+[2025-03-17 22:13:26]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 22:13:27]	[done]
+	build successfully !
+
+[2025-03-17 22:13:30]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 22:13:30]	[done]
+	build successfully !
+
+[2025-03-17 22:14:08]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 22:14:08]	[done]
+	build successfully !
+
+[2025-03-17 22:14:27]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 22:14:28]	[done]
+	build successfully !
+
+[2025-03-17 22:23:31]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 22:23:32]	[done]
+	build successfully !
+
+[2025-03-17 22:26:58]	[done]
+	build successfully !
+
+[2025-03-17 22:33:47]	[done]
+	build successfully !
+
+[2025-03-17 22:34:32]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 22:34:32]	[done]
+	build successfully !
+
+[2025-03-17 22:35:13]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 22:35:14]	[done]
+	build successfully !
+
+[2025-03-17 22:39:10]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-17 22:39:11]	[done]
+	build successfully !
+
+[2025-03-17 22:39:39]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 22:39:40]	[done]
+	build successfully !
+
+[2025-03-17 22:41:19]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 22:41:20]	[done]
+	build successfully !
+
+[2025-03-17 22:44:12]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-17 22:44:13]	[done]
+	build successfully !
+
+[2025-03-17 22:45:46]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-17 22:45:46]	[done]
+	build successfully !
+
+[2025-03-17 22:46:21]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 22:46:22]	[done]
+	build successfully !
+
+[2025-03-17 22:46:29]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 22:46:29]	[done]
+	build successfully !
+
+[2025-03-17 22:47:13]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 22:47:14]	[done]
+	build successfully !
+
+[2025-03-17 22:57:49]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 22:57:51]	[done]
+	build successfully !
+
+[2025-03-17 22:58:08]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 22:58:08]	[done]
+	build successfully !
+
+[2025-03-17 22:58:51]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 22:58:52]	[done]
+	build successfully !
+
+[2025-03-17 22:59:42]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 22:59:43]	[done]
+	build successfully !
+
+[2025-03-17 23:00:13]	[done]
+	build successfully !
+
+[2025-03-17 23:00:39]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 23:00:40]	[done]
+	build successfully !
+
+[2025-03-17 23:01:17]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 23:01:18]	[done]
+	build successfully !
+
+[2025-03-17 23:05:09]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 23:05:10]	[done]
+	build successfully !
+
+[2025-03-17 23:05:57]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 23:05:58]	[done]
+	build successfully !
+
+[2025-03-17 23:06:28]	[done]
+	build successfully !
+
+[2025-03-17 23:06:38]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 23:06:39]	[done]
+	build successfully !
+
+[2025-03-17 23:06:55]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 23:06:56]	[done]
+	build successfully !
+
+[2025-03-17 23:07:12]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 23:07:12]	[done]
+	build successfully !
+
+[2025-03-17 23:07:35]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 23:07:36]	[done]
+	build successfully !
+
+[2025-03-17 23:07:51]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 23:07:52]	[done]
+	build successfully !
+
+[2025-03-17 23:07:58]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 23:07:58]	[done]
+	build successfully !
+
+[2025-03-17 23:08:20]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 23:08:21]	[done]
+	build successfully !
+
+[2025-03-17 23:08:39]	[done]
+	build successfully !
+
+[2025-03-17 23:09:06]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 23:09:07]	[done]
+	build successfully !
+
+[2025-03-17 23:09:23]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 23:09:24]	[done]
+	build successfully !
+
+[2025-03-17 23:10:38]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 23:10:39]	[done]
+	build successfully !
+
+[2025-03-17 23:10:54]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 23:10:54]	[done]
+	build successfully !
+
+[2025-03-17 23:11:14]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 23:11:15]	[done]
+	build successfully !
+
+[2025-03-17 23:12:05]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 23:12:06]	[done]
+	build successfully !
+
+[2025-03-17 23:12:42]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 23:12:43]	[done]
+	build successfully !
+
+[2025-03-17 23:13:36]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 23:13:37]	[done]
+	build successfully !
+
+[2025-03-17 23:16:25]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 23:16:25]	compilation failed at : "c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c", exit code: 1
+command: 
+  "C:\Users\HZW\.eide\tools\gcc_arm\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -IDrivers/CMSIS -IMiddlewares -IMiddlewares/Third_Party/FreeRTOS -IMiddlewares/Third_Party -IMiddlewares/Third_Party/FreeRTOS/Source -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/portable -IMiddlewares/Third_Party/FreeRTOS/Source/portable/GCC -IMiddlewares/Third_Party/FreeRTOS/Source/portable/MemMang -IDrivers/STM32F4xx_HAL_Driver -IMiddlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/car.o -MMD ./Core/APP/car.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/APP/car.c: In function 'Move_To_Position_Z':
+./Core/APP/car.c:1050:9: error: 'last_omega' undeclared (first use in this function); did you mean 'target_omega'?
+ 1050 |         last_omega = omega;
+      |         ^~~~~~~~~~
+      |         target_omega
+./Core/APP/car.c:1050:9: note: each undeclared identifier is reported only once for each function it appears in
+./Core/APP/car.c: In function 'Move_To_Position_XZ':
+./Core/APP/car.c:1208:14: warning: unused variable 'start_time' [-Wunused-variable]
+ 1208 |     uint32_t start_time = HAL_GetTick();
+      |              ^~~~~~~~~~
+./Core/APP/car.c: In function 'CarMoveTo':
+./Core/APP/car.c:1350:26: warning: unused variable 'delay_ms' [-Wunused-variable]
+ 1350 |                 uint32_t delay_ms = 5 ;
+      |                          ^~~~~~~~
+./Core/APP/car.c:1313:11: warning: unused variable 'stop' [-Wunused-variable]
+ 1313 |     float stop = 0.0f;
+      |           ^~~~
+./Core/APP/car.c: In function 'Move_To_Position_Z':
+./Core/APP/car.c:1052:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1052 | }
+      | ^
+./Core/APP/car.c: In function 'Move_To_Position_X':
+./Core/APP/car.c:1126:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1126 | }
+      | ^
+./Core/APP/car.c: In function 'Move_To_Position_Y':
+./Core/APP/car.c:1196:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1196 | }
+      | ^
+
+[2025-03-17 23:17:14]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 23:17:15]	[done]
+	build successfully !
+
+[2025-03-17 23:18:10]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 23:18:11]	[done]
+	build successfully !
+
+[2025-03-17 23:18:49]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-17 23:18:50]	[done]
+	build successfully !
+
+[2025-03-17 23:19:07]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 23:19:08]	[done]
+	build successfully !
+
+[2025-03-17 23:19:31]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 23:19:31]	[done]
+	build successfully !
+
+[2025-03-17 23:19:57]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 23:19:58]	[done]
+	build successfully !
+
+[2025-03-17 23:20:08]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 23:20:09]	[done]
+	build successfully !
+
+[2025-03-17 23:20:33]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 23:20:34]	[done]
+	build successfully !
+
+[2025-03-17 23:20:38]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 23:20:39]	[done]
+	build successfully !
+
+[2025-03-17 23:21:22]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-17 23:21:23]	[done]
+	build successfully !
+
+[2025-03-18 00:18:17]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-18 00:18:18]	[done]
+	build successfully !
+
+[2025-03-18 00:20:06]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-18 00:20:07]	[done]
+	build successfully !
+

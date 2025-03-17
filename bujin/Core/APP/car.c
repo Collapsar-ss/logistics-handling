@@ -304,7 +304,8 @@ void Publish_motor_speed(void)
 //停车  
 void Car_Stop(void)
 {
-    Emm_V5_Stop_Now(0,false);
+    // Emm_V5_Stop_Now(0,false);
+    Emm_V5_Vel_Control(0,0,0,150,0);
     car->car_mode = CAR_STOP;
 }
 
@@ -1020,10 +1021,10 @@ uint8_t Move_To_Position_Z(float target_omega, uint32_t TIMEOUT)
     {
         current_w = PID_calc_z(target_omega, outer_PID_omega_f);
 
-        float txBuffer_35_x[1] = {0};
-        txBuffer_35_x[0] = omega;
+        // float txBuffer_35_x[1] = {0};
+        // txBuffer_35_x[0] = omega;
 
-        SendMultiFloat2Vofa(txBuffer_35_x, 1);
+        // SendMultiFloat2Vofa(txBuffer_35_x, 1);
 
         // 麦轮运动学解算
         float Car_H = 1.67f;
@@ -1036,9 +1037,9 @@ uint8_t Move_To_Position_Z(float target_omega, uint32_t TIMEOUT)
         int16_t Vel4 = 4*(int16_t)(K_z * (+current_w * (Car_H / 2 + Car_W / 2)));
 
         // 后续代码完全不变
-        uint8_t acc = 50, snF = 1;
+        uint8_t acc = 150, snF = 1;
 
-        Emm_V5_Send_Four_Vel_Control(Vel1, Vel2, Vel3, Vel4, acc, snF, 5);
+        Emm_V5_Send_Four_Vel_Control(Vel1, Vel2, Vel3, Vel4, acc, snF, 3);
 
         if (HAL_GetTick() - basic_time >= TIMEOUT)
         {
@@ -1215,7 +1216,7 @@ void Move_To_Position_XZ(float target_position_x,float target_position_y, float 
         //计算出来的位移差值
         txBuffer_35_x[0] = target_position_x - car->current_map_position_x;
         //角度差值
-        txBuffer_35_x[1] = target_omega - omega;
+        txBuffer_35_x[1] = omega;
         
         txBuffer_35_x[2] = current_angle_speed ;
         txBuffer_35_x[3] = car->target_angle_speed ;
@@ -1452,4 +1453,235 @@ void CarMoveTo(float x, float y, float angle)
     PIDController_reset(inner_PID_X);
     PIDController_reset(inner_PID_Y);
     PIDController_reset(outer_PID_omega_f);
+}
+
+/**
+ * @brief 实现小车在指定方向上的平移运动
+ * @param dirc：平移方向，机器人坐标系，0=X方向，1=Y方向
+ * @param v：平移速度，单位mm/s
+ * @param distance：平移距离，单位mm
+ * @param eA：角度控制精度，单位度
+ * @param pA：角度控制比例系数
+ */
+void CarTrans(int dirc, float v, float distance, float eA, float pA)
+{
+    PIDController_reset(inner_PID_X);
+    PIDController_reset(inner_PID_Y);
+    PIDController_reset(outer_PID_omega_f);
+    Reset_Car_Status();
+    // 获取当前位置数据
+    Update_Car_Status(5);
+    // 记录初始角度和初始位置
+    float initial_angle = omega;
+    float initial_position_x = car->current_map_position_x;
+    float initial_position_y = car->current_map_position_y;
+    
+    // 计算初始位置和目标位置差
+    float travel_distance = 0.0f;
+    
+    // 初始化稳定计数器
+    uint16_t stability_counter = 0;
+    uint16_t stability_threshold = 3;
+    
+    while (1)
+    {
+        // 更新车辆状态
+        Update_Car_Status(5);
+        
+        // 计算已行驶距离
+        if (dirc == 0) { // X方向
+            travel_distance = fabs(car->current_map_position_x - initial_position_x);
+        } else { // Y方向
+            travel_distance = fabs(car->current_map_position_y - initial_position_y);
+        }
+        
+        // 检查是否到达目标距离
+        if (travel_distance >= distance)
+        {
+            stability_counter++;
+            if (stability_counter >= stability_threshold)
+            {
+                // 停车
+                Car_Stop();
+                break;
+            }
+        }
+        else
+        {
+            stability_counter = 0;
+        }
+        
+        // 计算角度误差
+        float angle_error = initial_angle - omega;
+        
+        // 角度误差修正（处理角度跨越±180度的情况）
+        if (angle_error > 180.0f) angle_error -= 360.0f;
+        if (angle_error < -180.0f) angle_error += 360.0f;
+        
+        // 调试信息
+        float txBuffer[4] = {
+            travel_distance, distance, angle_error, omega
+        };
+        SendMultiFloat2Vofa(txBuffer, 4);
+        
+        // 计算速度分量
+        float vx = 0.0f, vy = 0.0f;
+        if (dirc == 0) { // X方向
+            vx = v;
+            vy = 0;
+        } else { // Y方向
+            vx = 0;
+            vy = v;
+        }
+        
+        // 如果角度偏差大于阈值，启用角度控制
+        float target_angle_speed = 0.0f;
+        if (fabs(angle_error) > eA) {
+            target_angle_speed = pA * angle_error;
+        }
+        
+        // 转换到车体坐标系
+        float angle_rad = omega * PI / 180.0f;
+        car->target_map_Vx = vx * cosf(angle_rad) + vy * sinf(angle_rad);
+        car->target_map_Vy = -vx * sinf(angle_rad) + vy * cosf(angle_rad);
+        car->target_angle_speed = target_angle_speed;
+        
+        // 限幅
+        car->target_map_Vx = fmaxf(-500.0f, fminf(500.0f, car->target_map_Vx));
+        car->target_map_Vy = fmaxf(-500.0f, fminf(500.0f, car->target_map_Vy));
+        car->target_angle_speed = fmaxf(-70.0f, fminf(70.0f, car->target_angle_speed));
+        
+        // 发布控制命令
+        Publish_motor_speed();
+        
+        // 适当延时
+        HAL_Delay(5);
+    }
+    
+    // 重置PID控制器
+    PIDController_reset(inner_PID_X);
+    PIDController_reset(inner_PID_Y);
+    PIDController_reset(outer_PID_omega_f);
+}
+
+
+/**
+ * @brief 实现小车的侧向漂移运动
+ * @param r：漂移半径，单位mm
+ * @param angle：漂移角度，单位度
+ * @param v：漂移速度，左为正，单位mm/s
+ */
+void CarDrift(float r, float angle, float v)
+{
+    // 重置PID控制器和车辆状态
+    PIDController_reset(inner_PID_X);
+    PIDController_reset(inner_PID_Y);
+    PIDController_reset(outer_PID_omega_f);
+    Reset_Car_Status();
+    
+    
+    // 记录初始角度
+    float initial_angle = omega;
+    
+    // 计算角速度
+    float angular_velocity = v / r/pi*180.0f;
+    
+    // 设置车辆速度
+    car->target_car_Vx = 0;  // 漂移时向后移动
+    car->target_car_Vy = v;   // 无侧向初始速度
+    car->target_angle_speed = angular_velocity;
+    // 限幅
+    car->target_car_Vx = fmaxf(-500.0f, fminf(500.0f, car->target_car_Vx));
+    car->target_car_Vy = fmaxf(-500.0f, fminf(500.0f, car->target_car_Vy));
+    car->target_angle_speed = fmaxf(-70.0f, fminf(70.0f, car->target_angle_speed));
+    //根据car_speed计算motor_speed
+    float Car_H = 1.670f;//前后轮心距
+    float Car_W = 2.380f;//左右轮心距
+    float Kx = 1;
+    float Ky = 1;
+    float Kz = 1.74*1;//1.74将target和current单位统一
+    
+    car->target_Vel1 = Kx * car->target_car_Vx  - Ky * car->target_car_Vy+ Kz* (-car->target_angle_speed * (Car_H / 2 + Car_W / 2)) ;
+    car->target_Vel2 = Kx * car->target_car_Vx  + Ky * car->target_car_Vy+ Kz* (+car->target_angle_speed * (Car_H / 2 + Car_W / 2)) ;
+    car->target_Vel3 = Kx * car->target_car_Vx  + Ky * car->target_car_Vy+ Kz* (-car->target_angle_speed * (Car_H / 2 + Car_W / 2)) ;
+    car->target_Vel4 = Kx * car->target_car_Vx  - Ky * car->target_car_Vy+ Kz* (+car->target_angle_speed * (Car_H / 2 + Car_W / 2)) ;
+
+    uint8_t acc =150 ; 
+    bool snF = true ; 
+    uint32_t delay_ms = 5 ; 
+    Emm_V5_Send_Four_Vel_Control(car->target_Vel1 ,car->target_Vel2 ,car->target_Vel3 ,car->target_Vel4 , acc, snF, delay_ms  );
+    
+    // 主循环控制漂移过程
+    while (1)
+    {
+        
+        
+        // 判断是否达到目标漂移角度
+        if ((v * angle > 0 && (omega - initial_angle)> fabs(angle)) || 
+            (v * angle < 0 && (omega - initial_angle)< -fabs(angle)))
+        {
+            // 达到目标角度，停止漂移
+            Car_Stop();
+            break;
+            // while(1)
+            // {
+            //     float txBuffer[1] = {
+            //          omega
+            //     };
+            //     SendMultiFloat2Vofa(txBuffer, 1);
+            //     HAL_Delay(1);
+            // }
+        }
+    //     float txBuffer[1] = {
+    //         omega
+    //    };
+    //    SendMultiFloat2Vofa(txBuffer, 1);
+        // // 在漂移过程中持续更新控制
+        // car->target_car_Vx = 0;
+        // car->target_car_Vy = v;
+        // car->target_angle_speed = angular_velocity/pi*180.0f;
+        
+        // // 限幅
+        // car->target_car_Vx = fmaxf(-500.0f, fminf(500.0f, car->target_car_Vx));
+        // car->target_car_Vy = fmaxf(-500.0f, fminf(500.0f, car->target_car_Vy));
+        // car->target_angle_speed = fmaxf(-70.0f, fminf(70.0f, car->target_angle_speed));
+        
+        // //根据car_speed计算motor_speed
+        // float Car_H = 1.670f;//前后轮心距
+        // float Car_W = 2.380f;//左右轮心距
+        // float Kx = 1;
+        // float Ky = 1;
+        // float Kz = 1.74*1;//1.74将target和current单位统一
+        
+        // car->target_Vel1 = Kx * car->target_car_Vx  - Ky * car->target_car_Vy+ Kz* (-car->target_angle_speed * (Car_H / 2 + Car_W / 2)) ;
+        // car->target_Vel2 = Kx * car->target_car_Vx  + Ky * car->target_car_Vy+ Kz* (+car->target_angle_speed * (Car_H / 2 + Car_W / 2)) ;
+        // car->target_Vel3 = Kx * car->target_car_Vx  + Ky * car->target_car_Vy+ Kz* (-car->target_angle_speed * (Car_H / 2 + Car_W / 2)) ;
+        // car->target_Vel4 = Kx * car->target_car_Vx  - Ky * car->target_car_Vy+ Kz* (+car->target_angle_speed * (Car_H / 2 + Car_W / 2)) ;
+
+        // //线性平滑
+        // car->target_Vel1 = car->target_Vel1 *0.85 + car->current_Vel1 * 0.15;
+        // car->target_Vel2 = car->target_Vel2 *0.85 + car->current_Vel2 * 0.15;
+        // car->target_Vel3 = car->target_Vel3 *0.85 + car->current_Vel3 * 0.15;
+        // car->target_Vel4 = car->target_Vel4 *0.85 + car->current_Vel4 * 0.15;
+
+        // uint8_t acc =150 ; 
+        // bool snF = true ; 
+        // uint32_t delay_ms = 5 ; 
+        // Emm_V5_Send_Four_Vel_Control(car->target_Vel1 ,car->target_Vel2 ,car->target_Vel3 ,car->target_Vel4 , acc, snF, delay_ms  );
+
+        
+        // 适当延时
+        HAL_Delay(5);
+    }
+    
+    // 重置PID控制器
+    PIDController_reset(inner_PID_X);
+    PIDController_reset(inner_PID_Y);
+    PIDController_reset(outer_PID_omega_f);
+}
+// 辅助函数：符号函数
+float sign(float val) {
+    if (val > 0) return 1.0f;
+    if (val < 0) return -1.0f;
+    return 0.0f;
 }

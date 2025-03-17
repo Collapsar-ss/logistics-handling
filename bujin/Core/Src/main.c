@@ -177,15 +177,14 @@ int main(void)
 
   memset(rxcmd1_dma, 0, RXCMD1_DMA_SIZE);
 
-
+  bsp_Init();
+  app_init();
 
   //stm32启动指令（发给树莓派）
   txcmd_2[0] = 0x00;
   txcmd_2[1] = 0x01;
   HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFFFF);
   HAL_Delay(1000);
-
-  //归零陀螺仪
   /* USER CODE END 2 */
 
   /* Init scheduler */
@@ -206,16 +205,29 @@ int main(void)
     /* USER CODE BEGIN 3 */
     // 假如开了线程之后就不会到这来啦
 
-
-    // Move_To_Position_XZ(0 , 0, 90, 1000000);
+    // omega_zero();
+    // Move_To_Position_XZ(-900 , 0, 90, 1000000);
     // CarMoveTo(-800,-500,0);
-    CarMoveTo(-2000,0,0);
-    HAL_Delay(5000);
-    CarMoveTo(-1000,0,0);
+    // CarTrans(1,600,500,0.3,0.5);
+    CarDrift(360,83,-250);
+    // HAL_Delay(1000);
+    // CarDrift(380,80,300);
+    // Move_To_Position_Z(-90.0, 1000000);
+    // Move_To_Position_XZ(0 , 0, -90, 1000000);
+    
+    
+    // CarMoveTo(-2000,0,0);
+    // HAL_Delay(5000);
+    // CarMoveTo(-1000,0,0);
 
     // Move_To_Position_Z(-180 , 5000000);
-
-    
+//     while(1){
+//     float txBuffer[1] = {
+//     omega
+//  };
+//  SendMultiFloat2Vofa(txBuffer, 1);
+//  HAL_Delay(1);
+// }
 
     HAL_Delay(10000000);
   }
