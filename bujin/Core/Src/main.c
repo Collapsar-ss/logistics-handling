@@ -492,54 +492,56 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
       if (rxcmd2[0] == PACKET_TYPE_SHORT_HEADER)
       {
         if(rxcmd2[SHORT_PACKET_LENGTH -1] ==RASPI_DATE_TERMINATOR)
-        {   //收到回复
-            uint8_t Reply[1] = {0x00};
-            Reply[0] = 0xFF ;
-            HAL_UART_Transmit(&huart2, Reply,1,0xFFFF);
-            //解算order
-            uint16_t ref_order1_recieved = (rxcmd2[1] << 8) | rxcmd2[2];
-            uint16_t ref_order2_recieved = (rxcmd2[3] << 8) | rxcmd2[4];
+        {   //收到不回复
+            
+          //解算order
+          uint16_t ref_order1_recieved = (rxcmd2[1] << 8) | rxcmd2[2];
+          uint16_t ref_order2_recieved = (rxcmd2[3] << 8) | rxcmd2[4];
 
-            uint16_t ref_order1_recieved_original = ref_order1_recieved;
-            uint16_t ref_order2_recieved_original = ref_order2_recieved;
+          uint16_t ref_order1_recieved_original = ref_order1_recieved;
+          uint16_t ref_order2_recieved_original = ref_order2_recieved;
 
-            raspi_date->order1[2] = ref_order1_recieved % 10;
-            ref_order1_recieved /= 10;
-            raspi_date->order1[1] = ref_order1_recieved % 10;
-            ref_order1_recieved /= 10;
-            raspi_date->order1[0] = ref_order1_recieved;
+          raspi_date->order1[2] = ref_order1_recieved % 10;
+          ref_order1_recieved /= 10;
+          raspi_date->order1[1] = ref_order1_recieved % 10;
+          ref_order1_recieved /= 10;
+          raspi_date->order1[0] = ref_order1_recieved;
 
-            raspi_date->order2[2] = ref_order2_recieved % 10;
-            ref_order2_recieved /= 10;
-            raspi_date->order2[1] = ref_order2_recieved % 10;
-            ref_order2_recieved /= 10;
-            raspi_date->order2[0] = ref_order2_recieved;
+          raspi_date->order2[2] = ref_order2_recieved % 10;
+          ref_order2_recieved /= 10;
+          raspi_date->order2[1] = ref_order2_recieved % 10;
+          ref_order2_recieved /= 10;
+          raspi_date->order2[0] = ref_order2_recieved;
         }
         else
         {
-            memset(rxcmd2, 0, sizeof(rxcmd2));
+          // 收错回复
+          uint8_t Reply[1] = {0x00};
+          Reply[0] = 0xFF ;
+          HAL_UART_Transmit(&huart2, Reply,1,0xFFFF);
+          memset(rxcmd2, 0, sizeof(rxcmd2));
         }
       }
       else if (rxcmd2[0] == PACKET_TYPE_LONG_HEADER)
       {
         if(rxcmd2[LONG_PACKET_LENGTH -1] ==RASPI_DATE_TERMINATOR)
-        {   //收到回复
-            uint8_t Reply[1] = {0x00};
-            Reply[0] = 0xFF ;
-            HAL_UART_Transmit(&huart2, Reply,1,0xFFFF);
-            //解算树莓派cmd数据
-            raspi_date->ref_y = (float)((rxcmd2[1] << 8) | rxcmd2[2]);
-            raspi_date->ref_y = raspi_date->ref_y * 640 / 1000; // 这个修正逻辑看起来是有问题的，因为ref_x还没有被赋值。
-            raspi_date->ref_x = (float)((rxcmd2[3] << 8) | rxcmd2[4]);
-            raspi_date->ref_x = raspi_date->ref_x * 480 / 1000; // 同样，这个修正逻辑也是有问题的。
-            raspi_date->ref_z = (int32_t)((rxcmd2[5] << 8) | rxcmd2[6]);
-            raspi_date->ref_z = raspi_date->ref_z - 26946; // 这个修正逻辑可能也是不正确的，取决于你的具体需求。
-            raspi_date->taskID = rxcmd2[7];
-            raspi_date->taskstate = rxcmd2[8];
+        {   //收到不回复
+          //解算树莓派cmd数据
+          raspi_date->ref_y = (float)((rxcmd2[1] << 8) | rxcmd2[2]);
+          raspi_date->ref_y = raspi_date->ref_y * 640 / 1000; // 这个修正逻辑看起来是有问题的，因为ref_x还没有被赋值。
+          raspi_date->ref_x = (float)((rxcmd2[3] << 8) | rxcmd2[4]);
+          raspi_date->ref_x = raspi_date->ref_x * 480 / 1000; // 同样，这个修正逻辑也是有问题的。
+          raspi_date->ref_z = (int32_t)((rxcmd2[5] << 8) | rxcmd2[6]);
+          raspi_date->ref_z = raspi_date->ref_z - 26946; // 这个修正逻辑可能也是不正确的，取决于你的具体需求。
+          raspi_date->taskID = rxcmd2[7];
+          raspi_date->taskstate = rxcmd2[8];
         }
         else
         {
-            memset(rxcmd2, 0, sizeof(rxcmd2));
+          uint8_t Reply[1] = {0x00};
+          Reply[0] = 0xFF ;
+          HAL_UART_Transmit(&huart2, Reply,1,0xFFFF);
+          memset(rxcmd2, 0, sizeof(rxcmd2));
         }
       }
       // 准备接收下一个数据包
