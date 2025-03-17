@@ -44,41 +44,87 @@ class Uart:
         print("order_to_send:",order_to_send.hex())      #打印要发送的任务顺序
         self.uart.write(order_to_send)
 
-    def send_cmd(self, x, y, z, taskid, state, wait=True, timeout=10):
-        x_rounded = round(x, 3)
-        y_rounded = round(y, 3)
-        z_rounded = round(z, 3)
-        print("x: ",x_rounded," y: ",y_rounded," z: ",z_rounded)
+    def send_cmd(self, x, y, z, taskid, state, max_retries=3, timeout=0.005):
+        """
+        发送命令并处理可能的重试
+        
+        参数:
+            x, y, z: 坐标值
+            taskid: 任务 ID
+            state: 状态值
+            max_retries: 最大重试次数
+            timeout: 等待错误响应的超时时间
+            
+        返回:
+            bool: 是否成功发送（没有收到错误响应）
+        """
+        retry_count = 0
+        
+        while retry_count < max_retries:
+            # 清空接收缓冲区，确保不会读取到旧数据
+            self.uart.reset_input_buffer()
+            
+            # 准备命令数据
+            x_rounded = round(x, 3)
+            y_rounded = round(y, 3)
+            z_rounded = round(z, 3)
+            print("x: ", x_rounded, " y: ", y_rounded, " z: ", z_rounded)
 
-        # 再乘以1000
-        x = int(x_rounded * 1000)
-        y = int(y_rounded * 1000) 
-        z = int(z_rounded * 1000)
-        z =z+26946       
-        if(z<=0):
-            z = 0
-        if(z>=65535):
-            z=65535
-        identifier = bytes([0x02])
-        end_indentifier = bytes([0xFF])
-        packed_x = struct.pack('>H', x)
-        packed_y = struct.pack('>H', y)
-        packed_z = struct.pack('>H', z)        
-        packed_taskid = struct.pack('>B', taskid)
-        packed_state = struct.pack('>B', state)
-        cmd_to_send = identifier+ packed_x+ packed_y+ packed_z+ packed_taskid+ packed_state+ end_indentifier       
-        print("cmd_to_send:",cmd_to_send.hex())   #打印要发送的指令
-        self.uart.write(cmd_to_send)    
-        # time.sleep(0.05)  # 避免单片机清零不及时
-        # if wait is True:
-        #     self.wait_for_32_ack(timeout, task_id)
+            # 再乘以1000
+            x_val = int(x_rounded * 1000)
+            y_val = int(y_rounded * 1000) 
+            z_val = int(z_rounded * 1000)
+            z_val = z_val + 26946       
+            if(z_val <= 0):
+                z_val = 0
+            if(z_val >= 65535):
+                z_val = 65535
+                
+            identifier = bytes([0x02])
+            end_identifier = bytes([0xFF])
+            packed_x = struct.pack('>H', x_val)
+            packed_y = struct.pack('>H', y_val)
+            packed_z = struct.pack('>H', z_val)        
+            packed_taskid = struct.pack('>B', taskid)
+            packed_state = struct.pack('>B', state)
+            cmd_to_send = identifier + packed_x + packed_y + packed_z + packed_taskid + packed_state + end_identifier       
+            
+            print("cmd_to_send:", cmd_to_send.hex())
+            self.uart.write(cmd_to_send)
+            
+            # 等待一段时间，看是否收到错误响应
+            start_time = time.time()
+            error_received = False
+            
+            while (time.time() - start_time) < timeout:
+                if self.uart.in_waiting > 0:
+                    response = self.uart.read(self.uart.in_waiting)
+                    if 0xFF in response:  # 检查是否收到错误标志
+                        print(f"收到错误响应0xFF,重试中...")
+                        error_received = True
+                        break
+                time.sleep(0.01)  # 短暂休眠以避免 CPU 占用过高
+            
+            # 如果没有收到错误响应，认为发送成功
+            if not error_received:
+                #stm32正常接收
+                return True
+            
+            # 收到错误响应，重试
+            retry_count += 1
+            if retry_count < max_retries:
+                print(f"重试发送命令 ({retry_count}/{max_retries})...")
+                time.sleep(0.1)  # 短暂延时后重试
+        
+        print(f"发送命令失败，已重试 {max_retries} 次")
+        return False
     def update_color_center2stm(self, task_id, color_id, cam:Cameracontrol):
         while True:
             if self.stop_event and self.stop_event.is_set():  # 检查停止事件是否被设置
                 break
             try:
                 x, y= cam.update_color_center(color_id)
-                z = cam.get_angle()
+                z = 0#stm32使用陀螺仪的数据
 
                 if((x!=None)&(z!=None)):
                     self.send_cmd(x, y, z, task_id, 0)
