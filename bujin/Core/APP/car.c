@@ -88,13 +88,13 @@ void initializePIDController(void)
     outer_PID_omega_f = (PIDController *)malloc(sizeof(PIDController));
     if (outer_PID_omega_f != NULL)
     {
-        outer_PID_omega_f->kp = 6.5f / 10.345f; // 原值: 3.8f//改成目前这样，还算行吧，只能说
-        outer_PID_omega_f->ki = 0.0f / 10.345f; // 原值: 0.0f
-        outer_PID_omega_f->kd = 3.0f / 10.345f; // 原值: 0.2f
-        outer_PID_omega_f->dt = 0.032f;         // dt 不需要调整
-        outer_PID_omega_f->integral = 0.0f;     // 积分项初始值
-        outer_PID_omega_f->prev_error = 0.0f;   // 上一次误差初始值
-        outer_PID_omega_f->max_output = 90.0f;  // 原值: 300.0f
+        outer_PID_omega_f->kp = 14.4f / 10.345f;  // 原值: 3.8f//改成目前这样，还算行吧，只能说
+        outer_PID_omega_f->ki = 0.033f / 10.345f; // 原值: 0.0f
+        outer_PID_omega_f->kd = 24.0f / 10.345f;  // 原值: 0.2f
+        outer_PID_omega_f->dt = 0.062f;           // dt 不需要调整
+        outer_PID_omega_f->integral = 0.0f;       // 积分项初始值
+        outer_PID_omega_f->prev_error = 0.0f;     // 上一次误差初始值
+        outer_PID_omega_f->max_output = 1100.0f;  // 原值: 300.0f    再次的原来数值，90，听说这个数据就是耦合的很好的了
     }
 
     // 为inner_PID_X分配内存并初始化
@@ -102,13 +102,13 @@ void initializePIDController(void)
     if (inner_PID_X != NULL)
     {
         // 初始化 PID 参数
-        inner_PID_X->kp = 6.0f / 10.345f; // 比例增益1.5
-        inner_PID_X->ki = 0.0f / 10.345f; // 积分增益
-        inner_PID_X->kd = 2.0f / 10.345f; // 微分增益1.5
-        inner_PID_X->dt = 0.05f;          // 采样时间
-        inner_PID_X->integral = 0.0f;     // 积分项初始值
-        inner_PID_X->prev_error = 0.0f;   // 上一次误差初始值
-        inner_PID_X->max_output = 800.0f; // (现在通过转化变成了mm/s)
+        inner_PID_X->kp = 38.0f / 10.345f; // 比例增益1.5
+        inner_PID_X->ki = 0.2f / 10.345f;  // 积分增益
+        inner_PID_X->kd = 12.0f / 10.345f; // 微分增益1.5
+        inner_PID_X->dt = 0.05f;           // 采样时间
+        inner_PID_X->integral = 0.0f;      // 积分项初始值
+        inner_PID_X->prev_error = 0.0f;    // 上一次误差初始值
+        inner_PID_X->max_output = 800.0f;  // (现在通过转化变成了mm/s)
         // 这里最后还是需要转换成
     }
 
@@ -116,13 +116,13 @@ void initializePIDController(void)
     if (inner_PID_Y != NULL)
     {
         // 初始化 PID 参数
-        inner_PID_Y->kp = 6.0f / 10.345f;                         // 比例增益
-        inner_PID_Y->ki = 0.0f / 10.345f;                         // 积分增益
-        inner_PID_Y->kd = 2.0f / 10.345f;                        // 微分增益
-        inner_PID_Y->dt = 0.05f;                                  // 采样时间
-        inner_PID_Y->integral = 0.0f;                             // 积分项初始值
-        inner_PID_Y->prev_error = 0.0f;                           // 上一次误差初始值
-        inner_PID_Y->max_output = 800.0f ;// 输出限幅
+        inner_PID_Y->kp = 38.0f / 10.345f; // 比例增益
+        inner_PID_Y->ki = 0.2f / 10.345f;  // 积分增益
+        inner_PID_Y->kd = 12.0f / 10.345f; // 微分增益
+        inner_PID_Y->dt = 0.05f;           // 采样时间
+        inner_PID_Y->integral = 0.0f;      // 积分项初始值
+        inner_PID_Y->prev_error = 0.0f;    // 上一次误差初始值
+        inner_PID_Y->max_output = 800.0f;  // 输出限幅
     }
 }
 void PIDController_reset(PIDController *self)
@@ -274,7 +274,7 @@ void Publish_motor_speed(void)
     float Car_W = 2.380f;//左右轮心距
     float Kx = 1;
     float Ky = 1;
-    float Kz = 1.74*3;//1.74将target和current单位统一
+    float Kz = 1.74*1;//1.74将target和current单位统一
     
     car->target_Vel1 = Kx * car->target_car_Vx  - Ky * car->target_car_Vy+ Kz* (-car->target_angle_speed * (Car_H / 2 + Car_W / 2)) ;
     car->target_Vel2 = Kx * car->target_car_Vx  + Ky * car->target_car_Vy+ Kz* (+car->target_angle_speed * (Car_H / 2 + Car_W / 2)) ;
@@ -619,383 +619,289 @@ uint8_t Move_TransformXYZ_Micro(uint32_t TIMEOUT, float ref_omega)
 
 float PID_calc(float error_position, PIDController *PID)
 {
-    // 定义 PID 控制器（静态变量，确保状态持久化）
     static uint32_t last_call_time = 0;
     uint32_t current_time = HAL_GetTick();
-
-    // 如果是第一次调用
-    if (last_call_time == 0)
-    {
-        last_call_time = current_time;
-        return 0;
-    }
-
-    // 计算实际dt并用于PID计算
     float actual_dt = (current_time - last_call_time) / 1000.0f;
+    actual_dt = fmaxf(fminf(actual_dt, 0.1f), 0.005f);
     last_call_time = current_time;
     PID->dt = actual_dt;
 
-    //car->current_map_position_x = 0 ;
-
-
-        // 计算误差
-    // float error = target_position - car->current_map_position_x;
     float error = error_position;
+    float abs_error = fabsf(error);
 
-    
+    //===== 四阶巴特沃斯滤波（调整为8Hz截止频率） =====//
+    static float deriv_buf[4] = {0};
+    float raw_deriv = (error - PID->prev_error) / actual_dt;
+    float filtered_deriv = 0.032f * raw_deriv + 0.198f * deriv_buf[0] + 0.468f * deriv_buf[1] + 0.198f * deriv_buf[2] + 0.032f * deriv_buf[3];
+    memmove(&deriv_buf[1], deriv_buf, 3 * sizeof(float));
+    deriv_buf[0] = filtered_deriv;
 
+    //===== 增强型动态刚柔切换 =====//
+    float kp_ratio, kd_ratio;
+    if (abs_error > 100.0f)
+    { // 刚性模式
+        kp_ratio = 0.7f;
+        kd_ratio = 1.5f;
+    }
+    else
+    { // 柔性模式
+        // 修改增益曲线斜率（提升末端驱动力）
+        kp_ratio = 0.5f + 0.5f * (abs_error / 100.0f); // 原0.4→0.5
+        kd_ratio = 1.0f - 0.5f * (abs_error / 100.0f); // 原0.8→1.0
+    }
 
-    if (fabs(error) > 300.0f)
-    { // 大误差区不积分
-        PID->integral += 0;
+//===== 新增末端动力补偿 =====//
+#define DEADZONE_COMP 3.0f
+#define COMP_START 30.0f
+    float comp_term = 0.0f; // 在此处声明并初始化
+
+    if (abs_error < COMP_START)
+    {
+        // 动态增益重组
+        kp_ratio *= 1.0f + (COMP_START - abs_error) / COMP_START;
+        kd_ratio *= 1.0f - (COMP_START - abs_error) / COMP_START;
+
+        // 计算补偿量（需在此处赋值）
+        comp_term = (error > 0) ? DEADZONE_COMP : -DEADZONE_COMP;
+        comp_term *= (COMP_START - abs_error) / COMP_START;
+    }
+
+    //===== 输出合成（使用已声明的comp_term） =====//
+    float output = (PID->kp * kp_ratio) * error + (PID->kd * kd_ratio) * filtered_deriv + comp_term; // 此处可正常访问
+
+    //===== 条件积分模块 =====//
+    if (fabsf(error) < 7.5f)                     // 直接按照积分模块去那啥咯
+    {                                            // 仅在误差<目标值的5%时激活
+        PID->integral += error * PID->dt * 0.3f; // Ki=0.3
+
+        // 积分限幅（限制在最大输出的10%）
+        float max_integral = PID->max_output * 0.1f / 0.3f; // 反算限幅
+        PID->integral = fmaxf(fminf(PID->integral, max_integral), -max_integral);
     }
     else
     {
-        // 添加速度方向判断（减速阶段停止积分）
-        if (error * PID->prev_error > 0)
-        { // 误差方向未变
-            PID->integral += error * PID->dt * 0.3f;
-        }
-    }
-    // 添加积分限幅
-    if (PID->ki != 0.0f)
-    { // 避免除零错误
-        float integral_limit = PID->max_output / PID->ki;
-        if (PID->integral > integral_limit)
-            PID->integral = integral_limit;
-        else if (PID->integral < -integral_limit)
-            PID->integral = -integral_limit;
-    }
-    // 积分增益动态调整
-    float i_gain = PID->ki;
-    if (fabs(error) < 50.0f && fabs(error) > 10.0f) /// 小误差范围也需要进行修改     3  0.3
-    {
-        // 在小误差范围内增强积分作用
-        i_gain = PID->ki * 1.5f;
-    }
-    // 计算微分项（含滤波）
-    static float last_derivative = 0;
-    float derivative = (error - PID->prev_error) / PID->dt;
-    derivative = 0.5f * derivative + 0.5f * last_derivative;
-    last_derivative = derivative;
-
-    // 根据误差大小动态调整参数
-    float abs_error = fabs(error);
-    float dynamic_kp, dynamic_kd;
-
-    if (abs_error > 800.0f) /// 这里的“大”误差范围需要得到去欸的那个   5.0
-    {
-        // 大误差区域
-        dynamic_kp = PID->kp * 0.8f;  // 保持原始P
-        dynamic_kd = PID->kd * 1.15f; // 保持原始D
-    }
-    else if (abs_error > 300.0f) /// 这里的“大”误差范围需要得到去欸的那个   5.0
-    {
-        // 大误差区域
-        dynamic_kp = PID->kp * 0.9f;  // 保持原始P
-        dynamic_kd = PID->kd * 1.10f; // 保持原始D
-    }
-    // 修改中等误差区参数（100~300mm）
-    else if (abs_error > 100.0f)
-    {
-        dynamic_kp = PID->kp * 0.8f; // 原1.1→0.8 （降低比例增益）
-        dynamic_kd = PID->kd * 1.5f; // 原1.0→1.5 （增强微分阻尼）
+        PID->integral *= 0.5f; // 快速释放历史积分
     }
 
-    // 调整减速预备区（50~100mm）
-    else if (abs_error > 50.0f)
+    // 合成输出（新增积分项）
+    output += PID->ki * PID->integral;
+
+    //===== 增强型安全限幅 =====//
+    static float last_output = 0.0f;
+    output = fmaxf(fminf(output, PID->max_output), -PID->max_output);
+    output = 0.6f * output + 0.4f * last_output; // 调整惯性系数
+    last_output = output;
+
+    //===== 末端微调防抖 =====//
+    if (abs_error < 5.0f)
     {
-        dynamic_kp = PID->kp * 0.6f; // 原1.2→0.6
-        dynamic_kd = PID->kd * 2.0f; // 原0.9→2.0
-    }
-    else if (abs_error > 5.0f) /// 这里“中”误差范围     3.0
-    {
-        //     // 中等误差区域
-        dynamic_kp = PID->kp * 1.2f; // 0.9
-        dynamic_kd = PID->kd * 0.9f; // 1.1
-    }
-    else
-    {
-        // 小误差区域 - 增强积分作用
-        dynamic_kp = PID->kp * 1.25f;
-        dynamic_kd = PID->kd * 0.8f;
+        output *= 0.3f; // 极近端输出衰减
     }
 
-    // 使用动态参数计算输出
-    float output = dynamic_kp * error + i_gain * PID->integral + dynamic_kd * derivative;
-
-    // 计算 PID 输出
-    // float output = PID->kp * error + PID->ki * PID->integral + PID->kd * derivative;
-
-    // 限幅输出，确保输出在合理范围内
-    if (output > PID->max_output)
-    {
-        output = PID->max_output;
-    }
-    else if (output < -PID->max_output)
-    {
-        output = -PID->max_output;
-    }
-    // 添加死区补偿
-    if (fabs(output) <  10.0f && fabs(error) > 3.0f)        ///死区限制，这个也要考虑
-    {
-        // 如果输出很小但误差存在，给一个最小输出
-        output = (error > 0) ?  5.0f :  -5.0f ;
-    }
-
-    // 更新上一次的误差
     PID->prev_error = error;
-
-    // car->target_map_Vx = output;
-
     return output;
 }
+
 float PID_calc_Y(float error_position, PIDController *PID)
 {
-    // 定义 PID 控制器（静态变量，确保状态持久化）
     static uint32_t last_call_time = 0;
     uint32_t current_time = HAL_GetTick();
-
-    // 如果是第一次调用
-    if (last_call_time == 0)
-    {
-        last_call_time = current_time;
-        return 0;
-    }
-
-    // 计算实际dt并用于PID计算
     float actual_dt = (current_time - last_call_time) / 1000.0f;
+    actual_dt = fmaxf(fminf(actual_dt, 0.1f), 0.005f);
     last_call_time = current_time;
     PID->dt = actual_dt;
 
-    //car->current_map_position_x = 0 ;
-
-
-        // 计算误差
-    // float error = target_position - car->current_map_position_x;
     float error = error_position;
+    float abs_error = fabsf(error);
+
+    //===== 四阶巴特沃斯滤波（调整为8Hz截止频率） =====//
+    static float deriv_buf[4] = {0};
+    float raw_deriv = (error - PID->prev_error) / actual_dt;
+    float filtered_deriv = 0.032f * raw_deriv + 0.198f * deriv_buf[0] + 0.468f * deriv_buf[1] + 0.198f * deriv_buf[2] + 0.032f * deriv_buf[3];
+    memmove(&deriv_buf[1], deriv_buf, 3 * sizeof(float));
+    deriv_buf[0] = filtered_deriv;
+
+    //===== 增强型动态刚柔切换 =====//
+    float kp_ratio, kd_ratio;
+    if (abs_error > 100.0f)
+    { // 刚性模式
+        kp_ratio = 0.7f;
+        kd_ratio = 1.5f;
+    }
+    else
+    { // 柔性模式
+        // 修改增益曲线斜率（提升末端驱动力）
+        kp_ratio = 0.5f + 0.5f * (abs_error / 100.0f); // 原0.4→0.5
+        kd_ratio = 1.0f - 0.5f * (abs_error / 100.0f); // 原0.8→1.0
+    }
+
+//===== 新增末端动力补偿 =====//
+#define DEADZONE_COMP 3.0f
+#define COMP_START 30.0f
+    float comp_term = 0.0f; // 在此处声明并初始化
+
+    if (abs_error < COMP_START)
+    {
+        // 动态增益重组
+        kp_ratio *= 1.0f + (COMP_START - abs_error) / COMP_START;
+        kd_ratio *= 1.0f - (COMP_START - abs_error) / COMP_START;
+
+        // 计算补偿量（需在此处赋值）
+        comp_term = (error > 0) ? DEADZONE_COMP : -DEADZONE_COMP;
+        comp_term *= (COMP_START - abs_error) / COMP_START;
+    }
+
+    //===== 输出合成（使用已声明的comp_term） =====//
+    float output = (PID->kp * kp_ratio) * error + (PID->kd * kd_ratio) * filtered_deriv + comp_term; // 此处可正常访问
+
+    //===== 条件积分模块 =====//
+    if (fabsf(error) < 7.5f)                     // 直接按照积分模块去那啥咯
+    {                                            // 仅在误差<目标值的5%时激活
+        PID->integral += error * PID->dt * 0.3f; // Ki=0.3
+
+        // 积分限幅（限制在最大输出的10%）
+        float max_integral = PID->max_output * 0.1f / 0.3f; // 反算限幅
+        PID->integral = fmaxf(fminf(PID->integral, max_integral), -max_integral);
+    }
+    else
+    {
+        PID->integral *= 0.5f; // 快速释放历史积分
+    }
+
+    // 合成输出（新增积分项）
+    output += PID->ki * PID->integral;
+
+    //===== 增强型安全限幅 =====//
+    static float last_output = 0.0f;
+    output = fmaxf(fminf(output, PID->max_output), -PID->max_output);
+    output = 0.6f * output + 0.4f * last_output; // 调整惯性系数
+    last_output = output;
+
+    //===== 末端微调防抖 =====//
+    if (abs_error < 5.0f)
+    {
+        output *= 0.3f; // 极近端输出衰减
+    }
+
+    PID->prev_error = error;
+    return output;
+}
+// 这里是角度环参数的保留，我先保存在这里，也不知道要干啥烦死了。
+
+float PID_calc_z(float target_position,float init_omega, PIDController *PID)
+{
+    static uint32_t last_call_time = 0;
+    static float deriv_buf[4] = {0};
+    static float prev_filtered = 0;
+    static float integral = 0;
+    static float prev_position = 0;
+    static float last_output = 0;
+
+    // 初始化逻辑
+    if (last_call_time == 0)
+    {
+        last_call_time = HAL_GetTick();
+        return 0;
+    }
+
+    float current_time = HAL_GetTick();
+    float dt = (current_time - last_call_time) / 1000.0f;
+    last_call_time = current_time;
+    float current_position = omega;
+    float error = target_position - current_position;
+    float output = 0;
+
+    /******************** 图像特征优化区 ▼▼▼ ​********************/
+    // ▲ V段优化：抑制初始速度衰减
+    float velocity = (current_position - prev_position) / dt;
+    float decay_factor = 1.0f - 0.35f * powf(fabs(velocity) / 180.0f, 0.55f);
+    float filtered_deriv = 0.032f * ((error - PID->prev_error) / dt) + 0.198f * deriv_buf[0] + 0.468f * deriv_buf[1] + 0.198f * deriv_buf[2] + 0.032f * deriv_buf[3];
+    filtered_deriv = 0.65f * decay_factor * (0.68f * filtered_deriv + 0.32f * prev_filtered);
+
+    // ▲ O-F段优化：增强中期动力
+    float dynamic_kp = PID->kp;
+    float dynamic_kd = PID->kd;
+
+    float active_ki = PID->ki;
+
+    /******************** 核心优化区 ▼▼▼ ​********************/
+    float error_ratio = fabs(error) / (fabs(target_position - init_omega) + 0.01f);
+
+    /******************** 新增稳态维持模块 ▼▼▼ ​********************/
+    // 当误差绝对值<3度且目标为0时激活稳态模式
+    if (fabs(error) < 10.0f && fabs(target_position - init_omega ) < 0.1f)
+    {
+        // 独立参数配置（与原有error_ratio逻辑解耦）
+        float steady_kp = PID->kp * 0.4; // 降比例增益防振荡
+        float steady_ki = PID->ki * 300 ; // 强化积分作用
+        float steady_kd = PID->kd * 0.3; // 降微分防噪声
+
+        // 速度预测前馈（抑制扰动）
+        float velocity = (current_position - prev_position) / dt;
+        float feedforward = -velocity * 0.8f; // 反向补偿速度扰动
+
+        // 带死区的积分控制（误差<0.5度时生效）
+        if (fabs(error) > 0.0f)
+        {
+            integral += steady_ki * error * dt;
+        }
+
+        // 积分限幅（max_output的15%）
+        integral = fmaxf(fminf(integral, PID->max_output * 0.15f),
+                         -PID->max_output * 0.15f);
+        PID->integral = integral;                 
+
+        // 合成输出
+        output = steady_kp * error + integral + steady_kd * filtered_deriv + feedforward;
+    }
+    else
+    {
+        // 动态增益控制（根据图像特征优化）
+        if (error_ratio > 0.4f)
+        {                               // 超调抑制区（对应图像陡峭上升段）
+            dynamic_kp = PID->kp * 0.6; // 主动降低比例增益40%
+            dynamic_kd = PID->kd * 2.2; // 强化微分阻尼
+            active_ki = PID->ki * 0.3;  // 抑制积分累积
+        }
+        else if (error_ratio > 0.15f)
+        {                               // 动态平衡区
+            dynamic_kp = PID->kp * 1.1; // 提升比例增益10%
+            dynamic_kd = PID->kd * 1.4; // 适度阻尼
+            active_ki = PID->ki * 0.9;  // 正常积分
+        }
+        else
+        {                                // 精密控制区
+            dynamic_kp = PID->kp * 0.95; // 微降比例防振荡
+            dynamic_kd = PID->kd * 0.7;  // 降低微分
+            active_ki = PID->ki * 1.6;   // 强化积分消除静差
+        }
+
+        // 计算输出
+        output = dynamic_kp * error + integral + dynamic_kd * filtered_deriv;
+
+        // 速度补偿（抑制中期减速）
+        if (error_ratio > 0.3f && velocity < 0.5f * (target_position - init_omega))
+        {
+            output += 0.3f * ((target_position - init_omega) - fabs(current_position));
+        }
+
+        // 梯度约束（优化）
+        output = fmaxf(fminf(output, last_output + PID->max_output * 0.1f),
+                   last_output - PID->max_output * 0.1f);
+    }
 
     
 
-
-    if (fabs(error) > 300.0f)
-    { // 大误差区不积分
-        PID->integral += 0;
-    }
-    else
-    {
-        // 添加速度方向判断（减速阶段停止积分）
-        if (error * PID->prev_error > 0)
-        { // 误差方向未变
-            PID->integral += error * PID->dt * 0.3f;
-        }
-    }
-    // 添加积分限幅
-    if (PID->ki != 0.0f)
-    { // 避免除零错误
-        float integral_limit = PID->max_output / PID->ki;
-        if (PID->integral > integral_limit)
-            PID->integral = integral_limit;
-        else if (PID->integral < -integral_limit)
-            PID->integral = -integral_limit;
-    }
-    // 积分增益动态调整
-    float i_gain = PID->ki;
-    if (fabs(error) < 50.0f && fabs(error) > 10.0f) /// 小误差范围也需要进行修改     3  0.3
-    {
-        // 在小误差范围内增强积分作用
-        i_gain = PID->ki * 1.5f;
-    }
-    // 计算微分项（含滤波）
-    static float last_derivative = 0;
-    float derivative = (error - PID->prev_error) / PID->dt;
-    derivative = 0.5f * derivative + 0.5f * last_derivative;
-    last_derivative = derivative;
-
-    // 根据误差大小动态调整参数
-    float abs_error = fabs(error);
-    float dynamic_kp, dynamic_kd;
-
-    if (abs_error > 800.0f) /// 这里的“大”误差范围需要得到去欸的那个   5.0
-    {
-        // 大误差区域
-        dynamic_kp = PID->kp * 0.8f;  // 保持原始P
-        dynamic_kd = PID->kd * 1.15f; // 保持原始D
-    }
-    else if (abs_error > 300.0f) /// 这里的“大”误差范围需要得到去欸的那个   5.0
-    {
-        // 大误差区域
-        dynamic_kp = PID->kp * 0.9f;  // 保持原始P
-        dynamic_kd = PID->kd * 1.10f; // 保持原始D
-    }
-    // 修改中等误差区参数（100~300mm）
-    else if (abs_error > 100.0f)
-    {
-        dynamic_kp = PID->kp * 0.8f; // 原1.1→0.8 （降低比例增益）
-        dynamic_kd = PID->kd * 1.5f; // 原1.0→1.5 （增强微分阻尼）
-    }
-
-    // 调整减速预备区（50~100mm）
-    else if (abs_error > 50.0f)
-    {
-        dynamic_kp = PID->kp * 0.6f; // 原1.2→0.6
-        dynamic_kd = PID->kd * 2.0f; // 原0.9→2.0
-    }
-    else if (abs_error > 5.0f) /// 这里“中”误差范围     3.0
-    {
-        //     // 中等误差区域
-        dynamic_kp = PID->kp * 1.2f; // 0.9
-        dynamic_kd = PID->kd * 0.9f; // 1.1
-    }
-    else
-    {
-        // 小误差区域 - 增强积分作用
-        dynamic_kp = PID->kp * 1.25f;
-        dynamic_kd = PID->kd * 0.8f;
-    }
-
-    // 使用动态参数计算输出
-    float output = dynamic_kp * error + i_gain * PID->integral + dynamic_kd * derivative;
-
-    // 计算 PID 输出
-    // float output = PID->kp * error + PID->ki * PID->integral + PID->kd * derivative;
-
-    // 限幅输出，确保输出在合理范围内
-    if (output > PID->max_output)
-    {
-        output = PID->max_output;
-    }
-    else if (output < -PID->max_output)
-    {
-        output = -PID->max_output;
-    }
-    // 添加死区补偿
-    if (fabs(output) <  10.0f && fabs(error) > 3.0f)        ///死区限制，这个也要考虑
-    {
-        // 如果输出很小但误差存在，给一个最小输出
-        output = (error > 0) ?  5.0f :  -5.0f ;
-    }
-
-    // 更新上一次的误差
+    // 状态更新
+    memmove(&deriv_buf[1], deriv_buf, 3 * sizeof(float));
+    deriv_buf[0] = filtered_deriv;
+    prev_filtered = filtered_deriv;
     PID->prev_error = error;
+    prev_position = current_position;
+    last_output = output;
 
-    // car->target_map_Vx = output;
-
-    return output;
+    return fmaxf(fminf(output, PID->max_output), -PID->max_output);
 }
-
-
-// 这里是角度环参数的保留，我先保存在这里，也不知道要干啥烦死了。
-
-float PID_calc_z(float target_position, PIDController *PID)
-{
-    // 定义 PID 控制器（静态变量，确保状态持久化）
-    static uint32_t last_call_time = 0;
-    uint32_t current_time = HAL_GetTick();
-
-    // 如果是第一次调用
-    if (last_call_time == 0)
-    {
-        last_call_time = current_time;
-        return 0;
-    }
-
-    // 计算实际dt并用于PID计算
-    float actual_dt = (current_time - last_call_time) / 1000.0f;
-    last_call_time = current_time;
-    PID->dt = actual_dt;
-
-    // 当前角度永远为零（根据需求）
-    float current_position = omega;
-
-    // 计算误差
-    float error = target_position - current_position;
-
-    // 计算积分项
-    if (fabs(error) > 85.0f)
-    {
-        // 大误差时不累积积分
-        PID->integral += 0;
-    }
-    else
-    {
-        // 小误差时才累积积分
-        PID->integral += error * PID->dt;
-    }
-    // 添加积分限幅
-    if (PID->ki != 0.0f)
-    { // 避免除零错误
-        float integral_limit = PID->max_output / PID->ki;
-        if (PID->integral > integral_limit)
-            PID->integral = integral_limit;
-        else if (PID->integral < -integral_limit)
-            PID->integral = -integral_limit;
-    }
-    // 积分增益动态调整
-    float i_gain = PID->ki;
-    if (fabs(error) < 3.0f && fabs(error) > 0.3f)
-    {
-        // 在小误差范围内增强积分作用
-        i_gain = PID->ki * 1.5f;
-    }
-    // 计算微分项（含滤波）
-    static float last_derivative = 0;
-    float derivative = (error - PID->prev_error) / PID->dt;
-    derivative = 0.8f * derivative + 0.2f * last_derivative;
-    last_derivative = derivative;
-
-    // 根据误差大小动态调整参数
-    float abs_error = fabs(error);
-    float dynamic_kp, dynamic_kd;
-
-    if (abs_error > 5.0f)
-    {
-        // 大误差区域
-        dynamic_kp = PID->kp * 0.8f;  // 保持原始P
-        dynamic_kd = PID->kd * 1.15f; // 保持原始D
-    }
-    else if (abs_error > 3.0f)
-    {
-        //     // 中等误差区域
-        dynamic_kp = PID->kp * 0.9f;
-        dynamic_kd = PID->kd * 1.1f;
-    }
-    else
-    {
-        // 小误差区域 - 增强积分作用
-        dynamic_kp = PID->kp * 1.1f;
-        dynamic_kd = PID->kd * 1.0f;
-    }
-
-    // 使用动态参数计算输出
-    float output = dynamic_kp * error + i_gain * PID->integral + dynamic_kd * derivative;
-
-    // 计算 PID 输出
-    // float output = PID->kp * error + PID->ki * PID->integral + PID->kd * derivative;
-
-    // 限幅输出，确保输出在合理范围内
-    if (output > PID->max_output)
-    {
-        output = PID->max_output;
-    }
-    else if (output < -PID->max_output)
-    {
-        output = -PID->max_output;
-    }
-    // 添加死区补偿
-    if (fabs(output) < 0.53827f && fabs(error) > 0.25f)
-    {
-        // 如果输出很小但误差存在，给一个最小输出
-        output = (error > 0) ? 0.53827f : -0.53827f;
-    }
-
-    // 更新上一次的误差
-    PID->prev_error = error;
-    //通过pid计算出车身需要达到的目标角速度
-
-    return output;
-}
-
 
 
 
@@ -1019,7 +925,7 @@ uint8_t Move_To_Position_Z(float target_omega, uint32_t TIMEOUT)
 
     while (1)
     {
-        current_w = PID_calc_z(target_omega, outer_PID_omega_f);
+        current_w = PID_calc_z(target_omega,0 ,outer_PID_omega_f);
 
         // float txBuffer_35_x[1] = {0};
         // txBuffer_35_x[0] = omega;
@@ -1196,42 +1102,52 @@ uint8_t Move_To_Position_Y(float target_distance_y, uint32_t TIMEOUT_y)
 }
 
 
-void Move_To_Position_XZ(float target_position_x,float target_position_y, float target_omega, uint32_t TIMEOUT)
+void Move_To_Position_XZ(float target_position_x, float target_position_y, float target_omega, uint32_t TIMEOUT)
 {
     Reset_Car_Status();
     Update_Car_Status(5);
     PIDController_reset(inner_PID_X);
     PIDController_reset(outer_PID_omega_f);
     PIDController_reset(inner_PID_Y);
+    //本次相对运动开始时候的角度
+    float init_omega = omega;
+
+
+    
 
     // 公共参数
     uint32_t start_time = HAL_GetTick();
 
     while (1)
     {
+
+        if(HAL_GetTick() - start_time >= 4000)
+        {
+            break ;
+        }
         Update_Car_Status(4);
 
-        //vofa监测
+        // vofa监测
         float txBuffer_35_x[26] = {0};
-        //计算出来的位移差值
+        // 计算出来的位移差值
         txBuffer_35_x[0] = target_position_x - car->current_map_position_x;
-        //角度差值
-        txBuffer_35_x[1] = omega;
-        
-        txBuffer_35_x[2] = current_angle_speed ;
-        txBuffer_35_x[3] = car->target_angle_speed ;
-        
+        // 角度差值
+        txBuffer_35_x[1] = target_omega - omega;
+
+        txBuffer_35_x[2] = current_angle_speed;
+        txBuffer_35_x[3] = car->target_angle_speed;
+
         txBuffer_35_x[4] = car->current_map_position_x;
         txBuffer_35_x[5] = car->current_map_Vx;
         txBuffer_35_x[6] = car->target_map_Vx;
         txBuffer_35_x[7] = car->current_car_Vx;
 
-        txBuffer_35_x[8] = car->current_map_position_y;
+        txBuffer_35_x[8] = target_position_y - car->current_map_position_y;
         txBuffer_35_x[9] = car->current_map_Vy;
         txBuffer_35_x[10] = car->target_map_Vy;
         txBuffer_35_x[11] = car->current_car_Vy;
 
-        txBuffer_35_x[12] = car->delta_car_position_x;  
+        txBuffer_35_x[12] = car->delta_car_position_x;
         txBuffer_35_x[13] = car->delta_car_position_y;
 
         txBuffer_35_x[14] = car->current_Vel1;
@@ -1251,23 +1167,22 @@ void Move_To_Position_XZ(float target_position_x,float target_position_y, float 
 
         SendMultiFloat2Vofa(txBuffer_35_x, 26);
 
-        //水平target_map_speed计算
-        car->target_map_Vx = PID_calc(target_position_x - car->current_map_position_x, inner_PID_X);  
-        car->target_map_Vy = PID_calc_Y(target_position_y - car->current_map_position_y, inner_PID_Y);  
+        // 水平target_map_speed计算
+        car->target_map_Vx = PID_calc(target_position_x - car->current_map_position_x, inner_PID_X);
+
+        car->target_map_Vy = PID_calc_Y(target_position_y - car->current_map_position_y, inner_PID_Y);
         // target_angle_speed计算
-        car->target_angle_speed = PID_calc_z(target_omega, outer_PID_omega_f); 
+
+        car->target_angle_speed = PID_calc_z(target_omega, init_omega, outer_PID_omega_f);
+
         // car->target_map_Vx = 500;
         // car->target_map_Vy =0;
         Publish_motor_speed();
-        
     }
     PIDController_reset(outer_PID_omega_f);
     PIDController_reset(inner_PID_X);
     PIDController_reset(inner_PID_Y);
-
-
 }
-
 
 // 定义指数非线性控制所需常量
 #define PI 3.14159265358979323846f

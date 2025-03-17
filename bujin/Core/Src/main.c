@@ -206,10 +206,10 @@ int main(void)
     // 假如开了线程之后就不会到这来啦
 
     // omega_zero();
-    // Move_To_Position_XZ(-900 , 0, 90, 1000000);
+    Move_To_Position_XZ(0 , -300, 0, 1000000);
     // CarMoveTo(-800,-500,0);
     // CarTrans(1,600,500,0.3,0.5);
-    CarDrift(360,83,-250);
+    // CarDrift(360,83,-250);
     // HAL_Delay(1000);
     // CarDrift(380,80,300);
     // Move_To_Position_Z(-90.0, 1000000);

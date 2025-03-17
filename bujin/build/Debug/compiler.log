@@ -25,24 +25,24 @@
 ./Core/Src/main.c:361:13: warning: unused variable 'txcmd_33' [-Wunused-variable]
   361 |     uint8_t txcmd_33[0] = {0};
       |             ^~~~~~~~
-./Core/Src/main.c:504:22: warning: unused variable 'ref_order2_recieved_original' [-Wunused-variable]
-  504 |             uint16_t ref_order2_recieved_original = ref_order2_recieved;
-      |                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
-./Core/Src/main.c:503:22: warning: unused variable 'ref_order1_recieved_original' [-Wunused-variable]
-  503 |             uint16_t ref_order1_recieved_original = ref_order1_recieved;
-      |                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
-./Core/Src/main.c:520:13: warning: incompatible implicit declaration of built-in function 'memset'
-  520 |             memset(rxcmd2, 0, sizeof(rxcmd2));
-      |             ^~~~~~
-./Core/Src/main.c:520:13: note: include '<string.h>' or provide a declaration of 'memset'
-./Core/Src/main.c:542:13: warning: incompatible implicit declaration of built-in function 'memset'
-  542 |             memset(rxcmd2, 0, sizeof(rxcmd2));
-      |             ^~~~~~
-./Core/Src/main.c:542:13: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/Src/main.c:502:20: warning: unused variable 'ref_order2_recieved_original' [-Wunused-variable]
+  502 |           uint16_t ref_order2_recieved_original = ref_order2_recieved;
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./Core/Src/main.c:501:20: warning: unused variable 'ref_order1_recieved_original' [-Wunused-variable]
+  501 |           uint16_t ref_order1_recieved_original = ref_order1_recieved;
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./Core/Src/main.c:522:11: warning: incompatible implicit declaration of built-in function 'memset'
+  522 |           memset(rxcmd2, 0, sizeof(rxcmd2));
+      |           ^~~~~~
+./Core/Src/main.c:522:11: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/Src/main.c:544:11: warning: incompatible implicit declaration of built-in function 'memset'
+  544 |           memset(rxcmd2, 0, sizeof(rxcmd2));
+      |           ^~~~~~
+./Core/Src/main.c:544:11: note: include '<string.h>' or provide a declaration of 'memset'
 
 >>> ld
 
 Memory region         Used Size  Region Size  %age Used
-             RAM:        3680 B       128 KB      2.81%
+             RAM:        3768 B       128 KB      2.87%
           CCMRAM:          0 GB        64 KB      0.00%
-           FLASH:       14572 B       512 KB      2.78%
+           FLASH:       27840 B       512 KB      5.31%

@@ -18316,3 +18316,117 @@ These source files will be recompiled
 [2025-03-18 00:20:07]	[done]
 	build successfully !
 
+[2025-03-18 05:39:49]	[info] incremental build: 3 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\list.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\include\portable.h' has been changed.
+
+[2025-03-18 05:39:49]	compilation failed at : "c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c", exit code: 1
+command: 
+  "C:\Users\HZW\.eide\tools\gcc_arm\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -IDrivers/CMSIS -IMiddlewares -IMiddlewares/Third_Party/FreeRTOS -IMiddlewares/Third_Party -IMiddlewares/Third_Party/FreeRTOS/Source -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/portable -IMiddlewares/Third_Party/FreeRTOS/Source/portable/GCC -IMiddlewares/Third_Party/FreeRTOS/Source/portable/MemMang -IDrivers/STM32F4xx_HAL_Driver -IMiddlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/car.o -MMD ./Core/APP/car.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/APP/car.c: In function 'PID_calc':
+./Core/APP/car.c:636:5: warning: implicit declaration of function 'memmove' [-Wimplicit-function-declaration]
+  636 |     memmove(&deriv_buf[1], deriv_buf, 3 * sizeof(float));
+      |     ^~~~~~~
+./Core/APP/car.c:636:5: warning: incompatible implicit declaration of built-in function 'memmove'
+./Core/APP/car.c:2:1: note: include '<string.h>' or provide a declaration of 'memmove'
+    1 | #include "car.h"
+  +++ |+#include <string.h>
+    2 | 
+./Core/APP/car.c: In function 'PID_calc_Y':
+./Core/APP/car.c:721:5: warning: incompatible implicit declaration of built-in function 'memmove'
+  721 |     memmove(&deriv_buf[1], deriv_buf, 3 * sizeof(float));
+      |     ^~~~~~~
+./Core/APP/car.c:721:5: note: include '<string.h>' or provide a declaration of 'memmove'
+./Core/APP/car.c: In function 'PID_calc_z':
+./Core/APP/car.c:896:5: warning: incompatible implicit declaration of built-in function 'memmove'
+  896 |     memmove(&deriv_buf[1], deriv_buf, 3 * sizeof(float));
+      |     ^~~~~~~
+./Core/APP/car.c:896:5: note: include '<string.h>' or provide a declaration of 'memmove'
+./Core/APP/car.c:825:11: warning: variable 'active_ki' set but not used [-Wunused-but-set-variable]
+  825 |     float active_ki = PID->ki;
+      |           ^~~~~~~~~
+./Core/APP/car.c: In function 'Move_To_Position_Z':
+./Core/APP/car.c:928:46: error: incompatible type for argument 2 of 'PID_calc_z'
+  928 |         current_w = PID_calc_z(target_omega, outer_PID_omega_f);
+      |                                              ^~~~~~~~~~~~~~~~~
+      |                                              |
+      |                                              PIDController *
+./Core/APP/car.c:791:46: note: expected 'float' but argument is of type 'PIDController *'
+  791 | float PID_calc_z(float target_position,float init_omega, PIDController *PID)
+      |                                        ~~~~~~^~~~~~~~~~
+./Core/APP/car.c:928:21: error: too few arguments to function 'PID_calc_z'
+  928 |         current_w = PID_calc_z(target_omega, outer_PID_omega_f);
+      |                     ^~~~~~~~~~
+./Core/APP/car.c:791:7: note: declared here
+  791 | float PID_calc_z(float target_position,float init_omega, PIDController *PID)
+      |       ^~~~~~~~~~
+./Core/APP/car.c:924:18: warning: variable 'last_omega' set but not used [-Wunused-but-set-variable]
+  924 |     static float last_omega = 0;
+      |                  ^~~~~~~~~~
+./Core/APP/car.c: In function 'CarMoveTo':
+./Core/APP/car.c:1265:26: warning: unused variable 'delay_ms' [-Wunused-variable]
+ 1265 |                 uint32_t delay_ms = 5 ;
+      |                          ^~~~~~~~
+./Core/APP/car.c:1228:11: warning: unused variable 'stop' [-Wunused-variable]
+ 1228 |     float stop = 0.0f;
+      |           ^~~~
+./Core/APP/car.c: In function 'Move_To_Position_Z':
+./Core/APP/car.c:958:1: warning: control reaches end of non-void function [-Wreturn-type]
+  958 | }
+      | ^
+./Core/APP/car.c: In function 'Move_To_Position_X':
+./Core/APP/car.c:1032:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1032 | }
+      | ^
+./Core/APP/car.c: In function 'Move_To_Position_Y':
+./Core/APP/car.c:1102:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1102 | }
+      | ^
+
+[2025-03-18 05:40:26]	[info] incremental build: 3 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\list.c': dependence 'c:\Users\HZW\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\include\portable.h' has been changed.
+
+[2025-03-18 05:40:27]	[done]
+	build successfully !
+
+[2025-03-18 05:41:24]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-18 05:41:25]	[done]
+	build successfully !
+
+[2025-03-18 05:41:43]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-18 05:41:43]	[done]
+	build successfully !
+
+[2025-03-18 05:42:55]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-18 05:42:55]	[done]
+	build successfully !
+
+[2025-03-18 05:43:46]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\HZW\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-18 05:43:46]	[done]
+	build successfully !
+
