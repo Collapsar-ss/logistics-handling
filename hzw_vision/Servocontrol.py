@@ -39,8 +39,8 @@ class Servocontrol:
         # 用于记录每个舵机上一次设置的角度
         self.last_angle_dict = {}
         self.step_size_dict = {
-            3: 2.5,  # 夹爪舵机
-            16: 3     # 储物盘舵机
+            3: 5,  # 夹爪舵机
+            9: 5     # 储物盘舵机
         }
         # 进行机械臂初始化操作
         # self.initialize_arm()
@@ -87,7 +87,7 @@ class Servocontrol:
         舵机中位校准功能（将当前位置自动校正为2048）
         
         参数:
-            id: 舵机ID (0-254)
+            id:舵机ID (1为旋转轴, 2为升降轴)
         """
         # 构建指令
         header = [0xFF, 0xFF]  # 包头
@@ -109,15 +109,15 @@ class Servocontrol:
         time.sleep(0.02)  # 等待指令执行
 
     
-    def FilterServo(self, id, target_position, target_speed=1000, acceleration=0):
+    def FilterServo(self, id, target_position, target_speed=2400, acceleration=0):
         """
         控制Filter舵机
         
         参数:
-            id: 舵机ID (1为旋转轴, 2为升降2048-5900)
+            id: 舵机ID (1为旋转轴2048-3630, 2为升降2048-5900)
             target_position: 目标位置 (一圈为0-4095)
-            acceleration: 加速度 (0-255)
             target_speed: 目标速度 (0-3400)
+            acceleration: 加速度 (0-255)
         """
         # 将角度转换为Filter舵机的位置值(0-4095)
         target_position = int(target_position)
