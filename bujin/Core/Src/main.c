@@ -103,6 +103,8 @@ float omega = 0;//陀螺仪反馈的角度
 float current_angle_speed = 0;//陀螺仪反馈的角速度
 uint32_t last_receive_hwt_time = 0;//上一次接收陀螺仪数据的时间
 uint32_t last_reveive_motor_time = 0;//上一次接收电机数据的时间
+int32_t cnt = 0 ;
+int32_t cnt2 = 0 ;
 
 
 /* USER CODE END PV */
@@ -185,6 +187,7 @@ int main(void)
   txcmd_2[1] = 0x01;
   HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFFFF);
   HAL_Delay(1000);
+  uint32_t test_time = HAL_GetTick();
   /* USER CODE END 2 */
 
   /* Init scheduler */
@@ -206,8 +209,7 @@ int main(void)
     // 假如开了线程之后就不会到这来啦
 
     // omega_zero();
-    Move_To_Position_XZ(0 , -300, 0, 1000000);
-    // CarMoveTo(-800,-500,0);
+    
     // CarTrans(1,600,500,0.3,0.5);
     // CarDrift(360,83,-250);
     // HAL_Delay(1000);
@@ -229,7 +231,73 @@ int main(void)
 //  HAL_Delay(1);
 // }
 
-    HAL_Delay(10000000);
+Move_To_Position_XZ(-180, 550, 0, 10000);
+// // Move_To_Position_XZ(0 , 330, 0, 10000);
+CarMoveTo(20, 880 ,0 );
+CarDrift(380,79,-300);
+CarMoveTo(-1300,0,-90);
+Move_To_Position_XZ(0,0,-180,6000);
+Move_To_Position_XZ(0,330,-180,5000);
+CarDrift(380,79,-300);
+// HAL_Delay(70);
+
+
+// Move_To_Position_XZ(-100, -380 , 0 ,5000);
+// Move_To_Position_XZ(0 , 0 , 180, 7000);
+// CarMoveTo(-1700, 0 , 180 );
+// Move_To_Position_XZ(0,-150,180,5000);
+// Move_To_Position_XZ(0,300,180,5000);
+
+// CarMoveTo(50,670,180);
+
+// Move_To_Position_XZ(0,0,90,10000);
+
+// CarMoveTo(870, 50 , 90 );
+
+// Move_To_Position_XZ(-150, 0, 90,10000);
+// Move_To_Position_XZ(300, 0, 90,10000);
+
+// CarMoveTo(750,-50,90);
+
+// Move_To_Position_XZ(0, 0 , 0 ,5000);
+
+// CarMoveTo(50,-400,0);
+
+// Move_To_Position_XZ(-100, -380 ,0, 10000 );
+// CarMoveTo( 0, 0 , 180 );
+// Move_To_Position_XZ(0 , 0 , 180, 10000);
+// CarMoveTo(-1700, 0 , 180 );
+// Move_To_Position_XZ(0,-150,180,5000);
+// Move_To_Position_XZ(0,300,180,5000);
+
+// CarMoveTo(50,670,180);
+
+// Move_To_Position_XZ(0,0,90,10000);
+
+// CarMoveTo(870, 20 , 90 );
+
+// Move_To_Position_XZ(-150, 0, 90,10000);
+// Move_To_Position_XZ(300, 0, 90,10000);
+// CarMoveTo(750,-50,90);
+// CarMoveTo(0,-1900,90);
+
+
+
+
+
+// Move_To_Position_XZ(0 , 0, 360, 10000);
+// HAL_Delay(100);
+// Move_To_Position_XZ(0 , 0, 180, 5000);
+// CarMoveTo(-1700, 0 , 180 );
+// HAL_Delay(100);
+// CarMoveTo(1700,0,180);
+
+
+
+
+   
+  HAL_Delay(1000000000);
+
   }
   /* USER CODE END 3 */
 }

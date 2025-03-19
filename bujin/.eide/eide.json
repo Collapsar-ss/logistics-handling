@@ -30,9 +30,7 @@
   },
   "targets": {
     "Debug": {
-      "excludeList": [
-        "<virtual_root>/startup_stm32f407xx copy.s"
-      ],
+      "excludeList": [],
       "toolchain": "GCC",
       "compileConfig": {
         "cpuType": "Cortex-M4",
@@ -100,20 +98,15 @@
           "Drivers/CMSIS/Include",
           "Core/BSP",
           "Core/APP",
-          "Drivers/CMSIS",
-          "Middlewares",
-          "Middlewares/Third_Party/FreeRTOS",
-          "Middlewares/Third_Party",
-          "Middlewares/Third_Party/FreeRTOS/Source",
-          "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2",
+          "Core/Src",
           "Middlewares/Third_Party/FreeRTOS/Source/include",
-          "Middlewares/Third_Party/FreeRTOS/Source/portable",
-          "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC",
-          "Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang",
-          "Drivers/STM32F4xx_HAL_Driver",
+          "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2",
           "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F"
         ],
-        "libList": [],
+        "libList": [
+          "Core",
+          "Core/BSP"
+        ],
         "defineList": [
           "USE_HAL_DRIVER",
           "STM32F407xx"

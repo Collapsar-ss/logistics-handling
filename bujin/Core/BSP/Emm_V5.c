@@ -741,7 +741,7 @@ void Emm_V5_Send_Four_Vel_Control( float Vel1, float Vel2, float Vel3, float Vel
   Emm_V5_Vel_Control_Self(4, Vel4, acc, snF);
   HAL_Delay(delay_ms);
   Emm_V5_Synchronous_motion(0);
-  HAL_Delay(delay_ms);
+  HAL_Delay( delay_ms);
 }
 
 void Emm_V5_Clear_Angel(uint8_t addr)

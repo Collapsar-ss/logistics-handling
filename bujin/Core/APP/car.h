@@ -13,6 +13,14 @@ enum Car_Mode
     CAR_ERROR = 5//错误
 
 };
+
+enum Car_Face
+{
+  Forward = 0 ,
+  Left = 1 ,
+  Back = 2 ,
+  Right = 3
+};
 // PID控制器
 typedef struct {
     float kp;               // 比例系数
@@ -60,6 +68,7 @@ typedef struct {
   
     float target_angle_speed ;//目标角速度，逆时针为正，单位°/s
     enum Car_Mode car_mode ;//车辆模式
+    enum Car_Face car_face ;//车辆朝向
   
   } Car_Status;
 

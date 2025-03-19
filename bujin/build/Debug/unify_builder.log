@@ -18430,3 +18430,3395 @@ These source files will be recompiled
 [2025-03-18 05:43:46]	[done]
 	build successfully !
 
+[2025-03-18 20:58:47]	[info] incremental build: 43 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\bsp.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\delay.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\fifo.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\dma.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\freertos.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\gpio.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_timebase_tim.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_it.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\system_stm32f4xx.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\usart.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_cortex.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_dma_ex.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_exti.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ex.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_flash_ramfunc.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_gpio.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_pwr_ex.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_rcc_ex.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim_ex.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Drivers\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_uart.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS_V2\cmsis_os2.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\croutine.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\event_groups.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\list.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\GCC\ARM_CM4F\port.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\MemMang\heap_4.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\queue.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\stream_buffer.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\tasks.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\timers.c': compiler options has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\startup_stm32f407xx copy.s': compiler options has been changed.
+
+[2025-03-18 20:58:50]	[done]
+	build successfully !
+
+[2025-03-18 21:00:19]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-18 21:00:19]	[done]
+	build successfully !
+
+[2025-03-18 21:00:46]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-18 21:00:46]	[done]
+	build successfully !
+
+[2025-03-18 21:01:14]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-18 21:01:17]	[done]
+	build successfully !
+
+[2025-03-18 21:01:56]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-18 21:01:56]	[done]
+	build successfully !
+
+[2025-03-18 21:02:39]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-18 21:02:40]	[done]
+	build successfully !
+
+[2025-03-18 21:08:35]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-18 21:08:36]	[done]
+	build successfully !
+
+[2025-03-18 21:14:36]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-18 21:14:36]	[done]
+	build successfully !
+
+[2025-03-18 21:14:44]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-18 21:14:47]	[done]
+	build successfully !
+
+[2025-03-18 21:15:05]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-18 21:15:06]	[done]
+	build successfully !
+
+[2025-03-18 21:15:30]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-18 21:15:31]	[done]
+	build successfully !
+
+[2025-03-18 21:15:40]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-18 21:15:41]	[done]
+	build successfully !
+
+[2025-03-18 21:16:26]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-18 21:16:27]	[done]
+	build successfully !
+
+[2025-03-18 21:16:59]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-18 21:17:00]	[done]
+	build successfully !
+
+[2025-03-18 21:38:51]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-18 21:38:51]	[done]
+	build successfully !
+
+[2025-03-18 21:40:14]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-18 21:40:17]	[done]
+	build successfully !
+
+[2025-03-18 21:43:01]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-18 21:43:02]	[done]
+	build successfully !
+
+[2025-03-18 21:45:41]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-18 21:45:42]	[done]
+	build successfully !
+
+[2025-03-18 21:46:09]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-18 21:46:10]	[done]
+	build successfully !
+
+[2025-03-18 21:46:46]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-18 21:46:51]	[done]
+	build successfully !
+
+[2025-03-18 21:48:14]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-18 21:48:15]	[done]
+	build successfully !
+
+[2025-03-18 22:13:58]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-18 22:13:59]	[done]
+	build successfully !
+
+[2025-03-18 22:14:39]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-18 22:14:39]	[done]
+	build successfully !
+
+[2025-03-18 22:15:12]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-18 22:15:12]	[done]
+	build successfully !
+
+[2025-03-18 22:16:09]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-18 22:16:09]	[done]
+	build successfully !
+
+[2025-03-18 22:16:57]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-18 22:16:58]	[done]
+	build successfully !
+
+[2025-03-18 22:18:13]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-18 22:18:13]	[done]
+	build successfully !
+
+[2025-03-18 22:19:07]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-18 22:19:07]	[done]
+	build successfully !
+
+[2025-03-18 22:19:57]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-18 22:19:58]	[done]
+	build successfully !
+
+[2025-03-18 22:23:41]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-18 22:23:41]	[done]
+	build successfully !
+
+[2025-03-18 22:25:48]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-18 22:26:06]	[done]
+	build successfully !
+
+[2025-03-18 22:29:23]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-18 22:29:30]	[done]
+	build successfully !
+
+[2025-03-18 22:30:29]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-18 22:30:36]	[done]
+	build successfully !
+
+[2025-03-18 22:31:22]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-18 22:31:29]	[done]
+	build successfully !
+
+[2025-03-18 22:32:29]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-18 22:32:36]	[done]
+	build successfully !
+
+[2025-03-18 22:32:58]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-18 22:33:06]	[done]
+	build successfully !
+
+[2025-03-18 22:33:29]	[done]
+	build successfully !
+
+[2025-03-18 22:34:35]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-18 22:34:42]	[done]
+	build successfully !
+
+[2025-03-18 22:36:53]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-18 22:36:54]	[done]
+	build successfully !
+
+[2025-03-18 22:37:31]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-18 22:37:32]	[done]
+	build successfully !
+
+[2025-03-18 22:37:54]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-18 22:37:55]	[done]
+	build successfully !
+
+[2025-03-18 22:38:10]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-18 22:38:11]	[done]
+	build successfully !
+
+[2025-03-18 22:38:16]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-18 22:38:16]	[done]
+	build successfully !
+
+[2025-03-18 22:39:34]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-18 22:39:35]	[done]
+	build successfully !
+
+[2025-03-18 22:40:46]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-18 22:40:47]	[done]
+	build successfully !
+
+[2025-03-18 22:43:12]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-18 22:43:13]	[done]
+	build successfully !
+
+[2025-03-18 22:47:44]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-18 22:47:44]	[done]
+	build successfully !
+
+[2025-03-18 23:25:25]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-18 23:25:40]	[done]
+	build successfully !
+
+[2025-03-18 23:28:00]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-18 23:28:08]	[done]
+	build successfully !
+
+[2025-03-18 23:28:16]	[done]
+	build successfully !
+
+[2025-03-18 23:37:14]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-18 23:37:14]	[done]
+	build successfully !
+
+[2025-03-18 23:38:06]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-18 23:38:07]	[done]
+	build successfully !
+
+[2025-03-18 23:38:19]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-18 23:38:20]	[done]
+	build successfully !
+
+[2025-03-18 23:39:31]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-18 23:39:31]	[done]
+	build successfully !
+
+[2025-03-18 23:40:36]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-18 23:40:36]	[done]
+	build successfully !
+
+[2025-03-18 23:44:16]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-18 23:44:17]	[done]
+	build successfully !
+
+[2025-03-18 23:47:41]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-18 23:47:41]	[done]
+	build successfully !
+
+[2025-03-18 23:48:53]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-18 23:48:53]	[done]
+	build successfully !
+
+[2025-03-18 23:49:19]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-18 23:49:19]	[done]
+	build successfully !
+
+[2025-03-18 23:49:59]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-18 23:50:00]	[done]
+	build successfully !
+
+[2025-03-18 23:51:03]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-18 23:51:03]	[done]
+	build successfully !
+
+[2025-03-19 00:05:10]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 00:05:11]	[done]
+	build successfully !
+
+[2025-03-19 00:05:31]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 00:05:31]	[done]
+	build successfully !
+
+[2025-03-19 00:07:02]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 00:07:03]	[done]
+	build successfully !
+
+[2025-03-19 00:07:22]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 00:07:22]	[done]
+	build successfully !
+
+[2025-03-19 00:08:01]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 00:08:01]	[done]
+	build successfully !
+
+[2025-03-19 00:08:19]	[done]
+	build successfully !
+
+[2025-03-19 00:08:40]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 00:08:41]	[done]
+	build successfully !
+
+[2025-03-19 00:09:37]	[info] incremental build: 3 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 00:09:38]	[done]
+	build successfully !
+
+[2025-03-19 00:10:44]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 00:10:44]	[done]
+	build successfully !
+
+[2025-03-19 00:16:27]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 00:16:28]	[done]
+	build successfully !
+
+[2025-03-19 00:17:54]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 00:17:55]	[done]
+	build successfully !
+
+[2025-03-19 00:18:13]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 00:18:14]	[done]
+	build successfully !
+
+[2025-03-19 00:18:50]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 00:18:51]	[done]
+	build successfully !
+
+[2025-03-19 00:19:54]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 00:19:55]	[done]
+	build successfully !
+
+[2025-03-19 00:20:52]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 00:20:53]	[done]
+	build successfully !
+
+[2025-03-19 00:21:29]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 00:21:29]	[done]
+	build successfully !
+
+[2025-03-19 00:21:45]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 00:21:45]	[done]
+	build successfully !
+
+[2025-03-19 00:33:17]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 00:33:32]	[done]
+	build successfully !
+
+[2025-03-19 00:34:14]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 00:34:21]	[done]
+	build successfully !
+
+[2025-03-19 00:34:49]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 00:34:52]	[done]
+	build successfully !
+
+[2025-03-19 00:35:21]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 00:35:22]	[done]
+	build successfully !
+
+[2025-03-19 00:37:00]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 00:37:01]	[done]
+	build successfully !
+
+[2025-03-19 00:37:06]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 00:37:07]	[done]
+	build successfully !
+
+[2025-03-19 00:37:23]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 00:37:24]	[done]
+	build successfully !
+
+[2025-03-19 00:38:21]	[done]
+	build successfully !
+
+[2025-03-19 00:51:13]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 00:51:13]	[done]
+	build successfully !
+
+[2025-03-19 00:52:20]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 00:52:21]	[done]
+	build successfully !
+
+[2025-03-19 00:52:54]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 00:52:54]	[done]
+	build successfully !
+
+[2025-03-19 00:53:11]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 00:53:11]	[done]
+	build successfully !
+
+[2025-03-19 00:56:47]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 00:56:48]	[done]
+	build successfully !
+
+[2025-03-19 00:56:53]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 00:56:53]	[done]
+	build successfully !
+
+[2025-03-19 00:58:38]	[done]
+	build successfully !
+
+[2025-03-19 00:59:06]	[done]
+	build successfully !
+
+[2025-03-19 00:59:44]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 00:59:45]	[done]
+	build successfully !
+
+[2025-03-19 01:00:35]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 01:00:36]	[done]
+	build successfully !
+
+[2025-03-19 01:01:20]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 01:01:21]	[done]
+	build successfully !
+
+[2025-03-19 01:01:43]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 01:01:43]	[done]
+	build successfully !
+
+[2025-03-19 01:02:02]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 01:02:03]	[done]
+	build successfully !
+
+[2025-03-19 01:02:17]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 01:02:18]	[done]
+	build successfully !
+
+[2025-03-19 01:02:42]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 01:02:43]	[done]
+	build successfully !
+
+[2025-03-19 01:14:38]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 01:14:39]	[done]
+	build successfully !
+
+[2025-03-19 01:15:35]	[done]
+	build successfully !
+
+[2025-03-19 01:16:35]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 01:16:35]	[done]
+	build successfully !
+
+[2025-03-19 01:16:58]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 01:16:59]	[done]
+	build successfully !
+
+[2025-03-19 01:17:27]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 01:17:28]	[done]
+	build successfully !
+
+[2025-03-19 01:18:04]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 01:18:04]	[done]
+	build successfully !
+
+[2025-03-19 01:18:26]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 01:18:27]	[done]
+	build successfully !
+
+[2025-03-19 01:19:07]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 01:19:08]	[done]
+	build successfully !
+
+[2025-03-19 01:20:29]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 01:20:29]	[done]
+	build successfully !
+
+[2025-03-19 01:20:46]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 01:20:47]	[done]
+	build successfully !
+
+[2025-03-19 01:21:42]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 01:21:43]	[done]
+	build successfully !
+
+[2025-03-19 01:22:06]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 01:22:06]	[done]
+	build successfully !
+
+[2025-03-19 01:22:47]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 01:22:47]	[done]
+	build successfully !
+
+[2025-03-19 01:28:20]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 01:28:38]	[done]
+	build successfully !
+
+[2025-03-19 01:29:37]	[done]
+	build successfully !
+
+[2025-03-19 01:30:44]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 01:30:53]	[done]
+	build successfully !
+
+[2025-03-19 01:34:30]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 01:34:37]	[done]
+	build successfully !
+
+[2025-03-19 01:36:12]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 01:36:12]	[done]
+	build successfully !
+
+[2025-03-19 01:36:30]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 01:36:30]	[done]
+	build successfully !
+
+[2025-03-19 01:37:01]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 01:37:02]	[done]
+	build successfully !
+
+[2025-03-19 01:37:24]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 01:37:24]	[done]
+	build successfully !
+
+[2025-03-19 01:37:30]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 01:37:31]	[done]
+	build successfully !
+
+[2025-03-19 01:37:52]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 01:37:52]	[done]
+	build successfully !
+
+[2025-03-19 01:38:18]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 01:38:18]	[done]
+	build successfully !
+
+[2025-03-19 01:38:43]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 01:38:44]	[done]
+	build successfully !
+
+[2025-03-19 01:41:10]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 01:41:10]	[done]
+	build successfully !
+
+[2025-03-19 01:42:11]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 01:42:11]	[done]
+	build successfully !
+
+[2025-03-19 01:44:31]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 01:44:32]	[done]
+	build successfully !
+
+[2025-03-19 01:46:49]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 01:46:50]	[done]
+	build successfully !
+
+[2025-03-19 01:53:46]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 01:53:47]	[done]
+	build successfully !
+
+[2025-03-19 01:55:19]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 01:55:20]	[done]
+	build successfully !
+
+[2025-03-19 01:56:45]	[done]
+	build successfully !
+
+[2025-03-19 01:58:55]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 01:58:55]	[done]
+	build successfully !
+
+[2025-03-19 01:59:30]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 01:59:31]	[done]
+	build successfully !
+
+[2025-03-19 01:59:50]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 01:59:51]	[done]
+	build successfully !
+
+[2025-03-19 02:00:20]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 02:00:20]	[done]
+	build successfully !
+
+[2025-03-19 02:01:07]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 02:01:08]	[done]
+	build successfully !
+
+[2025-03-19 02:01:46]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 02:01:46]	[done]
+	build successfully !
+
+[2025-03-19 02:01:55]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 02:01:56]	[done]
+	build successfully !
+
+[2025-03-19 02:03:05]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 02:03:06]	[done]
+	build successfully !
+
+[2025-03-19 02:03:45]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 02:03:45]	[done]
+	build successfully !
+
+[2025-03-19 02:04:17]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 02:04:17]	[done]
+	build successfully !
+
+[2025-03-19 02:04:24]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 02:04:24]	[done]
+	build successfully !
+
+[2025-03-19 02:07:38]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 02:07:38]	[done]
+	build successfully !
+
+[2025-03-19 02:08:06]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 02:08:06]	[done]
+	build successfully !
+
+[2025-03-19 02:09:31]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 02:09:32]	[done]
+	build successfully !
+
+[2025-03-19 02:12:38]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 02:12:39]	[done]
+	build successfully !
+
+[2025-03-19 02:13:23]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 02:13:24]	[done]
+	build successfully !
+
+[2025-03-19 02:14:16]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 02:14:18]	[done]
+	build successfully !
+
+[2025-03-19 02:21:13]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 02:21:15]	[done]
+	build successfully !
+
+[2025-03-19 02:22:14]	[done]
+	build successfully !
+
+[2025-03-19 02:30:40]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 02:31:18]	[done]
+	build successfully !
+
+[2025-03-19 02:32:53]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 02:33:07]	[done]
+	build successfully !
+
+[2025-03-19 02:35:02]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 02:35:03]	[done]
+	build successfully !
+
+[2025-03-19 02:35:47]	[done]
+	build successfully !
+
+[2025-03-19 02:36:44]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 02:36:46]	[done]
+	build successfully !
+
+[2025-03-19 02:38:24]	[done]
+	build successfully !
+
+[2025-03-19 02:40:41]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 02:40:43]	[done]
+	build successfully !
+
+[2025-03-19 02:41:36]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 02:41:38]	[done]
+	build successfully !
+
+[2025-03-19 02:42:59]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 02:43:01]	[done]
+	build successfully !
+
+[2025-03-19 02:43:38]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 02:43:40]	[done]
+	build successfully !
+
+[2025-03-19 02:44:01]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 02:44:02]	[done]
+	build successfully !
+
+[2025-03-19 02:44:43]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 02:44:45]	[done]
+	build successfully !
+
+[2025-03-19 02:45:20]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 02:45:22]	[done]
+	build successfully !
+
+[2025-03-19 02:45:49]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 02:45:51]	[done]
+	build successfully !
+
+[2025-03-19 02:46:14]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 02:46:15]	[done]
+	build successfully !
+
+[2025-03-19 02:47:08]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 02:47:10]	[done]
+	build successfully !
+
+[2025-03-19 02:47:42]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 02:47:43]	[done]
+	build successfully !
+
+[2025-03-19 02:48:05]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 02:48:07]	[done]
+	build successfully !
+
+[2025-03-19 02:48:26]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 02:48:28]	[done]
+	build successfully !
+
+[2025-03-19 02:48:44]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 02:48:45]	[done]
+	build successfully !
+
+[2025-03-19 02:49:00]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 02:49:01]	[done]
+	build successfully !
+
+[2025-03-19 02:49:18]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 02:49:20]	[done]
+	build successfully !
+
+[2025-03-19 02:50:20]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 02:50:22]	[done]
+	build successfully !
+
+[2025-03-19 02:50:46]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 02:50:48]	[done]
+	build successfully !
+
+[2025-03-19 02:51:06]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 02:51:08]	[done]
+	build successfully !
+
+[2025-03-19 02:51:27]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 02:51:28]	[done]
+	build successfully !
+
+[2025-03-19 02:51:56]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 02:51:58]	[done]
+	build successfully !
+
+[2025-03-19 02:52:33]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 02:52:35]	[done]
+	build successfully !
+
+[2025-03-19 02:52:54]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 02:52:55]	[done]
+	build successfully !
+
+[2025-03-19 02:53:27]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 02:53:28]	[done]
+	build successfully !
+
+[2025-03-19 02:53:42]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 02:53:44]	[done]
+	build successfully !
+
+[2025-03-19 02:54:18]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 02:54:20]	[done]
+	build successfully !
+
+[2025-03-19 02:54:44]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 02:54:46]	[done]
+	build successfully !
+
+[2025-03-19 02:54:59]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 02:55:00]	[done]
+	build successfully !
+
+[2025-03-19 02:55:23]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 02:55:24]	[done]
+	build successfully !
+
+[2025-03-19 02:55:48]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 02:55:50]	[done]
+	build successfully !
+
+[2025-03-19 02:56:22]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 02:56:23]	[done]
+	build successfully !
+
+[2025-03-19 02:57:16]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 02:57:17]	[done]
+	build successfully !
+
+[2025-03-19 02:58:49]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 02:58:51]	[done]
+	build successfully !
+
+[2025-03-19 03:00:10]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 03:00:11]	[done]
+	build successfully !
+
+[2025-03-19 03:01:31]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 03:01:33]	[done]
+	build successfully !
+
+[2025-03-19 03:02:40]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 03:02:42]	[done]
+	build successfully !
+
+[2025-03-19 03:04:24]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 03:04:26]	[done]
+	build successfully !
+
+[2025-03-19 03:05:04]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 03:05:06]	[done]
+	build successfully !
+
+[2025-03-19 03:05:23]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 03:05:24]	[done]
+	build successfully !
+
+[2025-03-19 03:05:48]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 03:05:50]	[done]
+	build successfully !
+
+[2025-03-19 03:06:23]	[done]
+	build successfully !
+
+[2025-03-19 03:07:24]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 03:07:26]	[done]
+	build successfully !
+
+[2025-03-19 03:07:50]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 03:07:52]	[done]
+	build successfully !
+
+[2025-03-19 03:08:09]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 03:08:10]	[done]
+	build successfully !
+
+[2025-03-19 03:08:32]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 03:08:33]	[done]
+	build successfully !
+
+[2025-03-19 03:08:59]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 03:09:01]	[done]
+	build successfully !
+
+[2025-03-19 03:09:17]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 03:09:18]	[done]
+	build successfully !
+
+[2025-03-19 03:09:39]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 03:09:40]	[done]
+	build successfully !
+
+[2025-03-19 03:10:01]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 03:10:03]	[done]
+	build successfully !
+
+[2025-03-19 03:10:21]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 03:10:22]	[done]
+	build successfully !
+
+[2025-03-19 03:11:11]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 03:11:13]	[done]
+	build successfully !
+
+[2025-03-19 03:12:14]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 03:12:16]	[done]
+	build successfully !
+
+[2025-03-19 03:12:47]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 03:12:48]	[done]
+	build successfully !
+
+[2025-03-19 03:13:25]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 03:13:27]	[done]
+	build successfully !
+
+[2025-03-19 03:14:12]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 03:14:13]	[done]
+	build successfully !
+
+[2025-03-19 03:44:36]	[info] incremental build: 21 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\bsp.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\dma.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\freertos.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\gpio.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_it.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\usart.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS_V2\cmsis_os2.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\croutine.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\event_groups.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\GCC\ARM_CM4F\port.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\MemMang\heap_4.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\queue.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\stream_buffer.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\tasks.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\timers.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+
+[2025-03-19 03:44:42]	[done]
+	build successfully !
+
+[2025-03-19 03:54:32]	[info] incremental build: 21 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\bsp.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\dma.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\freertos.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\gpio.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_it.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\usart.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS_V2\cmsis_os2.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\croutine.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\event_groups.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\GCC\ARM_CM4F\port.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\MemMang\heap_4.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\queue.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\stream_buffer.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\tasks.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\timers.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+
+[2025-03-19 03:54:34]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -IMiddlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -IDrivers/STM32F4xx_HAL_Driver/Src -IMiddlewares/Third_Party/FreeRTOS/Source -IMiddlewares/Third_Party/FreeRTOS/Source/portable/MemMang -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/car.o -MMD ./Core/APP/car.c
+   at unify_builder.Program.compileByMulThread(Int32 thrNum, CmdInfo[] cmds_, List`1 errLogs)
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/APP/car.c: In function 'PID_calc':
+./Core/APP/car.c:621:5: warning: implicit declaration of function 'memmove' [-Wimplicit-function-declaration]
+  621 |     memmove(&deriv_buf[1], deriv_buf, 3 * sizeof(float));
+      |     ^~~~~~~
+./Core/APP/car.c:2:1: note: include '<string.h>' or provide a declaration of 'memmove'
+    1 | #include "car.h"
+  +++ |+#include <string.h>
+    2 | 
+./Core/APP/car.c:621:5: warning: incompatible implicit declaration of built-in function 'memmove' [-Wbuiltin-declaration-mismatch]
+  621 |     memmove(&deriv_buf[1], deriv_buf, 3 * sizeof(float));
+      |     ^~~~~~~
+./Core/APP/car.c:621:5: note: include '<string.h>' or provide a declaration of 'memmove'
+./Core/APP/car.c: In function 'PID_calc_Y':
+./Core/APP/car.c:706:5: warning: incompatible implicit declaration of built-in function 'memmove' [-Wbuiltin-declaration-mismatch]
+  706 |     memmove(&deriv_buf[1], deriv_buf, 3 * sizeof(float));
+      |     ^~~~~~~
+./Core/APP/car.c:706:5: note: include '<string.h>' or provide a declaration of 'memmove'
+./Core/APP/car.c: In function 'PID_calc_z':
+./Core/APP/car.c:879:5: warning: incompatible implicit declaration of built-in function 'memmove' [-Wbuiltin-declaration-mismatch]
+  879 |     memmove(&deriv_buf[1], deriv_buf, 3 * sizeof(float));
+      |     ^~~~~~~
+./Core/APP/car.c:879:5: note: include '<string.h>' or provide a declaration of 'memmove'
+./Core/APP/car.c:810:11: warning: variable 'active_ki' set but not used [-Wunused-but-set-variable]
+  810 |     float active_ki = PID->ki;
+      |           ^~~~~~~~~
+./Core/APP/car.c: In function 'Move_To_Position_Z':
+./Core/APP/car.c:901:18: warning: variable 'last_omega' set but not used [-Wunused-but-set-variable]
+  901 |     static float last_omega = 0;
+      |                  ^~~~~~~~~~
+./Core/APP/car.c: In function 'CarMoveTo':
+./Core/APP/car.c:1198:15: warning: unused variable 'PVY2' [-Wunused-variable]
+ 1198 |         float PVY2 = PVY2_Base;
+      |               ^~~~
+./Core/APP/car.c:1197:15: warning: unused variable 'PVY1' [-Wunused-variable]
+ 1197 |         float PVY1 = PVY1_Base;
+      |               ^~~~
+./Core/APP/car.c:1196:15: warning: unused variable 'PVX2' [-Wunused-variable]
+ 1196 |         float PVX2 = PVX2_Base;
+      |               ^~~~
+./Core/APP/car.c:1195:15: warning: unused variable 'PVX1' [-Wunused-variable]
+ 1195 |         float PVX1 = PVX1_Base;
+      |               ^~~~
+./Core/APP/car.c:1205:15: warning: unused variable 'PVY2' [-Wunused-variable]
+ 1205 |         float PVY2 = PVX2_Base;
+      |               ^~~~
+./Core/APP/car.c:1204:15: warning: unused variable 'PVY1' [-Wunused-variable]
+ 1204 |         float PVY1 = PVX1_Base;
+      |               ^~~~
+./Core/APP/car.c:1203:15: warning: unused variable 'PVX2' [-Wunused-variable]
+ 1203 |         float PVX2 = PVY2_Base;
+      |               ^~~~
+./Core/APP/car.c:1202:15: warning: unused variable 'PVX1' [-Wunused-variable]
+ 1202 |         float PVX1 = PVY1_Base;
+      |               ^~~~
+./Core/APP/car.c:1305:29: error: 'PVX1' undeclared (first use in this function)
+ 1305 |                 vx = sign * PVX1 * fabs(targetX) * powf(PVX2 / PVX1, (targetX - sign * fabs(lossX)) / targetX) * dynamic_factor;
+      |                             ^~~~
+./Core/APP/car.c:1305:29: note: each undeclared identifier is reported only once for each function it appears in
+./Core/APP/car.c:1305:57: error: 'PVX2' undeclared (first use in this function)
+ 1305 |                 vx = sign * PVX1 * fabs(targetX) * powf(PVX2 / PVX1, (targetX - sign * fabs(lossX)) / targetX) * dynamic_factor;
+      |                                                         ^~~~
+./Core/APP/car.c:1321:29: error: 'PVY1' undeclared (first use in this function)
+ 1321 |                 vy = sign * PVY1 * fabs(targetY) * powf(PVY2 / PVY1, (targetY - sign * fabs(lossY)) / targetY);
+      |                             ^~~~
+./Core/APP/car.c:1321:57: error: 'PVY2' undeclared (first use in this function)
+ 1321 |                 vy = sign * PVY1 * fabs(targetY) * powf(PVY2 / PVY1, (targetY - sign * fabs(lossY)) / targetY);
+      |                                                         ^~~~
+./Core/APP/car.c:1320:23: warning: unused variable 'dynamic_factor' [-Wunused-variable]
+ 1320 |                 float dynamic_factor = 1.0f - 0.6f * (fabs(lossY) / targetY); // 动态因子
+      |                       ^~~~~~~~~~~~~~
+./Core/APP/car.c:1223:11: warning: unused variable 'stop' [-Wunused-variable]
+ 1223 |     float stop = 0.0f;
+      |           ^~~~
+./Core/APP/car.c: In function 'Move_To_Position_Z':
+./Core/APP/car.c:935:1: warning: control reaches end of non-void function [-Wreturn-type]
+  935 | }
+      | ^
+./Core/APP/car.c: In function 'Move_To_Position_X':
+./Core/APP/car.c:1008:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1008 | }
+      | ^
+./Core/APP/car.c: In function 'Move_To_Position_Y':
+./Core/APP/car.c:1077:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1077 | }
+      | ^
+
+[2025-03-19 03:56:29]	[info] incremental build: 16 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\freertos.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\gpio.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_it.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\usart.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS_V2\cmsis_os2.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\croutine.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\event_groups.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\GCC\ARM_CM4F\port.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\MemMang\heap_4.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\queue.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\stream_buffer.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\tasks.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\timers.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+
+[2025-03-19 03:56:34]	[done]
+	build successfully !
+
+[2025-03-19 04:26:23]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 04:27:20]	[done]
+	build successfully !
+
+[2025-03-19 04:40:34]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 04:40:35]	[done]
+	build successfully !
+
+[2025-03-19 04:49:44]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 04:49:46]	[done]
+	build successfully !
+
+[2025-03-19 05:01:12]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 05:01:12]	[done]
+	build successfully !
+
+[2025-03-19 05:02:26]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 05:02:27]	[done]
+	build successfully !
+
+[2025-03-19 05:03:47]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 05:03:48]	[done]
+	build successfully !
+
+[2025-03-19 05:22:20]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 05:22:21]	[done]
+	build successfully !
+
+[2025-03-19 05:23:34]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 05:23:35]	[done]
+	build successfully !
+
+[2025-03-19 05:26:31]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 05:26:35]	[done]
+	build successfully !
+
+[2025-03-19 05:26:50]	[done]
+	build successfully !
+
+[2025-03-19 05:31:46]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 05:31:48]	[done]
+	build successfully !
+
+[2025-03-19 05:41:25]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 05:41:26]	[done]
+	build successfully !
+
+[2025-03-19 05:44:12]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 05:44:13]	[done]
+	build successfully !
+
+[2025-03-19 05:50:57]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 05:50:58]	[done]
+	build successfully !
+
+[2025-03-19 05:51:19]	[done]
+	build successfully !
+
+[2025-03-19 05:52:23]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 05:52:24]	[done]
+	build successfully !
+
+[2025-03-19 05:53:37]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 05:53:37]	[done]
+	build successfully !
+
+[2025-03-19 05:54:34]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 05:54:35]	[done]
+	build successfully !
+
+[2025-03-19 05:55:02]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 05:55:02]	[done]
+	build successfully !
+
+[2025-03-19 05:55:10]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 05:55:11]	[done]
+	build successfully !
+
+[2025-03-19 05:56:31]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 05:56:32]	[done]
+	build successfully !
+
+[2025-03-19 05:57:09]	[done]
+	build successfully !
+
+[2025-03-19 05:57:53]	[done]
+	build successfully !
+
+[2025-03-19 06:02:31]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 06:02:33]	[done]
+	build successfully !
+
+[2025-03-19 06:03:34]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 06:03:35]	[done]
+	build successfully !
+
+[2025-03-19 06:04:11]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 06:04:13]	[done]
+	build successfully !
+
+[2025-03-19 06:05:11]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 06:05:12]	[done]
+	build successfully !
+
+[2025-03-19 06:06:12]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 06:06:14]	[done]
+	build successfully !
+
+[2025-03-19 06:09:17]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 06:09:17]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -IMiddlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -IDrivers/STM32F4xx_HAL_Driver/Src -IMiddlewares/Third_Party/FreeRTOS/Source -IMiddlewares/Third_Party/FreeRTOS/Source/portable/MemMang -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/Src/main.o -MMD ./Core/Src/main.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/Src/main.c: In function 'main':
+./Core/Src/main.c:176:3: warning: implicit declaration of function 'memset' [-Wimplicit-function-declaration]
+  176 |   memset(rxcmd5_dma, 0, RXCMD5_DMA_SIZE);
+      |   ^~~~~~
+./Core/Src/main.c:32:1: note: include '<string.h>' or provide a declaration of 'memset'
+   31 | #include "Emm_V5.h"
+  +++ |+#include <string.h>
+   32 | /* USER CODE END Includes */
+./Core/Src/main.c:176:3: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  176 |   memset(rxcmd5_dma, 0, RXCMD5_DMA_SIZE);
+      |   ^~~~~~
+./Core/Src/main.c:176:3: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/Src/main.c:248:45: error: expected ';' before 'HAL_Delay'
+  248 |     Emm_V5_Vel_Control_Self(1 , 200, 150, 0)
+      |                                             ^
+      |                                             ;
+  249 | 
+  250 |     HAL_Delay(10);
+      |     ~~~~~~~~~                                
+./Core/Src/main.c: In function 'HAL_UART_RxCpltCallback':
+./Core/Src/main.c:337:5: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  337 |     memset(rxcmd1_dma, 0, RXCMD1_DMA_SIZE);
+      |     ^~~~~~
+./Core/Src/main.c:337:5: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/Src/main.c:379:28: warning: excess elements in array initializer
+  379 |     uint8_t txcmd_33[0] = {0};
+      |                            ^
+./Core/Src/main.c:379:28: note: (near initialization for 'txcmd_33')
+./Core/Src/main.c:393:5: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  393 |     memset(rxcmd5_dma, 0, RXCMD5_DMA_SIZE);
+      |     ^~~~~~
+./Core/Src/main.c:393:5: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/Src/main.c:379:13: warning: unused variable 'txcmd_33' [-Wunused-variable]
+  379 |     uint8_t txcmd_33[0] = {0};
+      |             ^~~~~~~~
+./Core/Src/main.c:520:20: warning: unused variable 'ref_order2_recieved_original' [-Wunused-variable]
+  520 |           uint16_t ref_order2_recieved_original = ref_order2_recieved;
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./Core/Src/main.c:519:20: warning: unused variable 'ref_order1_recieved_original' [-Wunused-variable]
+  519 |           uint16_t ref_order1_recieved_original = ref_order1_recieved;
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./Core/Src/main.c:540:11: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  540 |           memset(rxcmd2, 0, sizeof(rxcmd2));
+      |           ^~~~~~
+./Core/Src/main.c:540:11: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/Src/main.c:562:11: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  562 |           memset(rxcmd2, 0, sizeof(rxcmd2));
+      |           ^~~~~~
+./Core/Src/main.c:562:11: note: include '<string.h>' or provide a declaration of 'memset'
+
+[2025-03-19 06:09:30]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 06:09:31]	[done]
+	build successfully !
+
+[2025-03-19 06:12:05]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 06:12:06]	[done]
+	build successfully !
+
+[2025-03-19 06:15:19]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 06:15:20]	[done]
+	build successfully !
+
+[2025-03-19 06:16:02]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 06:16:03]	[done]
+	build successfully !
+
+[2025-03-19 06:18:37]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 06:18:38]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -IMiddlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -IDrivers/STM32F4xx_HAL_Driver/Src -IMiddlewares/Third_Party/FreeRTOS/Source -IMiddlewares/Third_Party/FreeRTOS/Source/portable/MemMang -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/Src/main.o -MMD ./Core/Src/main.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/Src/main.c: In function 'main':
+./Core/Src/main.c:178:3: warning: implicit declaration of function 'memset' [-Wimplicit-function-declaration]
+  178 |   memset(rxcmd5_dma, 0, RXCMD5_DMA_SIZE);
+      |   ^~~~~~
+./Core/Src/main.c:32:1: note: include '<string.h>' or provide a declaration of 'memset'
+   31 | #include "Emm_V5.h"
+  +++ |+#include <string.h>
+   32 | /* USER CODE END Includes */
+./Core/Src/main.c:178:3: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  178 |   memset(rxcmd5_dma, 0, RXCMD5_DMA_SIZE);
+      |   ^~~~~~
+./Core/Src/main.c:178:3: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/Src/main.c: In function 'HAL_UART_RxCpltCallback':
+./Core/Src/main.c:395:28: warning: excess elements in array initializer
+  395 |     uint8_t txcmd_33[0] = {0};
+      |                            ^
+./Core/Src/main.c:395:28: note: (near initialization for 'txcmd_33')
+./Core/Src/main.c:395:13: warning: unused variable 'txcmd_33' [-Wunused-variable]
+  395 |     uint8_t txcmd_33[0] = {0};
+      |             ^~~~~~~~
+./Core/Src/main.c:536:20: warning: unused variable 'ref_order2_recieved_original' [-Wunused-variable]
+  536 |           uint16_t ref_order2_recieved_original = ref_order2_recieved;
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./Core/Src/main.c:535:20: warning: unused variable 'ref_order1_recieved_original' [-Wunused-variable]
+  535 |           uint16_t ref_order1_recieved_original = ref_order1_recieved;
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./Core/Src/main.c: In function 'main':
+./Core/Src/main.c:627:1: error: expected declaration or statement at end of input
+  627 | }
+      | ^
+./Core/Src/main.c: At top level:
+./Core/Src/main.c:618:6: warning: 'Error_Handler' defined but not used [-Wunused-function]
+  618 | void Error_Handler(void)
+      |      ^~~~~~~~~~~~~
+./Core/Src/main.c:600:6: warning: 'HAL_TIM_PeriodElapsedCallback' defined but not used [-Wunused-function]
+  600 | void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./Core/Src/main.c:339:6: warning: 'HAL_UART_RxCpltCallback' defined but not used [-Wunused-function]
+  339 | void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~
+./Core/Src/main.c:275:6: warning: 'SystemClock_Config' defined but not used [-Wunused-function]
+  275 | void SystemClock_Config(void)
+      |      ^~~~~~~~~~~~~~~~~~
+
+[2025-03-19 06:19:02]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 06:19:03]	[done]
+	build successfully !
+
+[2025-03-19 06:19:48]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 06:19:49]	[done]
+	build successfully !
+
+[2025-03-19 06:20:15]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 06:20:16]	[done]
+	build successfully !
+
+[2025-03-19 06:23:59]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 06:24:01]	[done]
+	build successfully !
+
+[2025-03-19 06:28:11]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 06:28:13]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -IMiddlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -IDrivers/STM32F4xx_HAL_Driver/Src -IMiddlewares/Third_Party/FreeRTOS/Source -IMiddlewares/Third_Party/FreeRTOS/Source/portable/MemMang -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/Src/main.o -MMD ./Core/Src/main.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/Src/main.c: In function 'main':
+./Core/Src/main.c:178:3: warning: implicit declaration of function 'memset' [-Wimplicit-function-declaration]
+  178 |   memset(rxcmd5_dma, 0, RXCMD5_DMA_SIZE);
+      |   ^~~~~~
+./Core/Src/main.c:32:1: note: include '<string.h>' or provide a declaration of 'memset'
+   31 | #include "Emm_V5.h"
+  +++ |+#include <string.h>
+   32 | /* USER CODE END Includes */
+./Core/Src/main.c:178:3: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  178 |   memset(rxcmd5_dma, 0, RXCMD5_DMA_SIZE);
+      |   ^~~~~~
+./Core/Src/main.c:178:3: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/Src/main.c:256:5: error: expected expression before '[' token
+  256 |     [
+      |     ^
+./Core/Src/main.c:258:6: error: expected ';' before '{' token
+  258 |     ]
+      |      ^
+      |      ;
+......
+  270 |     {
+      |     ~ 
+./Core/Src/main.c: In function 'HAL_UART_RxCpltCallback':
+./Core/Src/main.c:360:5: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  360 |     memset(rxcmd1_dma, 0, RXCMD1_DMA_SIZE);
+      |     ^~~~~~
+./Core/Src/main.c:360:5: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/Src/main.c:402:28: warning: excess elements in array initializer
+  402 |     uint8_t txcmd_33[0] = {0};
+      |                            ^
+./Core/Src/main.c:402:28: note: (near initialization for 'txcmd_33')
+./Core/Src/main.c:416:5: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  416 |     memset(rxcmd5_dma, 0, RXCMD5_DMA_SIZE);
+      |     ^~~~~~
+./Core/Src/main.c:416:5: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/Src/main.c:402:13: warning: unused variable 'txcmd_33' [-Wunused-variable]
+  402 |     uint8_t txcmd_33[0] = {0};
+      |             ^~~~~~~~
+./Core/Src/main.c:543:20: warning: unused variable 'ref_order2_recieved_original' [-Wunused-variable]
+  543 |           uint16_t ref_order2_recieved_original = ref_order2_recieved;
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./Core/Src/main.c:542:20: warning: unused variable 'ref_order1_recieved_original' [-Wunused-variable]
+  542 |           uint16_t ref_order1_recieved_original = ref_order1_recieved;
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./Core/Src/main.c:563:11: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  563 |           memset(rxcmd2, 0, sizeof(rxcmd2));
+      |           ^~~~~~
+./Core/Src/main.c:563:11: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/Src/main.c:585:11: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  585 |           memset(rxcmd2, 0, sizeof(rxcmd2));
+      |           ^~~~~~
+./Core/Src/main.c:585:11: note: include '<string.h>' or provide a declaration of 'memset'
+
+[2025-03-19 06:28:42]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 06:28:47]	[done]
+	build successfully !
+
+[2025-03-19 06:30:55]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 06:31:05]	[done]
+	build successfully !
+
+[2025-03-19 06:31:37]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 06:31:45]	[done]
+	build successfully !
+
+[2025-03-19 06:32:59]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 06:33:08]	[done]
+	build successfully !
+
+[2025-03-19 06:34:31]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 06:35:00]	[done]
+	build successfully !
+
+[2025-03-19 06:38:10]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 06:38:12]	[done]
+	build successfully !
+
+[2025-03-19 06:38:39]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 06:38:41]	[done]
+	build successfully !
+
+[2025-03-19 06:39:46]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 06:39:47]	[done]
+	build successfully !
+
+[2025-03-19 06:41:37]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 06:41:39]	[done]
+	build successfully !
+
+[2025-03-19 06:42:14]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 06:42:15]	[done]
+	build successfully !
+
+[2025-03-19 06:43:52]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 06:43:53]	[done]
+	build successfully !
+
+[2025-03-19 06:46:43]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 06:46:44]	[done]
+	build successfully !
+
+[2025-03-19 06:47:22]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 06:47:23]	[done]
+	build successfully !
+
+[2025-03-19 06:49:33]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 06:49:35]	[done]
+	build successfully !
+
+[2025-03-19 06:52:20]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 06:52:21]	link failed !, exit code: 1
+   at unify_builder.Program.Main(String[] args_)
+---
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-closer.o): in function `_close_r':
+closer.c:(.text._close_r+0xc): warning: _close is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-lseekr.o): in function `_lseek_r':
+lseekr.c:(.text._lseek_r+0x10): warning: _lseek is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-readr.o): in function `_read_r':
+readr.c:(.text._read_r+0x10): warning: _read is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-writer.o): in function `_write_r':
+writer.c:(.text._write_r+0x10): warning: _write is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: warning: ./build/Debug/bujin.elf has a LOAD segment with RWX permissions
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/Core/APP/car.o: in function `Move_To_Position_XZ':
+c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/APP/car.c:1120:(.text.Move_To_Position_XZ+0x1f6): undefined reference to `hal_delay'
+Memory region         Used Size  Region Size  %age Used
+             RAM:        4056 B       128 KB      3.09%
+          CCMRAM:          0 GB        64 KB      0.00%
+           FLASH:       31312 B       512 KB      5.97%
+collect2.exe: error: ld returned 1 exit status
+
+
+[2025-03-19 06:52:55]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 06:52:57]	[done]
+	build successfully !
+
+[2025-03-19 06:57:51]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 06:57:52]	[done]
+	build successfully !
+
+[2025-03-19 06:58:39]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 06:58:39]	[done]
+	build successfully !
+
+[2025-03-19 07:01:31]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 07:01:32]	[done]
+	build successfully !
+
+[2025-03-19 07:12:46]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 07:12:47]	[done]
+	build successfully !
+
+[2025-03-19 07:13:21]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 07:13:22]	[done]
+	build successfully !
+
+[2025-03-19 07:15:01]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 07:15:02]	[done]
+	build successfully !
+
+[2025-03-19 07:22:17]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 07:22:19]	[done]
+	build successfully !
+
+[2025-03-19 07:23:02]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 07:23:03]	[done]
+	build successfully !
+
+[2025-03-19 07:43:29]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 07:43:29]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -IMiddlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -IDrivers/STM32F4xx_HAL_Driver/Src -IMiddlewares/Third_Party/FreeRTOS/Source -IMiddlewares/Third_Party/FreeRTOS/Source/portable/MemMang -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/car.o -MMD ./Core/APP/car.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/APP/car.c: In function 'PID_calc':
+./Core/APP/car.c:628:5: warning: implicit declaration of function 'memmove' [-Wimplicit-function-declaration]
+  628 |     memmove(&deriv_buf[1], deriv_buf, 3 * sizeof(float));
+      |     ^~~~~~~
+./Core/APP/car.c:2:1: note: include '<string.h>' or provide a declaration of 'memmove'
+    1 | #include "car.h"
+  +++ |+#include <string.h>
+    2 | 
+./Core/APP/car.c:628:5: warning: incompatible implicit declaration of built-in function 'memmove' [-Wbuiltin-declaration-mismatch]
+  628 |     memmove(&deriv_buf[1], deriv_buf, 3 * sizeof(float));
+      |     ^~~~~~~
+./Core/APP/car.c:628:5: note: include '<string.h>' or provide a declaration of 'memmove'
+./Core/APP/car.c: In function 'PID_calc_Y':
+./Core/APP/car.c:713:5: warning: incompatible implicit declaration of built-in function 'memmove' [-Wbuiltin-declaration-mismatch]
+  713 |     memmove(&deriv_buf[1], deriv_buf, 3 * sizeof(float));
+      |     ^~~~~~~
+./Core/APP/car.c:713:5: note: include '<string.h>' or provide a declaration of 'memmove'
+./Core/APP/car.c: In function 'PID_calc_z':
+./Core/APP/car.c:886:5: warning: incompatible implicit declaration of built-in function 'memmove' [-Wbuiltin-declaration-mismatch]
+  886 |     memmove(&deriv_buf[1], deriv_buf, 3 * sizeof(float));
+      |     ^~~~~~~
+./Core/APP/car.c:886:5: note: include '<string.h>' or provide a declaration of 'memmove'
+./Core/APP/car.c:817:11: warning: variable 'active_ki' set but not used [-Wunused-but-set-variable]
+  817 |     float active_ki = PID->ki;
+      |           ^~~~~~~~~
+./Core/APP/car.c: In function 'Move_To_Position_Z':
+./Core/APP/car.c:908:18: warning: variable 'last_omega' set but not used [-Wunused-but-set-variable]
+  908 |     static float last_omega = 0;
+      |                  ^~~~~~~~~~
+./Core/APP/car.c: In function 'Move_To_Position_XZ':
+./Core/APP/car.c:1129:15: warning: variable 'txBuffer_35_x' set but not used [-Wunused-but-set-variable]
+ 1129 |         float txBuffer_35_x[26] = {0};
+      |               ^~~~~~~~~~~~~
+./Core/APP/car.c: In function 'CarMoveTo':
+./Core/APP/car.c:1427:23: warning: unused variable 'dynamic_factor' [-Wunused-variable]
+ 1427 |                 float dynamic_factor = 1.0f - 0.6f * (fabs(lossY) / fabs(targetY)); // 动态因子
+      |                       ^~~~~~~~~~~~~~
+./Core/APP/car.c:1466:15: error: conflicting types for 'txBuffer'; have 'float[3]'
+ 1466 |         float txBuffer[3] = {
+      |               ^~~~~~~~
+./Core/APP/car.c:1342:15: note: previous definition of 'txBuffer' with type 'float[6]'
+ 1342 |         float txBuffer[6] = {
+      |               ^~~~~~~~
+./Core/APP/car.c:1455:15: warning: unused variable 'angle_rad' [-Wunused-variable]
+ 1455 |         float angle_rad = omega * PI / 180.0f; // 转换为弧度用于三角函数计算
+      |               ^~~~~~~~~
+./Core/APP/car.c:1327:11: warning: unused variable 'stop' [-Wunused-variable]
+ 1327 |     float stop = 0.0f;
+      |           ^~~~
+./Core/APP/car.c: In function 'Move_To_Position_Z':
+./Core/APP/car.c:942:1: warning: control reaches end of non-void function [-Wreturn-type]
+  942 | }
+      | ^
+./Core/APP/car.c: In function 'Move_To_Position_X':
+./Core/APP/car.c:1015:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1015 | }
+      | ^
+./Core/APP/car.c: In function 'Move_To_Position_Y':
+./Core/APP/car.c:1084:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1084 | }
+      | ^
+
+[2025-03-19 07:43:56]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 07:43:57]	[done]
+	build successfully !
+
+[2025-03-19 07:44:25]	[done]
+	build successfully !
+
+[2025-03-19 07:46:41]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 07:46:42]	[done]
+	build successfully !
+
+[2025-03-19 07:47:20]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 07:47:21]	[done]
+	build successfully !
+
+[2025-03-19 07:47:38]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 07:47:38]	[done]
+	build successfully !
+
+[2025-03-19 08:05:49]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 08:05:50]	[done]
+	build successfully !
+
+[2025-03-19 08:39:11]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 08:39:11]	[done]
+	build successfully !
+
+[2025-03-19 08:39:40]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 08:39:40]	[done]
+	build successfully !
+
+[2025-03-19 08:40:14]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 08:40:15]	[done]
+	build successfully !
+
+[2025-03-19 08:40:56]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 08:40:56]	[done]
+	build successfully !
+
+[2025-03-19 08:41:54]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 08:41:54]	[done]
+	build successfully !
+
+[2025-03-19 08:43:13]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 08:43:13]	[done]
+	build successfully !
+
+[2025-03-19 08:44:38]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 08:44:38]	[done]
+	build successfully !
+
+[2025-03-19 08:48:49]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 08:48:50]	[done]
+	build successfully !
+
+[2025-03-19 08:49:57]	[done]
+	build successfully !
+
+[2025-03-19 08:53:27]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 08:53:27]	[done]
+	build successfully !
+
+[2025-03-19 08:58:26]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 08:58:27]	[done]
+	build successfully !
+
+[2025-03-19 09:11:01]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 09:11:02]	[done]
+	build successfully !
+
+[2025-03-19 09:18:00]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 09:18:00]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -IMiddlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -IDrivers/STM32F4xx_HAL_Driver/Src -IMiddlewares/Third_Party/FreeRTOS/Source -IMiddlewares/Third_Party/FreeRTOS/Source/portable/MemMang -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/car.o -MMD ./Core/APP/car.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/APP/car.c: In function 'PID_calc':
+./Core/APP/car.c:628:5: warning: implicit declaration of function 'memmove' [-Wimplicit-function-declaration]
+  628 |     memmove(&deriv_buf[1], deriv_buf, 3 * sizeof(float));
+      |     ^~~~~~~
+./Core/APP/car.c:2:1: note: include '<string.h>' or provide a declaration of 'memmove'
+    1 | #include "car.h"
+  +++ |+#include <string.h>
+    2 | 
+./Core/APP/car.c:628:5: warning: incompatible implicit declaration of built-in function 'memmove' [-Wbuiltin-declaration-mismatch]
+  628 |     memmove(&deriv_buf[1], deriv_buf, 3 * sizeof(float));
+      |     ^~~~~~~
+./Core/APP/car.c:628:5: note: include '<string.h>' or provide a declaration of 'memmove'
+./Core/APP/car.c: In function 'PID_calc_Y':
+./Core/APP/car.c:713:5: warning: incompatible implicit declaration of built-in function 'memmove' [-Wbuiltin-declaration-mismatch]
+  713 |     memmove(&deriv_buf[1], deriv_buf, 3 * sizeof(float));
+      |     ^~~~~~~
+./Core/APP/car.c:713:5: note: include '<string.h>' or provide a declaration of 'memmove'
+./Core/APP/car.c: In function 'PID_calc_z':
+./Core/APP/car.c:886:5: warning: incompatible implicit declaration of built-in function 'memmove' [-Wbuiltin-declaration-mismatch]
+  886 |     memmove(&deriv_buf[1], deriv_buf, 3 * sizeof(float));
+      |     ^~~~~~~
+./Core/APP/car.c:886:5: note: include '<string.h>' or provide a declaration of 'memmove'
+./Core/APP/car.c:817:11: warning: variable 'active_ki' set but not used [-Wunused-but-set-variable]
+  817 |     float active_ki = PID->ki;
+      |           ^~~~~~~~~
+./Core/APP/car.c: In function 'Move_To_Position_Z':
+./Core/APP/car.c:908:18: warning: variable 'last_omega' set but not used [-Wunused-but-set-variable]
+  908 |     static float last_omega = 0;
+      |                  ^~~~~~~~~~
+./Core/APP/car.c: In function 'Move_To_Position_XZ':
+./Core/APP/car.c:1104:181: error: expected statement before ')' token
+ 1104 |         if ((fabs(car->current_map_position_x - target_position_x) < 5.0f) && (fabs(car->current_map_position_y - target_position_y) < 5.0f) && (fabs(omega - target_omega) < 2.5f)))
+      |                                                                                                                                                                                     ^
+./Core/APP/car.c:1129:15: warning: variable 'txBuffer_35_x' set but not used [-Wunused-but-set-variable]
+ 1129 |         float txBuffer_35_x[26] = {0};
+      |               ^~~~~~~~~~~~~
+./Core/APP/car.c: In function 'CarMoveTo':
+./Core/APP/car.c:1427:23: warning: unused variable 'dynamic_factor' [-Wunused-variable]
+ 1427 |                 float dynamic_factor = 1.0f - 0.6f * (fabs(lossY) / fabs(targetY)); // 动态因子
+      |                       ^~~~~~~~~~~~~~
+./Core/APP/car.c:1455:15: warning: unused variable 'angle_rad' [-Wunused-variable]
+ 1455 |         float angle_rad = omega * PI / 180.0f; // 转换为弧度用于三角函数计算
+      |               ^~~~~~~~~
+./Core/APP/car.c:1342:15: warning: unused variable 'txBuffer' [-Wunused-variable]
+ 1342 |         float txBuffer[6] = {
+      |               ^~~~~~~~
+./Core/APP/car.c:1327:11: warning: unused variable 'stop' [-Wunused-variable]
+ 1327 |     float stop = 0.0f;
+      |           ^~~~
+./Core/APP/car.c: In function 'Move_To_Position_Z':
+./Core/APP/car.c:942:1: warning: control reaches end of non-void function [-Wreturn-type]
+  942 | }
+      | ^
+./Core/APP/car.c: In function 'Move_To_Position_X':
+./Core/APP/car.c:1015:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1015 | }
+      | ^
+./Core/APP/car.c: In function 'Move_To_Position_Y':
+./Core/APP/car.c:1084:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1084 | }
+      | ^
+
+[2025-03-19 09:19:23]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 09:19:25]	[done]
+	build successfully !
+
+[2025-03-19 09:29:03]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 09:29:18]	[done]
+	build successfully !
+
+[2025-03-19 09:30:01]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 09:30:09]	[done]
+	build successfully !
+
+[2025-03-19 09:50:25]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 09:50:26]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -IMiddlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -IDrivers/STM32F4xx_HAL_Driver/Src -IMiddlewares/Third_Party/FreeRTOS/Source -IMiddlewares/Third_Party/FreeRTOS/Source/portable/MemMang -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/Src/main.o -MMD ./Core/Src/main.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/Src/main.c: In function 'main':
+./Core/Src/main.c:178:3: warning: implicit declaration of function 'memset' [-Wimplicit-function-declaration]
+  178 |   memset(rxcmd5_dma, 0, RXCMD5_DMA_SIZE);
+      |   ^~~~~~
+./Core/Src/main.c:32:1: note: include '<string.h>' or provide a declaration of 'memset'
+   31 | #include "Emm_V5.h"
+  +++ |+#include <string.h>
+   32 | /* USER CODE END Includes */
+./Core/Src/main.c:178:3: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  178 |   memset(rxcmd5_dma, 0, RXCMD5_DMA_SIZE);
+      |   ^~~~~~
+./Core/Src/main.c:178:3: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/Src/main.c:254:1: error: too many arguments to function 'CarMoveTo'
+  254 | CarMoveTo(750,-50,90,10000);
+      | ^~~~~~~~~
+In file included from Core/APP/task.h:3,
+                 from Core/APP/app.h:7,
+                 from Core/Inc/main.h:36,
+                 from ./Core/Src/main.c:20:
+Core/APP/car.h:129:6: note: declared here
+  129 | void CarMoveTo(float x, float y, float angle);
+      |      ^~~~~~~~~
+./Core/Src/main.c:276:1: error: too many arguments to function 'CarMoveTo'
+  276 | CarMoveTo(750,-50,90,10000);
+      | ^~~~~~~~~
+Core/APP/car.h:129:6: note: declared here
+  129 | void CarMoveTo(float x, float y, float angle);
+      |      ^~~~~~~~~
+./Core/Src/main.c:190:12: warning: unused variable 'test_time' [-Wunused-variable]
+  190 |   uint32_t test_time = HAL_GetTick();
+      |            ^~~~~~~~~
+./Core/Src/main.c: In function 'HAL_UART_RxCpltCallback':
+./Core/Src/main.c:381:5: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  381 |     memset(rxcmd1_dma, 0, RXCMD1_DMA_SIZE);
+      |     ^~~~~~
+./Core/Src/main.c:381:5: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/Src/main.c:423:28: warning: excess elements in array initializer
+  423 |     uint8_t txcmd_33[0] = {0};
+      |                            ^
+./Core/Src/main.c:423:28: note: (near initialization for 'txcmd_33')
+./Core/Src/main.c:437:5: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  437 |     memset(rxcmd5_dma, 0, RXCMD5_DMA_SIZE);
+      |     ^~~~~~
+./Core/Src/main.c:437:5: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/Src/main.c:423:13: warning: unused variable 'txcmd_33' [-Wunused-variable]
+  423 |     uint8_t txcmd_33[0] = {0};
+      |             ^~~~~~~~
+./Core/Src/main.c:564:20: warning: unused variable 'ref_order2_recieved_original' [-Wunused-variable]
+  564 |           uint16_t ref_order2_recieved_original = ref_order2_recieved;
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./Core/Src/main.c:563:20: warning: unused variable 'ref_order1_recieved_original' [-Wunused-variable]
+  563 |           uint16_t ref_order1_recieved_original = ref_order1_recieved;
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./Core/Src/main.c:584:11: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  584 |           memset(rxcmd2, 0, sizeof(rxcmd2));
+      |           ^~~~~~
+./Core/Src/main.c:584:11: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/Src/main.c:606:11: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  606 |           memset(rxcmd2, 0, sizeof(rxcmd2));
+      |           ^~~~~~
+./Core/Src/main.c:606:11: note: include '<string.h>' or provide a declaration of 'memset'
+
+[2025-03-19 09:51:07]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 09:51:08]	[done]
+	build successfully !
+
+[2025-03-19 09:56:57]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 09:56:59]	[done]
+	build successfully !
+
+[2025-03-19 10:05:17]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 10:05:17]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -IMiddlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -IDrivers/STM32F4xx_HAL_Driver/Src -IMiddlewares/Third_Party/FreeRTOS/Source -IMiddlewares/Third_Party/FreeRTOS/Source/portable/MemMang -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/Src/main.o -MMD ./Core/Src/main.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/Src/main.c: In function 'main':
+./Core/Src/main.c:178:3: warning: implicit declaration of function 'memset' [-Wimplicit-function-declaration]
+  178 |   memset(rxcmd5_dma, 0, RXCMD5_DMA_SIZE);
+      |   ^~~~~~
+./Core/Src/main.c:32:1: note: include '<string.h>' or provide a declaration of 'memset'
+   31 | #include "Emm_V5.h"
+  +++ |+#include <string.h>
+   32 | /* USER CODE END Includes */
+./Core/Src/main.c:178:3: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  178 |   memset(rxcmd5_dma, 0, RXCMD5_DMA_SIZE);
+      |   ^~~~~~
+./Core/Src/main.c:178:3: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/Src/main.c:260:1: error: too few arguments to function 'Move_To_Position_XZ'
+  260 | Move_To_Position_XZ(-100, -380 , 10000 );
+      | ^~~~~~~~~~~~~~~~~~~
+In file included from Core/APP/task.h:3,
+                 from Core/APP/app.h:7,
+                 from Core/Inc/main.h:36,
+                 from ./Core/Src/main.c:20:
+Core/APP/car.h:116:6: note: declared here
+  116 | void Move_To_Position_XZ(float target_position_x, float target_position_y, float target_omega, uint32_t TIMEOUT);
+      |      ^~~~~~~~~~~~~~~~~~~
+./Core/Src/main.c:190:12: warning: unused variable 'test_time' [-Wunused-variable]
+  190 |   uint32_t test_time = HAL_GetTick();
+      |            ^~~~~~~~~
+./Core/Src/main.c: In function 'HAL_UART_RxCpltCallback':
+./Core/Src/main.c:381:5: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  381 |     memset(rxcmd1_dma, 0, RXCMD1_DMA_SIZE);
+      |     ^~~~~~
+./Core/Src/main.c:381:5: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/Src/main.c:423:28: warning: excess elements in array initializer
+  423 |     uint8_t txcmd_33[0] = {0};
+      |                            ^
+./Core/Src/main.c:423:28: note: (near initialization for 'txcmd_33')
+./Core/Src/main.c:437:5: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  437 |     memset(rxcmd5_dma, 0, RXCMD5_DMA_SIZE);
+      |     ^~~~~~
+./Core/Src/main.c:437:5: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/Src/main.c:423:13: warning: unused variable 'txcmd_33' [-Wunused-variable]
+  423 |     uint8_t txcmd_33[0] = {0};
+      |             ^~~~~~~~
+./Core/Src/main.c:564:20: warning: unused variable 'ref_order2_recieved_original' [-Wunused-variable]
+  564 |           uint16_t ref_order2_recieved_original = ref_order2_recieved;
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./Core/Src/main.c:563:20: warning: unused variable 'ref_order1_recieved_original' [-Wunused-variable]
+  563 |           uint16_t ref_order1_recieved_original = ref_order1_recieved;
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./Core/Src/main.c:584:11: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  584 |           memset(rxcmd2, 0, sizeof(rxcmd2));
+      |           ^~~~~~
+./Core/Src/main.c:584:11: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/Src/main.c:606:11: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  606 |           memset(rxcmd2, 0, sizeof(rxcmd2));
+      |           ^~~~~~
+./Core/Src/main.c:606:11: note: include '<string.h>' or provide a declaration of 'memset'
+
+[2025-03-19 10:05:35]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 10:05:37]	[done]
+	build successfully !
+
+[2025-03-19 10:11:35]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 10:11:37]	[done]
+	build successfully !
+
+[2025-03-19 10:15:06]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 10:15:07]	[done]
+	build successfully !
+
+[2025-03-19 10:16:53]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 10:16:55]	[done]
+	build successfully !
+
+[2025-03-19 10:20:47]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 10:20:49]	[done]
+	build successfully !
+
+[2025-03-19 10:27:51]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 10:28:13]	[done]
+	build successfully !
+
+[2025-03-19 10:30:34]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 10:30:52]	[done]
+	build successfully !
+
+[2025-03-19 10:31:05]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 10:31:13]	[done]
+	build successfully !
+
+[2025-03-19 10:33:24]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 10:33:30]	[done]
+	build successfully !
+
+[2025-03-19 10:33:54]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 10:34:05]	[done]
+	build successfully !
+
+[2025-03-19 10:35:19]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 10:35:20]	[done]
+	build successfully !
+
+[2025-03-19 10:35:45]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 10:35:46]	[done]
+	build successfully !
+
+[2025-03-19 10:38:05]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 10:38:06]	[done]
+	build successfully !
+
+[2025-03-19 10:39:20]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 10:39:21]	[done]
+	build successfully !
+
+[2025-03-19 10:40:11]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 10:40:12]	[done]
+	build successfully !
+
+[2025-03-19 10:40:41]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 10:40:43]	[done]
+	build successfully !
+
+[2025-03-19 10:41:05]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 10:41:06]	[done]
+	build successfully !
+
+[2025-03-19 10:41:49]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 10:41:51]	[done]
+	build successfully !
+
+[2025-03-19 10:47:27]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 10:47:27]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -IMiddlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -IDrivers/STM32F4xx_HAL_Driver/Src -IMiddlewares/Third_Party/FreeRTOS/Source -IMiddlewares/Third_Party/FreeRTOS/Source/portable/MemMang -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/Src/main.o -MMD ./Core/Src/main.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/Src/main.c: In function 'main':
+./Core/Src/main.c:178:3: warning: implicit declaration of function 'memset' [-Wimplicit-function-declaration]
+  178 |   memset(rxcmd5_dma, 0, RXCMD5_DMA_SIZE);
+      |   ^~~~~~
+./Core/Src/main.c:32:1: note: include '<string.h>' or provide a declaration of 'memset'
+   31 | #include "Emm_V5.h"
+  +++ |+#include <string.h>
+   32 | /* USER CODE END Includes */
+./Core/Src/main.c:178:3: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  178 |   memset(rxcmd5_dma, 0, RXCMD5_DMA_SIZE);
+      |   ^~~~~~
+./Core/Src/main.c:178:3: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/Src/main.c:240:1: error: too few arguments to function 'Move_To_Position_XZ'
+  240 | Move_To_Position_XZ(0,330,90);
+      | ^~~~~~~~~~~~~~~~~~~
+In file included from Core/APP/task.h:3,
+                 from Core/APP/app.h:7,
+                 from Core/Inc/main.h:36,
+                 from ./Core/Src/main.c:20:
+Core/APP/car.h:116:6: note: declared here
+  116 | void Move_To_Position_XZ(float target_position_x, float target_position_y, float target_omega, uint32_t TIMEOUT);
+      |      ^~~~~~~~~~~~~~~~~~~
+./Core/Src/main.c:190:12: warning: unused variable 'test_time' [-Wunused-variable]
+  190 |   uint32_t test_time = HAL_GetTick();
+      |            ^~~~~~~~~
+./Core/Src/main.c: In function 'HAL_UART_RxCpltCallback':
+./Core/Src/main.c:385:5: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  385 |     memset(rxcmd1_dma, 0, RXCMD1_DMA_SIZE);
+      |     ^~~~~~
+./Core/Src/main.c:385:5: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/Src/main.c:427:28: warning: excess elements in array initializer
+  427 |     uint8_t txcmd_33[0] = {0};
+      |                            ^
+./Core/Src/main.c:427:28: note: (near initialization for 'txcmd_33')
+./Core/Src/main.c:441:5: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  441 |     memset(rxcmd5_dma, 0, RXCMD5_DMA_SIZE);
+      |     ^~~~~~
+./Core/Src/main.c:441:5: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/Src/main.c:427:13: warning: unused variable 'txcmd_33' [-Wunused-variable]
+  427 |     uint8_t txcmd_33[0] = {0};
+      |             ^~~~~~~~
+./Core/Src/main.c:568:20: warning: unused variable 'ref_order2_recieved_original' [-Wunused-variable]
+  568 |           uint16_t ref_order2_recieved_original = ref_order2_recieved;
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./Core/Src/main.c:567:20: warning: unused variable 'ref_order1_recieved_original' [-Wunused-variable]
+  567 |           uint16_t ref_order1_recieved_original = ref_order1_recieved;
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./Core/Src/main.c:588:11: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  588 |           memset(rxcmd2, 0, sizeof(rxcmd2));
+      |           ^~~~~~
+./Core/Src/main.c:588:11: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/Src/main.c:610:11: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  610 |           memset(rxcmd2, 0, sizeof(rxcmd2));
+      |           ^~~~~~
+./Core/Src/main.c:610:11: note: include '<string.h>' or provide a declaration of 'memset'
+
+[2025-03-19 10:47:39]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 10:47:40]	[done]
+	build successfully !
+
+[2025-03-19 10:49:19]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 10:49:20]	[done]
+	build successfully !
+
+[2025-03-19 10:51:39]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 10:51:40]	[done]
+	build successfully !
+
+[2025-03-19 10:52:58]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 10:52:59]	[done]
+	build successfully !
+
+[2025-03-19 10:54:55]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 10:54:56]	[done]
+	build successfully !
+
+[2025-03-19 10:56:19]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 10:56:20]	[done]
+	build successfully !
+
+[2025-03-19 10:56:30]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 10:56:31]	[done]
+	build successfully !
+
+[2025-03-19 10:57:23]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 10:57:24]	[done]
+	build successfully !
+
+[2025-03-19 10:58:06]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 10:58:08]	[done]
+	build successfully !
+
+[2025-03-19 10:59:03]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 10:59:03]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -IMiddlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -IDrivers/STM32F4xx_HAL_Driver/Src -IMiddlewares/Third_Party/FreeRTOS/Source -IMiddlewares/Third_Party/FreeRTOS/Source/portable/MemMang -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/car.o -MMD ./Core/APP/car.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/APP/car.c: In function 'PID_calc':
+./Core/APP/car.c:628:5: warning: implicit declaration of function 'memmove' [-Wimplicit-function-declaration]
+  628 |     memmove(&deriv_buf[1], deriv_buf, 3 * sizeof(float));
+      |     ^~~~~~~
+./Core/APP/car.c:2:1: note: include '<string.h>' or provide a declaration of 'memmove'
+    1 | #include "car.h"
+  +++ |+#include <string.h>
+    2 | 
+./Core/APP/car.c:628:5: warning: incompatible implicit declaration of built-in function 'memmove' [-Wbuiltin-declaration-mismatch]
+  628 |     memmove(&deriv_buf[1], deriv_buf, 3 * sizeof(float));
+      |     ^~~~~~~
+./Core/APP/car.c:628:5: note: include '<string.h>' or provide a declaration of 'memmove'
+./Core/APP/car.c: In function 'PID_calc_Y':
+./Core/APP/car.c:713:5: warning: incompatible implicit declaration of built-in function 'memmove' [-Wbuiltin-declaration-mismatch]
+  713 |     memmove(&deriv_buf[1], deriv_buf, 3 * sizeof(float));
+      |     ^~~~~~~
+./Core/APP/car.c:713:5: note: include '<string.h>' or provide a declaration of 'memmove'
+./Core/APP/car.c: In function 'PID_calc_z':
+./Core/APP/car.c:886:5: warning: incompatible implicit declaration of built-in function 'memmove' [-Wbuiltin-declaration-mismatch]
+  886 |     memmove(&deriv_buf[1], deriv_buf, 3 * sizeof(float));
+      |     ^~~~~~~
+./Core/APP/car.c:886:5: note: include '<string.h>' or provide a declaration of 'memmove'
+./Core/APP/car.c:817:11: warning: variable 'active_ki' set but not used [-Wunused-but-set-variable]
+  817 |     float active_ki = PID->ki;
+      |           ^~~~~~~~~
+./Core/APP/car.c: In function 'Move_To_Position_Z':
+./Core/APP/car.c:908:18: warning: variable 'last_omega' set but not used [-Wunused-but-set-variable]
+  908 |     static float last_omega = 0;
+      |                  ^~~~~~~~~~
+./Core/APP/car.c: In function 'Move_To_Position_XZ':
+./Core/APP/car.c:1129:15: warning: variable 'txBuffer_35_x' set but not used [-Wunused-but-set-variable]
+ 1129 |         float txBuffer_35_x[26] = {0};
+      |               ^~~~~~~~~~~~~
+./Core/APP/car.c: In function 'CarMoveTo':
+./Core/APP/car.c:1427:23: warning: unused variable 'dynamic_factor' [-Wunused-variable]
+ 1427 |                 float dynamic_factor = 1.0f - 0.6f * (fabs(lossY) / fabs(targetY)); // 动态因子
+      |                       ^~~~~~~~~~~~~~
+./Core/APP/car.c:1455:15: warning: unused variable 'angle_rad' [-Wunused-variable]
+ 1455 |         float angle_rad = omega * PI / 180.0f; // 转换为弧度用于三角函数计算
+      |               ^~~~~~~~~
+./Core/APP/car.c:1342:15: warning: unused variable 'txBuffer' [-Wunused-variable]
+ 1342 |         float txBuffer[6] = {
+      |               ^~~~~~~~
+./Core/APP/car.c:1327:11: warning: unused variable 'stop' [-Wunused-variable]
+ 1327 |     float stop = 0.0f;
+      |           ^~~~
+./Core/APP/car.c: In function 'CarDrift':
+./Core/APP/car.c:1714:19: error: expected ';' before '}' token
+ 1714 |     HAL_Delay(200)
+      |                   ^
+      |                   ;
+ 1715 | }
+      | ~                  
+./Core/APP/car.c: In function 'Move_To_Position_Z':
+./Core/APP/car.c:942:1: warning: control reaches end of non-void function [-Wreturn-type]
+  942 | }
+      | ^
+./Core/APP/car.c: In function 'Move_To_Position_X':
+./Core/APP/car.c:1015:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1015 | }
+      | ^
+./Core/APP/car.c: In function 'Move_To_Position_Y':
+./Core/APP/car.c:1084:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1084 | }
+      | ^
+
+[2025-03-19 10:59:13]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 10:59:14]	[done]
+	build successfully !
+
+[2025-03-19 11:00:41]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-19 11:00:43]	[done]
+	build successfully !
+
+[2025-03-19 11:18:54]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-19 11:18:57]	[done]
+	build successfully !
+
