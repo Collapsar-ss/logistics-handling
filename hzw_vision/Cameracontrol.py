@@ -18,9 +18,14 @@ class Cameracontrol:
 
        """
         self.frame=None
+        self.prev_frame_time = 0
+        self.curr_frame_time = 0
+        self.prev_centers = []#圆环中心
+        self.center_x =312#机械臂中心x坐标
+        self.center_y =176#机械臂中心y坐标
         if cam_mode == 0:
             try:
-                self.cap = cv2.VideoCapture(0,cv2.CAP_DSHOW) 
+                self.cap = cv2.VideoCapture(0,cv2.CAP_DSHOW) #V4l2树莓派
                 if not self.cap.isOpened():
                     raise ValueError("camera not open")
                 self.cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc('M', 'J', 'P', 'G')) 
@@ -61,13 +66,22 @@ class Cameracontrol:
         # self.current_y = None
         # self.still_flag = None
         # self.current_color_id = None
+    
+    
+    
     def close_cam(self):
         self.cap.release()
+    
+    
+    
     def close_windows(self):
         """
         释放摄像头资源，并关闭相关的图像显示窗口。
         """
         cv2.destroyAllWindows()
+    
+    
+    
     def update_color_center(self,color):
         """
         更新目标颜色中心的坐标。
@@ -81,6 +95,9 @@ class Cameracontrol:
             return color_coords
         else:
             return None,None
+    
+    
+    
     def non_max_suppression(slef,boxes, scores, threshold):
         """
         非极大值抑制函数
@@ -123,6 +140,70 @@ class Cameracontrol:
             order = order[inds + 1]
 
         return keep    
+   
+   
+   
+    def apply_temporal_filter(self,current_results,smooth_factor=0.4):
+        """
+        应用时间滤波器，对当前检测结果进行平滑处理。
+        
+        参数:
+        current_results (list): 当前检测结果列表，每个元素为(x, y, r)
+        
+        返回:
+        list: 经过时间滤波处理后的检测结果列表
+        """
+    
+        if not self.prev_centers:  # 首次检测
+            self.prev_centers = current_results.copy()
+            return current_results
+    
+        filtered_results = []
+    
+        # 为每个当前检测结果找到对应的历史结果
+        for curr_x, curr_y, curr_r in current_results:
+            # 查找最近的历史点
+            best_match = None
+            min_dist = float('inf')
+            
+            for i, (prev_x, prev_y, prev_r) in enumerate(self.prev_centers):
+                dist = ((curr_x - prev_x)**2 + (curr_y - prev_y)**2)**0.5
+                if dist < min_dist:
+                    min_dist = dist
+                    best_match = (i, prev_x, prev_y, prev_r)
+            
+            # 如果找到匹配点且距离合理，应用平滑
+            if best_match and min_dist < curr_r*0.25:  # 阈值可调整
+                i, prev_x, prev_y, prev_r = best_match
+                # 指数平滑
+                smooth_x = smooth_factor * prev_x + (1 - smooth_factor) * curr_x
+                smooth_y = smooth_factor * prev_y + (1 - smooth_factor) * curr_y
+                smooth_r = smooth_factor * prev_r + (1 - smooth_factor) * curr_r
+                
+                filtered_results.append((smooth_x, smooth_y, smooth_r))
+                # 更新历史点
+                self.prev_centers[i] = (smooth_x, smooth_y, smooth_r)
+            else:
+                # 新检测点，直接添加
+                filtered_results.append((curr_x, curr_y, curr_r))
+                self.prev_centers.append((curr_x, curr_y, curr_r))
+        
+        # 移除未匹配的历史点
+        if filtered_results:
+            new_prev_centers = []
+            for prev_point in self.prev_centers:
+                for curr_point in filtered_results:
+                    px, py, pr = prev_point
+                    cx, cy, cr = curr_point
+                    if ((px - cx)**2 + (py - cy)**2)**0.5 < cr*0.25:
+                        new_prev_centers.append(prev_point)
+                        break
+            self.prev_centers = new_prev_centers
+        
+        return filtered_results
+    
+    
+    
     def get_angle(self):
         """
         从摄像头获取图像帧，检测图像中的直线并返回角度信息。
@@ -164,6 +245,9 @@ class Cameracontrol:
         # cv2.imshow("line", gray)  # 显示处理后的图像
         # cv2.waitKey(1)
         return (averageTheta / np.pi) * 180 - 90  # 返回角度，转换为度并调整偏移量
+   
+   
+   
     def get_Qr(self):
         """
         使用类中初始化的摄像头开启扫码，返回识别到的二维码字符串数据。
@@ -214,9 +298,13 @@ class Cameracontrol:
                 break
 
         return None
+    
+
+##----------------------------------------色块-------------------------------------------------
     def get_center(self, duration=0.5, still_threshold=2, MIN_AREA=16000, MAX_AREA=38000):
         """
         得到颜色块的坐标和静止状态
+        只适用于视野里每种颜色只有一个色块的情况，若每种颜色出现多个，则需要聚类
         返回：
             颜色坐标字典，画了框的图像，found_flag, still_flag
         """
@@ -225,8 +313,8 @@ class Cameracontrol:
         dim_red_max = [13, 255, 255]
         dim_red_min1 = [160, 50, 50]
         dim_red_max1 = [180, 255, 255]
-        dim_green_min = [39, 40, 55]
-        dim_green_max = [95, 255, 250]
+        dim_green_min = [39, 36, 50]
+        dim_green_max = [95, 255, 255]
         dim_blue_min = [100, 60, 60]
         dim_blue_max = [124, 255, 255]
 
@@ -248,7 +336,12 @@ class Cameracontrol:
                 print("Failed to grab frame_2")
                 return None, None, None, 0
 
-            frame = cv2.resize(frame, (640, 480))  # 设置分辨率
+            # frame = cv2.resize(frame, (640, 480))  # 设置分辨率
+            # (b,g,r) = cv2.split(frame)
+            # equal_b = cv2.equalizeHist(b)
+            # equal_g = cv2.equalizeHist(g)
+            # equal_r = cv2.equalizeHist(r)
+            # frame = cv2.merge((equal_b,equal_g,equal_r))
             hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
 
             # 创建颜色掩膜并处理红色物块
@@ -279,14 +372,29 @@ class Cameracontrol:
 
                     # 绘制轮廓而不是矩形框
                     cv2.drawContours(frame, [cnt], 0, (0, 0, 255), 2)
-                    
+
+                    red_boxes.append([x, y, x + w, y + h])
+                    red_scores.append(area)
+
                     # # 在轮廓中心绘制小十字
                     # cross_length = 5
                     # cv2.line(frame, (int(x_center * 640 - cross_length), int(y_center * 480)),
                     #          (int(x_center * 640 + cross_length), int(y_center * 480)), (0, 0, 255), 1)
                     # cv2.line(frame, (int(x_center * 640), int(y_center * 480 - cross_length)),
                     #          (int(x_center * 640), int(y_center * 480 + cross_length)), (0, 0, 255), 1)
+            # red_keep = self.non_max_suppression(np.array(red_boxes), np.array(red_scores), 0.5)
+            # for i in red_keep:
+            #     x, y, xw, yh = red_boxes[i]
+            #     # cv2.rectangle(frame, (x, y), (xw, yh), (0, 128, 0), 2)
 
+            #     # 在绿色物块中心绘制小十字
+            #     x_center = (x + xw) / 2
+            #     y_center = (y + yh) / 2
+                # cross_length = 5
+                # cv2.line(frame, (int(x_center - cross_length), int(y_center)),
+                #          (int(x_center + cross_length), int(y_center)), (0, 0, 255), 1)
+                # cv2.line(frame, (int(x_center), int(y_center - cross_length)),
+                #          (int(x_center), int(y_center + cross_length)), (0, 0, 255), 1)
             # 创建颜色掩膜并处理绿色物块
             green_mask = cv2.inRange(hsv, np.array(dim_green_min), np.array(dim_green_max))
             # 应用高斯滤波
@@ -323,18 +431,19 @@ class Cameracontrol:
                     #          (int(x_center * 640 + cross_length), int(y_center * 480)), (0, 0, 255), 1)
                     # cv2.line(frame, (int(x_center * 640), int(y_center * 480 - cross_length)),
                     #          (int(x_center * 640), int(y_center * 480 + cross_length)), (0, 0, 255), 1)
-                    green_boxes.append([x, y, x + w, y + h])
-                    green_scores.append(area)
+                    # green_boxes.append([x, y, x + w, y + h])
+                    # green_scores.append(area)
 
-            green_keep = self.non_max_suppression(np.array(green_boxes), np.array(green_scores), 0.5)
-            for i in green_keep:
-                x, y, xw, yh = green_boxes[i]
-                # cv2.rectangle(frame, (x, y), (xw, yh), (0, 128, 0), 2)
+            # green_keep = self.non_max_suppression(np.array(green_boxes), np.array(green_scores), 0.5)
+            # for i in green_keep:
+            #     x, y, xw, yh = green_boxes[i]
+            #     cv2.rectangle(frame, (x, y), (xw, yh), (0, 128, 0), 2)
 
-                # 在绿色物块中心绘制小十字
-                x_center = (x + xw) / 2
-                y_center = (y + yh) / 2
-                cross_length = 5
+            #     # 在绿色物块中心绘制小十字
+            #     x_center = (x + xw) / 2
+            #     y_center = (y + yh) / 2
+            #     color_coords_dict["green"].append((x_center, y_center))
+                # cross_length = 5
                 # cv2.line(frame, (int(x_center - cross_length), int(y_center)),
                 #          (int(x_center + cross_length), int(y_center)), (0, 0, 255), 1)
                 # cv2.line(frame, (int(x_center), int(y_center - cross_length)),
@@ -368,32 +477,26 @@ class Cameracontrol:
                     color_coords_dict["blue"].append((x_center, y_center))
                     cv2.drawContours(frame, [cnt], 0, (0, 0, 255), 2)
                     
-                    # # 在轮廓中心绘制小十字
-                    # cross_length = 5
-                    # cv2.line(frame, (int(x_center * 640 - cross_length), int(y_center * 480)),
-                    #          (int(x_center * 640 + cross_length), int(y_center * 480)), (0, 0, 255), 1)
-                    # cv2.line(frame, (int(x_center * 640), int(y_center * 480 - cross_length)),
-                    #          (int(x_center * 640), int(y_center * 480 + cross_length)), (0, 0, 255), 1)
-                    blue_boxes.append([x, y, x + w, y + h])
-                    blue_scores.append(area)
+                    # blue_boxes.append([x, y, x + w, y + h])
+                    # blue_scores.append(area)
 
-            blue_keep = self.non_max_suppression(np.array(blue_boxes), np.array(blue_scores), 0.5)
-            for i in blue_keep:
-                x, y, xw, yh = blue_boxes[i]
-                # cv2.rectangle(frame, (x, y), (xw, yh), (255, 0, 0), 2)
+            # blue_keep = self.non_max_suppression(np.array(blue_boxes), np.array(blue_scores), 0.5)
+            # for i in blue_keep:
+            #     x, y, xw, yh = blue_boxes[i]
+            #     # cv2.rectangle(frame, (x, y), (xw, yh), (255, 0, 0), 2)
 
-                # 在蓝色物块中心绘制小十字
-                x_center = (x + xw) / 2
-                y_center = (y + yh) / 2
-                cross_length = 5
+            #     # 在蓝色物块中心绘制小十字
+            #     x_center = (x + xw) / 2
+            #     y_center = (y + yh) / 2
+            #     cross_length = 5
                 # cv2.line(frame, (int(x_center - cross_length), int(y_center)),
                 #          (int(x_center + cross_length), int(y_center)), (0, 0, 255), )
                 # cv2.line(frame, (int(x_center), int(y_center - cross_length)),
                 #          (int(x_center), int(y_center + cross_length)), (0, 0, 255), 1)
 
             # cv2.imshow("Processed Frame", frame)
-            if cv2.waitKey(1) & 0xFF == ord('q'):
-                break
+            # if cv2.waitKey(1) & 0xFF == ord('q'):
+            #     break
 
         # 用于存储每种颜色坐标平均值的字典
         average_coords_dict = {}
@@ -406,6 +509,7 @@ class Cameracontrol:
                 avg_x = sum(x_coords) / len(x_coords)
                 avg_y = sum(y_coords) / len(y_coords)
                 average_coords_dict[color] = (avg_x, avg_y)
+                cross_length = 5
                 cv2.line(frame, (int(avg_x * 640 - cross_length), int(avg_y * 480)),
                 (int(avg_x * 640 + cross_length), int(avg_y * 480)), (0, 0, 255), 1)
                 cv2.line(frame, (int(avg_x * 640), int(avg_y * 480 - cross_length)),
@@ -431,12 +535,186 @@ class Cameracontrol:
                 most_common_coord, count = coord_count_list[0]
                 if count >= still_threshold:
                     still_flag = 1
-
+                    break
+        self.curr_frame_time = time.time()
+        fps = 1 / (self.curr_frame_time - self.prev_frame_time)
+        self.prev_frame_time = self.curr_frame_time
+        cv2.putText(frame, f"FPS: {int(fps)}", (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 2)
         return average_coords_dict, frame, found_flag, still_flag
+    
 
-    def get_closest_center(self, target_coord, duration=0.15,still_threshold=2, MIN_AREA=15000, MAX_AREA=39000):
+
+    def get_every_color_center(self, duration=0.5, still_threshold=2, MIN_AREA=15000, MAX_AREA=39000, distance_threshold=0.1):
+        """
+        获取视野中每个色块的中心坐标
+        每种颜色可能有多个色块，得到每个色块的中心坐标
+        
+        参数:
+        duration (float): 采集图像帧的持续时间，默认值为0.5秒
+        
+        返回:
+        包含每种颜色的坐标列表、found_flag（是否检测到色块）、still_flag（是否有静止物块）
+        """
+        from sklearn.cluster import KMeans  # 确保导入 KMeans
+
+        # 颜色阈值定义
+        dim_red_min = [0, 60, 60]
+        dim_red_max = [13, 255, 255]
+        dim_red_min1 = [160, 50, 50]
+        dim_red_max1 = [180, 255, 255]
+        dim_green_min = [39, 36, 50]
+        dim_green_max = [95, 255, 255]
+        dim_blue_min = [100, 60, 60]
+        dim_blue_max = [124, 255, 255]
+
+        start_time = time.time()
+        color_coords_dict = {
+            "red": [],
+            "green": [],
+            "blue": []
+        }
+        ret, frame = self.cap.read()
+
+        if not ret or frame is None:
+            print("Failed to grab frame_1")
+            return None, None, None, 0     
+        while time.time() - start_time < duration:
+            ret, frame = self.cap.read()
+
+            if not ret or frame is None:
+                print("Failed to grab frame_2")
+                return None, None, None, 0
+
+            hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
+
+            # 创建颜色掩膜并处理红色物块
+            red_mask1 = cv2.inRange(hsv, np.array(dim_red_min), np.array(dim_red_max))
+            red_mask2 = cv2.inRange(hsv, np.array(dim_red_min1), np.array(dim_red_max1))
+            red_mask = cv2.bitwise_or(red_mask1, red_mask2)
+
+            # 应用高斯滤波
+            red_blurred = cv2.GaussianBlur(red_mask, (5, 5), 0)
+
+            # 应用形态学操作增强
+            red_kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (3, 3))
+            red_opened = cv2.morphologyEx(red_blurred, cv2.MORPH_OPEN, red_kernel)
+            red_closed = cv2.morphologyEx(red_opened, cv2.MORPH_CLOSE, red_kernel)
+
+            # 查找红色物块轮廓
+            red_contours, _ = cv2.findContours(red_closed, method=cv2.RETR_TREE, mode=cv2.CHAIN_APPROX_NONE)
+            for cnt in red_contours:
+                area = cv2.contourArea(cnt)
+                if (MIN_AREA < area < MAX_AREA):  # 过滤小和大的轮廓
+                    x, y, w, h = cv2.boundingRect(cnt)
+                    x_center = (x + w / 2) / 640
+                    y_center = (y + h / 2) / 480
+                    color_coords_dict["red"].append((x_center, y_center))
+
+            # 创建颜色掩膜并处理绿色物块
+            green_mask = cv2.inRange(hsv, np.array(dim_green_min), np.array(dim_green_max))
+            green_blurred = cv2.GaussianBlur(green_mask, (5, 5), 0)
+            green_kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (3, 3))
+            green_opened = cv2.morphologyEx(green_blurred, cv2.MORPH_OPEN, green_kernel)
+            green_closed = cv2.morphologyEx(green_opened, cv2.MORPH_CLOSE, green_kernel)
+
+            # 查找绿色物块轮廓
+            green_contours, _ = cv2.findContours(green_closed, method=cv2.RETR_TREE, mode=cv2.CHAIN_APPROX_NONE)
+            for cnt in green_contours:
+                area = cv2.contourArea(cnt)
+                if MIN_AREA < area < MAX_AREA:  # 过滤小和大的轮廓
+                    x, y, w, h = cv2.boundingRect(cnt)
+                    x_center = (x + w / 2) / 640
+                    y_center = (y + h / 2) / 480
+                    color_coords_dict["green"].append((x_center, y_center))
+
+            # 创建颜色掩膜并处理蓝色物块
+            blue_mask = cv2.inRange(hsv, np.array(dim_blue_min), np.array(dim_blue_max))
+            blue_blurred = cv2.GaussianBlur(blue_mask, (5, 5), 0)
+            blue_kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (3, 3))
+            blue_opened = cv2.morphologyEx(blue_blurred, cv2.MORPH_OPEN, blue_kernel)
+            blue_closed = cv2.morphologyEx(blue_opened, cv2.MORPH_CLOSE, blue_kernel)
+
+            # 查找蓝色物块轮廓
+            blue_contours, _ = cv2.findContours(blue_closed, method=cv2.RETR_TREE, mode=cv2.CHAIN_APPROX_SIMPLE)
+            for cnt in blue_contours:
+                area = cv2.contourArea(cnt)
+                if MIN_AREA < area < MAX_AREA:  # 过滤小和大的轮廓
+                    x, y, w, h = cv2.boundingRect(cnt)
+                    x_center = (x + w / 2) / 640
+                    y_center = (y + h / 2) / 480
+                    color_coords_dict["blue"].append((x_center, y_center))
+
+        # 对每种颜色的坐标进行分组
+        clustered_coords_dict = {}
+        ave_clustered_coords_dict = {}
+        for color, coords in color_coords_dict.items():
+            if coords:
+                clustered_coords = []
+                current_cluster = []
+
+                for (x, y) in coords:
+                    if not current_cluster:
+                        current_cluster.append((x, y))
+                    else:
+                        # 计算当前坐标与当前簇中最后一个坐标的距离
+                        last_x, last_y = current_cluster[-1]
+                        distance = (x - last_x) ** 2 + (y - last_y) ** 2  # 使用平方距离避免开方运算
+
+                        if distance <= distance_threshold ** 2 and len(clustered_coords) < 2:
+                            current_cluster.append((x, y))
+                        else:
+                            clustered_coords.append(current_cluster)
+                            current_cluster = [(x, y)]  # 开始新的簇
+
+                # 添加最后一个簇
+                if current_cluster:
+                    clustered_coords.append(current_cluster)
+
+                # 限制最大类数
+                clustered_coords_dict[color] = clustered_coords[:2]  # 只保留最多 2 个簇
+                # 计算每个簇的均值
+                mean_coords = []
+                for cluster in clustered_coords:
+                    if cluster:  # 确保簇不为空
+                        mean_x = sum(coord[0] for coord in cluster) / len(cluster)
+                        mean_y = sum(coord[1] for coord in cluster) / len(cluster)
+                        mean_coords.append((mean_x, mean_y))
+
+                ave_clustered_coords_dict[color] = mean_coords  # 更新为均值坐标
+
+        # 判断有没有识别到
+        found_flag = any(len(coords) > 0 for coords in color_coords_dict.values())
+
+        # 判断物块是否静止
+        still_flag = 0
+        for color, coords in color_coords_dict.items():
+            if coords:
+                coord_counter = Counter(coords)
+                most_common_coords = coord_counter.most_common()
+                
+                # 检查是否有任何坐标出现的次数超过阈值
+                for coord, count in most_common_coords:
+                    if count >= still_threshold:
+                        still_flag = 1
+                        break
+                
+                # 如果已经确定有静止的色块，就不需要继续检查
+                if still_flag == 1:
+                    break
+
+        self.curr_frame_time = time.time()
+        fps = 1 / (self.curr_frame_time - self.prev_frame_time)
+        self.prev_frame_time = self.curr_frame_time
+        cv2.putText(frame, f"FPS: {int(fps)}", (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 2)
+
+        return ave_clustered_coords_dict, frame, found_flag, still_flag
+
+
+
+    def get_closest_center(self, target_coord, duration=0.5,still_threshold=2, MIN_AREA=15000, MAX_AREA=39000,Mode ="single"):
         """
         得到离目标位置最近的色块颜色和坐标
+        single模式只找单个色块,every模式找每个色块
         返回：
             颜色(int),坐标(x,y),found_flag,still_flag
         """
@@ -445,7 +723,10 @@ class Cameracontrol:
             "green": 2,
             "blue": 3
         }
-        color_coords_dict, frame, found_flag, still_flag = self.get_center(duration, still_threshold, MIN_AREA, MAX_AREA)
+        if Mode == "single":
+            color_coords_dict, frame, found_flag, still_flag = self.get_center(duration, still_threshold, MIN_AREA, MAX_AREA)
+        elif Mode == "every":
+            color_coords_dict, frame, found_flag, still_flag = self.get_every_color_center(duration, still_threshold, MIN_AREA, MAX_AREA)
         closest_color = None
         cv2.imshow("cloest",frame)
         cv2.waitKey(1)
@@ -463,9 +744,63 @@ class Cameracontrol:
         else:
             return None, None, found_flag, still_flag
 
+
+
+    def get_closer_to_car_center(self, duration=0.5, still_threshold=2, MIN_AREA=15000, MAX_AREA=39000, Mode="single"):
+        """
+        获取 y 值最小的色块颜色和坐标（即最靠近屏幕上方的坐标）
+        
+        参数:
+        duration (float): 采集图像帧的持续时间，默认值为0.5秒
+        still_threshold (int): 判断物块静止的阈值，默认值为2
+        MIN_AREA (int): 色块面积的最小值，默认值为15000
+        MAX_AREA (int): 色块面积的最大值，默认值为39000
+        Mode (str): 检测模式，"single"表示只检测单个色块，"every"表示检测每个色块
+        
+        返回:
+        颜色(int), 坐标(x,y), found_flag, still_flag
+        """
+        color_mapping = {
+            "red": 1,
+            "green": 2,
+            "blue": 3
+        }
+        
+        if Mode == "single":
+            color_coords_dict, frame, found_flag, still_flag = self.get_center(duration, still_threshold, MIN_AREA, MAX_AREA)
+        elif Mode == "every":
+            color_coords_dict, frame, found_flag, still_flag = self.get_every_color_center(duration, still_threshold, MIN_AREA, MAX_AREA)
+        
+        min_y_color = None
+        min_y_coord = None
+        min_y_value = float('inf')
+        
+        if found_flag:
+            for color, coords in color_coords_dict.items():
+                if isinstance(coords, list):  # 处理 get_every_color_center 返回的列表
+                    for coord in coords:
+                        if coord[1] < min_y_value:  # 比较 y 值
+                            min_y_value = coord[1]
+                            min_y_color = color
+                            min_y_coord = coord
+                else:  # 处理 get_center 返回的单个坐标
+                    if coords[1] < min_y_value:  # 比较 y 值
+                        min_y_value = coords[1]
+                        min_y_color = color
+                        min_y_coord = coords
+            
+            if min_y_color:
+                cv2.imshow("closest", frame)
+                cv2.waitKey(1)
+                return color_mapping.get(min_y_color), min_y_coord, found_flag, still_flag
+        
+        return None, None, found_flag, still_flag
+
+
+
     def get_color_center(self, color_id, duration=0.5, still_threshold=2, MIN_AREA=16000, MAX_AREA=38000):
         """
-        获取指定颜色的中心坐标及相关标志
+        获取指定颜色块的中心坐标及相关标志
 
         参数:
         color_id (int): 指定的颜色标识，取值为1（表示红色）、2（表示绿色）、3（表示蓝色）
@@ -495,9 +830,258 @@ class Cameracontrol:
                 found_flag = 0
         return target_coords, found_flag, still_flag
     
-# color_cam =Cameracontrol(0)
-# while(True):
 
-#     color_cam.get_center(MIN_AREA=10000,MAX_AREA=30000)
+##----------------------------------------圆环-------------------------------------------------
+    def get_ring_center(self,frame:cv2.Mat,r_min=70,r_max=100,smooth_factor=0.4):
+        """
+        获取圆环的中心坐标
+        
+        参数:
+        frame (cv2.Mat): 输入的图像帧
+        r_min (int): 圆环内径的最小半径
+        r_max (int): 圆环外径的最大半径
+
+        返回:
+        圆环的中心坐标(x,y)
+        """
+        median = cv2.medianBlur(frame,3)
+        grayImg = cv2.cvtColor(median,cv2.COLOR_BGR2GRAY)
+        # cv2.imshow("grayImg",grayImg)
+        grayImg = cv2.GaussianBlur(grayImg,(5,5),0)
+        cannyImg = cv2.Canny(grayImg,50,150)
+        #cv2.imshow("cannyImg",cannyImg)
+        circle_size=0
+        pre_list=[]
+        circles_list=[]
+        res_list=[]
+
+        circles_pre = cv2.HoughCircles(grayImg, cv2.HOUGH_GRADIENT_ALT, 1.5, 80, 
+                                       param1=240, param2=0.80, 
+                                       minRadius=r_min, maxRadius=r_max)
+        # 检查第一次检测结果
+        if circles_pre is None:
+            print("未检测到初始圆环")
+            return []
+        
+        circles_pre = np.round(circles_pre[0, :]).astype("int")
+        pre_list = [(x, y, r) for (x, y, r) in circles_pre]
+        circle_size = len(pre_list)
+        
+        
+        # 第二次检测
+        circles = cv2.HoughCircles(grayImg, cv2.HOUGH_GRADIENT_ALT, 1.8, 30, 
+                                 param1=320, param2=0.95, 
+                                minRadius=r_min, maxRadius=r_max)
+        if circles is None:
+            print("未检测到精细圆环")
+            return []
+        
+        circles = np.round(circles[0, :]).astype("int")
+        
+        # 初始化分类列表
+        circles_list = [[] for _ in range(circle_size)]
+        
+        # 匹配逻辑
+        for (x, y, r) in circles:
+            if circle_size > 0:
+                distances = [(i, (x-pre_x)**2 + (y-pre_y)**2) for i, (pre_x, pre_y, _) in enumerate(pre_list)]
+                if distances:
+                    closest_idx, closest_dist = min(distances, key=lambda item: item[1])
+                    # 只有当距离小于阈值时才匹配
+                    if closest_dist < (r * 0.5)**2:  # 距离阈值为半径的一半
+                        circles_list[closest_idx].append((x, y, r))
+                    else:
+                        # 距离太远，可能是新的圆，创建新分组
+                        if len(circles_list) < 4:  # 限制最大分组数
+                            circles_list.append([(x, y, r)])
+                            circle_size += 1
+        
+        # 滤波得到精细坐标
+        for i in range(circle_size):
+            x_sum = 0
+            y_sum = 0
+            r_sum = 0  # 添加半径求和
+            size = len(circles_list[i])
+            
+            for x, y, r in circles_list[i]:
+                cv2.circle(frame, (x, y), r, (0, 0, 255), 1)
+                x_sum += x
+                y_sum += y
+                r_sum += r  # 累加半径
+            
+            if(size != 0):
+            # 使用中值滤波而非平均值
+                # 在计算圆心时
+                if size >= 3:  # 至少需要3个点才能计算中值
+                    # 分别提取x,y,r坐标列表
+                    x_list = [x for x,_,_ in circles_list[i]]
+                    y_list = [y for _,y,_ in circles_list[i]]
+                    r_list = [r for _,_,r in circles_list[i]]
+                    
+                    # 计算中值
+                    x_med = sorted(x_list)[len(x_list)//2]
+                    y_med = sorted(y_list)[len(y_list)//2]
+                    r_med = sorted(r_list)[len(r_list)//2]
+                    
+                    res_list.append((x_med, y_med, r_med))
+
+                else:
+                    # 点太少，使用平均值
+                    x_avg = x_sum / size
+                    y_avg = y_sum / size
+                    r_avg = r_sum / size
+                    res_list.append((x_avg, y_avg, r_avg))
+                
+
+                
 
 
+        # 在返回结果前应用时间滤波
+        res_list = self.apply_temporal_filter(res_list,smooth_factor)
+
+        # 修改顶部坐标显示，增加半径信息
+        if len(res_list) > 0:
+            coords_text = " "
+            for idx, (x, y, r) in enumerate(res_list):  # 注意这里增加了r
+                coords_text += f"({x:.2f},{y:.2f},R={r:.2f})"
+                # 绘制十字标记
+                cross_size = 3
+                cross_thickness = 2
+                cross_color = (0, 255, 0)
+                
+                # 水平线
+                cv2.line(frame, 
+                        (int(x) - cross_size, int(y)), 
+                        (int(x) + cross_size, int(y)), 
+                        cross_color, cross_thickness)
+                        
+                # 垂直线
+                cv2.line(frame, 
+                        (int(x), int(y) - cross_size), 
+                        (int(x), int(y) + cross_size), 
+                        cross_color, cross_thickness)
+                if idx < len(res_list) - 1:
+                    coords_text += ", "
+            
+            cv2.putText(frame, coords_text, (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 
+                        0.7, (0, 255, 255), 2)
+        return res_list
+
+
+
+    def get_closest_ring_center(self,target_coord,r_min=70,r_max=100,smooth_factor=0.4):
+        """
+        获取离目标位置最近的圆环中心坐标
+        
+        参数:
+        target_coord (tuple): 目标位置的坐标 (x, y)
+        r_min (int): 圆环内径的最小半径
+        r_max (int): 圆环外径的最大半径
+        smooth_factor (float): 时间滤波的平滑因子
+        
+        返回:
+        found_flag (bool): 是否检测到圆环
+        离目标位置最近的圆环中心坐标(x,y)
+        """
+        ret, frame = self.cap.read()
+
+        if not ret or frame is None:
+            print("Failed to grab frame")
+            return None, None
+        ring_coords = self.get_ring_center(frame,r_min,r_max,smooth_factor)
+
+        if not ring_coords:
+            print("未检测到圆环")
+            return 0, None
+        
+        closest_coord = None
+        closest_distance = float('inf')
+        for coord in ring_coords:
+            distance = np.sqrt((coord[0] - target_coord[0]) ** 2 + (coord[1] - target_coord[1]) ** 2)
+            if distance < closest_distance:
+                closest_distance = distance
+                closest_coord = coord
+        return 1,closest_coord
+
+    def get_color_ring_center(self, color_id, duration=0.5, MIN_AREA=15000, MAX_AREA=39000, r_min=70, r_max=100, smooth_factor=0.4):
+        """
+        获取指定颜色的圆环中心坐标
+        
+        参数:
+        color_id (int): 指定的颜色标识，取值为1（表示红色）、2（表示绿色）、3（表示蓝色）
+        duration (float): 采集图像帧的持续时间，默认值为0.5秒
+        MIN_AREA (int): 色块面积的最小值，默认值为15000
+        MAX_AREA (int): 色块面积的最大值，默认值为39000
+        r_min (int): 圆环内径的最小半径
+        r_max (int): 圆环外径的最大半径
+        smooth_factor (float): 时间滤波的平滑因子
+        
+        返回:
+        圆环的中心坐标(x,y,r)、found_flag（是否检测到圆环）
+        """
+        # 颜色映射
+        color_mapping = {
+            1: "red",
+            2: "green",
+            3: "blue"
+        }
+        
+        # 获取指定颜色的色块坐标
+        target_coords, found_flag, _ = self.get_color_center(color_id, duration, 2, MIN_AREA, MAX_AREA)
+        
+        if not found_flag:
+            print(f"未检测到颜色ID为{color_id}的色块")
+            return None, 0
+        
+        # 获取当前帧
+        ret, frame = self.cap.read()
+        if not ret or frame is None:
+            print("Failed to grab frame")
+            return None, 0
+        
+        # 检测圆环
+        ring_coords = self.get_ring_center(frame, r_min, r_max, smooth_factor)
+        
+        if not ring_coords:
+            print("未检测到圆环")
+            return None, 0
+        
+        # 判断圆环中心是否在色块范围内
+        color_ring_centers = []
+        for ring_coord in ring_coords:
+            ring_x, ring_y, ring_r = ring_coord
+            
+            # 检查圆环中心是否在任何一个色块范围内
+            for color_coord in target_coords:
+                # 计算圆环中心与色块中心的距离
+                color_x, color_y = color_coord
+                distance = np.sqrt((ring_x - color_x*640)**2 + (ring_y - color_y*480)**2)
+                
+                # 如果距离小于一定阈值，认为圆环中心在色块范围内
+                # 这里的阈值可以根据实际情况调整
+                if distance < ring_r * 1.5:  # 使用圆环半径的1.5倍作为阈值
+                    color_ring_centers.append((ring_x, ring_y, ring_r))
+                    break
+        
+        # 显示结果
+        if color_ring_centers:
+            # 在图像上标记检测到的圆环
+            for x, y, r in color_ring_centers:
+                cv2.circle(frame, (int(x), int(y)), int(r), (0, 255, 0), 1)
+                cross_length = 3
+                cross_thickness = 1
+                cross_color = (0, 255, 0)
+                
+                # 水平线
+                cv2.line(frame, (int(x) - cross_length, int(y)), (int(x) + cross_length, int(y)), cross_color, cross_thickness) 
+                
+                # 垂直线
+                cv2.line(frame, (int(x), int(y) - cross_length), (int(x), int(y) + cross_length), cross_color, cross_thickness)
+            
+            cv2.imshow("Color Ring", frame)
+            cv2.waitKey(1)
+            
+            # 返回第一个检测到的圆环中心
+            return color_ring_centers[0], 1
+        
+        return None, 0

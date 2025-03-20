@@ -13,7 +13,7 @@ def test_get_color_center():
         
         while True:
             # 测试 get_color_center 功能
-            result = camera.get_color_center(2, duration=0.02,MIN_AREA=32000,MAX_AREA=65000)
+            result = camera.get_color_center(2, duration=0.06,MIN_AREA=13000,MAX_AREA=24000)#39000-65000
             
             # 打印返回结果
             print(f"结果: {result}")
@@ -22,7 +22,7 @@ def test_get_color_center():
             if cv2.waitKey(1) & 0xFF == ord('q'):
                 break
                 
-            time.sleep(0.1)  # 短暂延时
+            # time.sleep(0.1)  # 短暂延时
             
     except Exception as e:
         print(f"错误: {e}")

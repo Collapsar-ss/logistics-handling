@@ -1,5 +1,6 @@
 import cv2
 import numpy as np
+import time  # 添加time模块用于计算帧率
 
 
 def get_circle_center(color_cap,color_number):#color_number 为 1 则代表红色，为 2 则代表绿色，为 3 则代表蓝色
@@ -66,7 +67,7 @@ def get_circle_center(color_cap,color_number):#color_number 为 1 则代表红�
         
         for cnt in contours:
             (x1, y1, w1, h1) = cv2.boundingRect(cnt)  # 该函数返回矩阵四个点
-            if w1*h1 > 30000:
+            if w1*h1 > 40000:
                 a = x1 + w1 / 2
                 b = y1 + h1 / 2
                 a_sum +=a
@@ -100,23 +101,48 @@ def get_circle_center(color_cap,color_number):#color_number 为 1 则代表红�
         dst2=cv2.medianBlur(dst1,3)
         gray = cv2.cvtColor(dst2, cv2.COLOR_BGR2GRAY)
         blur = cv2.GaussianBlur(gray,(5,5),0)
-        edges = cv2.Canny(blur,50,150)
-        circles = cv2.HoughCircles(edges,cv2.HOUGH_GRADIENT,dp=0.1,minDist=30,param1=100,param2=80,minRadius=90,maxRadius=120)
+        edges = cv2.Canny(blur,40,120)
+        cv2.imshow("edges",edges)
+        circles = cv2.HoughCircles(edges,cv2.HOUGH_GRADIENT,dp=0.5,minDist=50,param1=110,param2=80,minRadius=90,maxRadius=120)#30-80  90-120
         
-        x_out= 4000
-        y_out= 4000
+        # 添加平滑处理
+        x_out = 4000
+        y_out = 4000
         r = 4000
-        # print(f'x_max:{x_max},x_min:{x_min},y_max{y_max},y_min{y_min}')
+        
+        # 使用类变量存储历史位置
+        if not hasattr(get_circle_center, 'prev_x'):
+            get_circle_center.prev_x = None
+            get_circle_center.prev_y = None
+            get_circle_center.prev_r = None
+            get_circle_center.alpha = 0.3 # 平滑系数，越大越平滑
+        
         if circles is not None:
             circles = np.round(circles[0,:]).astype("int")
             for (x,y,r) in circles:
                 
                 
                 if (((int)(x) < (int)(x_max) and (int)(x) > (int)(x_min) and (int)(y) < (int)(y_max) and (int)(y) > (int)(y_min) and (int)(y) < (int)(y_out))):#筛选出圆心在指定色块内的圆，并筛选出y最小的该颜色的圆（如果要求取出y最大的圆，则可以将最后一个小于号改为大于号
+                    # 应用平滑滤波
+                    if get_circle_center.prev_x is not None:
+                        x = int(get_circle_center.alpha * get_circle_center.prev_x + (1 - get_circle_center.alpha) * x)
+                        y = int(get_circle_center.alpha * get_circle_center.prev_y + (1 - get_circle_center.alpha) * y)
+                        r = int(get_circle_center.alpha * get_circle_center.prev_r + (1 - get_circle_center.alpha) * r)
+                    
+                    # 更新历史位置
+                    get_circle_center.prev_x = x
+                    get_circle_center.prev_y = y
+                    get_circle_center.prev_r = r
+                    
                     x_out = x
                     y_out = y
                     flag_color = 1
                     cv2.circle(frame,(x,y),r,(0,255,0),2) 
+                    cross_length = 5
+                    cv2.line(frame, (int(x  - cross_length), int(y )),
+                    (int(x + cross_length), int(y )), (0, 0, 255), 1)
+                    cv2.line(frame, (int(x ), int(y - cross_length)),
+                    (int(x ), int(y + cross_length)), (0, 0, 255), 1)  
                     print(f'r:{r}')
         x_out = x_out / x0
         y_out = y_out / y0
@@ -125,9 +151,23 @@ def get_circle_center(color_cap,color_number):#color_number 为 1 则代表红�
 
 if __name__ == "__main__":
     color_cap = cv2.VideoCapture(0)
+    prev_frame_time = 0  # 添加用于计算帧率的时间变量
+    curr_frame_time = 0  # 添加用于计算帧率的时间变量
+    
     while True:
         ret,frame = color_cap.read()
-        x_out,y_out,frame,flag_color = get_circle_center(color_cap,1)
+        x_out,y_out,frame,flag_color = get_circle_center(color_cap,3)
+        
+        # 计算帧率
+        curr_frame_time = time.time()
+        fps = 1/(curr_frame_time - prev_frame_time) if prev_frame_time > 0 else 0
+        prev_frame_time = curr_frame_time
+        
+        # 在右上角显示帧率
+        fps_text = f"FPS: {fps:.1f}"
+        cv2.putText(frame, fps_text, (frame.shape[1] - 120, 30), 
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 0), 2)
+                    
         # print(f'x_out:{x_out},y_out:{y_out},flag_color:{flag_color}')
         cv2.imshow("frame",frame)
         if cv2.waitKey(1) & 0xFF == ord('q'):
