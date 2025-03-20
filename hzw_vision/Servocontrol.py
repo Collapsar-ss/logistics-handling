@@ -8,14 +8,15 @@ ANLGE_STORE=3630#正对储物盘
 ANGLE_HALF=70
 #升降----Filter舵机2----从最低到最高对应2048-5900----------
 HEIGHT_MIN=2048
-HEIGHT_MAX=5900
+HEIGHT_MAX=6100
 HEIGHT_1=2100 #物料放地面高度
 HEIGHT_2=3550 #码垛高度
-HEIGHT_3= 104 #物料盘抓取高度(伸出时高度)
+HEIGHT_3=3950 #物料盘抓取高度(伸出时高度)
 HEIGHT_4=5480#物料后抬升高度
 HEIGHT_5=5480 #物料储存后抬升高度(折叠时高度)
 HEIGHT_6=5180 #抓取储存的物料高度
-HEIGHT_7=143  #识别圆环高度
+HEIGHT_7=5580  #识别圆环高度
+HEIGHT_8=2350 #夹住物料精调高度
 #夹爪-----PWM舵机3---------------------------
 LINE_OPEN=90#180du da kai
 OPEN=60 #夹爪打开
@@ -29,9 +30,9 @@ STORE_3=169 #蓝色盘
 class Servocontrol:
     def __init__(self):
         # 配置PWM舵机串口
-        self.pwm_ser = serial.Serial("/dev/ttyUSB1", 9600)
+        # self.pwm_ser = serial.Serial("/dev/ttyUSB1", 9600)
         # 配置Filter舵机串口
-        self.filter_ser = serial.Serial("/dev/ttyUSB0", 115200)
+        self.filter_ser = serial.Serial("COM9", 115200)
         
         self.cnt1 = 0
         self.cnt2 = 0
