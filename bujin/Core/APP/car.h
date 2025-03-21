@@ -30,6 +30,15 @@ typedef struct {
     float integral;         // 积分项
     float prev_error;       // 上一次的误差
     float max_output;       // 最大输出限制
+
+
+    uint32_t last_call_time  ;
+    float deriv_buf[4] ;
+    float last_output ;
+    float prev_filtered ;
+    float prev_position ;
+    bool first_call ;
+
   } PIDController;
   
   // 车辆状态
@@ -96,6 +105,8 @@ extern uint32_t last_receive_hwt_time;
 //**********************************函数声明*******************************************//
 void omega_zero();
 float PID_calc(float error_position , PIDController * PID);
+float PID_calc_Y(float error_position , PIDController * PID);
+float PID_calc_z(float target_position, float init_omega, PIDController *PID);
 void PIDController_reset(PIDController* self);
 //位置模式
 void Move_TransfromX(int32_t X);
@@ -103,17 +114,25 @@ void Move_TransfromY(int32_t Y);
 void Move_TransfromZ(int32_t Z);
 void Move_TransfromXY(int32_t XY);//刚开始的向左前，不过改版之后需要向左后
 //视觉闭环
-void Move_TransformZ_Micro(void);//用于角度纠偏的函数
-void Move_TransformX_Micro(void);//加入要把三个合并在一起的话，把输出合成就好。但是角度和位置应该pid要不同
-void Move_TransformY_Micro(void);//
-uint8_t Move_TransformXYZ_Micro(uint32_t TIMEOUT ,float ref_omega);
+void Move_To_Blog(void);
+void Move_To_Ring(void);
 //速度-位置闭环
-uint8_t Move_To_Position(float target_x, float target_y, float target_omega ,float acceleration_deceleration, float max_speed, float dt , uint32_t TIMEOUT);
 uint8_t Move_To_Position_Z(float target_omega , uint32_t TIMEOUT);
 uint8_t Move_To_Position_Y(float target_position_y, uint32_t TIMEOUT);
 uint8_t Move_To_Position_X(float target_position_x, uint32_t TIMEOUT);
-uint8_t Move_To_Position_XYZ(float target_omega, float target_x, float target_y  ,uint32_t TIMEOUT);
-void Move_To_Position_XZ(float target_position_x, float target_position_y, float target_omega, uint32_t TIMEOUT);
+
+void Move_To_Position_XYZ(float target_position_x, float target_position_y, float target_omega, uint32_t TIMEOUT);
+void Turn_To(float target_omega , float angle_error_limit , uint32_t TIMEOUT);
+///这个height取物块和码垛时候的参数，分别设置为0和1
+void Car_Blog(uint32_t TIMEOUT ,  int8_t car_face , int8_t height);
+
+void Car_Sing(float ref_omega, uint32_t TIMEOUT );
+
+
+
+
+
+
 //获取电机状态
 void From_Motor_to_Car_Status(void);
 void Update_Car_Status(uint32_t delay_ms) ;
@@ -126,7 +145,7 @@ void Publish_motor_speed(void);
  * @param y 目标世界坐标y，单位mm
  * @param angle 目标方向角，单位deg
  */
-void CarMoveTo(float x, float y, float angle);
+void CarMoveTo(float x, float y, float angle , uint32_t TIMEOUT ) ;
 
 
 /**

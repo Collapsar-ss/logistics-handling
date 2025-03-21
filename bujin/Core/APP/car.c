@@ -38,6 +38,8 @@ PIDController *outer_PID_Z_f = NULL;
 PIDController *outer_PID_omega_f = NULL;
 PIDController *inner_PID_X = NULL;
 PIDController *inner_PID_Y = NULL;
+PIDController *inner_PID_X_Col = NULL;
+PIDController *inner_PID_Y_Col = NULL;
 
 void initializePIDController(void)
 {
@@ -53,6 +55,14 @@ void initializePIDController(void)
         outer_PID_f->integral = 0.0f;              // 积分项初始值
         outer_PID_f->prev_error = 0.0f;            // 上一次误差初始值
         outer_PID_f->max_output = 80.0f / 10.345f; // 原值: 80.0f
+
+        outer_PID_f->last_call_time = HAL_GetTick();
+        memset(outer_PID_f->deriv_buf, 0, sizeof(outer_PID_f->deriv_buf));
+        outer_PID_f->last_output = 0;
+        outer_PID_f->prev_filtered = 0;
+        outer_PID_f->integral = 0;
+        outer_PID_f->prev_position = 0;
+        outer_PID_f->first_call = true;
     }
 
     // 为outer_PID_Y_f分配内存并初始化
@@ -66,6 +76,14 @@ void initializePIDController(void)
         outer_PID_Y_f->integral = 0.0f;              // 积分项初始值
         outer_PID_Y_f->prev_error = 0.0f;            // 上一次误差初始值
         outer_PID_Y_f->max_output = 80.0f / 10.345f; // 原值: 80.0f
+
+        outer_PID_Y_f->last_call_time = HAL_GetTick();
+        memset(outer_PID_Y_f->deriv_buf, 0, sizeof(outer_PID_Y_f->deriv_buf));
+        outer_PID_Y_f->last_output = 0;
+        outer_PID_Y_f->prev_filtered = 0;
+        outer_PID_Y_f->integral = 0;
+        outer_PID_Y_f->prev_position = 0;
+        outer_PID_Y_f->first_call = true;
     }
 
     // 为outer_PID_Z_f分配内存并初始化
@@ -79,6 +97,14 @@ void initializePIDController(void)
         outer_PID_Z_f->integral = 0.0f;              // 积分项初始值
         outer_PID_Z_f->prev_error = 0.0f;            // 上一次误差初始值
         outer_PID_Z_f->max_output = 50.0f / 10.345f; // 原值: 50.0f
+
+        outer_PID_Z_f->last_call_time = HAL_GetTick();
+        memset(outer_PID_Z_f->deriv_buf, 0, sizeof(outer_PID_Z_f->deriv_buf));
+        outer_PID_Z_f->last_output = 0;
+        outer_PID_Z_f->prev_filtered = 0;
+        outer_PID_Z_f->integral = 0;
+        outer_PID_Z_f->prev_position = 0;
+        outer_PID_Z_f->first_call = true;
     }
 
     // 为outer_PID_omega_f分配内存并初始化
@@ -92,6 +118,14 @@ void initializePIDController(void)
         outer_PID_omega_f->integral = 0.0f;       // 积分项初始值
         outer_PID_omega_f->prev_error = 0.0f;     // 上一次误差初始值
         outer_PID_omega_f->max_output = 1100.0f;  // 原值: 300.0f    再次的原来数值，90，听说这个数据就是耦合的很好的了
+
+        outer_PID_omega_f->last_call_time = HAL_GetTick();
+        memset(outer_PID_omega_f->deriv_buf, 0, sizeof(outer_PID_omega_f->deriv_buf));
+        outer_PID_omega_f->last_output = 0;
+        outer_PID_omega_f->prev_filtered = 0;
+        outer_PID_omega_f->integral = 0;
+        outer_PID_omega_f->prev_position = 0;
+        outer_PID_omega_f->first_call = true;
     }
 
     // 为inner_PID_X分配内存并初始化
@@ -99,27 +133,86 @@ void initializePIDController(void)
     if (inner_PID_X != NULL)
     {
         // 初始化 PID 参数
-        inner_PID_X->kp = 35.0f * 0.84 / 10.345f; // 比例增益1.5
-        inner_PID_X->ki = 0.18f * 0.75 / 10.345f; // 积分增益
-        inner_PID_X->kd = 18.0f * 1.83 / 10.345f; // 微分增益1.5
-        inner_PID_X->dt = 0.05f;                  // 采样时间
-        inner_PID_X->integral = 0.0f;             // 积分项初始值
-        inner_PID_X->prev_error = 0.0f;           // 上一次误差初始值
-        inner_PID_X->max_output = 800.0f;         // (现在通过转化变成了mm/s)
+        inner_PID_X->kp = 36.0f / 10.345f; // 比例增益1.5
+        inner_PID_X->ki = 0.18f / 10.345f; // 积分增益
+        inner_PID_X->kd = 18.0f / 10.345f; // 微分增益1.5
+        inner_PID_X->dt = 0.05f;           // 采样时间
+        inner_PID_X->integral = 0.0f;      // 积分项初始值
+        inner_PID_X->prev_error = 0.0f;    // 上一次误差初始值
+        inner_PID_X->max_output = 800.0f;  // (现在通过转化变成了mm/s)
         // 这里最后还是需要转换成
+
+        inner_PID_X->last_call_time = HAL_GetTick();
+        memset(inner_PID_X->deriv_buf, 0, sizeof(inner_PID_X->deriv_buf));
+        inner_PID_X->last_output = 0;
+        inner_PID_X->prev_filtered = 0;
+        inner_PID_X->integral = 0;
+        inner_PID_X->prev_position = 0;
+        inner_PID_X->first_call = true;
     }
 
     inner_PID_Y = (PIDController *)malloc(sizeof(PIDController));
     if (inner_PID_Y != NULL)
     {
         // 初始化 PID 参数
-        inner_PID_Y->kp = 38.0f * 0.84 / 10.345f; // 比例增益
-        inner_PID_Y->ki = 0.2f * 0.75 / 10.345f;  // 积分增益
-        inner_PID_Y->kd = 12.0f * 1.83 / 10.345f; // 微分增益
-        inner_PID_Y->dt = 0.05f;                  // 采样时间
-        inner_PID_Y->integral = 0.0f;             // 积分项初始值
-        inner_PID_Y->prev_error = 0.0f;           // 上一次误差初始值
-        inner_PID_Y->max_output = 800.0f;         // 输出限幅
+        inner_PID_Y->kp = 38.0f / 10.345f; // 比例增益
+        inner_PID_Y->ki = 0.2f / 10.345f;  // 积分增益
+        inner_PID_Y->kd = 12.0f / 10.345f; // 微分增益
+        inner_PID_Y->dt = 0.05f;           // 采样时间
+        inner_PID_Y->integral = 0.0f;      // 积分项初始值
+        inner_PID_Y->prev_error = 0.0f;    // 上一次误差初始值
+        inner_PID_Y->max_output = 800.0f;  // 输出限幅
+
+        inner_PID_Y->last_call_time = HAL_GetTick();
+        memset(inner_PID_Y->deriv_buf, 0, sizeof(inner_PID_Y->deriv_buf));
+        inner_PID_Y->last_output = 0;
+        inner_PID_Y->prev_filtered = 0;
+        inner_PID_Y->integral = 0;
+        inner_PID_Y->prev_position = 0;
+        inner_PID_Y->first_call = true;
+    }
+
+    // 为inner_PID_X分配内存并初始化
+    inner_PID_X_Col = (PIDController *)malloc(sizeof(PIDController));
+    if (inner_PID_X_Col != NULL)
+    {
+        // 初始化 PID 参数
+        inner_PID_X_Col->kp = 36.0f * 0.84 / 10.345f; // 比例增益1.5
+        inner_PID_X_Col->ki = 0.18f / 10.345f;        // 积分增益
+        inner_PID_X_Col->kd = 18.0f * 1.83 / 10.345f; // 微分增益1.5
+        inner_PID_X_Col->dt = 0.05f;                  // 采样时间
+        inner_PID_X_Col->integral = 0.0f;             // 积分项初始值
+        inner_PID_X_Col->prev_error = 0.0f;           // 上一次误差初始值
+        inner_PID_X_Col->max_output = 800.0f;         // (现在通过转化变成了mm/s)
+        // 这里最后还是需要转换成
+
+        inner_PID_X_Col->last_call_time = HAL_GetTick();
+        memset(inner_PID_X_Col->deriv_buf, 0, sizeof(inner_PID_X_Col->deriv_buf));
+        inner_PID_X_Col->last_output = 0;
+        inner_PID_X_Col->prev_filtered = 0;
+        inner_PID_X_Col->integral = 0;
+        inner_PID_X_Col->prev_position = 0;
+        inner_PID_X_Col->first_call = true;
+    }
+
+    inner_PID_Y_Col = (PIDController *)malloc(sizeof(PIDController));
+    if (inner_PID_Y_Col != NULL)
+    {
+        // 初始化 PID 参数
+        inner_PID_Y_Col->kp = 38.0f * 0.84 / 10.345f; // 比例增益
+        inner_PID_Y_Col->ki = 0.2f / 10.345f;         // 积分增益
+        inner_PID_Y_Col->kd = 12.0f * 1.83 / 10.345f; // 微分增益
+        inner_PID_Y_Col->dt = 0.05f;                  // 采样时间
+        inner_PID_Y_Col->integral = 0.0f;             // 积分项初始值
+        inner_PID_Y_Col->prev_error = 0.0f;           // 上一次误差初始值
+        inner_PID_Y_Col->max_output = 800.0f;         // 输出限幅
+
+        inner_PID_Y_Col->last_call_time = HAL_GetTick();
+        memset(inner_PID_Y_Col->deriv_buf, 0, sizeof(inner_PID_Y_Col->deriv_buf));
+        inner_PID_Y_Col->last_output = 0;
+        inner_PID_Y_Col->prev_filtered = 0;
+        inner_PID_Y_Col->prev_position = 0;
+        inner_PID_Y_Col->first_call = true;
     }
 }
 void PIDController_reset(PIDController *self)
@@ -128,6 +221,13 @@ void PIDController_reset(PIDController *self)
     {
         self->integral = 0.0f;
         self->prev_error = 0.0f;
+
+        self->last_call_time = HAL_GetTick(); // 这个其实没有啥问题，每次reset后，都会重置时间，和函数内部的逻辑构成双重保险
+        memset(self->deriv_buf, 0, sizeof(self->deriv_buf));
+        self->last_output = 0;
+        self->prev_filtered = 0;
+        self->prev_position = 0;
+        self->first_call = true; // 这个first_call是用于判断是否是第一次调用，假设是第一次的话，就在pic_calc_z中把prev_position变成Omega
     }
 }
 
@@ -218,7 +318,6 @@ void Reset_Car_Status(void)
     motor2_status->first_run = true;
     motor3_status->first_run = true;
     motor4_status->first_run = true;
-
 }
 void From_Motor_to_Car_Status(void)
 {
@@ -313,8 +412,9 @@ void Publish_motor_speed(void)
 
 // 停车
 void Car_Stop(bool snF) // 如果给零，就急停，给一速度为零
-{
-    // Emm_V5_Stop_Now(0,false);
+{                       ////这里进行了修改，把急停的延时加在了这个里面
+    HAL_Delay(100);
+
     if (snF == false)
     {
         Emm_V5_Stop_Now(0, false);
@@ -405,233 +505,59 @@ void Move_TransfromZ(int32_t Z) /// 感觉写完这些也就不需要别的了�
     Target1 = -Z * (Car_H / 2 + Car_W / 2);
     Target2 = +Z * (Car_H / 2 + Car_W / 2);
     Target4 = +Z * (Car_H / 2 + Car_W / 2);
-    float ki = 0.017255; //(一个实际测出来的数字)(17/18.5/180)(3.37 * (17 / (18.5 * 180)))
+    float ki = 0.017255 * 180.0f / 179.0f * 180.0f / 180.2f; //(一个实际测出来的数字)(17/18.5/180)(3.37 * (17 / (18.5 * 180)))
     // 在contrl_self里面，要把单位调整成mm
     Target3 = Target3 * ki;
     Target1 = Target1 * ki;
     Target2 = Target2 * ki;
     Target4 = Target4 * ki;
 
-    Emm_V5_Pos_Control_Self(1, 100, 10, Target1, 0, 1); // 多级同步标志位设置为1，
+    Emm_V5_Pos_Control_Self(1, 800, 150, Target1, 0, 1); // 多级同步标志位设置为1，
     HAL_Delay(10);
-    Emm_V5_Pos_Control_Self(2, 100, 10, Target2, 0, 1);
+    Emm_V5_Pos_Control_Self(2, 800, 150, Target2, 0, 1);
     HAL_Delay(10);
-    Emm_V5_Pos_Control_Self(3, 100, 10, Target3, 0, 1);
+    Emm_V5_Pos_Control_Self(3, 800, 150, Target3, 0, 1);
     HAL_Delay(10);
-    Emm_V5_Pos_Control_Self(4, 100, 10, Target4, 0, 1);
+    Emm_V5_Pos_Control_Self(4, 800, 150, Target4, 0, 1);
     HAL_Delay(10);
     Emm_V5_Synchronous_motion(0); // tongbu
     HAL_Delay(10);
 }
 
-void Move_TransformX_Micro(void) // 传入的角度肯定是有负数的啊,数据大小待会规定好就行
-{
-    int16_t Vx = 0; // 这是速度控制
-
-    // int16_t ref_X = (int16_t)(packet->ref_x); //(神秘数，其实就是给的范围是0到1000.所以调整到中值就是500)
-
-    Vx = (int16_t)PID_calc(raspi_date->ref_x, outer_PID_f); // 也不知道为啥要这么转，反正最后数据格式对了就行。
-
-    int16_t Vel1 = 0, Vel2 = 0, Vel3 = 0, Vel4 = 0;
-
-    // 这里的参数也要带回去改
-
-    Vel3 = Vx;
-    Vel1 = Vx;
-    Vel2 = Vx;
-    Vel4 = Vx;
-
-    // HAL_Delay(10);            // 因为间隔是0.05秒，所以50间隔
-    uint8_t acc = 2, snF = 1; //(给个慢点的加速度，因为是微调)(1是启动多机同步)
-    Emm_V5_Vel_Control_Self(1, Vel1, acc, snF);
-    HAL_Delay(10);
-    Emm_V5_Vel_Control_Self(2, Vel2, acc, snF);
-    HAL_Delay(10);
-    Emm_V5_Vel_Control_Self(3, Vel3, acc, snF);
-    HAL_Delay(10);
-    Emm_V5_Vel_Control_Self(4, Vel4, acc, snF);
-    HAL_Delay(10);
-    Emm_V5_Synchronous_motion(0); // tongbu//每个最后动的都要加上这个
-    HAL_Delay(10);
-}
-
-void Move_TransformY_Micro(void) // 传入的角度肯定是有负数的啊,数据大小待会规定好就行
-{
-    int16_t Vy = 0; // 这是速度控制
-
-    // int16_t ref_Y = (int16_t)(packet->ref_y); //(神秘数，其实就是给的范围是0到1000.所以调整到中值就是500)
-
-    Vy = (int16_t)PID_calc(raspi_date->ref_y, outer_PID_Y_f); // 也不知道为啥要这么转，反正最后数据格式对了就行。
-
-    int16_t Vel1 = 0, Vel2 = 0, Vel3 = 0, Vel4 = 0;
-
-    // 这里的参数也要带回去改
-
-    Vel3 = +Vy;
-    Vel1 = -Vy;
-    Vel2 = +Vy;
-    Vel4 = -Vy;
-
-    /// HAL_Delay(46);            // 因为间隔是0.05秒，所以50间隔
-    uint8_t acc = 2, snF = 1; //(给个慢点的加速度，因为是微调)(1是启动多机同步)
-    Emm_V5_Vel_Control_Self(1, Vel1, acc, snF);
-    HAL_Delay(10);
-    Emm_V5_Vel_Control_Self(2, Vel2, acc, snF);
-    HAL_Delay(10);
-    Emm_V5_Vel_Control_Self(3, Vel3, acc, snF);
-    HAL_Delay(10);
-    Emm_V5_Vel_Control_Self(4, Vel4, acc, snF);
-    HAL_Delay(10);
-    Emm_V5_Synchronous_motion(0); // tongbu//每个最后动的都要加上这个
-    HAL_Delay(10);
-}
-
-void Move_TransformZ_Micro(void) // 传入的角度肯定是有负数的啊,数据大小待会规定好就行
-{
-    int16_t W = 0;                        // 这是角速度
-    int32_t ref_Z = -(raspi_date->ref_z); // 好了现在可以进行转换了(改一下方向)
-
-    W = (int16_t)(PID_calc((float)ref_Z, outer_PID_Z_f)); // 也不知道为啥要这么转，反正最后数据格式对了就行。。
-
-    int16_t Vel1 = 0, Vel2 = 0, Vel3 = 0, Vel4 = 0;
-
-    // 这里的参数也要带回去改
-
-    float Car_H = 1.67f, Car_W = 2.38f; // 这个变量随便什么格式，只要知道速度是int16_t,位置uint32_t;
-    // 关于这个是角度还是弧度，还是要看具体参数，，所以只需要最后加上一个系数即可，不要纠结
-    //(之后每个电机测试完再决定一个用于平衡的参数)
-    Vel3 = (int16_t)(-W * (Car_H / 2 + Car_W / 2));
-    Vel1 = (int16_t)(-W * (Car_H / 2 + Car_W / 2));
-    Vel2 = (int16_t)(+W * (Car_H / 2 + Car_W / 2));
-    Vel4 = (int16_t)(+W * (Car_H / 2 + Car_W / 2));
-
-    // HAL_Delay(46);            // 因为间隔是0.05秒，所以50间隔
-    uint8_t acc = 2, snF = 1; //(给个慢点的加速度，因为是微调)(1是启动多机同步)
-    Emm_V5_Vel_Control_Self(1, Vel1, acc, snF);
-    HAL_Delay(10);
-    Emm_V5_Vel_Control_Self(2, Vel2, acc, snF);
-    HAL_Delay(10);
-    Emm_V5_Vel_Control_Self(3, Vel3, acc, snF);
-    HAL_Delay(10);
-    Emm_V5_Vel_Control_Self(4, Vel4, acc, snF);
-    HAL_Delay(10);
-    Emm_V5_Synchronous_motion(0); // tongbu//每个最后动的都要加上这个
-    HAL_Delay(10);
-}
-
 // 这里设置一个Omega是因为要根据全局变量这样一个omega去进行校准，
-uint8_t Move_TransformXYZ_Micro(uint32_t TIMEOUT, float ref_omega)
-{
-    int16_t K = 1;                      // 细分系数
-    uint32_t startTime = HAL_GetTick(); // 记录开始时间
-    uint32_t timeout = 3000;            // 4秒超时时间
-    timeout = TIMEOUT;                  // 假如有外部的输入，那就用外部的
-    // 还是不能这么写因为我们不能默认当前的角度就是我们想要的那个角度，所以要设置一个全局变量
-
-    while (1)
-    {
-        // 超时检查
-        if (HAL_GetTick() - startTime > timeout)
-        {
-            // 任务完成充值结构体
-            PIDController_reset(outer_PID_f);
-            PIDController_reset(outer_PID_Y_f);
-            PIDController_reset(outer_PID_Z_f);
-
-            Emm_V5_Vel_Control_Self(0x00, 0, 1, 1); // 停止所有电机
-            HAL_Delay(1);
-            Emm_V5_Vel_Control_Self(0x00, 0, 1, 1);
-            return 1;
-        }
-
-        // 到位检查
-        if (abs((int)raspi_date->ref_x) <= 10 &&
-            abs((int)raspi_date->ref_y) <= 8 &&
-            abs((int)raspi_date->ref_z) <= 300)
-        {
-
-            // 任务完成充值结构体
-            PIDController_reset(outer_PID_f);
-            PIDController_reset(outer_PID_Y_f);
-            PIDController_reset(outer_PID_Z_f);
-
-            Emm_V5_Vel_Control_Self(0x00, 0, 1, 1);
-            HAL_Delay(1);
-            Emm_V5_Vel_Control_Self(0x00, 0, 1, 1);
-            return 1;
-        }
-
-        // 任务状态检查
-        if (raspi_date->taskstate == 1)
-        {
-            Emm_V5_Vel_Control_Self(0x00, 0, 1, 1);
-            HAL_Delay(1);
-            Emm_V5_Vel_Control_Self(0x00, 0, 1, 1);
-            return 1;
-        }
-
-        // Z轴角度控制
-        int16_t W = 0;
-        int32_t ref_Z = -(raspi_date->ref_z);
-        W = (int16_t)(PID_calc((float)ref_Z, outer_PID_Z_f));
-
-        // X轴位置控制
-        int16_t Vx = 0;
-
-        Vx = (int16_t)(PID_calc(raspi_date->ref_x, outer_PID_f));
-
-        // Y轴位置控制
-        int16_t Vy = 0;
-        // int16_t ref_Y = (int16_t)(packet_2->ref_y);
-        //  Vy = (int16_t)(outer_PID_Y((float)ref_Y));
-        // 这里暂时修改一下，要用omega的参数来实现校准
-
-        Vy = (int16_t)(PID_calc(raspi_date->ref_y, outer_PID_Y_f));
-
-        // 麦轮运动学解算
-        float Car_H = 1.67f;
-        float Car_W = 2.38f;
-        int16_t Vel1 = (int16_t)(K * (-W * (Car_H / 2 + Car_W / 2))) + K * Vx - K * Vy;
-        int16_t Vel2 = (int16_t)(K * (+W * (Car_H / 2 + Car_W / 2))) + K * Vx + K * Vy;
-        int16_t Vel3 = (int16_t)(K * (-W * (Car_H / 2 + Car_W / 2))) + K * Vx + K * Vy;
-        int16_t Vel4 = (int16_t)(K * (+W * (Car_H / 2 + Car_W / 2))) + K * Vx - K * Vy;
-
-        // 电机控制
-        uint8_t acc = 10, snF = 1;
-        Emm_V5_Vel_Control_Self(1, Vel1, acc, snF);
-        HAL_Delay(10);
-        Emm_V5_Vel_Control_Self(2, Vel2, acc, snF);
-        HAL_Delay(10);
-        Emm_V5_Vel_Control_Self(3, Vel3, acc, snF);
-        HAL_Delay(10);
-        Emm_V5_Vel_Control_Self(4, Vel4, acc, snF);
-        HAL_Delay(10);
-        Emm_V5_Synchronous_motion(0);
-        HAL_Delay(10);
-    }
-}
 
 //************************************************************************************************************ */
 // PID控制器
 
 float PID_calc(float error_position, PIDController *PID)
 {
-    static uint32_t last_call_time = 0;
+
+    if (PID->first_call == true)
+    {
+        PID->first_call = false;
+
+        PID->last_call_time = HAL_GetTick();
+        return 0;
+    }
+
     uint32_t current_time = HAL_GetTick();
-    float actual_dt = (current_time - last_call_time) / 1000.0f;
+    float actual_dt = (current_time - PID->last_call_time) / 1000.0f;
     actual_dt = fmaxf(fminf(actual_dt, 0.1f), 0.005f);
-    last_call_time = current_time;
+    // 这个是用于限制dt的，因为dt不能太大，也不能太小，所以需要限制
+    // 这个是哪里来的莫名其妙的代码，我们的时间很长，不要被莫名其妙的限制幅度了
+
+    PID->last_call_time = current_time;
     PID->dt = actual_dt;
 
     float error = error_position;
     float abs_error = fabsf(error);
 
     //===== 四阶巴特沃斯滤波（调整为8Hz截止频率） =====//
-    static float deriv_buf[4] = {0};
+
     float raw_deriv = (error - PID->prev_error) / actual_dt;
-    float filtered_deriv = 0.032f * raw_deriv + 0.198f * deriv_buf[0] + 0.468f * deriv_buf[1] + 0.198f * deriv_buf[2] + 0.032f * deriv_buf[3];
-    memmove(&deriv_buf[1], deriv_buf, 3 * sizeof(float));
-    deriv_buf[0] = filtered_deriv;
+    float filtered_deriv = 0.032f * raw_deriv + 0.198f * PID->deriv_buf[0] + 0.468f * PID->deriv_buf[1] + 0.198f * PID->deriv_buf[2] + 0.032f * PID->deriv_buf[3];
+    memmove(&PID->deriv_buf[1], PID->deriv_buf, 3 * sizeof(float));
+    PID->deriv_buf[0] = filtered_deriv;
 
     //===== 增强型动态刚柔切换 =====//
     float kp_ratio, kd_ratio;
@@ -663,6 +589,8 @@ float PID_calc(float error_position, PIDController *PID)
         comp_term *= (COMP_START - abs_error) / COMP_START;
     }
 
+    /// 现在进行函数的修改，对于这个kp和kd还有ki用二次的那啥去那啥，然后末端阻力可以缩短的很小，（二次p）
+
     //===== 输出合成（使用已声明的comp_term） =====//
     float output = (PID->kp * kp_ratio) * error + (PID->kd * kd_ratio) * filtered_deriv + comp_term; // 此处可正常访问
 
@@ -684,10 +612,10 @@ float PID_calc(float error_position, PIDController *PID)
     output += PID->ki * PID->integral;
 
     //===== 增强型安全限幅 =====//
-    static float last_output = 0.0f;
+
     output = fmaxf(fminf(output, PID->max_output), -PID->max_output);
-    output = 0.6f * output + 0.4f * last_output; // 调整惯性系数
-    last_output = output;
+    output = 0.6f * output + 0.4f * PID->last_output; // 调整惯性系数
+    PID->last_output = output;
 
     //===== 末端微调防抖 =====//
     if (abs_error < 5.0f)
@@ -699,24 +627,93 @@ float PID_calc(float error_position, PIDController *PID)
     return output;
 }
 
+// float PID_calc(float error_position, PIDController *PID)
+// {
+//     static uint32_t last_call_time = 0;
+//     uint32_t current_time = HAL_GetTick();
+//     float actual_dt = (current_time - last_call_time) / 1000.0f;
+//     actual_dt = fmaxf(fminf(actual_dt, 0.1f), 0.005f);
+//     last_call_time = current_time;
+//     PID->dt = actual_dt;
+
+//     float error = error_position;
+//     float abs_error = fabsf(error);
+
+//     //===== 四阶巴特沃斯滤波（调整为8Hz截止频率） =====//
+//     static float deriv_buf[4] = {0};
+//     float raw_deriv = (error - PID->prev_error) / actual_dt;
+//     float filtered_deriv = 0.032f * raw_deriv + 0.198f * deriv_buf[0] + 0.468f * deriv_buf[1] + 0.198f * deriv_buf[2] + 0.032f * deriv_buf[3];
+//     memmove(&deriv_buf[1], deriv_buf, 3 * sizeof(float));
+//     deriv_buf[0] = filtered_deriv;
+
+//     float p, a, b;
+//     a = (float)9/100000;
+//     b = 0.5;
+//     p = a * error * error + b;
+//     PID->kp = p;
+//     //===== 输出合成（使用已声明的comp_term） =====//
+//     float output = PID->kp * error;
+
+//     //===== 条件积分模块 =====//
+//     if (fabsf(error) < 7.5f)                     // 直接按照积分模块去那啥咯
+//     {                                            // 仅在误差<目标值的5%时激活
+//         PID->integral += error * PID->dt * 0.3f; // Ki=0.3
+
+//         // 积分限幅（限制在最大输出的10%）
+//         float max_integral = PID->max_output * 0.1f / 0.3f; // 反算限幅
+//         PID->integral = fmaxf(fminf(PID->integral, max_integral), -max_integral);
+//     }
+//     else
+//     {
+//         PID->integral *= 0.5f; // 快速释放历史积分
+//     }
+
+//     // 合成输出（新增积分项）
+//     output += PID->ki * PID->integral;
+
+//     //===== 增强型安全限幅 =====//
+//     static float last_output = 0.0f;
+//     output = fmaxf(fminf(output, PID->max_output), -PID->max_output);
+//     output = 0.6f * output + 0.4f * last_output; // 调整惯性系数
+//     last_output = output;
+
+//     //===== 末端微调防抖 =====//
+//     if (abs_error < 5.0f)
+//     {
+//         output *= 0.3f; // 极近端输出衰减
+//     }
+
+//     PID->prev_error = error;
+//     return output;
+// }
+
 float PID_calc_Y(float error_position, PIDController *PID)
 {
-    static uint32_t last_call_time = 0;
+
+    /////////////
+    if (PID->first_call == true)
+    {
+        PID->first_call = false;
+
+        PID->last_call_time = HAL_GetTick();
+        return 0;
+    }
+
     uint32_t current_time = HAL_GetTick();
-    float actual_dt = (current_time - last_call_time) / 1000.0f;
+    float actual_dt = (current_time - PID->last_call_time) / 1000.0f;
     actual_dt = fmaxf(fminf(actual_dt, 0.1f), 0.005f);
-    last_call_time = current_time;
+    PID->last_call_time = current_time;
     PID->dt = actual_dt;
 
     float error = error_position;
     float abs_error = fabsf(error);
 
     //===== 四阶巴特沃斯滤波（调整为8Hz截止频率） =====//
-    static float deriv_buf[4] = {0};
+
     float raw_deriv = (error - PID->prev_error) / actual_dt;
-    float filtered_deriv = 0.032f * raw_deriv + 0.198f * deriv_buf[0] + 0.468f * deriv_buf[1] + 0.198f * deriv_buf[2] + 0.032f * deriv_buf[3];
-    memmove(&deriv_buf[1], deriv_buf, 3 * sizeof(float));
-    deriv_buf[0] = filtered_deriv;
+    float filtered_deriv = 0.032f * raw_deriv + 0.198f * PID->deriv_buf[0] + 0.468f * PID->deriv_buf[1] + 0.198f * PID->deriv_buf[2] + 0.032f * PID->deriv_buf[3];
+    memmove(&PID->deriv_buf[1], PID->deriv_buf, 3 * sizeof(float));
+    PID->deriv_buf[0] = filtered_deriv;
 
     //===== 增强型动态刚柔切换 =====//
     float kp_ratio, kd_ratio;
@@ -769,10 +766,10 @@ float PID_calc_Y(float error_position, PIDController *PID)
     output += PID->ki * PID->integral;
 
     //===== 增强型安全限幅 =====//
-    static float last_output = 0.0f;
+
     output = fmaxf(fminf(output, PID->max_output), -PID->max_output);
-    output = 0.6f * output + 0.4f * last_output; // 调整惯性系数
-    last_output = output;
+    output = 0.6f * output + 0.4f * PID->last_output; // 调整惯性系数
+    PID->last_output = output;
 
     //===== 末端微调防抖 =====//
     if (abs_error < 5.0f)
@@ -787,33 +784,34 @@ float PID_calc_Y(float error_position, PIDController *PID)
 
 float PID_calc_z(float target_position, float init_omega, PIDController *PID)
 {
-    static uint32_t last_call_time = 0;
-    static float deriv_buf[4] = {0};
-    static float prev_filtered = 0;
-    static float integral = 0;
-    static float prev_position = 0;
-    static float last_output = 0;
+
+    /////////////
+    if (PID->first_call == true)
+    {
+        PID->prev_position = init_omega;
+        PID->first_call = false;
+
+        PID->last_call_time = HAL_GetTick();
+        return 0;
+
+    } // 这里需要进行一个巨大的修改，就是每一次使用
 
     // 初始化逻辑
-    if (last_call_time == 0)
-    {
-        last_call_time = HAL_GetTick();
-        return 0;
-    }
 
     float current_time = HAL_GetTick();
-    float dt = (current_time - last_call_time) / 1000.0f;
-    last_call_time = current_time;
+    float dt = (current_time - PID->last_call_time) / 1000.0f;
+    dt = fmaxf(fminf(dt, 0.1f), 0.005f);
+    PID->last_call_time = current_time;
     float current_position = omega;
     float error = target_position - current_position;
     float output = 0;
 
     /******************** 图像特征优化区 ▼▼▼ ​********************/
     // ▲ V段优化：抑制初始速度衰减
-    float velocity = (current_position - prev_position) / dt;
+    float velocity = (current_position - PID->prev_position) / dt;
     float decay_factor = 1.0f - 0.35f * powf(fabs(velocity) / 180.0f, 0.55f);
-    float filtered_deriv = 0.032f * ((error - PID->prev_error) / dt) + 0.198f * deriv_buf[0] + 0.468f * deriv_buf[1] + 0.198f * deriv_buf[2] + 0.032f * deriv_buf[3];
-    filtered_deriv = 0.65f * decay_factor * (0.68f * filtered_deriv + 0.32f * prev_filtered);
+    float filtered_deriv = 0.032f * ((error - PID->prev_error) / dt) + 0.198f * PID->deriv_buf[0] + 0.468f * PID->deriv_buf[1] + 0.198f * PID->deriv_buf[2] + 0.032f * PID->deriv_buf[3];
+    filtered_deriv = 0.65f * decay_factor * (0.68f * filtered_deriv + 0.32f * PID->prev_filtered);
 
     // ▲ O-F段优化：增强中期动力
     float dynamic_kp = PID->kp;
@@ -823,6 +821,7 @@ float PID_calc_z(float target_position, float init_omega, PIDController *PID)
 
     /******************** 核心优化区 ▼▼▼ ​********************/
     float error_ratio = fabs(error) / (fabs(target_position - init_omega) + 0.01f);
+    // 现在我的想法比较简单，就是直接在这里新增一个90度旋转的控制逻辑，就直接在这个分类里面进行
 
     /******************** 新增稳态维持模块 ▼▼▼ ​********************/
     // 当误差绝对值<3度且目标为0时激活稳态模式
@@ -834,22 +833,40 @@ float PID_calc_z(float target_position, float init_omega, PIDController *PID)
         float steady_kd = 4.175 * 0.12 * 2.0;      // 降微分防噪声
 
         // 速度预测前馈（抑制扰动）
-        float velocity = (current_position - prev_position) / dt;
+        float velocity = (current_position - PID->prev_position) / dt;
         float feedforward = -velocity * 0.8f; // 反向补偿速度扰动
 
         // 带死区的积分控制（误差<0.5度时生效）
         if (fabs(error) > 0.5f)
         {
-            integral += steady_ki * error * dt;
+            PID->integral += steady_ki * error * dt;
         }
 
         // 积分限幅（max_output的15%）
-        integral = fmaxf(fminf(integral, PID->max_output * 0.15f),
-                         -PID->max_output * 0.15f);
-        PID->integral = integral;
+        PID->integral = fmaxf(fminf(PID->integral, PID->max_output * 0.15f),
+                              -PID->max_output * 0.15f);
 
         // 合成输出
-        output = steady_kp * error + integral + steady_kd * filtered_deriv + feedforward;
+        output = steady_kp * error + PID->integral + steady_kd * filtered_deriv + feedforward;
+    }
+    else if (fabs(target_position - init_omega) > 85.0f && fabs(target_position - init_omega) < 95.0f)
+    {
+        // 独立参数配置（与原有error_ratio逻辑解耦）
+        float steady_kp = 20.0f * 0.717 / 10.345f; // 降比例增益防振荡
+        float steady_ki = 0.033 / 10.345f;         // 强化积分作用
+        float steady_kd = 14.0f * 2.25 / 10.345f;  // 降微分防噪声
+
+        if (fabs(error) > 0.5f)
+        {
+            PID->integral += steady_ki * error * dt;
+        }
+
+        // 积分限幅（max_output的15%）
+        PID->integral = fmaxf(fminf(PID->integral, PID->max_output * 0.15f),
+                              -PID->max_output * 0.15f);
+
+        // 合成输出
+        output = steady_kp * error + PID->integral + steady_kd * filtered_deriv;
     }
     else
     {
@@ -874,7 +891,7 @@ float PID_calc_z(float target_position, float init_omega, PIDController *PID)
         }
 
         // 计算输出
-        output = dynamic_kp * error + integral + dynamic_kd * filtered_deriv;
+        output = dynamic_kp * error + PID->integral + dynamic_kd * filtered_deriv;
 
         // 速度补偿（抑制中期减速）
         if (error_ratio > 0.3f && velocity < 0.5f * (target_position - init_omega))
@@ -883,20 +900,384 @@ float PID_calc_z(float target_position, float init_omega, PIDController *PID)
         }
 
         // 梯度约束（优化）
-        output = fmaxf(fminf(output, last_output + PID->max_output * 0.1f),
-                       last_output - PID->max_output * 0.1f);
+        output = fmaxf(fminf(output, PID->last_output + PID->max_output * 0.1f),
+                       PID->last_output - PID->max_output * 0.1f);
     }
 
     // 状态更新
-    memmove(&deriv_buf[1], deriv_buf, 3 * sizeof(float));
-    deriv_buf[0] = filtered_deriv;
-    prev_filtered = filtered_deriv;
+    memmove(&PID->deriv_buf[1], PID->deriv_buf, 3 * sizeof(float));
+    PID->deriv_buf[0] = filtered_deriv;
+    PID->prev_filtered = filtered_deriv;
     PID->prev_error = error;
-    prev_position = current_position;
-    last_output = output;
+    PID->prev_position = current_position;
+    PID->last_output = output;
 
     return fmaxf(fminf(output, PID->max_output), -PID->max_output);
 }
+
+float PID_calc_micro(float error_position, PIDController *PID)
+{
+
+    if (PID->first_call == true)
+    {
+        PID->first_call = false;
+
+        PID->last_call_time = HAL_GetTick();
+        return 0;
+    }
+
+    uint32_t current_time = HAL_GetTick();
+    float actual_dt = (current_time - PID->last_call_time) / 1000.0f;
+    actual_dt = fmaxf(fminf(actual_dt, 0.1f), 0.005f);
+    // 这个是用于限制dt的，因为dt不能太大，也不能太小，所以需要限制
+    // 这个是哪里来的莫名其妙的代码，我们的时间很长，不要被莫名其妙的限制幅度了
+
+    PID->last_call_time = current_time;
+    PID->dt = actual_dt;
+
+    float error = error_position;
+    float abs_error = fabsf(error);
+
+    //===== 四阶巴特沃斯滤波（调整为8Hz截止频率） =====//
+
+    float raw_deriv = (error - PID->prev_error) / actual_dt;
+    // float filtered_deriv = 0.032f * raw_deriv + 0.198f * PID->deriv_buf[0] + 0.468f * PID->deriv_buf[1] + 0.198f * PID->deriv_buf[2] + 0.032f * PID->deriv_buf[3];
+    // memmove(&PID->deriv_buf[1], PID->deriv_buf, 3 * sizeof(float));
+    // PID->deriv_buf[0] = filtered_deriv;
+
+    //===== 增强型动态刚柔切换 =====//
+    // float kp_ratio, kd_ratio;
+    // if (abs_error > 100.0f)
+    // { // 刚性模式
+    //     kp_ratio = 0.7f;
+    //     kd_ratio = 1.5f;
+    // }
+    // else
+    // { // 柔性模式
+    //     // 修改增益曲线斜率（提升末端驱动力）
+    //     kp_ratio = 0.5f + 0.5f * (abs_error / 100.0f); // 原0.4→0.5
+    //     kd_ratio = 1.0f - 0.5f * (abs_error / 100.0f); // 原0.8→1.0
+    // }
+
+// //===== 新增末端动力补偿 =====//
+// #define DEADZONE_COMP 3.0f
+// #define COMP_START 30.0f
+//     float comp_term = 0.0f; // 在此处声明并初始化
+
+//     if (abs_error < COMP_START)
+//     {
+//         // 动态增益重组
+//         kp_ratio *= 1.0f + (COMP_START - abs_error) / COMP_START;
+//         kd_ratio *= 1.0f - (COMP_START - abs_error) / COMP_START;
+
+//         // 计算补偿量（需在此处赋值）
+//         comp_term = (error > 0) ? DEADZONE_COMP : -DEADZONE_COMP;
+//         comp_term *= (COMP_START - abs_error) / COMP_START;
+//     }
+
+    /// 现在进行函数的修改，对于这个kp和kd还有ki用二次的那啥去那啥，然后末端阻力可以缩短的很小，（二次p）
+
+    //===== 输出合成（使用已声明的comp_term） =====//
+    //float output = (PID->kp * kp_ratio) * error + (PID->kd * kd_ratio) * filtered_deriv + comp_term; // 此处可正常访问
+
+    float output = (PID->kp ) * error + (PID->kd ) * raw_deriv  ; // 此处可正常访问
+
+    ////之后积分项目进行更新的时候，需要把后面的积分项目清除
+
+    // //===== 条件积分模块 =====//
+    // if (fabsf(error) < 7.5f)                     // 直接按照积分模块去那啥咯
+    // {                                            // 仅在误差<目标值的5%时激活
+    //     PID->integral += error * PID->dt * PID->ki; // Ki=0.3
+
+    //     // 积分限幅（限制在最大输出的10%）
+    
+    //     PID->integral = fmaxf(fminf(PID->integral, PID->max_output), -PID->max_output);
+    // }
+    // else
+    // {
+    //     PID->integral *= 0.5f; // 快速释放历史积分
+    // }
+    ///对积分项目进行了修改，integral现在是已经加上了积分增益的
+
+    PID->integral += error * PID->dt * PID->ki  ;
+
+
+    // 合成输出（新增积分项）
+    output +=  PID->integral;
+
+    //===== 增强型安全限幅 =====//
+
+    output = fmaxf(fminf(output, PID->max_output), -PID->max_output);
+    //output = 0.6f * output + 0.4f * PID->last_output; // 调整惯性系数
+
+    PID->last_output = output;
+
+    //===== 末端微调防抖 =====//
+    // if (abs_error < 5.0f)
+    // {
+    //     output *= 0.3f; // 极近端输出衰减
+    // }
+
+    PID->prev_error = error;
+    return output;
+}
+
+
+float PID_calc_Y_micro(float error_position, PIDController *PID)
+{
+
+    if (PID->first_call == true)
+    {
+        PID->first_call = false;
+
+        PID->last_call_time = HAL_GetTick();
+        return 0;
+    }
+
+    uint32_t current_time = HAL_GetTick();
+    float actual_dt = (current_time - PID->last_call_time) / 1000.0f;
+    actual_dt = fmaxf(fminf(actual_dt, 0.1f), 0.005f);
+    // 这个是用于限制dt的，因为dt不能太大，也不能太小，所以需要限制
+    // 这个是哪里来的莫名其妙的代码，我们的时间很长，不要被莫名其妙的限制幅度了
+
+    PID->last_call_time = current_time;
+    PID->dt = actual_dt;
+
+    float error = error_position;
+    float abs_error = fabsf(error);
+
+    //===== 四阶巴特沃斯滤波（调整为8Hz截止频率） =====//
+
+    float raw_deriv = (error - PID->prev_error) / actual_dt;
+    // float filtered_deriv = 0.032f * raw_deriv + 0.198f * PID->deriv_buf[0] + 0.468f * PID->deriv_buf[1] + 0.198f * PID->deriv_buf[2] + 0.032f * PID->deriv_buf[3];
+    // memmove(&PID->deriv_buf[1], PID->deriv_buf, 3 * sizeof(float));
+    // PID->deriv_buf[0] = filtered_deriv;
+
+    //===== 增强型动态刚柔切换 =====//
+    // float kp_ratio, kd_ratio;
+    // if (abs_error > 100.0f)
+    // { // 刚性模式
+    //     kp_ratio = 0.7f;
+    //     kd_ratio = 1.5f;
+    // }
+    // else
+    // { // 柔性模式
+    //     // 修改增益曲线斜率（提升末端驱动力）
+    //     kp_ratio = 0.5f + 0.5f * (abs_error / 100.0f); // 原0.4→0.5
+    //     kd_ratio = 1.0f - 0.5f * (abs_error / 100.0f); // 原0.8→1.0
+    // }
+
+// //===== 新增末端动力补偿 =====//
+// #define DEADZONE_COMP 3.0f
+// #define COMP_START 30.0f
+//     float comp_term = 0.0f; // 在此处声明并初始化
+
+//     if (abs_error < COMP_START)
+//     {
+//         // 动态增益重组
+//         kp_ratio *= 1.0f + (COMP_START - abs_error) / COMP_START;
+//         kd_ratio *= 1.0f - (COMP_START - abs_error) / COMP_START;
+
+//         // 计算补偿量（需在此处赋值）
+//         comp_term = (error > 0) ? DEADZONE_COMP : -DEADZONE_COMP;
+//         comp_term *= (COMP_START - abs_error) / COMP_START;
+//     }
+
+    /// 现在进行函数的修改，对于这个kp和kd还有ki用二次的那啥去那啥，然后末端阻力可以缩短的很小，（二次p）
+
+    //===== 输出合成（使用已声明的comp_term） =====//
+    //float output = (PID->kp * kp_ratio) * error + (PID->kd * kd_ratio) * filtered_deriv + comp_term; // 此处可正常访问
+
+    float output = (PID->kp ) * error + (PID->kd ) * raw_deriv  ; // 此处可正常访问
+
+
+    ///之后积分项目进行更新的时候，需要别的那啥
+
+    // //===== 条件积分模块 =====//
+    // if (fabsf(error) < 7.5f)                     // 直接按照积分模块去那啥咯
+    // {                                            // 仅在误差<目标值的5%时激活
+    //     PID->integral += error * PID->dt * PID->ki; 
+
+    //     // 积分限幅（限制在最大输出的10%）
+    
+    //     PID->integral = fmaxf(fminf(PID->integral, PID->max_output), -PID->max_output);
+    // }
+    // else
+    // {
+    //     PID->integral *= 0.5f; // 快速释放历史积分
+    // }
+
+    PID->integral += error * PID->dt * PID->ki ;
+
+    PID->integral = fmaxf(fminf(PID->integral, PID->max_output), -PID->max_output);
+
+
+    // 合成输出（新增积分项）
+    output +=  PID->integral;
+
+    //===== 增强型安全限幅 =====//
+
+    output = fmaxf(fminf(output, PID->max_output), -PID->max_output);
+    //output = 0.6f * output + 0.4f * PID->last_output; // 调整惯性系数
+
+    PID->last_output = output;
+
+    //===== 末端微调防抖 =====//
+    // if (abs_error < 5.0f)
+    // {
+    //     output *= 0.3f; // 极近端输出衰减
+    // }
+
+    PID->prev_error = error;
+    return output;
+}
+
+
+float PID_calc_z_micro(float target_position, float init_omega, PIDController *PID)
+{
+
+    /////////////
+    if (PID->first_call == true)
+    {
+        PID->prev_position = init_omega;
+        PID->first_call = false;
+
+        PID->last_call_time = HAL_GetTick();
+        return 0;
+
+    } // 这里需要进行一个巨大的修改，就是每一次使用
+
+    // 初始化逻辑
+
+    float current_time = HAL_GetTick();
+    float dt = (current_time - PID->last_call_time) / 1000.0f;
+    dt = fmaxf(fminf(dt, 0.1f), 0.005f);
+    PID->last_call_time = current_time;
+    float current_position = omega;
+    float error = target_position - current_position;
+    float output = 0;
+
+    //自己加上的
+    float raw_deriv = (error - PID->prev_error) / dt;
+    float filtered_deriv = 0 ;
+
+    // /******************** 图像特征优化区 ▼▼▼ ​********************/
+    // // ▲ V段优化：抑制初始速度衰减
+    //float velocity = (current_position - PID->prev_position) / dt;
+    // float decay_factor = 1.0f - 0.35f * powf(fabs(velocity) / 180.0f, 0.55f);
+    // float filtered_deriv = 0.032f * ((error - PID->prev_error) / dt) + 0.198f * PID->deriv_buf[0] + 0.468f * PID->deriv_buf[1] + 0.198f * PID->deriv_buf[2] + 0.032f * PID->deriv_buf[3];
+    // filtered_deriv = 0.65f * decay_factor * (0.68f * filtered_deriv + 0.32f * PID->prev_filtered);
+
+    // ▲ O-F段优化：增强中期动力
+    float dynamic_kp = PID->kp;
+    float dynamic_kd = PID->kd;
+
+    float active_ki = PID->ki;
+
+    // /******************** 核心优化区 ▼▼▼ ​********************/
+    // float error_ratio = fabs(error) / (fabs(target_position - init_omega) + 0.01f);
+    // // 现在我的想法比较简单，就是直接在这里新增一个90度旋转的控制逻辑，就直接在这个分类里面进行
+
+    // /******************** 新增稳态维持模块 ▼▼▼ ​********************/
+    // // 当误差绝对值<3度且目标为0时激活稳态模式
+    // if (fabs(error) < 10.0f && fabs(target_position - init_omega) < 5.0f)
+    // {
+    //     // 独立参数配置（与原有error_ratio逻辑解耦）
+    //     float steady_kp = 14.4 / 10.345 * 3 * 0.6; // 降比例增益防振荡
+    //     float steady_ki = steady_kp * 0.1;         // 强化积分作用
+    //     float steady_kd = 4.175 * 0.12 * 2.0;      // 降微分防噪声
+
+    //     // 速度预测前馈（抑制扰动）
+    //     float velocity = (current_position - PID->prev_position) / dt;
+    //     float feedforward = -velocity * 0.8f; // 反向补偿速度扰动
+
+    //     // 带死区的积分控制（误差<0.5度时生效）
+    //     if (fabs(error) > 0.5f)
+    //     {
+    //         PID->integral += steady_ki * error * dt;
+    //     }
+
+    //     // 积分限幅（max_output的15%）
+    //     PID->integral = fmaxf(fminf(PID->integral, PID->max_output * 0.15f),
+    //                           -PID->max_output * 0.15f);
+
+    //     // 合成输出
+    //     output = steady_kp * error + PID->integral + steady_kd * filtered_deriv + feedforward;
+    // }
+    // else if (fabs(target_position - init_omega) > 85.0f && fabs(target_position - init_omega) < 95.0f)
+    // {
+    //     // 独立参数配置（与原有error_ratio逻辑解耦）
+    //     float steady_kp = 20.0f * 0.717 / 10.345f; // 降比例增益防振荡
+    //     float steady_ki = 0.033 / 10.345f;         // 强化积分作用
+    //     float steady_kd = 14.0f * 2.25 / 10.345f;  // 降微分防噪声
+
+    //     if (fabs(error) > 0.5f)
+    //     {
+    //         PID->integral += steady_ki * error * dt;
+    //     }
+
+    //     // 积分限幅（max_output的15%）
+    //     PID->integral = fmaxf(fminf(PID->integral, PID->max_output * 0.15f),
+    //                           -PID->max_output * 0.15f);
+
+    //     // 合成输出
+    //     output = steady_kp * error + PID->integral + steady_kd * filtered_deriv;
+    // }
+    // else
+    // {
+    //     // 动态增益控制（根据图像特征优化）
+    //     if (error_ratio > 0.4f)
+    //     {                               // 超调抑制区（对应图像陡峭上升段）
+    //         dynamic_kp = PID->kp * 0.6; // 主动降低比例增益40%
+    //         dynamic_kd = PID->kd * 2.2; // 强化微分阻尼
+    //         active_ki = PID->ki * 0.3;  // 抑制积分累积
+    //     }
+    //     else if (error_ratio > 0.15f)
+    //     {                               // 动态平衡区
+    //         dynamic_kp = PID->kp * 1.1; // 提升比例增益10%
+    //         dynamic_kd = PID->kd * 1.4; // 适度阻尼
+    //         active_ki = PID->ki * 0.9;  // 正常积分
+    //     }
+    //     else
+    //     {                                // 精密控制区
+    //         dynamic_kp = PID->kp * 0.95; // 微降比例防振荡
+    //         dynamic_kd = PID->kd * 0.7;  // 降低微分
+    //         active_ki = PID->ki * 1.6;   // 强化积分消除静差
+    //     }
+
+    //     // 计算输出
+    //     output = dynamic_kp * error + PID->integral + dynamic_kd * filtered_deriv;
+
+    //     // 速度补偿（抑制中期减速）
+    //     if (error_ratio > 0.3f && velocity < 0.5f * (target_position - init_omega))
+    //     {
+    //         output += 0.3f * ((target_position - init_omega) - fabs(current_position));
+    //     }
+
+    //     // 梯度约束（优化）
+    //     output = fmaxf(fminf(output, PID->last_output + PID->max_output * 0.1f),
+    //                    PID->last_output - PID->max_output * 0.1f);
+    // }
+
+    //output = dynamic_kp * error + PID->integral + dynamic_kd * filtered_deriv;
+    // ==== 积分项更新 ====
+    PID->integral += PID->ki * error * dt;
+    PID->integral = fmaxf(fminf(PID->integral, PID->max_output), -PID->max_output);
+
+    output = dynamic_kp * error + PID->integral + dynamic_kd * raw_deriv   ;
+
+    // 状态更新
+    memmove(&PID->deriv_buf[1], PID->deriv_buf, 3 * sizeof(float));
+    PID->deriv_buf[0] = filtered_deriv;
+    PID->prev_filtered = filtered_deriv;
+    PID->prev_error = error;
+    PID->prev_position = current_position;
+    PID->last_output = output;
+
+    return fmaxf(fminf(output, PID->max_output), -PID->max_output);
+}
+
+
 
 //************************************************************************************************************ */
 
@@ -1088,42 +1469,90 @@ uint8_t Move_To_Position_Y(float target_distance_y, uint32_t TIMEOUT_y)
     }
 }
 
-void Move_To_Position_XZ(float target_position_x, float target_position_y, float target_omega, uint32_t TIMEOUT)
+void Move_To_Position_XYZ(float target_position_x, float target_position_y, float target_omega, uint32_t TIMEOUT)
 {
     Reset_Car_Status();
     Update_Car_Status(5);
     PIDController_reset(inner_PID_X);
     PIDController_reset(outer_PID_omega_f);
     PIDController_reset(inner_PID_Y);
+    PIDController_reset(inner_PID_X_Col);
+    PIDController_reset(inner_PID_Y_Col);
     // 本次相对运动开始时候的角度
     float init_omega = omega;
     static uint8_t stability_counter = 0;
     uint8_t stability_counter_threshold = 5;
+    float x_error_ref = 1.5f;
+    float y_error_ref = 1.5f;
 
+    if(target_position_x < 120.0f)
+    {
+        x_error_ref = 1.5f;
+    }
+    else if(target_position_x > 120.0f && target_position_x < 200.0f)
+    {
+        x_error_ref = 2.0f;
+    }
+    else if(target_position_x > 200.0f && target_position_x < 467.0f)
+    {
+        x_error_ref = 5.0f;
+    }
+    else if(target_position_x > 467.0f && target_position_x < 1000.0f)
+    {
+        x_error_ref = 10.0f;
+    }
+    else
+    {
+        x_error_ref = 20.0f;
+
+    } 
+
+    if(target_position_y < 100.0f)
+    {
+        y_error_ref = 1.5f;
+    }
+    else if(target_position_y > 100.0f && target_position_y < 200.0f)
+    {
+        y_error_ref = 2.0f;
+    }
+    else if(target_position_y > 200.0f && target_position_y < 467.0f)
+    {
+        y_error_ref = 5.0f;
+    }
+    else if(target_position_y > 467.0f && target_position_y < 1000.0f)
+    {
+        y_error_ref = 10.0f;
+    }
+    else
+    {
+        y_error_ref = 20.0f;
+
+    } 
+    
     // 公共参数
     uint32_t start_time = HAL_GetTick();
 
     while (1)
     { ///////////////////////////////这里进行了修改，
 
-        if ((fabs(car->current_map_position_x - target_position_x) < 5.0f) && (fabs(car->current_map_position_y - target_position_y) < 5.0f) && (fabs(omega - target_omega) < 1.8f))
+        if ((fabs(car->current_map_position_x - target_position_x) < x_error_ref) && (fabs(car->current_map_position_y - target_position_y) < y_error_ref) && (fabs(omega - target_omega) < 0.8f))
         {
             // 使用静态计数器记录连续满足条件的次数
             stability_counter++;
 
             // 当连续满足精度要求的次数达到阈值后，才认为真正到达目标位置
-            if (stability_counter >=   stability_counter_threshold ) // 假设连续10次检测都满足条件
+            if (stability_counter >= stability_counter_threshold) // 假设连续10次检测都满足条件
             {
-                
+
                 HAL_Delay(50);
                 Car_Stop(1);
-                 break;
+                break;
             }
         }
 
-        if (HAL_GetTick() - start_time >= TIMEOUT )
+        if (HAL_GetTick() - start_time >= TIMEOUT)
         {
-           
+
             HAL_Delay(50);
             Car_Stop(1);
             break;
@@ -1145,7 +1574,7 @@ void Move_To_Position_XZ(float target_position_x, float target_position_y, float
         txBuffer_35_x[6] = car->target_map_Vx;
         txBuffer_35_x[7] = car->current_car_Vx;
 
-        txBuffer_35_x[8] = target_position_y - car->current_map_position_y;
+        txBuffer_35_x[8] = car->current_map_position_y;
         txBuffer_35_x[9] = car->current_map_Vy;
         txBuffer_35_x[10] = car->target_map_Vy;
         txBuffer_35_x[11] = car->current_car_Vy;
@@ -1168,9 +1597,9 @@ void Move_To_Position_XZ(float target_position_x, float target_position_y, float
         txBuffer_35_x[24] = car->target_car_Vx;
         txBuffer_35_x[25] = car->target_car_Vy;
 
-        //SendMultiFloat2Vofa(txBuffer_35_x, 26);
+        SendMultiFloat2Vofa(txBuffer_35_x, 26);
+        /// 这里再加上一个判断逻辑，就是看是否都有输入
 
-        // 水平target_map_speed计算
         if (car->car_face == Forward || car->car_face == Back)
         {
             car->target_map_Vx = PID_calc(target_position_x - car->current_map_position_x, inner_PID_X);
@@ -1183,7 +1612,15 @@ void Move_To_Position_XZ(float target_position_x, float target_position_y, float
 
             car->target_map_Vy = PID_calc_Y(target_position_y - car->current_map_position_y, inner_PID_X);
         }
-        // target_angle_speed计算
+
+        float target_map_all_speed = sqrt(car->target_map_Vx * car->target_map_Vx + car->target_map_Vy * car->target_map_Vy);
+
+        // 这个是一个简单的按照速度进行分配的函数，也相当于耦合吧
+        car->target_map_Vx *= fabs(car->target_map_Vx) / target_map_all_speed;
+        car->target_map_Vy *= fabs(car->target_map_Vy) / target_map_all_speed;
+
+        // 希望在这里加一个新的算法控制逻辑
+        //  target_angle_speed计算
 
         car->target_angle_speed = PID_calc_z(target_omega, init_omega, outer_PID_omega_f);
 
@@ -1196,6 +1633,211 @@ void Move_To_Position_XZ(float target_position_x, float target_position_y, float
     PIDController_reset(outer_PID_omega_f);
     PIDController_reset(inner_PID_X);
     PIDController_reset(inner_PID_Y);
+    PIDController_reset(inner_PID_X_Col);
+    PIDController_reset(inner_PID_Y_Col);
+    HAL_Delay(50);
+}
+
+void Turn_To(float target_omega, float angle_error_limit, uint32_t TIMEOUT)
+{
+    Reset_Car_Status();
+    float init_omega = omega;
+    if (fabs(target_omega - init_omega) > 170.0f)
+    {
+        Move_TransfromZ(target_omega - init_omega);
+        HAL_Delay(2500);
+    }
+    else
+    {
+        Move_TransfromZ(target_omega - init_omega);
+        HAL_Delay(1500);
+    }
+
+    static uint8_t stability_counter = 0;
+    uint8_t stability_counter_threshold = 5;
+    uint32_t start_time = HAL_GetTick();
+
+    while (1)
+    { ///////////////////////////////这里进行了修改，
+
+        if ((fabs(omega - target_omega) < angle_error_limit))
+        {
+            // 使用静态计数器记录连续满足条件的次数
+            stability_counter++;
+
+            // 当连续满足精度要求的次数达到阈值后，才认为真正到达目标位置
+            if (stability_counter >= stability_counter_threshold) // 假设连续10次检测都满足条件
+            {
+
+                break;
+            }
+        }
+
+        if (HAL_GetTick() - start_time >= TIMEOUT)
+        {
+
+            break;
+        }
+    }
+    HAL_Delay(50);
+}
+
+/// @brief 在确认进入函数之前，要确保已经收到了上位机发来的数据
+/// @param target_omega
+/// @param TIMEOUT
+/// @param      /////////这个超时最好设置成6000ms，多进行几次调整
+void Car_Blog(uint32_t TIMEOUT, int8_t car_face , int8_t height)
+{
+    // 这个前面给的是相对的
+    // 还有就是在精确的对准的时候，会有两个角度和高度
+    // 所以会需要对应不同的k的数值
+    float target_position_x = 0.0f;
+    float target_position_y = 0.0f;
+    float target_omega = 0.0f;
+    float pixel_x = raspi_date->ref_x;
+    float pixel_y = raspi_date->ref_y;////0.1228f
+    float pixel_to_x = 0.4f ;
+    float pixel_to_y = 0.4f ; // 取物块时候的参数
+    if(height == 0)
+    {
+        pixel_to_x = 0.4f ;
+        pixel_to_y = 0.4f  ; // 取物块的参数
+    }
+    else if(height == 1)
+    {
+        pixel_to_x = 0.63f ;
+        pixel_to_y = 0.83f  ; // 码垛时候的参数
+    }
+    float target_position_x_relative = (pixel_x - raspi_date->vision_current_position_x) * pixel_to_x;
+    float target_position_y_relative = (pixel_y - raspi_date->vision_current_position_y) * pixel_to_y;
+
+    /// 换算到绝对坐标系并且交给movexyz函数执行
+    /// 但是有一个问题，就是误差范围限制，可能需要作为参数输入
+    if (car_face == Forward)
+    {
+        target_position_x = target_position_x_relative;
+        target_position_y = target_position_y_relative;
+        target_omega = 0.0f;
+    }
+    else if (car_face == Left)
+    {
+        target_position_x = -target_position_y_relative;
+        target_position_y = target_position_x_relative;
+        target_omega = 90.0f;
+    }
+    else if (car_face == Back)
+    {
+        target_position_x = -target_position_x_relative;
+        target_position_y = -target_position_y_relative;
+        target_omega = 180.0f;
+    }
+    else if (car_face == Right)
+    {
+        target_position_x = target_position_y_relative;
+        target_position_y = -target_position_x_relative;
+        target_omega = 270.0f;
+    }
+    else
+    {
+        // 其实不会有这种情况发生
+        target_position_x = target_position_x_relative;
+        target_position_y = target_position_y_relative;
+    }
+
+    Move_To_Position_XYZ(target_position_x, target_position_y, target_omega, TIMEOUT);
+}
+
+void Car_Sing(float target_omega, uint32_t TIMEOUT)
+{
+    int16_t K = 1;              // 一个用于速度调整的参数
+    uint32_t timeout = TIMEOUT; // 假如有外部的输入，那就用外部的
+    // 还是不能这么写因为我们不能默认当前的角度就是我们想要的那个角度，所以要设置一个全局变量
+    float init_omega = omega;
+
+    static uint8_t stability_counter = 0;
+    uint8_t stability_counter_threshold = 5;
+    uint32_t start_time = HAL_GetTick();
+
+    Reset_Car_Status();
+
+    PIDController_reset(outer_PID_f);
+    PIDController_reset(outer_PID_Y_f);
+    PIDController_reset(outer_PID_Z_f);
+
+    while (1)
+    {
+
+        if (fabs(raspi_date->ref_x) < 5.0f && fabs(raspi_date->ref_y) < 5.0f && fabs(target_omega - omega) < 1.0f)
+        {
+            // 使用静态计数器记录连续满足条件的次数
+            stability_counter++;
+
+            // 当连续满足精度要求的次数达到阈值后，才认为真正到达目标位置
+            if (stability_counter >= stability_counter_threshold) // 假设连续10次检测都满足条件
+            {
+
+                HAL_Delay(50);
+                Car_Stop(0);
+                break;
+            }
+        }
+
+        if (HAL_GetTick() - start_time >= TIMEOUT)
+        {
+
+            HAL_Delay(50);
+            Car_Stop(0);
+            break;
+        }
+        
+        
+
+        // Z轴角度控制
+        float W = 0.0f;
+        // float ref_Z = -(raspi_date->ref_z);
+        /// 这个角度是负数的需要时刻铭记
+        W = PID_calc_z_micro(target_omega , init_omega, outer_PID_Z_f);
+
+        // X轴位置控制
+        float Vx = 0.0f;
+        ///需要注意，这里输入的应该是error，所以应该在那个输入的时候，就进行那啥
+
+        Vx = PID_calc_micro(raspi_date->ref_x, outer_PID_f);
+
+        // Y轴位置控制
+        float Vy = 0.0f;
+        // int16_t ref_Y = (int16_t)(packet_2->ref_y);
+        //  Vy = (int16_t)(outer_PID_Y((float)ref_Y));
+        // 这里暂时修改一下，要用omega的参数来实现校准
+
+        Vy = PID_calc_Y_micro(raspi_date->ref_y, outer_PID_Y_f);
+
+        // 麦轮运动学解算
+        float Car_H = 1.67f;
+        float Car_W = 2.38f;
+        float Vel1 = (K * (-W * (Car_H / 2 + Car_W / 2))) + K * Vx - K * Vy;
+        float Vel2 = (K * (+W * (Car_H / 2 + Car_W / 2))) + K * Vx + K * Vy;
+        float Vel3 = (K * (-W * (Car_H / 2 + Car_W / 2))) + K * Vx + K * Vy;
+        float Vel4 = (K * (+W * (Car_H / 2 + Car_W / 2))) + K * Vx - K * Vy;
+
+        uint8_t acc = 10;
+        bool snF = 1;
+        uint32_t delay_ms = 10;
+
+        Emm_V5_Send_Four_Vel_Control(Vel1, Vel2, Vel3, Vel4, acc, snF, 10);
+
+    }
+
+    stability_counter = 0;
+
+    PIDController_reset(outer_PID_omega_f);
+    PIDController_reset(inner_PID_X);
+    PIDController_reset(inner_PID_Y);
+    PIDController_reset(inner_PID_X_Col);
+    PIDController_reset(inner_PID_Y_Col);
+    HAL_Delay(50);
+
+
 }
 
 // 定义指数非线性控制所需常量
@@ -1203,7 +1845,7 @@ void Move_To_Position_XZ(float target_position_x, float target_position_y, float
 #define POS_PRECISION_X 9.0f // 位置精度阈值X，单位mm
 #define POS_PRECISION_Y 9.0f // 位置精度阈值Y，单位mm
 /// 角度的误差进行了修改
-#define ANG_PRECISION 2.5f // 角度精度阈值，单位deg
+#define ANG_PRECISION 0.8f // 角度精度阈值，单位deg
 
 /**
  * @brief 小车位姿闭环控制函数
@@ -1211,7 +1853,7 @@ void Move_To_Position_XZ(float target_position_x, float target_position_y, float
  * @param y 目标世界坐标y，单位mm
  * @param angle 目标方向角，单位度(deg)
  */
-void CarMoveTo(float x, float y, float angle)
+void CarMoveTo(float x, float y, float angle, uint32_t TIMEOUT)
 {
     // 不再需要单位转换，因为直接使用mm为单位
     float targetX = x;
@@ -1253,9 +1895,13 @@ void CarMoveTo(float x, float y, float angle)
     {
         PVX2_Base = 0.07f - 0.0000222f * (abs(targetX) - 800.0f);
     }
-    else
+    else if (abs(targetX) > 1695.0f && abs(targetX) < 1800.0f)
     {
         PVX2_Base = 0.05f;
+    }
+    else
+    {
+        PVX2_Base = 0.04f;
     }
 
     ////PVY1_Base = 0.0f;
@@ -1288,15 +1934,33 @@ void CarMoveTo(float x, float y, float angle)
     {
         PVY2_Base = 0.07f - 0.0000222f * (abs(targetY) - 800.0f);
     }
+    else if (abs(targetY) >= 1695.0f && abs(targetY) < 1795.0f)
+    {
+        PVY2_Base = 0.04f;
+    }
     else
     {
-        PVY2_Base = 0.04f; // 输入不在范围内
+        PVY2_Base = 0.034f; // 输入不在范围内
     }
 
     float PVX1 = 0.0f;
     float PVX2 = 0.0f;
     float PVY1 = 0.0f;
     float PVY2 = 0.0f;
+
+    // 这里进行一个比较简单的协同，就根据比例来调节起步速度
+
+    // if (fabs(targetX) > 5.0f && fabs(targetY) > 5.0f)
+    // {
+    //     if (fabs(targetX) < fabs(targetY))
+    //     {
+    //         PVX1_Base *= 2 * fabs(targetX) / fabs(targetY) + fabs(targetX);
+    //     }
+    //     else
+    //     {
+    //         PVY1_Base *= 2 * fabs(targetY) / fabs(targetX) + fabs(targetY);
+    //     }
+    // }
 
     // 然后每次根据car_status.car_face来判断
     if (car->car_face == Forward || car->car_face == Back)
@@ -1314,10 +1978,12 @@ void CarMoveTo(float x, float y, float angle)
         PVY2 = PVX2_Base;
     }
 
+    ////这里是进行测试的代码，或许通过这个来调节
+
     // 定义精度阈值
     float eX = POS_PRECISION_X * 1.0f; // mm，保持原来的阈值大小
     float eY = POS_PRECISION_Y * 1.0f; // mm，保持原来的阈值大小
-    float eA = ANG_PRECISION;          // 转换为度的阈值
+    float eA = ANG_PRECISION * 1.0f;   // 转换为度的阈值
     // 连续满足条件的计数器
     uint16_t stability_counter = 0;
     uint16_t stability_threshold = 3;
@@ -1328,7 +1994,7 @@ void CarMoveTo(float x, float y, float angle)
     Reset_Car_Status();
     uint32_t startTime = HAL_GetTick();
     ////////////////先给较大的超时，看看调节的怎么样
-    uint32_t timeout = 10000; // 10秒超时
+    uint32_t timeout = TIMEOUT; // 10秒超时
     float stop = 0.0f;
     float init_omega = omega;
 
@@ -1346,11 +2012,11 @@ void CarMoveTo(float x, float y, float angle)
         // 调试信息
         float txBuffer[6] = {
             lossX, lossY, lossA, car->target_map_Vx, car->target_map_Vy, omega};
-            //car->current_map_position_x, car->current_map_position_y, omega};
-        //SendMultiFloat2Vofa(txBuffer, 6);
+        // car->current_map_position_x, car->current_map_position_y, omega};
+        // SendMultiFloat2Vofa(txBuffer, 6);
 
         // 检查是否达到目标精度
-        if ((fabs(lossX) < eX )&& (fabs(lossY) < eY )&&(fabs(lossA) < eA))
+        if ((fabs(lossX) < eX) && (fabs(lossY) < eY) && (fabs(lossA) < eA))
         {
             // 使用静态计数器记录连续满足条件的次数
             stability_counter++;
@@ -1359,12 +2025,12 @@ void CarMoveTo(float x, float y, float angle)
             if (stability_counter >= stability_threshold) // 假设连续10次检测都满足条件
             {
 
-                //SendMultiFloat2Vofa(txBuffer, 6);
+                // SendMultiFloat2Vofa(txBuffer, 6);
                 HAL_Delay(50);
                 // 停止小车
                 Car_Stop(1);
 
-                break ;
+                break;
 
                 // uint8_t acc =150 ;
                 // bool snF = true ;
@@ -1388,7 +2054,7 @@ void CarMoveTo(float x, float y, float angle)
                 // }
 
                 // 重置计数器供下次使用
-                
+
                 break;
             }
         }
@@ -1461,6 +2127,12 @@ void CarMoveTo(float x, float y, float angle)
         car->target_map_Vx = vx;
         car->target_map_Vy = vy;
         car->target_angle_speed = vSpin; // 已经是度/秒，不需要转换
+
+        // 这个是速度分配·
+
+        float target_map_all_speed = sqrt(car->target_map_Vx * car->target_map_Vx + car->target_map_Vy * car->target_map_Vy);
+        car->target_map_Vx *= fabs(car->target_map_Vx) / target_map_all_speed;
+        car->target_map_Vy *= fabs(car->target_map_Vy) / target_map_all_speed;
         ////500mm限制幅度太小了，还是不太好
         // 限幅
         car->target_map_Vx = fmaxf(-1500.0f, fminf(1500.0f, car->target_map_Vx));
@@ -1478,13 +2150,14 @@ void CarMoveTo(float x, float y, float angle)
         // 控制周期
         // HAL_Delay(10);
     }
-    //用于检测到位的计数需要清零
+    // 用于检测到位的计数需要清零
     stability_counter = 0;
 
     // 重置PID控制器
     PIDController_reset(inner_PID_X);
     PIDController_reset(inner_PID_Y);
     PIDController_reset(outer_PID_omega_f);
+    HAL_Delay(50);
 }
 
 /**
@@ -1662,51 +2335,7 @@ void CarDrift(float r, float angle, float v)
             // HAL_Delay(30);
             Car_Stop(0);
             break;
-            // while(1)
-            // {
-            //     float txBuffer[1] = {
-            //          omega
-            //     };
-            //     SendMultiFloat2Vofa(txBuffer, 1);
-            //     HAL_Delay(1);
-            // }
         }
-        //     float txBuffer[1] = {
-        //         omega
-        //    };
-        //    SendMultiFloat2Vofa(txBuffer, 1);
-        // // 在漂移过程中持续更新控制
-        // car->target_car_Vx = 0;
-        // car->target_car_Vy = v;
-        // car->target_angle_speed = angular_velocity/pi*180.0f;
-
-        // // 限幅
-        // car->target_car_Vx = fmaxf(-500.0f, fminf(500.0f, car->target_car_Vx));
-        // car->target_car_Vy = fmaxf(-500.0f, fminf(500.0f, car->target_car_Vy));
-        // car->target_angle_speed = fmaxf(-70.0f, fminf(70.0f, car->target_angle_speed));
-
-        // //根据car_speed计算motor_speed
-        // float Car_H = 1.670f;//前后轮心距
-        // float Car_W = 2.380f;//左右轮心距
-        // float Kx = 1;
-        // float Ky = 1;
-        // float Kz = 1.74*1;//1.74将target和current单位统一
-
-        // car->target_Vel1 = Kx * car->target_car_Vx  - Ky * car->target_car_Vy+ Kz* (-car->target_angle_speed * (Car_H / 2 + Car_W / 2)) ;
-        // car->target_Vel2 = Kx * car->target_car_Vx  + Ky * car->target_car_Vy+ Kz* (+car->target_angle_speed * (Car_H / 2 + Car_W / 2)) ;
-        // car->target_Vel3 = Kx * car->target_car_Vx  + Ky * car->target_car_Vy+ Kz* (-car->target_angle_speed * (Car_H / 2 + Car_W / 2)) ;
-        // car->target_Vel4 = Kx * car->target_car_Vx  - Ky * car->target_car_Vy+ Kz* (+car->target_angle_speed * (Car_H / 2 + Car_W / 2)) ;
-
-        // //线性平滑
-        // car->target_Vel1 = car->target_Vel1 *0.85 + car->current_Vel1 * 0.15;
-        // car->target_Vel2 = car->target_Vel2 *0.85 + car->current_Vel2 * 0.15;
-        // car->target_Vel3 = car->target_Vel3 *0.85 + car->current_Vel3 * 0.15;
-        // car->target_Vel4 = car->target_Vel4 *0.85 + car->current_Vel4 * 0.15;
-
-        // uint8_t acc =150 ;
-        // bool snF = true ;
-        // uint32_t delay_ms = 5 ;
-        // Emm_V5_Send_Four_Vel_Control(car->target_Vel1 ,car->target_Vel2 ,car->target_Vel3 ,car->target_Vel4 , acc, snF, delay_ms  );
 
         // 适当延时
         HAL_Delay(5);
@@ -1726,4 +2355,17 @@ float sign(float val)
     if (val < 0)
         return -1.0f;
     return 0.0f;
+}
+
+void Move_To_Blog(void)
+{
+    // 从像素换算到实际距离
+    float kx = 1;
+    float ky = 1;
+    float target_x = raspi_date->ref_x * kx; // 前后距离
+    float target_y = raspi_date->ref_y * ky; // 左右距离
+}
+
+void Move_To_Ring(void)
+{
 }

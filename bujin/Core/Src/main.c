@@ -80,11 +80,9 @@ uint8_t rxcmd1_app[RXCMD1_DMA_SIZE]; // 应用程序读取的缓冲区
 uint8_t rxcmd2[16];  // 接收树莓派的数据
 uint8_t txcmd_2[16]; // 发送给树莓派的数据
 
-
 /// 远程调试串口
-uint8_t rxcmd3[16];       //接收远程串口的数据
-uint8_t txcmd3[16] = {0}; //发送给远程串口的数据
-
+uint8_t rxcmd3[16];       // 接收远程串口的数据
+uint8_t txcmd3[16] = {0}; // 发送给远程串口的数据
 
 // 陀螺仪串口
 #define RXCMD5_DMA_SIZE 33
@@ -99,13 +97,12 @@ Raspi_Date *raspi_date = &packet_var2;
 
 // 用于检测跳变的omega
 float omega_1 = 0;
-float omega = 0;//陀螺仪反馈的角度
-float current_angle_speed = 0;//陀螺仪反馈的角速度
-uint32_t last_receive_hwt_time = 0;//上一次接收陀螺仪数据的时间
-uint32_t last_reveive_motor_time = 0;//上一次接收电机数据的时间
-int32_t cnt = 0 ;
-int32_t cnt2 = 0 ;
-
+float omega = 0;                      // 陀螺仪反馈的角度
+float current_angle_speed = 0;        // 陀螺仪反馈的角速度
+uint32_t last_receive_hwt_time = 0;   // 上一次接收陀螺仪数据的时间
+uint32_t last_reveive_motor_time = 0; // 上一次接收电机数据的时间
+#define X_center 315.0f
+#define Y_center 176.0f
 
 /* USER CODE END PV */
 
@@ -122,9 +119,9 @@ void MX_FREERTOS_Init(void);
 /* USER CODE END 0 */
 
 /**
- * @brief  The application entry point.
- * @retval int
- */
+  * @brief  The application entry point.
+  * @retval int
+  */
 int main(void)
 {
   /* USER CODE BEGIN 1 */
@@ -138,6 +135,9 @@ int main(void)
 
   /* USER CODE BEGIN Init */
   bsp_Init();
+
+
+
   app_init();
 
   /* USER CODE END Init */
@@ -182,7 +182,7 @@ int main(void)
   bsp_Init();
   app_init();
 
-  //stm32启动指令（发给树莓派）
+  // stm32启动指令（发给树莓派）
   txcmd_2[0] = 0x00;
   txcmd_2[1] = 0x01;
   HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFFFF);
@@ -191,11 +191,11 @@ int main(void)
   /* USER CODE END 2 */
 
   /* Init scheduler */
-  // osKernelInitialize();  /* Call init function for freertos objects (in freertos.c) */
-  // MX_FREERTOS_Init();
+  //osKernelInitialize();  /* Call init function for freertos objects (in freertos.c) */
+  //MX_FREERTOS_Init();
 
   /* Start scheduler */
-  // osKernelStart();
+  //osKernelStart();
 
   /* We should never get here as control is now taken by the scheduler */
   /* Infinite loop */
@@ -203,122 +203,232 @@ int main(void)
 
   while (1)
   {
+    ///////////////////这个end while后面不能写东西，不然下次加载vscode会报错
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
     // 假如开了线程之后就不会到这来啦
 
     // omega_zero();
-    
+
     // CarTrans(1,600,500,0.3,0.5);
     // CarDrift(360,83,-250);
     // HAL_Delay(1000);
     // CarDrift(380,80,300);
     // Move_To_Position_Z(-90.0, 1000000);
-    // Move_To_Position_XZ(0 , 0, -90, 1000000);
-    
-    
-    // CarMoveTo(-2000,0,0);
+    // Move_To_Position_XYZ(0 , 0, -90, 1000000);
+
+    // CarMoveTo(-2000,0,0 , 10000);
     // HAL_Delay(5000);
-    // CarMoveTo(-1000,0,0);
+    // CarMoveTo(-1000,0,0 , 10000);
 
     // Move_To_Position_Z(-180 , 5000000);
-//     while(1){
-//     float txBuffer[1] = {
-//     omega
-//  };
-//  SendMultiFloat2Vofa(txBuffer, 1);
-//  HAL_Delay(1);
-// }
+    //     while(1){
+    //     float txBuffer[1] = {
+    //     omega
+    //  };
+    //  SendMultiFloat2Vofa(txBuffer, 1);
+    //  HAL_Delay(1);
+    // }
 
-Move_To_Position_XZ(-180, 550, 0, 10000);
-// // Move_To_Position_XZ(0 , 330, 0, 10000);
-CarMoveTo(20, 880 ,0 );
-CarDrift(380,79,-300);
-CarMoveTo(-1300,0,-90);
-Move_To_Position_XZ(0,0,-180,6000);
-Move_To_Position_XZ(0,330,-180,5000);
-CarDrift(380,79,-300);
-// HAL_Delay(70);
+    ////从启停区域开始，到转盘（也添加了部分漂移运动的代码）
+    //HAL_Delay(5000);
 
+    // Move_To_Position_XYZ(-190, 540, 0, 10000); 
+    // // // // Move_To_Position_XZ(0 , 330, 0, 10000);
+    // CarMoveTo(45, 910, 0, 10000);
 
-// Move_To_Position_XZ(-100, -380 , 0 ,5000);
-// Move_To_Position_XZ(0 , 0 , 180, 7000);
-// CarMoveTo(-1700, 0 , 180 );
-// Move_To_Position_XZ(0,-150,180,5000);
-// Move_To_Position_XZ(0,300,180,5000);
-
-// CarMoveTo(50,670,180);
-
-// Move_To_Position_XZ(0,0,90,10000);
-
-// CarMoveTo(870, 50 , 90 );
-
-// Move_To_Position_XZ(-150, 0, 90,10000);
-// Move_To_Position_XZ(300, 0, 90,10000);
-
-// CarMoveTo(750,-50,90);
-
-// Move_To_Position_XZ(0, 0 , 0 ,5000);
-
-// CarMoveTo(50,-400,0);
-
-// Move_To_Position_XZ(-100, -380 ,0, 10000 );
-// CarMoveTo( 0, 0 , 180 );
-// Move_To_Position_XZ(0 , 0 , 180, 10000);
-// CarMoveTo(-1700, 0 , 180 );
-// Move_To_Position_XZ(0,-150,180,5000);
-// Move_To_Position_XZ(0,300,180,5000);
-
-// CarMoveTo(50,670,180);
-
-// Move_To_Position_XZ(0,0,90,10000);
-
-// CarMoveTo(870, 20 , 90 );
-
-// Move_To_Position_XZ(-150, 0, 90,10000);
-// Move_To_Position_XZ(300, 0, 90,10000);
-// CarMoveTo(750,-50,90);
-// CarMoveTo(0,-1900,90);
+    // Move_To_Position_XYZ(-150, -550, 0, 10000);
+    // // CarDrift(380,79,-300);
+    // // CarMoveTo(-1300,0,-90 , 10000 );
+    // Turn_To(180, 0.8, 10000);
+    // // Move_To_Position_XYZ(0,330,-180,5000);
+    // //  CarDrift(380,79,-300 );
+    // //  HAL_Delay(70);
 
 
+//////开始位置到转盘
+    // Move_To_Position_XYZ(-190, 540, 0, 10000);
+    // Move_To_Position_XYZ(55, 930, 0, 10000); //这里需要多加20
+    // //转盘到色环
+
+    // Move_To_Position_XYZ(-80, -420, 0, 4000);//这里首先要多走20
+    // Turn_To(180, 1.0, 3200);
+    // Move_To_Position_XYZ(-1700, 0, 180, 4000);
+
+    // //从粗加工到精确加工
+    // Move_To_Position_XYZ(100, 800, 180, 4000);
+ 
+    // Turn_To(90 , 1.0 , 2200);
+    // Move_To_Position_XYZ(800, 70, 90, 4000);
+    
+    // // //精确加工到转盘
+    // // Move_To_Position_XYZ(880, -100, 0, 4000);
+    // // Turn_To(0 , 1.0 , 1700);
+    // // Move_To_Position_XYZ( 45 , -360 , 0, 4000);//量40给30
+
+    // //精确加工到启动区域
+    // Move_To_Position_XYZ(880,-100, 90, 4000);
+    // Move_To_Position_XYZ(0, -1450, 90, 10000);
+    // Move_To_Position_XYZ(200, -390, 90, 5000);//测190给200
+
+  
+  
+
+
+    ///////////////////从转盘开始的运动
+
+    // Move_To_Position_XYZ(-100, -380 , 0 ,5000);
+    // Move_To_Position_XYZ(0 , 0 , 180, 7000);
+    // CarMoveTo(-1700, 0 , 180  , 10000);
+    // Move_To_Position_XYZ(0,-150,180,5000);
+    // Move_To_Position_XYZ(0,300,180,5000);
+
+    // CarMoveTo(50,670,180 , 10000 );
+
+    // Move_To_Position_XYZ(0,0,90,10000);
+
+    // CarMoveTo(870, 50 , 90  , 10000);
+
+    // Move_To_Position_XYZ(-150, 0, 90,10000);
+    // Move_To_Position_XYZ(300, 0, 90,10000);
+
+    // CarMoveTo(750,-50,90 , 10000 );
+
+    // Move_To_Position_XYZ(0, 0 , 0 ,5000);
+
+    // CarMoveTo(50,-400,0 , 10000 );
+
+    // Move_To_Position_XYZ(-100, -380 ,0, 10000 );
+    //  CarMoveTo( 0, 0 , 180 , 10000 );
+    //  Move_To_Position_XYZ(0 , 0 , 180, 10000);
+    //  CarMoveTo(-1700, 0 , 180  , 10000);
+    //  Move_To_Position_XYZ(0,-150,180,5000);
+    //  Move_To_Position_XYZ(0,300,180,5000);
+
+    // CarMoveTo(50,670,180 , 10000 );
+
+    // Move_To_Position_XYZ(0,0,90,10000);
+
+    // CarMoveTo(870, 20 , 90  , 10000 );
+
+    // Move_To_Position_XYZ(-150, 0, 90,10000);
+    // Move_To_Position_XYZ(300, 0, 90,10000);
+    // CarMoveTo(750,-50,90 , 10000 );
+    // CarMoveTo(0,-1900,90 , 10000);
+
+    // Move_To_Position_XYZ(0 , 0, 360, 10000);
+    // HAL_Delay(100);
+    // Move_To_Position_XYZ(0 , 0, 180, 5000);
+    // CarMoveTo(-1700, 0 , 180  , 10000 );
+    // HAL_Delay(100);
+    // CarMoveTo(1700,0,180 , 10000);
+
+    /// 最后回去的运动
+
+    ////////////////以上是3.19早上完成的跑全图的代码，一下是调试用例子
+    /// 今天的任务 。 1
+
+    //Move_To_Position_XYZ( 50 , -1000, 0 , 5000000);
+
+    //CarMoveTo(-100 ,0,0 , 10000);
+
+    // while( fabs(raspi_date->ref_x) < 0.1f && fabs(raspi_date->ref_y) < 0.1f)
+    // {
+    //   HAL_Delay(100);
+      
+    // }
+
+    ///然后之前精确调整的函数可能需要修改
+
+    //测试通信是否正常
+
+    // uint8_t txbuffer[2] = {0};
+    // txbuffer[0] =  2;
+    // txbuffer[1] =  1;
+
+    // while(1)
+    // {
+    //   HAL_UART_Transmit(&huart2, txbuffer, 2 , 0xFFFF);
+      
+    //   HAL_Delay(100);
+
+    // }
+    
+    //float txbuffer[5] = {0};
+    
+
+
+    
+
+    // while(1)
+    // {
+    //   txbuffer[0] =  raspi_date->ref_x;
+    //   txbuffer[1] =  raspi_date->ref_y;
+    //   txbuffer[2] =  (float)raspi_date->ref_z;
+    //   txbuffer[3] =  (float)raspi_date->taskID;
+    //   txbuffer[4] =  (float)raspi_date->taskstate;
+
+
+    //    SendMultiFloat2Vofa(txbuffer, 5);
+    //    HAL_Delay(100);
+    // while(1)
+    // {
+    //   Move_To_Position_XYZ(10,10,0,10000);
+    // HAL_Delay(1000);
+
+    
+    
+
+
+    
+    while(1)
+    {
+      if(raspi_date->taskID == 1 && raspi_date->taskstate == 1)
+      {
+        break ;
+      }
+      HAL_Delay(100); 
+    }
+
+    Car_Blog( 6000, 0, 1);
+
+   //Move_To_Position_XYZ(0, 150, 0, 10000);
+    
+
+
+    
 
 
 
-// Move_To_Position_XZ(0 , 0, 360, 10000);
-// HAL_Delay(100);
-// Move_To_Position_XZ(0 , 0, 180, 5000);
-// CarMoveTo(-1700, 0 , 180 );
-// HAL_Delay(100);
-// CarMoveTo(1700,0,180);
+    
+    
 
 
 
 
-   
-  HAL_Delay(1000000000);
-
+    HAL_Delay(1000000000);
   }
   /* USER CODE END 3 */
 }
 
 /**
- * @brief System Clock Configuration
- * @retval None
- */
+  * @brief System Clock Configuration
+  * @retval None
+  */
 void SystemClock_Config(void)
 {
   RCC_OscInitTypeDef RCC_OscInitStruct = {0};
   RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
 
   /** Configure the main internal regulator output voltage
-   */
+  */
   __HAL_RCC_PWR_CLK_ENABLE();
   __HAL_PWR_VOLTAGESCALING_CONFIG(PWR_REGULATOR_VOLTAGE_SCALE1);
 
   /** Initializes the RCC Oscillators according to the specified parameters
-   * in the RCC_OscInitTypeDef structure.
-   */
+  * in the RCC_OscInitTypeDef structure.
+  */
   RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSE;
   RCC_OscInitStruct.HSEState = RCC_HSE_ON;
   RCC_OscInitStruct.PLL.PLLState = RCC_PLL_ON;
@@ -333,8 +443,9 @@ void SystemClock_Config(void)
   }
 
   /** Initializes the CPU, AHB and APB buses clocks
-   */
-  RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK | RCC_CLOCKTYPE_SYSCLK | RCC_CLOCKTYPE_PCLK1 | RCC_CLOCKTYPE_PCLK2;
+  */
+  RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK|RCC_CLOCKTYPE_SYSCLK
+                              |RCC_CLOCKTYPE_PCLK1|RCC_CLOCKTYPE_PCLK2;
   RCC_ClkInitStruct.SYSCLKSource = RCC_SYSCLKSOURCE_PLLCLK;
   RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV1;
   RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV4;
@@ -388,7 +499,7 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 
     if (rxcmd1_app[0] >= 0x00 && rxcmd1_app[30] == 0x6B)
     {
-      //超时检测变量
+      // 超时检测变量
       last_reveive_motor_time = HAL_GetTick();
       // 根据地址判断是哪个电机的数据
       uint8_t motor_id = rxcmd1_app[0]; // 假设第一个字节是电机 ID
@@ -419,7 +530,6 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
     HAL_UART_Transmit(&huart5, rxcmd1_app, 1, 0xFFFF);
     memset(rxcmd1_app, 0, RXCMD1_DMA_SIZE);
     HAL_UART_Receive_DMA(&huart1, rxcmd1_dma, RXCMD1_DMA_SIZE);
-
   }
 
   if (huart == &huart5)
@@ -452,7 +562,6 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
         }
       }
     }
-
 
     for (int i = 0; i < RXCMD5_DMA_SIZE - 7; i++)
     {
@@ -559,10 +668,10 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
       // 在这里处理接收到的数据包
       if (rxcmd2[0] == PACKET_TYPE_SHORT_HEADER)
       {
-        if(rxcmd2[SHORT_PACKET_LENGTH -1] ==RASPI_DATE_TERMINATOR)
-        {   //收到不回复
-            
-          //解算order
+        if (rxcmd2[SHORT_PACKET_LENGTH - 1] == RASPI_DATE_TERMINATOR)
+        { // 收到不回复
+
+          // 解算order
           uint16_t ref_order1_recieved = (rxcmd2[1] << 8) | rxcmd2[2];
           uint16_t ref_order2_recieved = (rxcmd2[3] << 8) | rxcmd2[4];
 
@@ -585,20 +694,20 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
         {
           // 收错回复
           uint8_t Reply[1] = {0x00};
-          Reply[0] = 0xFF ;
-          HAL_UART_Transmit(&huart2, Reply,1,0xFFFF);
+          Reply[0] = 0xFF;
+          HAL_UART_Transmit(&huart2, Reply, 1, 0xFFFF);
           memset(rxcmd2, 0, sizeof(rxcmd2));
         }
       }
       else if (rxcmd2[0] == PACKET_TYPE_LONG_HEADER)
       {
-        if(rxcmd2[LONG_PACKET_LENGTH -1] ==RASPI_DATE_TERMINATOR)
-        {   //收到不回复
-          //解算树莓派cmd数据
+        if (rxcmd2[LONG_PACKET_LENGTH - 1] == RASPI_DATE_TERMINATOR)
+        { // 收到不回复
+          // 解算树莓派cmd数据
           raspi_date->ref_y = (float)((rxcmd2[1] << 8) | rxcmd2[2]);
-          raspi_date->ref_y = raspi_date->ref_y * 640 / 1000; // 这个修正逻辑看起来是有问题的，因为ref_x还没有被赋值。
+          raspi_date->ref_y = raspi_date->ref_y * 640 / 1000 ; // 这个修正逻辑看起来是有问题的，因为ref_x还没有被赋值。
           raspi_date->ref_x = (float)((rxcmd2[3] << 8) | rxcmd2[4]);
-          raspi_date->ref_x = raspi_date->ref_x * 480 / 1000; // 同样，这个修正逻辑也是有问题的。
+          raspi_date->ref_x = raspi_date->ref_x * 480 / 1000 ; // 同样，这个修正逻辑也是有问题的。
           raspi_date->ref_z = (int32_t)((rxcmd2[5] << 8) | rxcmd2[6]);
           raspi_date->ref_z = raspi_date->ref_z - 26946; // 这个修正逻辑可能也是不正确的，取决于你的具体需求。
           raspi_date->taskID = rxcmd2[7];
@@ -607,8 +716,8 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
         else
         {
           uint8_t Reply[1] = {0x00};
-          Reply[0] = 0xFF ;
-          HAL_UART_Transmit(&huart2, Reply,1,0xFFFF);
+          Reply[0] = 0xFF;
+          HAL_UART_Transmit(&huart2, Reply, 1, 0xFFFF);
           memset(rxcmd2, 0, sizeof(rxcmd2));
         }
       }
@@ -619,25 +728,22 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
   }
 }
 
-
-
 /* USER CODE END 4 */
 
 /**
- * @brief  Period elapsed callback in non blocking mode
- * @note   This function is called  when TIM7 interrupt took place, inside
- * HAL_TIM_IRQHandler(). It makes a direct call to HAL_IncTick() to increment
- * a global variable "uwTick" used as application time base.
- * @param  htim : TIM handle
- * @retval None
- */
+  * @brief  Period elapsed callback in non blocking mode
+  * @note   This function is called  when TIM7 interrupt took place, inside
+  * HAL_TIM_IRQHandler(). It makes a direct call to HAL_IncTick() to increment
+  * a global variable "uwTick" used as application time base.
+  * @param  htim : TIM handle
+  * @retval None
+  */
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 {
   /* USER CODE BEGIN Callback 0 */
 
   /* USER CODE END Callback 0 */
-  if (htim->Instance == TIM7)
-  {
+  if (htim->Instance == TIM7) {
     HAL_IncTick();
   }
   /* USER CODE BEGIN Callback 1 */
@@ -646,9 +752,9 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 }
 
 /**
- * @brief  This function is executed in case of error occurrence.
- * @retval None
- */
+  * @brief  This function is executed in case of error occurrence.
+  * @retval None
+  */
 void Error_Handler(void)
 {
   /* USER CODE BEGIN Error_Handler_Debug */
@@ -660,14 +766,14 @@ void Error_Handler(void)
   /* USER CODE END Error_Handler_Debug */
 }
 
-#ifdef USE_FULL_ASSERT
+#ifdef  USE_FULL_ASSERT
 /**
- * @brief  Reports the name of the source file and the source line number
- *         where the assert_param error has occurred.
- * @param  file: pointer to the source file name
- * @param  line: assert_param error line source number
- * @retval None
- */
+  * @brief  Reports the name of the source file and the source line number
+  *         where the assert_param error has occurred.
+  * @param  file: pointer to the source file name
+  * @param  line: assert_param error line source number
+  * @retval None
+  */
 void assert_failed(uint8_t *file, uint32_t line)
 {
   /* USER CODE BEGIN 6 */

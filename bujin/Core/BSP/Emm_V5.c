@@ -316,6 +316,8 @@ void Emm_V5_Pos_Control_Self(uint8_t addr, uint16_t vel, uint8_t acc, int32_t cl
     }
     clk2 = (uint32_t)(-clk);
   }
+   int32_t xifen = 4;//////这个4是细分数目
+  clk2 = xifen * clk2;
   // 要好好理解这里的比例，这个最后换算出来的clk3的单位是mm
   // 假如我们默认在那个电机的控制中，这个mm和那个速度的mm是相同的
   // 数据的依据是，假设我们是16细分，那么给3200个脉冲，就能转一圈，
