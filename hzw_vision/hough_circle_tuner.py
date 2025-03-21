@@ -100,6 +100,8 @@ class CircleDetector:
         cl = clahe.apply(l)
         enhanced = cv2.merge((cl,a,b))
         enhanced = cv2.cvtColor(enhanced, cv2.COLOR_LAB2BGR)
+        # enhanced = cv2.medianBlur(enhanced, 5)
+    
         
         return color_filtered, enhanced
 
@@ -187,7 +189,7 @@ class CircleDetector:
         return None, None, frame, False
 
 def main():
-    cap = cv2.VideoCapture(0)
+    cap = cv2.VideoCapture(0,cv2.CAP_V4L2)
     # 设置较低的分辨率
     cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
     cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)

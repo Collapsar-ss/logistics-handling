@@ -34,7 +34,7 @@ cv2.createTrackbar('Canny High', 'Preprocessing Parameters', 150, 255, nothing)
 cv2.createTrackbar('Morphology', 'Preprocessing Parameters', 0, 1, nothing)  # 0关闭，1开启
 
 # 初始化摄像头
-cap = cv2.VideoCapture(0)
+cap = cv2.VideoCapture(0,cv2.CAP_V4L2)
 prev_frame_time = 0
 
 while True:
