@@ -68,7 +68,7 @@ class Uart:
             x_rounded = round(x, 3)
             y_rounded = round(y, 3)
             z_rounded = round(z, 3)
-            print("x: ", x_rounded, " y: ", y_rounded, " z: ", z_rounded)
+            print(f"x: {x_rounded*640:.3f} y: {y_rounded*480:.3f} ")
 
             # 再乘以1000
             x_val = int(x_rounded * 1000)

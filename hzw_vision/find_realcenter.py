@@ -16,7 +16,7 @@ def main():
 
     # 创建摄像头对象
     try:
-        cap = cv2.VideoCapture(0) 
+        cap = cv2.VideoCapture(0,cv2.CAP_V4L2) 
         if not cap.isOpened():
             raise ValueError("camera not open")
         cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc('M', 'J', 'P', 'G')) 
@@ -41,8 +41,8 @@ def main():
     
     # 初始值
     radius = 70
-    center_x = 309
-    center_y = 192
+    center_x = 315
+    center_y = 176
     circle_area = np.pi * radius * radius
     
     # 创建滑动条

@@ -21,11 +21,11 @@ class Cameracontrol:
         self.prev_frame_time = 0
         self.curr_frame_time = 0
         self.prev_centers = []#圆环中心
-        self.center_x =312#机械臂中心x坐标
+        self.center_x =315#机械臂中心x坐标
         self.center_y =176#机械臂中心y坐标
         if cam_mode == 0:
             try:
-                self.cap = cv2.VideoCapture(0,cv2.CAP_DSHOW) #V4l2树莓派
+                self.cap = cv2.VideoCapture(0,cv2.CAP_V4L2) #V4l2树莓派
                 if not self.cap.isOpened():
                     raise ValueError("camera not open")
                 self.cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc('M', 'J', 'P', 'G')) 
@@ -342,6 +342,15 @@ class Cameracontrol:
             # equal_g = cv2.equalizeHist(g)
             # equal_r = cv2.equalizeHist(r)
             # frame = cv2.merge((equal_b,equal_g,equal_r))
+            frame = cv2.GaussianBlur(frame, (5, 5), 0)
+            
+            result = cv2.cvtColor(frame, cv2.COLOR_BGR2LAB)
+            avg_a = np.average(result[:, :, 1])
+            avg_b = np.average(result[:, :, 2])
+            result[:, :, 1] = result[:, :, 1] - ((avg_a - 128) * (result[:, :, 0] / 255.0) * 1.1)
+            result[:, :, 2] = result[:, :, 2] - ((avg_b - 128) * (result[:, :, 0] / 255.0) * 1.1)
+            frame =  cv2.cvtColor(result, cv2.COLOR_LAB2BGR)
+            # frame = cv2.medianBlur(frame, 5)
             hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
 
             # 创建颜色掩膜并处理红色物块
@@ -832,12 +841,12 @@ class Cameracontrol:
     
 
 ##----------------------------------------圆环-------------------------------------------------
-    def get_ring_center(self,frame:cv2.Mat,r_min=70,r_max=100,smooth_factor=0.4):
+    def get_ring_center(self,frame,r_min=70,r_max=100,smooth_factor=0.4):
         """
         获取圆环的中心坐标
         
         参数:
-        frame (cv2.Mat): 输入的图像帧
+        frame : 输入的图像帧
         r_min (int): 圆环内径的最小半径
         r_max (int): 圆环外径的最大半径
 
@@ -904,7 +913,7 @@ class Cameracontrol:
             size = len(circles_list[i])
             
             for x, y, r in circles_list[i]:
-                cv2.circle(frame, (x, y), r, (0, 0, 255), 1)
+                # cv2.circle(frame, (x, y), r, (0, 255, 0), 1)
                 x_sum += x
                 y_sum += y
                 r_sum += r  # 累加半径
@@ -944,22 +953,22 @@ class Cameracontrol:
             coords_text = " "
             for idx, (x, y, r) in enumerate(res_list):  # 注意这里增加了r
                 coords_text += f"({x:.2f},{y:.2f},R={r:.2f})"
-                # 绘制十字标记
-                cross_size = 3
-                cross_thickness = 2
-                cross_color = (0, 255, 0)
+                # # 绘制十字标记
+                # cross_size = 5
+                # cross_thickness = 2
+                # cross_color = (0, 255, 0)
                 
-                # 水平线
-                cv2.line(frame, 
-                        (int(x) - cross_size, int(y)), 
-                        (int(x) + cross_size, int(y)), 
-                        cross_color, cross_thickness)
+                # # 水平线
+                # cv2.line(frame, 
+                #         (int(x) - cross_size, int(y)), 
+                #         (int(x) + cross_size, int(y)), 
+                #         cross_color, cross_thickness)
                         
-                # 垂直线
-                cv2.line(frame, 
-                        (int(x), int(y) - cross_size), 
-                        (int(x), int(y) + cross_size), 
-                        cross_color, cross_thickness)
+                # # 垂直线
+                # cv2.line(frame, 
+                #         (int(x), int(y) - cross_size), 
+                #         (int(x), int(y) + cross_size), 
+                #         cross_color, cross_thickness)
                 if idx < len(res_list) - 1:
                     coords_text += ", "
             
@@ -1027,7 +1036,7 @@ class Cameracontrol:
         }
         
         # 获取指定颜色的色块坐标
-        target_coords, found_flag, _ = self.get_color_center(color_id, duration, 2, MIN_AREA, MAX_AREA)
+        target_coords, found_flag, _ = self.get_color_center(color_id, duration, 1, MIN_AREA, MAX_AREA)
         
         if not found_flag:
             print(f"未检测到颜色ID为{color_id}的色块")
@@ -1052,23 +1061,23 @@ class Cameracontrol:
             ring_x, ring_y, ring_r = ring_coord
             
             # 检查圆环中心是否在任何一个色块范围内
-            for color_coord in target_coords:
-                # 计算圆环中心与色块中心的距离
-                color_x, color_y = color_coord
-                distance = np.sqrt((ring_x - color_x*640)**2 + (ring_y - color_y*480)**2)
-                
-                # 如果距离小于一定阈值，认为圆环中心在色块范围内
-                # 这里的阈值可以根据实际情况调整
-                if distance < ring_r * 1.5:  # 使用圆环半径的1.5倍作为阈值
-                    color_ring_centers.append((ring_x, ring_y, ring_r))
-                    break
+            
+                    # 计算圆环中心与色块中心的距离
+            color_x=target_coords[0]
+            color_y=target_coords[1]
+            distance = np.sqrt((ring_x - color_x*640)**2 + (ring_y - color_y*480)**2)                
+            # 如果距离小于一定阈值，认为圆环中心在色块范围内
+            # 这里的阈值可以根据实际情况调整
+            if distance < ring_r * 1.5:  # 使用圆环半径的1.5倍作为阈值
+                color_ring_centers.append((ring_x, ring_y, ring_r))
+                break
         
         # 显示结果
         if color_ring_centers:
             # 在图像上标记检测到的圆环
             for x, y, r in color_ring_centers:
                 cv2.circle(frame, (int(x), int(y)), int(r), (0, 255, 0), 1)
-                cross_length = 3
+                cross_length = 5
                 cross_thickness = 1
                 cross_color = (0, 255, 0)
                 
