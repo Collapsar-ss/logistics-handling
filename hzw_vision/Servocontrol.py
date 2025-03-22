@@ -4,28 +4,28 @@ import time
 
 #旋转轴-----Filter舵机1---------------------------- 
 ANGLE_CENTER=2048#正对前方(即首先在中间位置进行中文校准)
-ANLGE_STORE=3630#正对储物盘
-ANGLE_HALF=70
+ANLGE_STORE=3620#正对储物盘
+ANGLE_HALF=2839
 #升降----Filter舵机2----从最低到最高对应2048-5900----------
 HEIGHT_MIN=2048
 HEIGHT_MAX=6100
-HEIGHT_1=2300 #物料放地面高度
-HEIGHT_2=3700 #码垛高度
-HEIGHT_3=3950 #物料盘抓取高度(伸出时高度)
+HEIGHT_1=2230 #物料放地面高度
+HEIGHT_2=3750 #码垛高度
+HEIGHT_3=3940 #物料盘抓取高度(伸出时高度)
 HEIGHT_4=5680#物料后抬升高度
-HEIGHT_5=5480 #物料储存后抬升高度(折叠时高度)
-HEIGHT_6=5280 #抓取储存的物料高度
+HEIGHT_5=5880 #物料储存后抬升高度(折叠时高度)
+HEIGHT_6=5260 #抓取储存的物料高度
 HEIGHT_7=5680  #识别圆环高度
-HEIGHT_8=2440 #夹住物料精调高度
+HEIGHT_8=2380 #夹住物料精调高度
 #夹爪-----PWM舵机3---------------------------
 LINE_OPEN=86#180du da kai
 OPEN=56 #夹爪打开
-HALF=46 #夹爪半张开
+HALF=51 #夹爪半张开
 HOLD=30 #夹爪闭合
 #储物盘-----PWM舵机9--------------------
 STORE_1=20#红色盘
-STORE_2=95 #绿色盘
-STORE_3=169 #蓝色盘
+STORE_2=93 #绿色盘
+STORE_3=168 #蓝色盘
 
 class Servocontrol:
     def __init__(self):
@@ -40,7 +40,7 @@ class Servocontrol:
         # 用于记录每个舵机上一次设置的角度
         self.last_angle_dict = {}
         self.step_size_dict = {
-            3: 5,  # 夹爪舵机
+            16: 5,  # 夹爪舵机
             9: 5     # 储物盘舵机
         }
         # 进行机械臂初始化操作
@@ -60,14 +60,14 @@ class Servocontrol:
         # 判断转动方向，确定步进步数
         step_count = int(abs(target_angle - current_angle) / step_size)
         step_direction = 1 if target_angle > current_angle else -1
-        for _ in range(step_count):
-            current_angle += step_size * step_direction
-            date1 = int(current_angle / 100 + 48)
-            date2 = int((current_angle % 100) / 10 + 48)
-            date3 = int(current_angle % 10 + 48)
-            cmd = bytearray([36, servonum, date1, date2, date3, 35])
-            self.pwm_ser.write(cmd)
-            time.sleep(0.008)  # 适当缩短每次步进的间隔时间，可调整
+        # for _ in range(step_count):
+        #     current_angle += step_size * step_direction
+        #     date1 = int(current_angle / 100 + 48)
+        #     date2 = int((current_angle % 100) / 10 + 48)
+        #     date3 = int(current_angle % 10 + 48)
+        #     cmd = bytearray([36, servonum, date1, date2, date3, 35])
+        #     self.pwm_ser.write(cmd)
+        #     time.sleep(0.008)  # 适当缩短每次步进的间隔时间，可调整
         # 最后再设置一次目标角度，确保最终能准确到达
         date1 = int(target_angle / 100 + 48)
         date2 = int((target_angle % 100) / 10 + 48)
@@ -197,19 +197,16 @@ class Servocontrol:
         self.UARTServo(3,HALF)
         self.UARTServo(1, ANLGE_STORE)
     def initialize_arm(self):
-        self.UARTServo(2,HEIGHT_5-3)
-        time.sleep(0.1)
-        self.UARTServo(2,HEIGHT_5)
-        self.UARTServo(3,HALF)
-        self.UARTServo(1, ANLGE_STORE-8)        
-    def grab_1(self, color_id):
+        self.FilterServo(2,HEIGHT_5,3400,0)
+        time.sleep(0.8)
+        self.FilterServo(1,ANLGE_STORE,2700,200)
+        self.PWMServo(16,HALF)  
+
+    def grab_from_plate(self, color_id):
         """
         从物料盘抓取指定颜色(数字序号)物料
         """
-        self.UARTServo(2,HEIGHT_3)
-        time.sleep(0.1)
-        self.UARTServo(3, HOLD)    
-        self.turn_storage(color_id)#转动储物盘
+        
         self.cnt1+=1
         # 从转盘抓取物料到车上         
         self.UARTServo(2, HEIGHT_4-3)
@@ -228,7 +225,6 @@ class Servocontrol:
             self.UARTServo(1,70)
         else:
             self.extend_arm()
-        print("grab color",color_id ,"over")
 
     def grab_2(self,color_id):
         self.turn_storage(color_id)#转动储物盘
@@ -252,21 +248,41 @@ class Servocontrol:
         else:
             self.detect_ring()
 
-    def put_1(self,color_id):
-        self.turn_storage(color_id)
-        self.fold_arm()
-        # time.sleep(0.2)
-        self.UARTServo(2,HEIGHT_6)#抓取物料高度 
-        self.UARTServo(3,HOLD)
-        self.UARTServo(2,HEIGHT_4-2)
-        time.sleep(0.1)
-        self.UARTServo(2,HEIGHT_4)
-        self.UARTServo(1,ANGLE_CENTER+1.2)
-        time.sleep(0.8)
-        self.UARTServo(2,HEIGHT_1)
-        time.sleep(0.5)
-        self.UARTServo(3,OPEN)
-        self.detect_ring()
+    def put_ground(self):
+        self.FilterServo(2,HEIGHT_5,3400,0)
+        time.sleep(0.65)
+        self.FilterServo(1,ANLGE_STORE,3000,200)
+        time.sleep(0.6)
+        self.FilterServo(2,HEIGHT_6,3400,0)
+        time.sleep(0.4)
+        self.PWMServo(16,HOLD)
+        self.FilterServo(2,HEIGHT_5,3400,0)
+        time.sleep(0.3)
+        self.FilterServo(1,ANGLE_CENTER,3000,200)
+        time.sleep(0.35)
+        self.FilterServo(2,HEIGHT_1,3400,0)
+        time.sleep(1.1)
+        self.PWMServo(16,HALF)
+
+    def put_plate(self):
+        self.FilterServo(2,HEIGHT_5,3400,0)
+        time.sleep(0.65)
+        self.FilterServo(1,ANLGE_STORE,3000,200)
+        time.sleep(0.6)
+        self.FilterServo(2,HEIGHT_6,3400,0)
+        time.sleep(0.4)
+        self.PWMServo(16,HOLD)
+        self.FilterServo(2,HEIGHT_5,3400,0)
+        time.sleep(0.3)
+        self.FilterServo(1,ANGLE_CENTER,3000,200)
+        time.sleep(0.35)
+        self.FilterServo(2,HEIGHT_3,3400,0)
+        time.sleep(0.7)
+        self.PWMServo(16,HALF)
+        
+
+        
+
 
     def put_2(self,color_id):
         self.turn_storage(color_id)

@@ -4,9 +4,7 @@ import struct
 from Cameracontrol import Cameracontrol
 import threading
 
-# 全局变量
-taskid = None
-state = None
+
 
 class Uart:
     def __init__(self, serial_port, baudrate):
@@ -17,6 +15,8 @@ class Uart:
             serial_port (str): 串口设备名，例如'/dev/ttyAMA0'
             baudrate (int): 串口通信的波特率，需和与之通信的设备（如STM32）设置相同，默认为115200。
        """    
+        self.taskid =None
+        self.state = None
         self.page = None    
         self.update_thread = None  # 用于记录当前开启的线程对象
         self.stop_event = None  # 用于控制线程停止的事件对象
@@ -264,11 +264,11 @@ class Uart:
             if self.uart.in_waiting >= 2:
                 get_from_stm = self.uart.read(2)
                 with self.lock:  # 使用锁保护对全局变量的访问
-                    taskid = get_from_stm[0]
-                    state = get_from_stm[1]
-                print('Received:', taskid, state)
+                    self.taskid = get_from_stm[0]
+                    self.state = get_from_stm[1]
+                print('Received:', self.taskid, self.state)
 
-            time.sleep(0.1)  # 添加短暂延时，避免过于频繁的读取
+            time.sleep(0.06)  # 添加短暂延时，避免过于频繁的读取
 
     def stop_receiving(self):
         self.running = False  # 停止接收线程
