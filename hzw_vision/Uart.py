@@ -4,6 +4,10 @@ import struct
 from Cameracontrol import Cameracontrol
 import threading
 
+# 全局变量
+taskid = None
+state = None
+
 class Uart:
     def __init__(self, serial_port, baudrate):
         """
@@ -22,6 +26,8 @@ class Uart:
         if not self.uart.isOpen():
             print("无法打开串口")
             raise ValueError("串口打开失败")
+        self.running = True  # 用于控制线程的运行状态
+        self.lock = threading.Lock()  # 创建一个锁
 
     def close(self):
         self.uart.close()
@@ -165,7 +171,7 @@ class Uart:
         """
         发送任务顺序到串口屏
         参数：
-            字符串任务顺序如“123+321"
+            字符串任务顺序如"123+321"
         """
         if(self.page!="page 0"):
             self.page ="page 0"
@@ -232,8 +238,9 @@ class Uart:
                 
             if self.uart.in_waiting >= 2:
                 get_from_stm = self.uart.read(2)
-                taskid = get_from_stm[0]
-                state = get_from_stm[1]
+                with self.lock:  # 使用锁保护对全局变量的访问
+                    taskid = get_from_stm[0]
+                    state = get_from_stm[1]
                 print(f"taskid的值为: {taskid}")
                 print(f"state的值为: {state}")
                 
@@ -244,6 +251,28 @@ class Uart:
                     
             # 短暂休眠以避免CPU占用过高
             time.sleep(0.01)
+
+    def start_receive_stm32(self):
+        # 创建并启动接收线程
+        receive_thread = threading.Thread(target=self.receive_data)
+        receive_thread.daemon = True  # 设置为守护线程
+        receive_thread.start()
+
+    def receive_data(self):
+        global taskid, state  # 声明使用全局变量
+        while self.running:
+            if self.uart.in_waiting >= 2:
+                get_from_stm = self.uart.read(2)
+                with self.lock:  # 使用锁保护对全局变量的访问
+                    taskid = get_from_stm[0]
+                    state = get_from_stm[1]
+                print('Received:', taskid, state)
+
+            time.sleep(0.1)  # 添加短暂延时，避免过于频繁的读取
+
+    def stop_receiving(self):
+        self.running = False  # 停止接收线程
+        self.uart.close()  # 关闭串口
 
 #
 
