@@ -162,13 +162,13 @@ class Servocontrol:
     def turn_storage(self,color_id):
         if color_id == 1:          #对应红号色储物盘
             self.PWMServo(9, STORE_1)
-            time.sleep(0.5)
+            time.sleep(0.02)
         elif color_id == 2:        #对应绿号色储物盘
             self.PWMServo(9, STORE_2)
-            time.sleep(0.5)
+            time.sleep(0.02)
         elif color_id == 3:         #对应蓝色储物盘
             self.PWMServo(9, STORE_3)
-            time.sleep(0.5) 
+            time.sleep(0.02) 
 
 
 
@@ -215,7 +215,7 @@ class Servocontrol:
         time.sleep(0.2)
         self.PWMServo(16,LINE_OPEN)
 
-    def grab_from_ground(self):
+    def grab_from_ground_to_store(self):
         self.PWMServo(16,HOLD)
         time.sleep(0.3)
         self.FilterServo(2,HEIGHT_4,3400,0)
@@ -227,11 +227,16 @@ class Servocontrol:
         self.PWMServo(16,HALF)
         self.FilterServo(2,HEIGHT_5,3400,0)
         time.sleep(0.3)
+
+    def from_store_to_ground(self):
         self.FilterServo(1,ANGLE_CENTER,3400,200)
         time.sleep(0.3)
         self.PWMServo(16,LINE_OPEN)
+        # time.sleep(0.3)
         self.FilterServo(2,HEIGHT_1,3400,0)
-    def grab_from_plate(self):
+
+    def  grab_from_plate(self):
+        self.cnt1+=1
         self.PWMServo(16,HOLD)
         time.sleep(0.3)
         self.FilterServo(2,HEIGHT_4,3400,0)
@@ -243,10 +248,11 @@ class Servocontrol:
         self.PWMServo(16,HALF)
         self.FilterServo(2,HEIGHT_5,3400,0)
         time.sleep(0.3)
-        self.FilterServo(1,ANGLE_CENTER,273400,200)
-        time.sleep(0.3)
-        self.PWMServo(16,LINE_OPEN)
-        self.FilterServo(2,HEIGHT_3,3400,0)
+        if(self.cnt1==1 or self.cnt1==2 or self.cnt1==4 or self.cnt1==5):
+            self.FilterServo(1,ANGLE_CENTER,273400,200)
+            time.sleep(0.3)
+            self.PWMServo(16,LINE_OPEN)
+            self.FilterServo(2,HEIGHT_3,3400,0)
         
     def hold_maduo_from_detect_HIGH(self):
         self.FilterServo(2,HEIGHT_5,3400,0)
@@ -263,7 +269,7 @@ class Servocontrol:
         time.sleep(0.35)
         self.FilterServo(2,HEIGHT_2+200,3400,0)
     
-    def mado_down(self):
+    def maduo_down(self):
         time.sleep(0.5)
         self.FilterServo(2,HEIGHT_2,3400,0)
         time.sleep(0.25)

@@ -215,14 +215,14 @@ class Uart:
         self.uart.write(bytes.fromhex('ff ff ff'))
 
     
-    def wait_for_signal(self, target_taskid, target_state, timeout=99, success_message=""):
+    def wait_for_signal(self, target_taskid, target_state, timeout=9999, success_message=""):
         """
         等待并验证特定的串口信号，带超时功能
         
         参数:
         - target_taskid: 期望的任务ID
         - target_state: 期望的状态值
-        - timeout: 超时时间（秒），默认30秒
+        - timeout: 超时时间（秒），默认9999秒
         - success_message: 成功时打印的消息（可选）
         
         返回:
@@ -236,18 +236,10 @@ class Uart:
                 print(f"等待信号超时！目标taskid={target_taskid}, state={target_state}")
                 return False
                 
-            if self.uart.in_waiting >= 2:
-                get_from_stm = self.uart.read(2)
-                with self.lock:  # 使用锁保护对全局变量的访问
-                    taskid = get_from_stm[0]
-                    state = get_from_stm[1]
-                print(f"taskid的值为: {taskid}")
-                print(f"state的值为: {state}")
-                
-                if taskid == target_taskid and state == target_state:
-                    if success_message:
-                        print(success_message)
-                    return True
+            if self.taskid == target_taskid and self.state == target_state:
+                if success_message:
+                    print(success_message)
+                return True
                     
             # 短暂休眠以避免CPU占用过高
             time.sleep(0.01)
@@ -259,7 +251,6 @@ class Uart:
         receive_thread.start()
 
     def receive_data(self):
-        global taskid, state  # 声明使用全局变量
         while self.running:
             if self.uart.in_waiting >= 2:
                 get_from_stm = self.uart.read(2)
