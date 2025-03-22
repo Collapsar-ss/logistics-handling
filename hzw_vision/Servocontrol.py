@@ -30,9 +30,9 @@ STORE_3=168 #蓝色盘
 class Servocontrol:
     def __init__(self):
         # 配置PWM舵机串口
-        self.pwm_ser = serial.Serial("/dev/ttyUSB1", 9600)
+        self.pwm_ser = serial.Serial("/dev/ttyAMA1", 9600)
         # 配置Filter舵机串口
-        self.filter_ser = serial.Serial("/dev/ttyUSB0", 115200)
+        self.filter_ser = serial.Serial("/dev/ttyUSB1", 115200)
         
         self.cnt1 = 0
         self.cnt2 = 0
@@ -74,7 +74,7 @@ class Servocontrol:
         date3 = int(target_angle % 10 + 48)
         cmd = bytearray([36, servonum, date1, date2, date3, 35])
         self.pwm_ser.write(cmd)
-        time.sleep(0.05)
+        # time.sleep(0.05)
 
     def calculate_checksum(self, data):
         """计算Filter舵机校验码"""
@@ -157,7 +157,7 @@ class Servocontrol:
         # 发送指令
         command = bytes(header + data)
         self.filter_ser.write(command)
-        time.sleep(0.02)  # 等待指令执行
+        # time.sleep(0.02)  # 等待指令执行
 
     def turn_storage(self,color_id):
         if color_id == 1:          #对应红号色储物盘
@@ -170,61 +170,135 @@ class Servocontrol:
             self.PWMServo(9, STORE_3)
             time.sleep(0.5) 
 
-    def extend_arm(self):     
-      #  完成机械臂的初始化操作，设置各个舵机到初始角度    
-        self.UARTServo(1, ANGLE_CENTER)
-        self.UARTServo(3, OPEN)
-        self.UARTServo(3, OPEN)
-        self.UARTServo(2, HEIGHT_3-3)
+
+
+    def detect_plate(self):
+        self.FilterServo(1,ANGLE_CENTER,2700,200)
+        # time.sleep(0.1)
+        self.FilterServo(2,HEIGHT_3,3400,0)
+        self.PWMServo(16,LINE_OPEN)
+    def detect_ring_HIGH_from_store(self):
+        self.FilterServo(1,ANGLE_CENTER,2700,200)
+        time.sleep(0.3)
+        self.FilterServo(2,HEIGHT_4,3400,0)
+        self.PWMServo(16,LINE_OPEN)
+
+    def detect_ring_LOW_from_store(self):
+        self.FilterServo(2,HEIGHT_6,3400,0)
+        time.sleep(0.3)
+        self.PWMServo(16,HOLD)
         time.sleep(0.2)
-        self.UARTServo(2, HEIGHT_3)
-    def extend_arm_2(self):     
-      #  完成机械臂的初始化操作，设置各个舵机到初始角度    
-        self.UARTServo(1, ANGLE_CENTER)
-        self.UARTServo(3, OPEN)
-        self.UARTServo(3, OPEN)
-        self.UARTServo(2, HEIGHT_3-20)
+        self.FilterServo(2,HEIGHT_5,3400,0)
+        time.sleep(0.3)
+        self.FilterServo(1,ANGLE_CENTER,3000,200)
+        time.sleep(0.35)
+        self.FilterServo(2,HEIGHT_8,3400,0)
+
+    def detect_ring_LOW_from_ground(self):
+        self.FilterServo(2,HEIGHT_5,3400,0)
+        time.sleep(0.8)
+        self.FilterServo(1,ANLGE_STORE,2700,200)
+        self.PWMServo(16,HALF)
+        time.sleep(0.6)
+        self.FilterServo(2,HEIGHT_6,3400,0)
+        time.sleep(0.3)
+        self.PWMServo(16,HOLD)
         time.sleep(0.2)
-        self.UARTServo(2, HEIGHT_3-18)
-    def detect_ring(self):
-        self.UARTServo(1, ANGLE_CENTER)
-        self.UARTServo(3, OPEN)
-        self.UARTServo(2, HEIGHT_7)
+        self.FilterServo(2,HEIGHT_5,3400,0)
+        time.sleep(0.3)
+        self.FilterServo(1,ANGLE_CENTER,3000,200)
+        time.sleep(0.35)
+        self.FilterServo(2,HEIGHT_8,3400,0)
+
+    def detect_LOW_to_ground(self):
+        self.FilterServo(2,HEIGHT_1,3400,0)
+        time.sleep(0.2)
+        self.PWMServo(16,LINE_OPEN)
+
+    def grab_from_ground(self):
+        self.PWMServo(16,HOLD)
+        time.sleep(0.3)
+        self.FilterServo(2,HEIGHT_4,3400,0)
+        time.sleep(0.6)
+        self.FilterServo(1,ANLGE_STORE,3400,200)
+        time.sleep(0.6)
+        self.FilterServo(2,HEIGHT_6,3400,0)
+        time.sleep(0.1)
+        self.PWMServo(16,HALF)
+        self.FilterServo(2,HEIGHT_5,3400,0)
+        time.sleep(0.3)
+        self.FilterServo(1,ANGLE_CENTER,3400,200)
+        time.sleep(0.3)
+        self.PWMServo(16,LINE_OPEN)
+        self.FilterServo(2,HEIGHT_1,3400,0)
+    def grab_from_plate(self):
+        self.PWMServo(16,HOLD)
+        time.sleep(0.3)
+        self.FilterServo(2,HEIGHT_4,3400,0)
+        time.sleep(0.2)
+        self.FilterServo(1,ANLGE_STORE,2700,200)
+        time.sleep(0.7)
+        self.FilterServo(2,HEIGHT_6,3400,0)
+        time.sleep(0.1)
+        self.PWMServo(16,HALF)
+        self.FilterServo(2,HEIGHT_5,3400,0)
+        time.sleep(0.3)
+        self.FilterServo(1,ANGLE_CENTER,273400,200)
+        time.sleep(0.3)
+        self.PWMServo(16,LINE_OPEN)
+        self.FilterServo(2,HEIGHT_3,3400,0)
+        
+    def hold_maduo_from_detect_HIGH(self):
+        self.FilterServo(2,HEIGHT_5,3400,0)
+        time.sleep(0.01)
+        self.FilterServo(1,ANLGE_STORE,3400,200)
+        time.sleep(0.4)
+        self.FilterServo(2,HEIGHT_6,3400,0)
+        time.sleep(0.2)
+        self.PWMServo(16,HOLD)
+        time.sleep(0.35)
+        self.FilterServo(2,HEIGHT_5,3400,0)
+        time.sleep(0.3)
+        self.FilterServo(1,ANGLE_CENTER,3400,200)
+        time.sleep(0.35)
+        self.FilterServo(2,HEIGHT_2+200,3400,0)
+    
+    def mado_down(self):
+        time.sleep(0.5)
+        self.FilterServo(2,HEIGHT_2,3400,0)
+        time.sleep(0.25)
+        self.PWMServo(16,LINE_OPEN)
+        time.sleep(0.3)
+        self.FilterServo(2,HEIGHT_4,3400,0)
+    
+    def task_over(self):
+        self.FilterServo(2,HEIGHT_5,3400,0)
+        time.sleep(0.5)
+        self.FilterServo(1,ANGLE_CENTER,2400,200)
+        time.sleep(0.5)
+        self.FilterServo(2,HEIGHT_3,3400,0)
+
+
+
+
+
+
+
+
     def fold_arm(self):
         self.UARTServo(2,HEIGHT_5-3)
         time.sleep(0.15)
         self.UARTServo(2,HEIGHT_5)
         self.UARTServo(3,HALF)
         self.UARTServo(1, ANLGE_STORE)
+
     def initialize_arm(self):
         self.FilterServo(2,HEIGHT_5,3400,0)
         time.sleep(0.8)
-        self.FilterServo(1,ANLGE_STORE,2700,200)
+        self.FilterServo(1,ANLGE_STORE,3400,200)
         self.PWMServo(16,HALF)  
 
-    def grab_from_plate(self, color_id):
-        """
-        从物料盘抓取指定颜色(数字序号)物料
-        """
-        
-        self.cnt1+=1
-        # 从转盘抓取物料到车上         
-        self.UARTServo(2, HEIGHT_4-3)
-        time.sleep(0.2)
-        self.UARTServo(2, HEIGHT_4)
-        self.UARTServo(1, ANLGE_STORE)
-        self.UARTServo(2,HEIGHT_6)
-        time.sleep(0.4)
-        self.UARTServo(3, HALF)
-        time.sleep(0.1)
-        self.UARTServo(2, HEIGHT_5-2)
-        time.sleep(0.1)
-        self.UARTServo(2, HEIGHT_5)
-        if(self.cnt1==3 or self.cnt1==6):
-            self.fold_arm()
-            self.UARTServo(1,70)
-        else:
-            self.extend_arm()
+
 
     def grab_2(self,color_id):
         self.turn_storage(color_id)#转动储物盘
@@ -254,7 +328,7 @@ class Servocontrol:
         self.FilterServo(1,ANLGE_STORE,3000,200)
         time.sleep(0.6)
         self.FilterServo(2,HEIGHT_6,3400,0)
-        time.sleep(0.4)
+        time.sleep(0.3)
         self.PWMServo(16,HOLD)
         self.FilterServo(2,HEIGHT_5,3400,0)
         time.sleep(0.3)
@@ -270,7 +344,7 @@ class Servocontrol:
         self.FilterServo(1,ANLGE_STORE,3000,200)
         time.sleep(0.6)
         self.FilterServo(2,HEIGHT_6,3400,0)
-        time.sleep(0.4)
+        time.sleep(0.3)
         self.PWMServo(16,HOLD)
         self.FilterServo(2,HEIGHT_5,3400,0)
         time.sleep(0.3)
