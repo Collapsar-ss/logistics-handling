@@ -822,7 +822,7 @@ class Cameracontrol:
                                        minRadius=r_min, maxRadius=r_max)
         # 检查第一次检测结果
         if circles_pre is None:
-            print("未检测到初始圆环")
+            # print("未检测到初始圆环")
             return []
         
         circles_pre = np.round(circles_pre[0, :]).astype("int")
@@ -835,7 +835,7 @@ class Cameracontrol:
                                  param1=340, param2=0.95, 
                                 minRadius=r_min, maxRadius=r_max)
         if circles is None:
-            print("未检测到精细圆环")
+            # print("未检测到精细圆环")
             return []
         
         circles = np.round(circles[0, :]).astype("int")
@@ -1115,6 +1115,8 @@ class Cameracontrol:
                         x, y, w, h = cv2.boundingRect(cnt)
                         num = num + 1
                         cv2.rectangle(frame, (x, y), (x + w, y + h), (0, 0, 255), 2)  # 将检测到的颜色框起来
+                        cv2.putText(frame, f'color:{color_id}', (x, y - 5), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 0, 255), 2)
+
                         if x < x_min :
                             x_min = x
                         if y < y_min :
@@ -1152,6 +1154,8 @@ class Cameracontrol:
                         x, y, w, h = cv2.boundingRect(cnt)
                         num = num + 1
                         cv2.rectangle(frame, (x, y), (x + w, y + h), (0, 0, 255), 2)  # 将检测到的颜色框起来
+                        cv2.putText(frame, f'color:{color_id}', (x, y - 5), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 0, 255), 2)
+
                         if x < x_min :
                             x_min = x
                         if y < y_min :
@@ -1186,6 +1190,8 @@ class Cameracontrol:
                         x, y, w, h = cv2.boundingRect(cnt)
                         num = num + 1
                         cv2.rectangle(frame, (x, y), (x + w, y + h), (0, 0, 255), 2)  # 将检测到的颜色框起来
+                        cv2.putText(frame, f'color:{color_id}', (x, y - 5), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 0, 255), 2)
+
                         if x < x_min :
                             x_min = x
                         if y < y_min :
@@ -1199,6 +1205,7 @@ class Cameracontrol:
                             x_max = x + w
                             y_max = y + h
                             y_min = y
+     
 
                         
             # 检测圆环

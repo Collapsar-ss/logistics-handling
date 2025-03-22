@@ -62,7 +62,7 @@ class Uart:
         
         while retry_count < max_retries:
             # 清空接收缓冲区，确保不会读取到旧数据
-            self.uart.reset_input_buffer()
+            # self.uart.reset_input_buffer()
             
             # 准备命令数据
             x_rounded = round(x, 3)
