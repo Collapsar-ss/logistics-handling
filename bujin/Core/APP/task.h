@@ -13,10 +13,10 @@ typedef struct
   uint8_t taskstate;  //
   uint8_t order1[3]; //
   uint8_t order2[3];
-  float vision_current_position_x ;
-  float vision_current_position_y ;
+  float vision_current_position_x[3] ;
+  float vision_current_position_y[3] ;
 } Raspi_Date;
-// 颜色序号
+// 颜色序号（假如颜色的序号改变了，就需要在这里修改枚举变量）
 enum Color
 {
   RED = 1,
@@ -24,6 +24,12 @@ enum Color
   BLUE = 3,  
 }; 
 // 任务序号
+
+typedef struct {
+    float delta_position_x;
+    float delta_position_y;
+    // 可扩展更多维度
+} Delta_Position_XY;
 typedef enum {
     TASK_IDLE = 0,
     TASK_1,
@@ -50,30 +56,20 @@ enum
 
 extern Raspi_Date *raspi_date;
 
-int32_t Coulor_feedback(enum Color color);
-void task_1(void);
-void task_2_real(void);
-void task_2(void);
-void task_3( void);
-void task_4( void  );
-void task_5( void );
-void task_6(void);
-void task_7(void);
-void task_8(void);
-void task_9(void);
-void task_10(void);
-void task_11( void) ;
-void task_12( void );
-void task_13(void);
-void task_sum( void);
+ Delta_Position_XY Coulor_feedback(enum Color color);
+
 
 //**********************************全局变量声明*******************************************//
 
+void Send_and_Wait_for_Cmd(uint8_t task_id_send, uint8_t task_state_send, uint8_t task_id_wait, uint8_t task_state_wait);
+/// @brief 1为从启停区    2为精确从精确调整到板子
+/// @param stop_or_precise /////////////
+//////这个仅仅包含跑图的逻辑，其实就是把位置移动的东西进行了封装
+void Stop_or_Precise_to_Plate(uint8_t Rounds);
 
+void Plate_to_Rough(uint8_t Rounds);
 
-
-
-
+void Rough_to_Precise(uint8_t Rounds);
 
 
 

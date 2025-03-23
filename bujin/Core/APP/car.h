@@ -124,9 +124,9 @@ uint8_t Move_To_Position_X(float target_position_x, uint32_t TIMEOUT);
 void Move_To_Position_XYZ(float target_position_x, float target_position_y, float target_omega, uint32_t TIMEOUT);
 void Turn_To(float target_omega , float angle_error_limit , uint32_t TIMEOUT);
 ///这个height取物块和码垛时候的参数，分别设置为0和1
-void Car_Blog(uint32_t TIMEOUT ,  int8_t car_face , int8_t height);
+void Car_Blog(uint32_t TIMEOUT , int8_t height);
 
-void Car_Sing(float ref_omega, uint32_t TIMEOUT );
+void Car_Ring( uint32_t TIMEOUT );
 
 
 

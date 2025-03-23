@@ -1,5 +1,353 @@
 >>> cc
 
+./Core/APP/car.c: In function 'initializePIDController':
+./Core/APP/car.c:67:9: warning: implicit declaration of function 'memset' [-Wimplicit-function-declaration]
+   67 |         memset(outer_PID_f->deriv_buf, 0, sizeof(outer_PID_f->deriv_buf));
+      |         ^~~~~~
+./Core/APP/car.c:2:1: note: include '<string.h>' or provide a declaration of 'memset'
+    1 | #include "car.h"
+  +++ |+#include <string.h>
+    2 | ////////car_move_tp的宏定义
+./Core/APP/car.c:67:9: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+   67 |         memset(outer_PID_f->deriv_buf, 0, sizeof(outer_PID_f->deriv_buf));
+      |         ^~~~~~
+./Core/APP/car.c:67:9: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/APP/car.c:88:9: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+   88 |         memset(outer_PID_Y_f->deriv_buf, 0, sizeof(outer_PID_Y_f->deriv_buf));
+      |         ^~~~~~
+./Core/APP/car.c:88:9: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/APP/car.c:109:9: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  109 |         memset(outer_PID_Z_f->deriv_buf, 0, sizeof(outer_PID_Z_f->deriv_buf));
+      |         ^~~~~~
+./Core/APP/car.c:109:9: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/APP/car.c:130:9: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  130 |         memset(outer_PID_omega_f->deriv_buf, 0, sizeof(outer_PID_omega_f->deriv_buf));
+      |         ^~~~~~
+./Core/APP/car.c:130:9: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/APP/car.c:153:9: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  153 |         memset(inner_PID_X->deriv_buf, 0, sizeof(inner_PID_X->deriv_buf));
+      |         ^~~~~~
+./Core/APP/car.c:153:9: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/APP/car.c:174:9: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  174 |         memset(inner_PID_Y->deriv_buf, 0, sizeof(inner_PID_Y->deriv_buf));
+      |         ^~~~~~
+./Core/APP/car.c:174:9: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/APP/car.c:197:9: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  197 |         memset(inner_PID_X_Col->deriv_buf, 0, sizeof(inner_PID_X_Col->deriv_buf));
+      |         ^~~~~~
+./Core/APP/car.c:197:9: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/APP/car.c:218:9: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  218 |         memset(inner_PID_Y_Col->deriv_buf, 0, sizeof(inner_PID_Y_Col->deriv_buf));
+      |         ^~~~~~
+./Core/APP/car.c:218:9: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/APP/car.c: In function 'PIDController_reset':
+./Core/APP/car.c:233:9: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  233 |         memset(self->deriv_buf, 0, sizeof(self->deriv_buf));
+      |         ^~~~~~
+./Core/APP/car.c:233:9: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/APP/car.c: In function 'PID_calc':
+./Core/APP/car.c:566:5: warning: implicit declaration of function 'memmove' [-Wimplicit-function-declaration]
+  566 |     memmove(&PID->deriv_buf[1], PID->deriv_buf, 3 * sizeof(float));
+      |     ^~~~~~~
+./Core/APP/car.c:566:5: note: include '<string.h>' or provide a declaration of 'memmove'
+./Core/APP/car.c:566:5: warning: incompatible implicit declaration of built-in function 'memmove' [-Wbuiltin-declaration-mismatch]
+./Core/APP/car.c:566:5: note: include '<string.h>' or provide a declaration of 'memmove'
+./Core/APP/car.c: In function 'PID_calc_Y':
+./Core/APP/car.c:722:5: warning: incompatible implicit declaration of built-in function 'memmove' [-Wbuiltin-declaration-mismatch]
+  722 |     memmove(&PID->deriv_buf[1], PID->deriv_buf, 3 * sizeof(float));
+      |     ^~~~~~~
+./Core/APP/car.c:722:5: note: include '<string.h>' or provide a declaration of 'memmove'
+./Core/APP/car.c: In function 'PID_calc_z':
+./Core/APP/car.c:915:5: warning: incompatible implicit declaration of built-in function 'memmove' [-Wbuiltin-declaration-mismatch]
+  915 |     memmove(&PID->deriv_buf[1], PID->deriv_buf, 3 * sizeof(float));
+      |     ^~~~~~~
+./Core/APP/car.c:915:5: note: include '<string.h>' or provide a declaration of 'memmove'
+./Core/APP/car.c:827:11: warning: variable 'active_ki' set but not used [-Wunused-but-set-variable]
+  827 |     float active_ki = PID->ki;
+      |           ^~~~~~~~~
+./Core/APP/car.c: In function 'PID_calc_micro':
+./Core/APP/car.c:952:5: warning: incompatible implicit declaration of built-in function 'memmove' [-Wbuiltin-declaration-mismatch]
+  952 |     memmove(&PID->deriv_buf[1], PID->deriv_buf, 3 * sizeof(float));
+      |     ^~~~~~~
+./Core/APP/car.c:952:5: note: include '<string.h>' or provide a declaration of 'memmove'
+./Core/APP/car.c:946:11: warning: unused variable 'abs_error' [-Wunused-variable]
+  946 |     float abs_error = fabsf(error);
+      |           ^~~~~~~~~
+./Core/APP/car.c: In function 'PID_calc_Y_micro':
+./Core/APP/car.c:1033:5: warning: incompatible implicit declaration of built-in function 'memmove' [-Wbuiltin-declaration-mismatch]
+ 1033 |     memmove(&PID->deriv_buf[1], PID->deriv_buf, 3 * sizeof(float));
+      |     ^~~~~~~
+./Core/APP/car.c:1033:5: note: include '<string.h>' or provide a declaration of 'memmove'
+./Core/APP/car.c:1027:11: warning: unused variable 'abs_error' [-Wunused-variable]
+ 1027 |     float abs_error = fabsf(error);
+      |           ^~~~~~~~~
+./Core/APP/car.c: In function 'PID_calc_z_micro':
+./Core/APP/car.c:1146:5: warning: incompatible implicit declaration of built-in function 'memmove' [-Wbuiltin-declaration-mismatch]
+ 1146 |     memmove(&PID->deriv_buf[1], PID->deriv_buf, 3 * sizeof(float));
+      |     ^~~~~~~
+./Core/APP/car.c:1146:5: note: include '<string.h>' or provide a declaration of 'memmove'
+./Core/APP/car.c:1115:11: warning: unused variable 'raw_deriv' [-Wunused-variable]
+ 1115 |     float raw_deriv = (error - PID->prev_error) / dt;
+      |           ^~~~~~~~~
+./Core/APP/car.c: In function 'Move_To_Position_Z':
+./Core/APP/car.c:1168:18: warning: variable 'last_omega' set but not used [-Wunused-but-set-variable]
+ 1168 |     static float last_omega = 0;
+      |                  ^~~~~~~~~~
+./Core/APP/car.c: In function 'Car_Ring':
+./Core/APP/car.c:1683:11: warning: variable 'angle' set but not used [-Wunused-but-set-variable]
+ 1683 |     float angle = (omega-target_omega) * PI / 180.0f;
+      |           ^~~~~
+./Core/APP/car.c:1638:14: warning: unused variable 'timeout' [-Wunused-variable]
+ 1638 |     uint32_t timeout = TIMEOUT; // 假如有外部的输入，那就用外部的
+      |              ^~~~~~~
+./Core/APP/car.c: In function 'CarMoveTo':
+./Core/APP/car.c:2074:23: warning: unused variable 'dynamic_factor' [-Wunused-variable]
+ 2074 |                 float dynamic_factor = 1.0f - 0.6f * (fabs(lossY) / fabs(targetY)); // 动态因子
+      |                       ^~~~~~~~~~~~~~
+./Core/APP/car.c:2102:15: warning: unused variable 'angle_rad' [-Wunused-variable]
+ 2102 |         float angle_rad = omega * PI / 180.0f; // 转换为弧度用于三角函数计算
+      |               ^~~~~~~~~
+./Core/APP/car.c:1989:15: warning: unused variable 'txBuffer' [-Wunused-variable]
+ 1989 |         float txBuffer[6] = {
+      |               ^~~~~~~~
+./Core/APP/car.c:1974:11: warning: unused variable 'stop' [-Wunused-variable]
+ 1974 |     float stop = 0.0f;
+      |           ^~~~
+./Core/APP/car.c: In function 'Move_To_Blog':
+./Core/APP/car.c:2342:11: warning: unused variable 'target_y' [-Wunused-variable]
+ 2342 |     float target_y = raspi_date->ref_y * ky; // 左右距离
+      |           ^~~~~~~~
+./Core/APP/car.c:2341:11: warning: unused variable 'target_x' [-Wunused-variable]
+ 2341 |     float target_x = raspi_date->ref_x * kx; // 前后距离
+      |           ^~~~~~~~
+./Core/APP/car.c: In function 'Move_To_Position_Z':
+./Core/APP/car.c:1202:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1202 | }
+      | ^
+./Core/APP/car.c: In function 'Move_To_Position_X':
+./Core/APP/car.c:1275:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1275 | }
+      | ^
+./Core/APP/car.c: In function 'Move_To_Position_Y':
+./Core/APP/car.c:1344:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1344 | }
+      | ^
+./Core/APP/task.c: In function 'Coulor_feedback':
+./Core/APP/task.c:6:16: warning: unused variable 'color_now' [-Wunused-variable]
+    6 |     enum Color color_now = color;
+      |                ^~~~~~~~~
+./Core/APP/task.c: In function 'Send_and_Wait_for_Cmd':
+./Core/APP/task.c:42:14: warning: unused variable 'start_time' [-Wunused-variable]
+   42 |     uint32_t start_time = HAL_GetTick();
+      |              ^~~~~~~~~~
+./Core/APP/task.c: In function 'task_3':
+./Core/APP/task.c:117:25: error: incompatible type for argument 1 of 'Move_TransfromY'
+  117 |         Move_TransfromY(Coulor_feedback(raspi_date->order1[0]));
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                         |
+      |                         Delta_Position_XY
+In file included from ./Core/APP/task.h:3,
+                 from ./Core/APP/task.c:1:
+./Core/APP/car.h:113:30: note: expected 'int32_t' {aka 'long int'} but argument is of type 'Delta_Position_XY'
+  113 | void Move_TransfromY(int32_t Y);
+      |                      ~~~~~~~~^
+./Core/APP/task.c: In function 'task_4':
+./Core/APP/task.c:140:17: warning: implicit declaration of function 'Move_TransformXYZ_Micro'; did you mean 'Move_TransfromXY'? [-Wimplicit-function-declaration]
+  140 |                 Move_TransformXYZ_Micro(3000, 180);
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~
+      |                 Move_TransfromXY
+./Core/APP/task.c:173:33: error: incompatible type for argument 1 of 'Move_TransfromY'
+  173 |                 Move_TransfromY(Coulor_feedback(raspi_date->order1[1]));
+      |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                 |
+      |                                 Delta_Position_XY
+./Core/APP/car.h:113:30: note: expected 'int32_t' {aka 'long int'} but argument is of type 'Delta_Position_XY'
+  113 | void Move_TransfromY(int32_t Y);
+      |                      ~~~~~~~~^
+./Core/APP/task.c:182:33: error: incompatible type for argument 1 of 'Move_TransfromY'
+  182 |                 Move_TransfromY(Coulor_feedback(raspi_date->order1[2]));
+      |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                 |
+      |                                 Delta_Position_XY
+./Core/APP/car.h:113:30: note: expected 'int32_t' {aka 'long int'} but argument is of type 'Delta_Position_XY'
+  113 | void Move_TransfromY(int32_t Y);
+      |                      ~~~~~~~~^
+./Core/APP/task.c:191:33: error: incompatible type for argument 1 of 'Move_TransfromY'
+  191 |                 Move_TransfromY(Coulor_feedback(raspi_date->order1[0]));
+      |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                 |
+      |                                 Delta_Position_XY
+./Core/APP/car.h:113:30: note: expected 'int32_t' {aka 'long int'} but argument is of type 'Delta_Position_XY'
+  113 | void Move_TransfromY(int32_t Y);
+      |                      ~~~~~~~~^
+./Core/APP/task.c:205:29: error: incompatible type for argument 1 of 'Move_TransfromY'
+  205 |             Move_TransfromY(Coulor_feedback(raspi_date->order1[1]));
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                             |
+      |                             Delta_Position_XY
+./Core/APP/car.h:113:30: note: expected 'int32_t' {aka 'long int'} but argument is of type 'Delta_Position_XY'
+  113 | void Move_TransfromY(int32_t Y);
+      |                      ~~~~~~~~^
+./Core/APP/task.c:214:29: error: incompatible type for argument 1 of 'Move_TransfromY'
+  214 |             Move_TransfromY(Coulor_feedback(raspi_date->order1[2]));
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                             |
+      |                             Delta_Position_XY
+./Core/APP/car.h:113:30: note: expected 'int32_t' {aka 'long int'} but argument is of type 'Delta_Position_XY'
+  113 | void Move_TransfromY(int32_t Y);
+      |                      ~~~~~~~~^
+./Core/APP/task.c: In function 'task_5':
+./Core/APP/task.c:230:26: error: invalid operands to binary + (have 'int' and 'Delta_Position_XY')
+  230 |     Move_TransfromY(-815 + Coulor_feedback(GREEN));
+      |                          ^ ~~~~~~~~~~~~~~~~~~~~~~
+      |                            |
+      |                            Delta_Position_XY
+./Core/APP/task.c:236:26: error: invalid operands to binary + (have 'int' and 'Delta_Position_XY')
+  236 |     Move_TransfromY(-825 + Coulor_feedback(raspi_date->order1[0]));
+      |                          ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                            |
+      |                            Delta_Position_XY
+./Core/APP/task.c: In function 'task_6':
+./Core/APP/task.c:294:33: error: incompatible type for argument 1 of 'Move_TransfromY'
+  294 |                 Move_TransfromY(Coulor_feedback(raspi_date->order1[1]));
+      |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                 |
+      |                                 Delta_Position_XY
+./Core/APP/car.h:113:30: note: expected 'int32_t' {aka 'long int'} but argument is of type 'Delta_Position_XY'
+  113 | void Move_TransfromY(int32_t Y);
+      |                      ~~~~~~~~^
+./Core/APP/task.c:303:33: error: incompatible type for argument 1 of 'Move_TransfromY'
+  303 |                 Move_TransfromY(Coulor_feedback(raspi_date->order1[2]));
+      |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                 |
+      |                                 Delta_Position_XY
+./Core/APP/car.h:113:30: note: expected 'int32_t' {aka 'long int'} but argument is of type 'Delta_Position_XY'
+  113 | void Move_TransfromY(int32_t Y);
+      |                      ~~~~~~~~^
+./Core/APP/task.c: In function 'task_7':
+./Core/APP/task.c:327:26: error: invalid operands to binary + (have 'int' and 'Delta_Position_XY')
+  327 |     Move_TransfromY(-930 + Coulor_feedback(GREEN));
+      |                          ^ ~~~~~~~~~~~~~~~~~~~~~~
+      |                            |
+      |                            Delta_Position_XY
+./Core/APP/task.c: In function 'task_9':
+./Core/APP/task.c:380:25: error: incompatible type for argument 1 of 'Move_TransfromY'
+  380 |         Move_TransfromY(Coulor_feedback(raspi_date->order2[0]));
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                         |
+      |                         Delta_Position_XY
+./Core/APP/car.h:113:30: note: expected 'int32_t' {aka 'long int'} but argument is of type 'Delta_Position_XY'
+  113 | void Move_TransfromY(int32_t Y);
+      |                      ~~~~~~~~^
+./Core/APP/task.c: In function 'task_10':
+./Core/APP/task.c:436:33: error: incompatible type for argument 1 of 'Move_TransfromY'
+  436 |                 Move_TransfromY(Coulor_feedback(raspi_date->order2[1]));
+      |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                 |
+      |                                 Delta_Position_XY
+./Core/APP/car.h:113:30: note: expected 'int32_t' {aka 'long int'} but argument is of type 'Delta_Position_XY'
+  113 | void Move_TransfromY(int32_t Y);
+      |                      ~~~~~~~~^
+./Core/APP/task.c:445:33: error: incompatible type for argument 1 of 'Move_TransfromY'
+  445 |                 Move_TransfromY(Coulor_feedback(raspi_date->order2[2]));
+      |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                 |
+      |                                 Delta_Position_XY
+./Core/APP/car.h:113:30: note: expected 'int32_t' {aka 'long int'} but argument is of type 'Delta_Position_XY'
+  113 | void Move_TransfromY(int32_t Y);
+      |                      ~~~~~~~~^
+./Core/APP/task.c:454:33: error: incompatible type for argument 1 of 'Move_TransfromY'
+  454 |                 Move_TransfromY(Coulor_feedback(raspi_date->order2[0]));
+      |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                 |
+      |                                 Delta_Position_XY
+./Core/APP/car.h:113:30: note: expected 'int32_t' {aka 'long int'} but argument is of type 'Delta_Position_XY'
+  113 | void Move_TransfromY(int32_t Y);
+      |                      ~~~~~~~~^
+./Core/APP/task.c:468:29: error: incompatible type for argument 1 of 'Move_TransfromY'
+  468 |             Move_TransfromY(Coulor_feedback(raspi_date->order2[1]));
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                             |
+      |                             Delta_Position_XY
+./Core/APP/car.h:113:30: note: expected 'int32_t' {aka 'long int'} but argument is of type 'Delta_Position_XY'
+  113 | void Move_TransfromY(int32_t Y);
+      |                      ~~~~~~~~^
+./Core/APP/task.c:477:29: error: incompatible type for argument 1 of 'Move_TransfromY'
+  477 |             Move_TransfromY(Coulor_feedback(raspi_date->order2[2]));
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                             |
+      |                             Delta_Position_XY
+./Core/APP/car.h:113:30: note: expected 'int32_t' {aka 'long int'} but argument is of type 'Delta_Position_XY'
+  113 | void Move_TransfromY(int32_t Y);
+      |                      ~~~~~~~~^
+./Core/APP/task.c: In function 'task_11':
+./Core/APP/task.c:493:26: error: invalid operands to binary + (have 'int' and 'Delta_Position_XY')
+  493 |     Move_TransfromY(-815 + Coulor_feedback(GREEN));
+      |                          ^ ~~~~~~~~~~~~~~~~~~~~~~
+      |                            |
+      |                            Delta_Position_XY
+./Core/APP/task.c:499:26: error: invalid operands to binary + (have 'int' and 'Delta_Position_XY')
+  499 |     Move_TransfromY(-825 + Coulor_feedback(raspi_date->order2[0]));
+      |                          ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                            |
+      |                            Delta_Position_XY
+./Core/APP/task.c: In function 'task_12':
+./Core/APP/task.c:557:33: error: incompatible type for argument 1 of 'Move_TransfromY'
+  557 |                 Move_TransfromY(Coulor_feedback(raspi_date->order2[1]));
+      |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                 |
+      |                                 Delta_Position_XY
+./Core/APP/car.h:113:30: note: expected 'int32_t' {aka 'long int'} but argument is of type 'Delta_Position_XY'
+  113 | void Move_TransfromY(int32_t Y);
+      |                      ~~~~~~~~^
+./Core/APP/task.c:566:33: error: incompatible type for argument 1 of 'Move_TransfromY'
+  566 |                 Move_TransfromY(Coulor_feedback(raspi_date->order2[2]));
+      |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                 |
+      |                                 Delta_Position_XY
+./Core/APP/car.h:113:30: note: expected 'int32_t' {aka 'long int'} but argument is of type 'Delta_Position_XY'
+  113 | void Move_TransfromY(int32_t Y);
+      |                      ~~~~~~~~^
+./Core/APP/task.c: In function 'task_13':
+./Core/APP/task.c:590:26: error: invalid operands to binary + (have 'int' and 'Delta_Position_XY')
+  590 |     Move_TransfromY(-905 + Coulor_feedback(GREEN));
+      |                          ^ ~~~~~~~~~~~~~~~~~~~~~~
+      |                            |
+      |                            Delta_Position_XY
+./Core/APP/task.c:596:5: warning: implicit declaration of function 'Move_TransfromXY_After'; did you mean 'Move_TransfromXY'? [-Wimplicit-function-declaration]
+  596 |     Move_TransfromXY_After(130);
+      |     ^~~~~~~~~~~~~~~~~~~~~~
+      |     Move_TransfromXY
+./Core/APP/task.c: In function 'task_sum':
+./Core/APP/task.c:617:16: warning: 'return' with a value, in function returning void [-Wreturn-type]
+  617 |         return 1;
+      |                ^
+./Core/APP/task.c:603:6: note: declared here
+  603 | void task_sum(void)
+      |      ^~~~~~~~
+./Core/APP/task.c:675:16: warning: 'return' with a value, in function returning void [-Wreturn-type]
+  675 |         return 0;
+      |                ^
+./Core/APP/task.c:603:6: note: declared here
+  603 | void task_sum(void)
+      |      ^~~~~~~~
+./Core/APP/task.c:682:12: warning: 'return' with a value, in function returning void [-Wreturn-type]
+  682 |     return 1;
+      |            ^
+./Core/APP/task.c:603:6: note: declared here
+  603 | void task_sum(void)
+      |      ^~~~~~~~
+./Core/APP/task.c: In function 'Plate_to_Rough':
+./Core/APP/task.c:721:11: warning: unused variable 'delta_position_y' [-Wunused-variable]
+  721 |     float delta_position_y = 0 ;
+      |           ^~~~~~~~~~~~~~~~
+./Core/APP/app.c: In function 'app_init':
+./Core/APP/app.c:10:5: warning: implicit declaration of function 'initializePIDController' [-Wimplicit-function-declaration]
+   10 |     initializePIDController();
+      |     ^~~~~~~~~~~~~~~~~~~~~~~
+./Core/APP/app.c:11:5: warning: implicit declaration of function 'initializeCar' [-Wimplicit-function-declaration]
+   11 |     initializeCar();
+      |     ^~~~~~~~~~~~~
 ./Core/BSP/bsp.c: In function 'SendMultiFloat2Vofa':
 ./Core/BSP/bsp.c:16:9: warning: implicit declaration of function 'memcpy' [-Wimplicit-function-declaration]
    16 |         memcpy(buffer + 4 * i, &values[i], 4);
@@ -12,269 +360,10 @@
    16 |         memcpy(buffer + 4 * i, &values[i], 4);
       |         ^~~~~~
 ./Core/BSP/bsp.c:16:9: note: include '<string.h>' or provide a declaration of 'memcpy'
-./Core/APP/task.c: In function 'task_4':
-./Core/APP/task.c:95:17: warning: implicit declaration of function 'Move_TransformXYZ_Micro'; did you mean 'Move_TransfromXY'? [-Wimplicit-function-declaration]
-   95 |                 Move_TransformXYZ_Micro(3000, 180);
-      |                 ^~~~~~~~~~~~~~~~~~~~~~~
-      |                 Move_TransfromXY
-./Core/APP/task.c: In function 'task_13':
-./Core/APP/task.c:551:5: warning: implicit declaration of function 'Move_TransfromXY_After'; did you mean 'Move_TransfromXY'? [-Wimplicit-function-declaration]
-  551 |     Move_TransfromXY_After(130);
-      |     ^~~~~~~~~~~~~~~~~~~~~~
-      |     Move_TransfromXY
-./Core/APP/task.c: In function 'task_sum':
-./Core/APP/task.c:573:16: warning: 'return' with a value, in function returning void [-Wreturn-type]
-  573 |         return 1;
-      |                ^
-./Core/APP/task.c:559:6: note: declared here
-  559 | void task_sum(void)
-      |      ^~~~~~~~
-./Core/APP/task.c:631:16: warning: 'return' with a value, in function returning void [-Wreturn-type]
-  631 |         return 0;
-      |                ^
-./Core/APP/task.c:559:6: note: declared here
-  559 | void task_sum(void)
-      |      ^~~~~~~~
-./Core/APP/task.c:638:12: warning: 'return' with a value, in function returning void [-Wreturn-type]
-  638 |     return 1;
-      |            ^
-./Core/APP/task.c:559:6: note: declared here
-  559 | void task_sum(void)
-      |      ^~~~~~~~
-./Core/APP/car.c: In function 'initializePIDController':
-./Core/APP/car.c:60:9: warning: implicit declaration of function 'memset' [-Wimplicit-function-declaration]
-   60 |         memset(outer_PID_f->deriv_buf, 0, sizeof(outer_PID_f->deriv_buf));
-      |         ^~~~~~
-./Core/APP/car.c:2:1: note: include '<string.h>' or provide a declaration of 'memset'
-    1 | #include "car.h"
-  +++ |+#include <string.h>
-    2 | 
-./Core/APP/car.c:60:9: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
-   60 |         memset(outer_PID_f->deriv_buf, 0, sizeof(outer_PID_f->deriv_buf));
-      |         ^~~~~~
-./Core/APP/car.c:60:9: note: include '<string.h>' or provide a declaration of 'memset'
-./Core/APP/car.c:81:9: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
-   81 |         memset(outer_PID_Y_f->deriv_buf, 0, sizeof(outer_PID_Y_f->deriv_buf));
-      |         ^~~~~~
-./Core/APP/car.c:81:9: note: include '<string.h>' or provide a declaration of 'memset'
-./Core/APP/car.c:102:9: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
-  102 |         memset(outer_PID_Z_f->deriv_buf, 0, sizeof(outer_PID_Z_f->deriv_buf));
-      |         ^~~~~~
-./Core/APP/car.c:102:9: note: include '<string.h>' or provide a declaration of 'memset'
-./Core/APP/car.c:123:9: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
-  123 |         memset(outer_PID_omega_f->deriv_buf, 0, sizeof(outer_PID_omega_f->deriv_buf));
-      |         ^~~~~~
-./Core/APP/car.c:123:9: note: include '<string.h>' or provide a declaration of 'memset'
-./Core/APP/car.c:146:9: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
-  146 |         memset(inner_PID_X->deriv_buf, 0, sizeof(inner_PID_X->deriv_buf));
-      |         ^~~~~~
-./Core/APP/car.c:146:9: note: include '<string.h>' or provide a declaration of 'memset'
-./Core/APP/car.c:167:9: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
-  167 |         memset(inner_PID_Y->deriv_buf, 0, sizeof(inner_PID_Y->deriv_buf));
-      |         ^~~~~~
-./Core/APP/car.c:167:9: note: include '<string.h>' or provide a declaration of 'memset'
-./Core/APP/car.c:190:9: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
-  190 |         memset(inner_PID_X_Col->deriv_buf, 0, sizeof(inner_PID_X_Col->deriv_buf));
-      |         ^~~~~~
-./Core/APP/car.c:190:9: note: include '<string.h>' or provide a declaration of 'memset'
-./Core/APP/car.c:211:9: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
-  211 |         memset(inner_PID_Y_Col->deriv_buf, 0, sizeof(inner_PID_Y_Col->deriv_buf));
-      |         ^~~~~~
-./Core/APP/car.c:211:9: note: include '<string.h>' or provide a declaration of 'memset'
-./Core/APP/car.c: In function 'PIDController_reset':
-./Core/APP/car.c:226:9: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
-  226 |         memset(self->deriv_buf, 0, sizeof(self->deriv_buf));
-      |         ^~~~~~
-./Core/APP/car.c:226:9: note: include '<string.h>' or provide a declaration of 'memset'
-./Core/APP/car.c: In function 'PID_calc':
-./Core/APP/car.c:559:5: warning: implicit declaration of function 'memmove' [-Wimplicit-function-declaration]
-  559 |     memmove(&PID->deriv_buf[1], PID->deriv_buf, 3 * sizeof(float));
-      |     ^~~~~~~
-./Core/APP/car.c:559:5: note: include '<string.h>' or provide a declaration of 'memmove'
-./Core/APP/car.c:559:5: warning: incompatible implicit declaration of built-in function 'memmove' [-Wbuiltin-declaration-mismatch]
-./Core/APP/car.c:559:5: note: include '<string.h>' or provide a declaration of 'memmove'
-./Core/APP/car.c: In function 'PID_calc_Y':
-./Core/APP/car.c:715:5: warning: incompatible implicit declaration of built-in function 'memmove' [-Wbuiltin-declaration-mismatch]
-  715 |     memmove(&PID->deriv_buf[1], PID->deriv_buf, 3 * sizeof(float));
-      |     ^~~~~~~
-./Core/APP/car.c:715:5: note: include '<string.h>' or provide a declaration of 'memmove'
-./Core/APP/car.c: In function 'PID_calc_z':
-./Core/APP/car.c:908:5: warning: incompatible implicit declaration of built-in function 'memmove' [-Wbuiltin-declaration-mismatch]
-  908 |     memmove(&PID->deriv_buf[1], PID->deriv_buf, 3 * sizeof(float));
-      |     ^~~~~~~
-./Core/APP/car.c:908:5: note: include '<string.h>' or provide a declaration of 'memmove'
-./Core/APP/car.c:820:11: warning: variable 'active_ki' set but not used [-Wunused-but-set-variable]
-  820 |     float active_ki = PID->ki;
-      |           ^~~~~~~~~
-./Core/APP/car.c: In function 'PID_calc_micro':
-./Core/APP/car.c:939:11: warning: unused variable 'abs_error' [-Wunused-variable]
-  939 |     float abs_error = fabsf(error);
-      |           ^~~~~~~~~
-./Core/APP/car.c: In function 'PID_calc_Y_micro':
-./Core/APP/car.c:1047:11: warning: unused variable 'abs_error' [-Wunused-variable]
- 1047 |     float abs_error = fabsf(error);
-      |           ^~~~~~~~~
-./Core/APP/car.c: In function 'PID_calc_z_micro':
-./Core/APP/car.c:1270:5: warning: incompatible implicit declaration of built-in function 'memmove' [-Wbuiltin-declaration-mismatch]
- 1270 |     memmove(&PID->deriv_buf[1], PID->deriv_buf, 3 * sizeof(float));
-      |     ^~~~~~~
-./Core/APP/car.c:1270:5: note: include '<string.h>' or provide a declaration of 'memmove'
-./Core/APP/car.c:1175:11: warning: unused variable 'active_ki' [-Wunused-variable]
- 1175 |     float active_ki = PID->ki;
-      |           ^~~~~~~~~
-./Core/APP/car.c: In function 'Move_To_Position_Z':
-./Core/APP/car.c:1294:18: warning: variable 'last_omega' set but not used [-Wunused-but-set-variable]
- 1294 |     static float last_omega = 0;
-      |                  ^~~~~~~~~~
-./Core/APP/car.c: In function 'Car_Sing':
-./Core/APP/car.c:1825:18: warning: unused variable 'delay_ms' [-Wunused-variable]
- 1825 |         uint32_t delay_ms = 10;
-      |                  ^~~~~~~~
-./Core/APP/car.c:1753:14: warning: unused variable 'timeout' [-Wunused-variable]
- 1753 |     uint32_t timeout = TIMEOUT; // 假如有外部的输入，那就用外部的
-      |              ^~~~~~~
-./Core/APP/car.c: In function 'CarMoveTo':
-./Core/APP/car.c:2098:23: warning: unused variable 'dynamic_factor' [-Wunused-variable]
- 2098 |                 float dynamic_factor = 1.0f - 0.6f * (fabs(lossY) / fabs(targetY)); // 动态因子
-      |                       ^~~~~~~~~~~~~~
-./Core/APP/car.c:2126:15: warning: unused variable 'angle_rad' [-Wunused-variable]
- 2126 |         float angle_rad = omega * PI / 180.0f; // 转换为弧度用于三角函数计算
-      |               ^~~~~~~~~
-./Core/APP/car.c:2013:15: warning: unused variable 'txBuffer' [-Wunused-variable]
- 2013 |         float txBuffer[6] = {
-      |               ^~~~~~~~
-./Core/APP/car.c:1998:11: warning: unused variable 'stop' [-Wunused-variable]
- 1998 |     float stop = 0.0f;
-      |           ^~~~
-./Core/APP/car.c: In function 'Move_To_Blog':
-./Core/APP/car.c:2366:11: warning: unused variable 'target_y' [-Wunused-variable]
- 2366 |     float target_y = raspi_date->ref_y * ky; // 左右距离
-      |           ^~~~~~~~
-./Core/APP/car.c:2365:11: warning: unused variable 'target_x' [-Wunused-variable]
- 2365 |     float target_x = raspi_date->ref_x * kx; // 前后距离
-      |           ^~~~~~~~
-./Core/APP/car.c: In function 'Move_To_Position_Z':
-./Core/APP/car.c:1328:1: warning: control reaches end of non-void function [-Wreturn-type]
- 1328 | }
-      | ^
-./Core/APP/car.c: In function 'Move_To_Position_X':
-./Core/APP/car.c:1401:1: warning: control reaches end of non-void function [-Wreturn-type]
- 1401 | }
-      | ^
-./Core/APP/car.c: In function 'Move_To_Position_Y':
-./Core/APP/car.c:1470:1: warning: control reaches end of non-void function [-Wreturn-type]
- 1470 | }
-      | ^
-./Core/APP/app.c: In function 'app_init':
-./Core/APP/app.c:10:5: warning: implicit declaration of function 'initializePIDController' [-Wimplicit-function-declaration]
-   10 |     initializePIDController();
-      |     ^~~~~~~~~~~~~~~~~~~~~~~
-./Core/APP/app.c:11:5: warning: implicit declaration of function 'initializeCar' [-Wimplicit-function-declaration]
-   11 |     initializeCar();
-      |     ^~~~~~~~~~~~~
 ./Core/Src/freertos.c: In function 'StartTask04':
 ./Core/Src/freertos.c:224:13: warning: variable 'txcmd_3' set but not used [-Wunused-but-set-variable]
   224 |     uint8_t txcmd_3[16] = {0};
       |             ^~~~~~~
-In file included from Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h:56,
-                 from ./Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/port.c:33:
-./Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/port.c: In function 'prvTaskExitError':
-Core/Inc/FreeRTOSConfig.h:154:42: warning: implicit declaration of function 'taskDISABLE_INTERRUPTS'; did you mean 'portDISABLE_INTERRUPTS'? [-Wimplicit-function-declaration]
-  154 | #define configASSERT( x ) if ((x) == 0) {taskDISABLE_INTERRUPTS(); for( ;; );}
-      |                                          ^~~~~~~~~~~~~~~~~~~~~~
-./Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/port.c:227:9: note: in expansion of macro 'configASSERT'
-  227 |         configASSERT( uxCriticalNesting == ~0UL );
-      |         ^~~~~~~~~~~~
-./Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/port.c: In function 'xPortStartScheduler':
-./Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/port.c:387:9: warning: implicit declaration of function 'vTaskSwitchContext' [-Wimplicit-function-declaration]
-  387 |         vTaskSwitchContext();
-      |         ^~~~~~~~~~~~~~~~~~
-./Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/port.c: In function 'xPortSysTickHandler':
-./Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/port.c:497:21: warning: implicit declaration of function 'xTaskIncrementTick' [-Wimplicit-function-declaration]
-  497 |                 if( xTaskIncrementTick() != pdFALSE )
-      |                     ^~~~~~~~~~~~~~~~~~
-./Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c: In function 'pvPortMalloc':
-./Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c:120:9: warning: implicit declaration of function 'vTaskSuspendAll' [-Wimplicit-function-declaration]
-  120 |         vTaskSuspendAll();
-      |         ^~~~~~~~~~~~~~~
-In file included from Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h:56,
-                 from ./Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c:43:
-Core/Inc/FreeRTOSConfig.h:154:42: warning: implicit declaration of function 'taskDISABLE_INTERRUPTS'; did you mean 'portDISABLE_INTERRUPTS'? [-Wimplicit-function-declaration]
-  154 | #define configASSERT( x ) if ((x) == 0) {taskDISABLE_INTERRUPTS(); for( ;; );}
-      |                                          ^~~~~~~~~~~~~~~~~~~~~~
-./Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c:151:41: note: in expansion of macro 'configASSERT'
-  151 |                                         configASSERT( ( xWantedSize & portBYTE_ALIGNMENT_MASK ) == 0 );
-      |                                         ^~~~~~~~~~~~
-./Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c:245:18: warning: implicit declaration of function 'xTaskResumeAll' [-Wimplicit-function-declaration]
-  245 |         ( void ) xTaskResumeAll();
-      |                  ^~~~~~~~~~~~~~
-./Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c: In function 'vPortGetHeapStats':
-./Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c:483:9: warning: implicit declaration of function 'taskENTER_CRITICAL'; did you mean 'portENTER_CRITICAL'? [-Wimplicit-function-declaration]
-  483 |         taskENTER_CRITICAL();
-      |         ^~~~~~~~~~~~~~~~~~
-      |         portENTER_CRITICAL
-./Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c:490:9: warning: implicit declaration of function 'taskEXIT_CRITICAL'; did you mean 'portEXIT_CRITICAL'? [-Wimplicit-function-declaration]
-  490 |         taskEXIT_CRITICAL();
-      |         ^~~~~~~~~~~~~~~~~
-      |         portEXIT_CRITICAL
-./Core/Src/main.c: In function 'main':
-./Core/Src/main.c:178:3: warning: implicit declaration of function 'memset' [-Wimplicit-function-declaration]
-  178 |   memset(rxcmd5_dma, 0, RXCMD5_DMA_SIZE);
-      |   ^~~~~~
-./Core/Src/main.c:32:1: note: include '<string.h>' or provide a declaration of 'memset'
-   31 | #include "Emm_V5.h"
-  +++ |+#include <string.h>
-   32 | /* USER CODE END Includes */
-./Core/Src/main.c:178:3: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
-  178 |   memset(rxcmd5_dma, 0, RXCMD5_DMA_SIZE);
-      |   ^~~~~~
-./Core/Src/main.c:178:3: note: include '<string.h>' or provide a declaration of 'memset'
-./Core/Src/main.c:190:12: warning: unused variable 'test_time' [-Wunused-variable]
-  190 |   uint32_t test_time = HAL_GetTick();
-      |            ^~~~~~~~~
-./Core/Src/main.c: In function 'HAL_UART_RxCpltCallback':
-./Core/Src/main.c:498:5: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
-  498 |     memset(rxcmd1_dma, 0, RXCMD1_DMA_SIZE);
-      |     ^~~~~~
-./Core/Src/main.c:498:5: note: include '<string.h>' or provide a declaration of 'memset'
-./Core/Src/main.c:539:28: warning: excess elements in array initializer
-  539 |     uint8_t txcmd_33[0] = {0};
-      |                            ^
-./Core/Src/main.c:539:28: note: (near initialization for 'txcmd_33')
-./Core/Src/main.c:553:5: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
-  553 |     memset(rxcmd5_dma, 0, RXCMD5_DMA_SIZE);
-      |     ^~~~~~
-./Core/Src/main.c:553:5: note: include '<string.h>' or provide a declaration of 'memset'
-./Core/Src/main.c:539:13: warning: unused variable 'txcmd_33' [-Wunused-variable]
-  539 |     uint8_t txcmd_33[0] = {0};
-      |             ^~~~~~~~
-./Core/Src/main.c:679:20: warning: unused variable 'ref_order2_recieved_original' [-Wunused-variable]
-  679 |           uint16_t ref_order2_recieved_original = ref_order2_recieved;
-      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
-./Core/Src/main.c:678:20: warning: unused variable 'ref_order1_recieved_original' [-Wunused-variable]
-  678 |           uint16_t ref_order1_recieved_original = ref_order1_recieved;
-      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
-./Core/Src/main.c:699:11: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
-  699 |           memset(rxcmd2, 0, sizeof(rxcmd2));
-      |           ^~~~~~
-./Core/Src/main.c:699:11: note: include '<string.h>' or provide a declaration of 'memset'
-./Core/Src/main.c:721:11: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
-  721 |           memset(rxcmd2, 0, sizeof(rxcmd2));
-      |           ^~~~~~
-./Core/Src/main.c:721:11: note: include '<string.h>' or provide a declaration of 'memset'
 
 >>> ld
 
-C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-closer.o): in function `_close_r':
-closer.c:(.text._close_r+0xc): warning: _close is not implemented and will always fail
-C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-lseekr.o): in function `_lseek_r':
-lseekr.c:(.text._lseek_r+0x10): warning: _lseek is not implemented and will always fail
-C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-readr.o): in function `_read_r':
-readr.c:(.text._read_r+0x10): warning: _read is not implemented and will always fail
-C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-writer.o): in function `_write_r':
-writer.c:(.text._write_r+0x10): warning: _write is not implemented and will always fail
-C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: warning: ./build/Debug/bujin.elf has a LOAD segment with RWX permissions
-Memory region         Used Size  Region Size  %age Used
-             RAM:        3976 B       128 KB      3.03%
-          CCMRAM:          0 GB        64 KB      0.00%
-           FLASH:       31440 B       512 KB      6.00%

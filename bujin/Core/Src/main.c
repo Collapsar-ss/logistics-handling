@@ -101,8 +101,7 @@ float omega = 0;                      // 陀螺仪反馈的角度
 float current_angle_speed = 0;        // 陀螺仪反馈的角速度
 uint32_t last_receive_hwt_time = 0;   // 上一次接收陀螺仪数据的时间
 uint32_t last_reveive_motor_time = 0; // 上一次接收电机数据的时间
-#define X_center 315.0f
-#define Y_center 176.0f
+
 
 /* USER CODE END PV */
 
@@ -134,11 +133,11 @@ int main(void)
   HAL_Init();
 
   /* USER CODE BEGIN Init */
-  bsp_Init();
+  //bsp_Init();
 
 
 
-  app_init();
+  //app_init();
 
   /* USER CODE END Init */
 
@@ -183,11 +182,14 @@ int main(void)
   app_init();
 
   // stm32启动指令（发给树莓派）
-  txcmd_2[0] = 0x00;
-  txcmd_2[1] = 0x01;
-  HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFFFF);
-  HAL_Delay(1000);
+  ///这个是之前的启动代码
+  // txcmd_2[0] = 0x00;
+  // txcmd_2[1] = 0x01;
+  // HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFFFF);
+  // HAL_Delay(1000);
   uint32_t test_time = HAL_GetTick();
+
+  ////////////////////////////这里需要加一个卡死条件
   /* USER CODE END 2 */
 
   /* Init scheduler */
@@ -326,7 +328,7 @@ int main(void)
 
     /// 最后回去的运动
 
-    ////////////////以上是3.19早上完成的跑全图的代码，一下是调试用例子
+    //////////////以上是3.19早上完成的跑全图的代码，一下是调试用例子
     /// 今天的任务 。 1
 
     //Move_To_Position_XYZ( 50 , -1000, 0 , 5000000);
@@ -382,22 +384,63 @@ int main(void)
 
 
     
-    while(1)
-    {
-      if(raspi_date->taskID == 1 && raspi_date->taskstate == 1)
-      {
-        break ;
-      }
-      HAL_Delay(100); 
-    }
+    // while(1)
+    // {
+    //   if(raspi_date->taskID == 1 && raspi_date->taskstate == 1)
+    //   {
+    //     break ;
+    //   }
+    //   HAL_Delay(100); 
+    // }
 
-    Car_Blog( 6000, 0, 1);
+    //Car_Blog( 6000, 0, 0);
+
 
    //Move_To_Position_XYZ(0, 150, 0, 10000);
+
+   //Move_To_Position_XYZ(0, 150, 0, 10000);
+
+
+   //////////测试精确调整代码
+   HAL_Delay(100);
+
+
+
+// Car_Ring(6000);
+// HAL_Delay(1000);
+
+// uint8_t txbuffer[2] = {0};
+//     txbuffer[0] =  1;
+//     txbuffer[1] =  1;
+
+//     while (1)
+//     {
+//       HAL_UART_Transmit(&huart2, txbuffer, 2 , 0xFFFF);
+      
+//       HAL_Delay(100);
+//     }
+
+Stop_or_Precise_to_Plate(1);
+
+Plate_to_Rough(1);
+
+Rough_to_Precise(1);
+
+Stop_or_Precise_to_Plate(2);
+
+Plate_to_Rough(2);
+
+Rough_to_Precise(2);
+
+
+
+
+
+  
+
     
 
 
-    
 
 
 
@@ -408,6 +451,7 @@ int main(void)
 
 
     HAL_Delay(1000000000);
+    app_init();
   }
   /* USER CODE END 3 */
 }

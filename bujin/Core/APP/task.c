@@ -1,639 +1,267 @@
 #include "task.h"
 
-
-int32_t Coulor_feedback(enum Color color) // 测试没有问题，只要每次进行一个新的任务之前，把颜色重置回绿色就行
+ Delta_Position_XY  Coulor_feedback(enum Color color) // 测试没有问题，只要每次进行一个新的任务之前，把颜色重置回绿色就行
 {
     static enum Color color_last = GREEN; // 直接默认位置在绿色前面，然后通过计算，算出需要的位移,
     enum Color color_now = color;
-    int32_t ref_position = 0;
+    Delta_Position_XY delta_position = {0, 0};
 
-    ref_position = (color - color_last) * 150;
-
-    color_last = color_now; // 记录上次所在的位置，之后可以每个六次更新这个color_last，就是每次归位成绿色再进行计算
-    return ref_position;
-}
-
-
-// 下面写每个流程的任务函数。
-void task_1(void)
-{
-    Move_TransfromXY(130);
-    HAL_Delay(1000);
-
-    Move_TransfromY(400);
-    HAL_Delay(2000);
-
-    Move_TransfromY(920);
-    HAL_Delay(1500);
-
-    txcmd_2[0] = 0x01;
-    txcmd_2[1] = 0x01;
-    HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
-}
-
-void task_2_real(void)
-{
-    if (raspi_date->taskID == 0x02 && raspi_date->taskstate == 0x00)
+    switch ( car->car_face)
     {
-        float K_ref = 0.1228f; // 用于换算返回的数值真实的数值
-        Move_TransfromX((int32_t)((raspi_date->ref_x) * K_ref));
-        HAL_Delay(500);
-
-        Move_TransfromY((int32_t)((raspi_date->ref_y) * K_ref * 1.33));
-        HAL_Delay(500);
-
-        txcmd_2[0] = 0x02;
-        txcmd_2[1] = 0x01;
-        HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
-    }
-}
-
-void task_3(void)
-{
-
-    if (raspi_date->taskID == 0x03 && raspi_date->taskstate == 0x01)
-    {
-        Move_TransfromX(-50);
-        HAL_Delay(500);
-
-        Move_TransfromY(-395);
-        HAL_Delay(2000);
-
-        Move_TransfromZ(90);
-        HAL_Delay(2000);
-
-        Move_TransfromY(1755);
-        HAL_Delay(4000);
-
-        Move_TransfromZ(90);
-        HAL_Delay(2000);
-
-        Coulor_feedback(GREEN);
-        Move_TransfromY(Coulor_feedback(raspi_date->order1[0]));
-        HAL_Delay(2000);
-
-        txcmd_2[0] = 0x03;
-        txcmd_2[1] = 0x01;
-        HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
-    }
-}
-
-void task_4(void)
-{
-    static uint8_t into_count = 0;
-    static int flag = 0;
-
-    while (1)
-    {
-
-        if (raspi_date->taskstate == 0 && flag == 0)
-
-        {
-            switch (into_count)
-            {
-            case 0:
-                Move_TransformXYZ_Micro(3000, 180);
-
-                txcmd_2[0] = 0x04;
-                txcmd_2[1] = 0x00;
-                HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
-                break;
-
-            case 1:
-                Move_TransformXYZ_Micro(3000, 180);
-
-                txcmd_2[0] = 0x04;
-                txcmd_2[1] = 0x00;
-                HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
-                break;
-            case 2:
-                Move_TransformXYZ_Micro(3000, 180);
-
-                txcmd_2[0] = 0x04;
-                txcmd_2[1] = 0x00;
-                HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
-                break;
-            default:
-                break;
-            }
-            into_count++;
-            flag = 1;
-        }
-        else if (raspi_date->taskstate == 1 && flag == 1)
-        {
-            switch (into_count)
-            {
-
-            case 1:
-                Move_TransfromY(Coulor_feedback(raspi_date->order1[1]));
-                HAL_Delay(2000);
-                flag = 0;
-
-                txcmd_2[0] = 0x03;
-                txcmd_2[1] = 0x01;
-                HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
-                break;
-            case 2:
-                Move_TransfromY(Coulor_feedback(raspi_date->order1[2]));
-                HAL_Delay(2000);
-                flag = 0;
-
-                txcmd_2[0] = 0x03;
-                txcmd_2[1] = 0x01;
-                HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
-                break;
-            case 3:
-                Move_TransfromY(Coulor_feedback(raspi_date->order1[0]));
-                HAL_Delay(2000);
-                flag = 0;
-
-                txcmd_2[0] = 0x03;
-                txcmd_2[1] = 0x01;
-                HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
-                break;
-            default:
-                break;
-            }
-        }
-        else if (raspi_date->taskstate == 2 && flag == 0)
-        {
-            Move_TransfromY(Coulor_feedback(raspi_date->order1[1]));
-            HAL_Delay(2000);
-            flag = 1;
-            txcmd_2[0] = 0x03;
-            txcmd_2[1] = 0x01;
-            HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
-        }
-        else if (raspi_date->taskstate == 3 && flag == 1)
-        {
-            Move_TransfromY(Coulor_feedback(raspi_date->order1[2]));
-            HAL_Delay(2000);
-            flag = 0;
-            txcmd_2[0] = 0x03;
-            txcmd_2[1] = 0x01;
-            HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
-            break;
-        }
-    }
-}
-
-void task_5(void)
-{
-    Move_TransfromX(-100);
-    HAL_Delay(500);
-
-    Move_TransfromY(-815 + Coulor_feedback(GREEN));
-    HAL_Delay(2500);
-
-    Move_TransfromZ(-90);
-    HAL_Delay(2000);
-
-    Move_TransfromY(-825 + Coulor_feedback(raspi_date->order1[0]));
-    HAL_Delay(2500);
-
-    Move_TransfromX(70);
-    HAL_Delay(700);
-
-    txcmd_2[0] = 0x05;
-    txcmd_2[1] = 0x01;
-    HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
-}
-
-void task_6(void)
-{
-    static uint8_t into_count = 0;
-    static int flag = 0;
-
-    while (1)
-    {
-
-        if (raspi_date->taskstate == 0 && flag == 0)
-
-        {
-            switch (into_count)
-            {
-            case 0:
-                Move_TransformXYZ_Micro(3000, 90);
-
-                txcmd_2[0] = 0x06;
-                txcmd_2[1] = 0x00;
-                HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
-                break;
-
-            case 1:
-                Move_TransformXYZ_Micro(3000, 90);
-
-                txcmd_2[0] = 0x06;
-                txcmd_2[1] = 0x00;
-                HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
-                break;
-            case 2:
-                Move_TransformXYZ_Micro(3000, 90);
-
-                txcmd_2[0] = 0x06;
-                txcmd_2[1] = 0x00;
-                HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
-                break;
-            default:
-                break;
-            }
-            into_count++;
-            flag = 1;
-        }
-        else if (raspi_date->taskstate == 1 && flag == 1)
-        {
-            switch (into_count)
-            {
-
-            case 1:
-                Move_TransfromY(Coulor_feedback(raspi_date->order1[1]));
-                HAL_Delay(2000);
-                flag = 0;
-
-                txcmd_2[0] = 0x05;
-                txcmd_2[1] = 0x01;
-                HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
-                break;
-            case 2:
-                Move_TransfromY(Coulor_feedback(raspi_date->order1[2]));
-                HAL_Delay(2000);
-                flag = 0;
-
-                txcmd_2[0] = 0x05;
-                txcmd_2[1] = 0x01;
-                HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
-                break;
-            default:
-                break;
-            }
-        }
-        else if (into_count == 3 && flag == 1)
-        {
-            break;
-        }
-    }
-}
-
-void task_7(void) // 这个是任务8，就是把所有东西都写进去，然后直接返回
-{
-    Move_TransfromX(-50);
-    HAL_Delay(500);
-    // 还是以绿色为开始
-    Move_TransfromY(-930 + Coulor_feedback(GREEN));
-    HAL_Delay(2500);
-
-    Move_TransfromZ(-90);
-    HAL_Delay(2000);
-
-    Move_TransfromY(-455);
-    HAL_Delay(1500);
-
-    txcmd_2[0] = 0x07;
-    txcmd_2[1] = 0x01;
-    HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
-}
-
-void task_8(void) // 这个是任务9，就是把所有东西都写进去，然后直接返回
-{
-    if (raspi_date->taskID == 8 && raspi_date->taskstate == 0x00)
-    {
-        float K_ref = 0.1228f; // 用于换算返回的数值真实的数值
-        Move_TransfromX((int32_t)((raspi_date->ref_x) * K_ref));
-        HAL_Delay(500);
-
-        Move_TransfromY((int32_t)((raspi_date->ref_y) * K_ref * 1.33));
-        HAL_Delay(500);
-
-        txcmd_2[0] = 0x08;
-        txcmd_2[1] = 0x01;
-        HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
-    }
-}
-
-// 这里第十个函数的话，那就要看raspi_date.order2的内容了，所以要修改，不能套用之前的
-
-void task_9(void) // 移动到粗加工去第一个颜色前面
-{
-    if (raspi_date->taskID == 0x09 && raspi_date->taskstate == 0x01)
-    {
-        Move_TransfromX(-50);
-        HAL_Delay(500);
-
-        Move_TransfromY(-395);
-        HAL_Delay(2000);
-
-        Move_TransfromZ(90);
-        HAL_Delay(2000);
-
-        Move_TransfromY(1755);
-        HAL_Delay(4000);
-
-        Move_TransfromZ(90);
-        HAL_Delay(2000);
-
-        Coulor_feedback(GREEN);
-        Move_TransfromY(Coulor_feedback(raspi_date->order2[0]));
-        HAL_Delay(2000);
-
-        txcmd_2[0] = 0x09;
-        txcmd_2[1] = 0x01;
-        HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
-    }
-}
-
-void task_10(void) // 这个是任务10，就是把所有东西都写进去，然后直接返回
-{
-    static uint8_t into_count = 0;
-    static int flag = 0;
-
-    while (1)
-    {
-
-        if (raspi_date->taskstate == 0 && flag == 0)
-
-        {
-            switch (into_count)
-            {
-            case 0:
-                Move_TransformXYZ_Micro(3000, 180);
-
-                txcmd_2[0] = 10;
-                txcmd_2[1] = 0x00;
-                HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
-                break;
-
-            case 1:
-                Move_TransformXYZ_Micro(3000, 180);
-
-                txcmd_2[0] = 10;
-                txcmd_2[1] = 0x00;
-                HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
-                break;
-            case 2:
-                Move_TransformXYZ_Micro(3000, 180);
-
-                txcmd_2[0] = 10;
-                txcmd_2[1] = 0x00;
-                HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
-                break;
-            default:
-                break;
-            }
-            into_count++;
-            flag = 1;
-        }
-        else if (raspi_date->taskstate == 1 && flag == 1)
-        {
-            switch (into_count)
-            {
-
-            case 1:
-                Move_TransfromY(Coulor_feedback(raspi_date->order2[1]));
-                HAL_Delay(2000);
-                flag = 0;
-
-                txcmd_2[0] = 0x09;
-                txcmd_2[1] = 0x01;
-                HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
-                break;
-            case 2:
-                Move_TransfromY(Coulor_feedback(raspi_date->order2[2]));
-                HAL_Delay(2000);
-                flag = 0;
-
-                txcmd_2[0] = 0x09;
-                txcmd_2[1] = 0x01;
-                HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
-                break;
-            case 3:
-                Move_TransfromY(Coulor_feedback(raspi_date->order2[0]));
-                HAL_Delay(2000);
-                flag = 0;
-
-                txcmd_2[0] = 0x09;
-                txcmd_2[1] = 0x01;
-                HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
-                break;
-            default:
-                break;
-            }
-        }
-        else if (raspi_date->taskstate == 2 && flag == 0)
-        {
-            Move_TransfromY(Coulor_feedback(raspi_date->order2[1]));
-            HAL_Delay(2000);
-            flag = 1;
-            txcmd_2[0] = 0x09;
-            txcmd_2[1] = 0x01;
-            HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
-        }
-        else if (raspi_date->taskstate == 3 && flag == 1)
-        {
-            Move_TransfromY(Coulor_feedback(raspi_date->order2[2]));
-            HAL_Delay(2000);
-            flag = 0;
-            txcmd_2[0] = 0x09;
-            txcmd_2[1] = 0x01;
-            HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
-            break;
-        }
-    }
-}
-
-void task_11(void) // 移动到精确加工区
-{
-    Move_TransfromX(-100);
-    HAL_Delay(500);
-
-    Move_TransfromY(-815 + Coulor_feedback(GREEN));
-    HAL_Delay(2500);
-
-    Move_TransfromZ(-90);
-    HAL_Delay(2000);
-
-    Move_TransfromY(-825 + Coulor_feedback(raspi_date->order2[0]));
-    HAL_Delay(2500);
-
-    Move_TransfromX(70);
-    HAL_Delay(700);
-
-    txcmd_2[0] = 11;
-    txcmd_2[1] = 0x01;
-    HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
-}
-
-void task_12(void) // 这个是任务13，就是把所有东西都写进去，然后直接返回
-{
-    static uint8_t into_count = 0;
-    static int flag = 0;
-
-    while (1)
-    {
-
-        if (raspi_date->taskstate == 0 && flag == 0)
-
-        {
-            switch (into_count)
-            {
-            case 0:
-                Move_TransformXYZ_Micro(1000, 90);
-
-                txcmd_2[0] = 12;
-                txcmd_2[1] = 0x00;
-                HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
-                break;
-
-            case 1:
-                Move_TransformXYZ_Micro(1000, 90);
-
-                txcmd_2[0] = 12;
-                txcmd_2[1] = 0x00;
-                HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
-                break;
-            case 2:
-                Move_TransformXYZ_Micro(1000, 90);
-
-                txcmd_2[0] = 12;
-                txcmd_2[1] = 0x00;
-                HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
-                break;
-            default:
-                break;
-            }
-            into_count++;
-            flag = 1;
-        }
-        else if (raspi_date->taskstate == 1 && flag == 1)
-        {
-            switch (into_count)
-            {
-
-            case 1:
-                Move_TransfromY(Coulor_feedback(raspi_date->order2[1]));
-                HAL_Delay(2000);
-                flag = 0;
-
-                txcmd_2[0] = 11;
-                txcmd_2[1] = 0x01;
-                HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
-                break;
-            case 2:
-                Move_TransfromY(Coulor_feedback(raspi_date->order2[2]));
-                HAL_Delay(2000);
-                flag = 0;
-
-                txcmd_2[0] = 11;
-                txcmd_2[1] = 0x01;
-                HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
-                break;
-            default:
-                break;
-            }
-        }
-        else if (into_count == 3 && flag == 1)
-        {
-            break;
-        }
-    }
-}
-
-void task_13(void)
-{
-    Move_TransfromX(-50);
-    HAL_Delay(500);
-
-    Move_TransfromY(-905 + Coulor_feedback(GREEN));
-    HAL_Delay(2500);
-
-    Move_TransfromX(-1785);
-    HAL_Delay(4000);
-
-    Move_TransfromXY_After(130);
-
-    txcmd_2[0] = 13;
-    txcmd_2[1] = 0x01;
-    HAL_UART_Transmit(&huart2, txcmd_2, 2, 100);
-}
-
-
-void task_sum(void)
-{
-    static TaskState current_state = TASK_IDLE;
-    static TaskState last_executed_state = TASK_IDLE;
-
-    // 状态转换
-    if (current_state != raspi_date->taskID)
-    {
-        current_state = raspi_date->taskID;
-    }
-
-    // 如果当前任务已经执行过，直接返回
-    if (current_state == last_executed_state && current_state != TASK_IDLE)
-    {
-        return 1;
-    }
-
-    // 状态执行
-    switch (current_state)
-    {
-    case TASK_1:
-        task_1();
+    case Forward:
+        delta_position.delta_position_x = 0 ;
+        delta_position.delta_position_y = (color - color_last) * 150;
         break;
-
-    case TASK_2:
-        task_2_real();
+    case Left:
+        
+        delta_position.delta_position_x = - (color - color_last) * 150;
+        delta_position.delta_position_y =  0 ;
         break;
-
-    case TASK_3:
-        task_3();
+    case Back:
+        
+        delta_position.delta_position_x = 0 ;
+        delta_position.delta_position_y = - (color - color_last) * 150;
         break;
-
-    case TASK_4:
-        task_4();
-        break;
-
-    case TASK_5:
-        task_5();
-        break;
-
-    case TASK_6:
-        task_6();
-        break;
-
-    case TASK_7:
-        task_7();
-        break;
-
-    case TASK_8:
-        task_8();
-        break;
-
-    case TASK_9:
-        task_9();
-        break;
-
-    case TASK_10:
-        task_10();
-        break;
-
-    case TASK_11:
-        task_11();
-        break;
-
-    case TASK_12:
-        task_12();
-        break;
-
-    case TASK_13:
-        task_13();
+    case Right:
+        
+        delta_position.delta_position_x = (color - color_last) * 150;
+        delta_position.delta_position_y =  0 ;
         break;
     default:
-        return 0;
+        
+        delta_position.delta_position_x = 0;
+        delta_position.delta_position_y = 0;
+        break;
     }
-
-    // 记录当前执行的任务状态
-    last_executed_state = current_state;
-
-    HAL_Delay(100); // 不知道这个HAL_Delay
-    return 1;
+    color_last = color;
+    return delta_position;
 }
+
+void Send_and_Wait_for_Cmd(uint8_t task_id_send, uint8_t task_state_send, uint8_t task_id_wait, uint8_t task_state_wait)
+{
+    uint32_t start_time = HAL_GetTick();
+    while (1)
+    {
+        
+
+        if (raspi_date->taskID == task_id_wait && raspi_date->taskstate == task_state_wait)
+        {
+            break;
+        }
+        else
+        {
+            txcmd_2[0] = task_id_send;
+            txcmd_2[1] = task_state_send;
+            HAL_UART_Transmit(&huart2, txcmd_2, 2, 0xFF);
+        }
+        
+        HAL_Delay(100);
+    }
+}
+
+
+
+void Stop_or_Precise_to_Plate(uint8_t Rounds)
+{
+    Delta_Position_XY delta_position = {0, 0};
+    if (Rounds == 1)
+    {
+        Move_To_Position_XYZ(-190, 540, 0, 2000);
+        /////可能需要套等待
+        Move_To_Position_XYZ(55, 930, 0, 2500); 
+        Send_and_Wait_for_Cmd(1, 0, 1,  1);
+        Car_Blog(1000,  0 );/////这个是抓取的高度
+        Send_and_Wait_for_Cmd(1, 2, 1, 3);
+    }
+    if(Rounds == 2)
+    {
+        delta_position = Coulor_feedback(GREEN);
+        Move_To_Position_XYZ(880 + delta_position.delta_position_x, -100 + delta_position.delta_position_y , 90, 3000);
+        Turn_To(0 , 1.0 , 1700);
+        Move_To_Position_XYZ( 45 , -360 , 0, 2000);
+        Send_and_Wait_for_Cmd(1, 0, 1, 1);
+        Car_Blog(1000, 0);
+        Send_and_Wait_for_Cmd(1, 2, 1, 3);
+
+    }
+    
+}
+
+/// @brief 
+/// @param Rounds 
+void Plate_to_Rough(uint8_t Rounds)
+{
+    Move_To_Position_XYZ(-80, -420, 0, 2000);//这里首先要多走20
+    Turn_To(180, 1.0, 1500);
+    //Move_To_Position_XYZ(-1700, 0, 180, 3000);
+    CarMoveTo(-1700, 0, 180, 3000);
+    Delta_Position_XY delta_position = Coulor_feedback(GREEN);
+    //////这里进行了方向和位置的转变
+    if(Rounds == 1)
+    {////////移动到对应颜色前
+        delta_position = Coulor_feedback(raspi_date->order1[0]);
+        Move_To_Position_XYZ( delta_position.delta_position_x , delta_position.delta_position_y , 180, 2000);
+        ///等待并且进行car_blog
+        Send_and_Wait_for_Cmd(2, 0, 2, 1);
+        Car_Blog(1000, 1);
+        Send_and_Wait_for_Cmd(2, 2, 2, 3);
+        Car_Ring(3000);
+        Send_and_Wait_for_Cmd(2, 4, 2, 5);
+
+        delta_position = Coulor_feedback(raspi_date->order1[1]);
+        Move_To_Position_XYZ( delta_position.delta_position_x , delta_position.delta_position_y , 180, 2000);
+        
+        Send_and_Wait_for_Cmd(2, 6, 2, 7);
+        Car_Ring(3000);
+        Send_and_Wait_for_Cmd(2, 8, 2, 9);
+
+        delta_position = Coulor_feedback(raspi_date->order1[2]);
+        Move_To_Position_XYZ( delta_position.delta_position_x , delta_position.delta_position_y , 180, 2000);
+
+        Send_and_Wait_for_Cmd(2, 10, 2, 11);
+        Car_Ring(3000);
+        Send_and_Wait_for_Cmd(2, 12, 2, 13);
+
+
+        ////再抓起来
+
+        delta_position = Coulor_feedback(raspi_date->order1[0]);
+        Move_To_Position_XYZ( delta_position.delta_position_x , delta_position.delta_position_y , 180, 2000);
+
+        Send_and_Wait_for_Cmd(2, 14, 2, 15);
+
+        delta_position = Coulor_feedback(raspi_date->order1[1]);
+        Move_To_Position_XYZ( delta_position.delta_position_x , delta_position.delta_position_y , 180, 2000);
+
+        Send_and_Wait_for_Cmd(2, 16, 2, 17);
+
+        delta_position = Coulor_feedback(raspi_date->order1[2]);
+        Move_To_Position_XYZ( delta_position.delta_position_x , delta_position.delta_position_y , 180, 2000);
+
+    }
+    else if (Rounds == 2 )
+    {
+        delta_position = Coulor_feedback(raspi_date->order2[0]);
+        Move_To_Position_XYZ( delta_position.delta_position_x , delta_position.delta_position_y , 180, 2000);
+        ///等待并且进行car_blog
+        Send_and_Wait_for_Cmd(2, 0, 2, 1);
+        Car_Blog(1000, 1);
+        Send_and_Wait_for_Cmd(2, 2, 2, 3);
+        Car_Ring(3000);
+        Send_and_Wait_for_Cmd(2, 4, 2, 5);
+
+        delta_position = Coulor_feedback(raspi_date->order2[1]);
+        Move_To_Position_XYZ( delta_position.delta_position_x , delta_position.delta_position_y , 180, 2000);
+        
+        Send_and_Wait_for_Cmd(2, 6, 2, 7);
+        Car_Ring(3000);
+        Send_and_Wait_for_Cmd(2, 8, 2, 9);
+
+        delta_position = Coulor_feedback(raspi_date->order2[2]);
+        Move_To_Position_XYZ( delta_position.delta_position_x , delta_position.delta_position_y , 180, 2000);
+
+        Send_and_Wait_for_Cmd(2, 10, 2, 11);
+        Car_Ring(3000);
+        Send_and_Wait_for_Cmd(2, 12, 2, 13);
+
+
+        ////再抓起来
+
+        delta_position = Coulor_feedback(raspi_date->order2[0]);
+        Move_To_Position_XYZ( delta_position.delta_position_x , delta_position.delta_position_y , 180, 2000);
+
+        Send_and_Wait_for_Cmd(2, 14, 2, 15);
+
+        delta_position = Coulor_feedback(raspi_date->order2[1]);
+        Move_To_Position_XYZ( delta_position.delta_position_x , delta_position.delta_position_y , 180, 2000);
+
+        Send_and_Wait_for_Cmd(2, 16, 2, 17);
+
+        delta_position = Coulor_feedback(raspi_date->order2[2]);
+        Move_To_Position_XYZ( delta_position.delta_position_x , delta_position.delta_position_y , 180, 2000);
+        
+    }
+    Send_and_Wait_for_Cmd(2 , 18 , 2 , 19 );
+
+
+
+}
+
+
+void Rough_to_Precise(uint8_t Rounds)
+{
+    Delta_Position_XY delta_position = {0, 0};
+    delta_position = Coulor_feedback(GREEN);
+    Move_To_Position_XYZ(100 + delta_position.delta_position_x , 800 + delta_position.delta_position_y, 180, 3000);
+ 
+    Turn_To(90 , 1.0 , 1700);
+
+    
+
+    Coulor_feedback(GREEN);
+
+    
+
+
+    ///移动到对应颜色前面的代码
+
+    if(Rounds == 1)
+    {
+        delta_position = Coulor_feedback(raspi_date->order1[0]);
+    }
+    else if (Rounds == 2)
+    {
+        delta_position  = Coulor_feedback(raspi_date->order2[0]);
+    }
+    Move_To_Position_XYZ(800 + delta_position.delta_position_x , 70 + delta_position.delta_position_y, 90, 3000);
+
+    Send_and_Wait_for_Cmd(3, 0, 3, 1);
+
+    Car_Blog(1000, 1);
+
+    Send_and_Wait_for_Cmd(3, 2, 3, 3);
+
+    if(Rounds == 1)
+    {
+        
+        Car_Ring(3000);
+        Send_and_Wait_for_Cmd(3, 4, 3, 5);
+
+        delta_position = Coulor_feedback(raspi_date->order1[1]);
+        Move_To_Position_XYZ( delta_position.delta_position_x , delta_position.delta_position_y , 90, 2000);
+        
+        Send_and_Wait_for_Cmd(3, 6, 3, 7);
+        Car_Ring(3000);
+        Send_and_Wait_for_Cmd(3, 8, 3, 9);
+
+        delta_position = Coulor_feedback(raspi_date->order1[2]);
+        Move_To_Position_XYZ( delta_position.delta_position_x , delta_position.delta_position_y , 90, 2000);
+
+        Send_and_Wait_for_Cmd(3, 10, 3, 11);
+        Car_Ring(3000);
+        Send_and_Wait_for_Cmd(3, 12, 3, 13);
+
+
+    }
+    if(Rounds == 2)
+    {
+        delta_position = Coulor_feedback(raspi_date->order2[1]);
+        Move_To_Position_XYZ( delta_position.delta_position_x , delta_position.delta_position_y , 90, 2000);
+
+        Send_and_Wait_for_Cmd(3, 4, 3, 5);   
+
+        delta_position = Coulor_feedback(raspi_date->order2[2]);
+        Move_To_Position_XYZ( delta_position.delta_position_x , delta_position.delta_position_y , 90, 2000);
+
+        Send_and_Wait_for_Cmd(3, 6, 3, 7);
+
+        delta_position = Coulor_feedback(GREEN);
+
+        ///go back，放到了这里的最后
+        Move_To_Position_XYZ(880 + delta_position.delta_position_x ,-100 + delta_position.delta_position_y, 90, 3000);
+        Move_To_Position_XYZ(0, -1450, 90, 3000);
+        Move_To_Position_XYZ(200, -390, 90, 3000);//测190给200
+    }
+}
+
+
