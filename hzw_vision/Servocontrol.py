@@ -9,19 +9,19 @@ ANGLE_HALF=2839
 #升降----Filter舵机2----从最低到最高对应2048-5900----------
 HEIGHT_MIN=2048
 HEIGHT_MAX=6100
-HEIGHT_1=2230 #物料放地面高度
-HEIGHT_2=3750 #码垛高度
-HEIGHT_3=3940 #物料盘抓取高度(伸出时高度)
-HEIGHT_4=5680#物料后抬升高度
-HEIGHT_5=5880 #物料储存后抬升高度(折叠时高度)
-HEIGHT_6=5260 #抓取储存的物料高度
+HEIGHT_1=2160 #物料放地面高度
+HEIGHT_2=3680 #码垛高度
+HEIGHT_3=3900 #物料盘抓取高度(伸出时高度)
+HEIGHT_4=5650#物料后抬升高度
+HEIGHT_5=5850 #物料储存后抬升高度(折叠时高度)
+HEIGHT_6=5230 #抓取储存的物料高度
 HEIGHT_7=5680  #识别圆环高度
-HEIGHT_8=2380 #夹住物料精调高度
+HEIGHT_8=2300 #夹住物料精调高度
 #夹爪-----PWM舵机3---------------------------
 LINE_OPEN=86#180du da kai
 OPEN=56 #夹爪打开
 HALF=51 #夹爪半张开
-HOLD=30 #夹爪闭合
+HOLD=28 #夹爪闭合
 #储物盘-----PWM舵机9--------------------
 STORE_1=20#红色盘
 STORE_2=93 #绿色盘
@@ -233,7 +233,7 @@ class Servocontrol:
 
     def grab_from_ground_to_store(self):
         self.PWMServo(16,HOLD)
-        time.sleep(0.3)
+        time.sleep(0.4)
         self.FilterServo(2,HEIGHT_4,3400,0)
         time.sleep(0.6)
         self.FilterServo(1,ANLGE_STORE,3400,200)
@@ -254,7 +254,7 @@ class Servocontrol:
     def  grab_from_plate(self):
         self.cnt1+=1
         self.PWMServo(16,HOLD)
-        time.sleep(0.3)
+        time.sleep(0.6)
         self.FilterServo(2,HEIGHT_4,3400,0)
         time.sleep(0.2)
         self.FilterServo(1,ANLGE_STORE,2700,200)
@@ -308,13 +308,6 @@ class Servocontrol:
 
 
 
-    def fold_arm(self):
-        self.UARTServo(2,HEIGHT_5-3)
-        time.sleep(0.15)
-        self.UARTServo(2,HEIGHT_5)
-        self.UARTServo(3,HALF)
-        self.UARTServo(1, ANLGE_STORE)
-
     def initialize_arm(self):
         self.FilterServo(2,HEIGHT_5,3400,0)
         time.sleep(0.8)
@@ -322,28 +315,6 @@ class Servocontrol:
         self.PWMServo(16,HALF)  
 
 
-
-    def grab_2(self,color_id):
-        self.turn_storage(color_id)#转动储物盘
-        self.cnt2+=1
-        self.UARTServo(2,HEIGHT_1)
-        self.UARTServo(3,HOLD)
-        self.UARTServo(2, HEIGHT_4-3)
-        time.sleep(0.15)
-        self.UARTServo(2, HEIGHT_4)
-        self.UARTServo(1, ANLGE_STORE)
-        self.UARTServo(2,HEIGHT_6)
-        time.sleep(0.2)
-        self.UARTServo(3, HALF)
-        time.sleep(0.1)
-        self.UARTServo(2,HEIGHT_5-2)
-        time.sleep(0.1)
-        self.UARTServo(2,HEIGHT_5)
-        if(self.cnt2==3 or self.cnt2==6):
-            self.fold_arm()
-            self.UARTServo(1,70)
-        else:
-            self.detect_ring()
 
     def put_ground(self):
         self.FilterServo(2,HEIGHT_5,3400,0)
@@ -380,25 +351,6 @@ class Servocontrol:
 
         
 
-
-    def put_2(self,color_id):
-        self.turn_storage(color_id)
-        self.cnt3+=1
-        self.fold_arm()
-        # time.sleep(0.2)
-        self.UARTServo(2,HEIGHT_6)#抓取物料高度 
-        self.UARTServo(3,HOLD)
-        self.UARTServo(2,HEIGHT_4-2)
-        time.sleep(0.1)
-        self.UARTServo(2,HEIGHT_4)
-        self.UARTServo(1,ANGLE_CENTER)
-        self.UARTServo(2,HEIGHT_2)
-        time.sleep(0.4)
-        self.UARTServo(3,OPEN)
-        if(self.cnt3==3):
-            self.fold_arm()
-        else:
-            self.UARTServo(2,90)#抬起机械臂,避免与码垛碰撞
 
 
 

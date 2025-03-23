@@ -1249,3 +1249,4 @@ class Cameracontrol:
 
         return color_ring_centers[0], found_flag 
         
+        
