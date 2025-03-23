@@ -13,19 +13,20 @@ def get_Qr(self):
     """
     使用类中初始化的摄像头开启扫码，返回识别到的二维码字符串数据。
     """
-    csi_cam.start()
+    # csi_cam.start()
     print("识别二维码----")
     last_time = time.time()
 
     while True:
-        image_array = csi_cam.capture_array()
+        # image_array = csi_cam.capture_array()
 
-        if len(image_array.shape) != 3:
-            print("CSI摄像头开启失败")
-            time.sleep(0.01)
-            continue
+        # if len(image_array.shape) != 3:
+        #     print("CSI摄像头开启失败")
+        #     time.sleep(0.01)
+        #     continue
 
-        frame = cv2.cvtColor(image_array, cv2.COLOR_RGB2BGR)
+        # frame = cv2.cvtColor(image_array, cv2.COLOR_RGB2BGR)
+        ret,frame = csi_cam.read()
         alpha = 1.2  # 对比度
         beta = 10    # 亮度
         frame = cv2.convertScaleAbs(frame, alpha=alpha, beta=beta)

@@ -26,7 +26,7 @@ class Cameracontrol:
         if cam_mode == 0:
             try:
 
-                self.cap = cv2.VideoCapture(0,cv2.CAP_V4L2) #V4l2树莓派
+                self.cap = cv2.VideoCapture(2,cv2.CAP_V4L2) #V4l2树莓派
                 if not self.cap.isOpened():
                     raise ValueError("camera not open")
                 self.cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc('M', 'J', 'P', 'G')) 
@@ -52,15 +52,20 @@ class Cameracontrol:
             #     raise ValueError("没有找到可以打开的摄像头设备")
             
         elif(cam_mode ==1):
-            from picamera2 import Picamera2
-        #打开二维码摄像头
-            self.Csi_cam = Picamera2(0)
+        #     from picamera2 import Picamera2
+        # #打开二维码摄像头
+        #     self.Csi_cam = Picamera2()
             
-            camera_config = self.Csi_cam.create_preview_configuration(
-               main={"size": (1640,1232)},
-               buffer_count=4)
-            self.Csi_cam.configure(camera_config)
-
+        #     camera_config = self.Csi_cam.create_preview_configuration(
+        #        main={"size": (1640,1232)},
+        #        buffer_count=4)
+        #     self.Csi_cam.configure(camera_config)
+            self.Csi_cam = cv2.VideoCapture(0,cv2.CAP_V4L2) 
+            if not self.Csi_cam.isOpened():
+                raise ValueError("camera not open")
+            self.Csi_cam.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc('M', 'J', 'P', 'G')) 
+            self.Csi_cam.set(cv2.CAP_PROP_FRAME_WIDTH, 1280)
+            self.Csi_cam.set(cv2.CAP_PROP_FRAME_HEIGHT, 640) 
             
         self.last_theta = 0
         # self.current_x = None
@@ -256,26 +261,27 @@ class Cameracontrol:
         返回:
             str: 识别到的二维码字符串数据，如果未识别到则返回None。
         """   
-        self.Csi_cam.start()
+        # self.Csi_cam.start()
         print("识别二维码----")
         while True:
-            image_array = self.Csi_cam.capture_array()
-            image_array = self.Csi_cam.capture_array()
-            image_array = self.Csi_cam.capture_array()
+        #     image_array = self.Csi_cam.capture_array()
+        #     image_array = self.Csi_cam.capture_array()
+        #     image_array = self.Csi_cam.capture_array()
 
-            if len(image_array.shape) != 3:
-                print("CSI摄像头开启失败")
-                time.sleep(0.01)
-                continue    
-            frame = cv2.cvtColor(image_array, cv2.COLOR_RGB2BGR)
+        #     if len(image_array.shape) != 3:
+        #         print("CSI摄像头开启失败")
+        #         time.sleep(0.01)
+        #         continue    
+        #     frame = cv2.cvtColor(image_array, cv2.COLOR_RGB2BGR)
+            ret,frame = self.Csi_cam.read()
             alpha = 1.2  # 调整对比度
             beta = 10    # 调整亮度
             frame = cv2.convertScaleAbs(frame, alpha=alpha, beta=beta)
             # 使用pyzbar库解码图像中的条码信息    
             # ret, frame = self.cap.read()
-            # if not ret or frame is None:
-            #     print("Failed to grab frame")
-            #     return None, None, None, 0 
+            if not ret or frame is None:
+                print("Failed to grab frame")
+                return None, None, None, 0 
             gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
             blurred = cv2.GaussianBlur(gray, (5, 5), 0)
             thresh = cv2.adaptiveThreshold(blurred, 255, 
@@ -289,7 +295,7 @@ class Cameracontrol:
             # 遍历解码得到的条码对象            
             for obj in decoded_objects:
                 data = obj.data.decode('utf-8')
-                self.Csi_cam.stop()
+                # self.Csi_cam.stop()
                 self.close_windows()
                 # 如果成功解码到条码，则返回识别到的字符串数据
                 return data
@@ -729,7 +735,8 @@ class Cameracontrol:
         min_y_color = None
         min_y_coord = None
         min_y_value = float('inf')
-        
+        cv2.imshow("closest", frame)
+        cv2.waitKey(1)
         if found_flag:
             for color, coords in color_coords_dict.items():
                 if isinstance(coords, list):  # 处理 get_every_color_center 返回的列表
@@ -745,8 +752,7 @@ class Cameracontrol:
                         min_y_coord = coords
             
             if min_y_color:
-                cv2.imshow("closest", frame)
-                cv2.waitKey(1)
+               
                 return color_mapping.get(min_y_color), min_y_coord, found_flag, still_flag
         
         return None, None, found_flag, still_flag
@@ -1220,7 +1226,7 @@ class Cameracontrol:
                 ring_x, ring_y, ring_r = ring_coord
                 if(int(x_min) < int(ring_x) < int(x_max) and int(y_min) < int(ring_y) < int(y_max)):
                     found_flag = 1
-                    color_ring_centers.append((ring_x, ring_y))
+                    color_ring_centers.append((ring_x/640, ring_y/480))
 
                     cv2.circle(frame, (int(ring_x), int(ring_y)), int(ring_r), (0, 255, 0), 1)
                     cross_length = 5

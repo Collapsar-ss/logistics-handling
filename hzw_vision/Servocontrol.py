@@ -32,7 +32,7 @@ class Servocontrol:
         # 配置PWM舵机串口
         self.pwm_ser = serial.Serial("/dev/ttyAMA1", 9600)
         # 配置Filter舵机串口
-        self.filter_ser = serial.Serial("/dev/ttyUSB1", 115200)
+        self.filter_ser = serial.Serial("/dev/ttyUSB0", 115200)
         
         self.cnt1 = 0
         self.cnt2 = 0
@@ -209,6 +209,22 @@ class Servocontrol:
         self.FilterServo(1,ANGLE_CENTER,3000,200)
         time.sleep(0.35)
         self.FilterServo(2,HEIGHT_8,3400,0)
+    def detect_ring_LOW_from_HIGH(self):
+        self.FilterServo(2,HEIGHT_5,3400,0)
+        time.sleep(0.2)
+        self.FilterServo(1,ANLGE_STORE,2700,200)
+        self.PWMServo(16,HALF)
+        time.sleep(0.6)
+        self.FilterServo(2,HEIGHT_6,3400,0)
+        time.sleep(0.3)
+        self.PWMServo(16,HOLD)
+        time.sleep(0.2)
+        self.FilterServo(2,HEIGHT_5,3400,0)
+        time.sleep(0.3)
+        self.FilterServo(1,ANGLE_CENTER,3000,200)
+        time.sleep(0.1)
+        self.FilterServo(2,HEIGHT_8,3400,0)
+        
 
     def detect_LOW_to_ground(self):
         self.FilterServo(2,HEIGHT_1,3400,0)
@@ -255,16 +271,17 @@ class Servocontrol:
             self.FilterServo(2,HEIGHT_3,3400,0)
         
     def hold_maduo_from_detect_HIGH(self):
+        self.PWMServo(16,HALF)
         self.FilterServo(2,HEIGHT_5,3400,0)
         time.sleep(0.01)
         self.FilterServo(1,ANLGE_STORE,3400,200)
-        time.sleep(0.4)
+        time.sleep(0.5)
         self.FilterServo(2,HEIGHT_6,3400,0)
-        time.sleep(0.2)
+        time.sleep(0.25)
         self.PWMServo(16,HOLD)
-        time.sleep(0.35)
+        time.sleep(0.25)
         self.FilterServo(2,HEIGHT_5,3400,0)
-        time.sleep(0.3)
+        time.sleep(0.2)
         self.FilterServo(1,ANGLE_CENTER,3400,200)
         time.sleep(0.35)
         self.FilterServo(2,HEIGHT_2+200,3400,0)

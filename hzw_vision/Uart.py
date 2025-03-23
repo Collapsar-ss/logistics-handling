@@ -257,9 +257,9 @@ class Uart:
                 with self.lock:  # 使用锁保护对全局变量的访问
                     self.taskid = get_from_stm[0]
                     self.state = get_from_stm[1]
-                print('Received:', self.taskid, self.state)
+                # print('Received:', self.taskid, self.state)
 
-            time.sleep(0.06)  # 添加短暂延时，避免过于频繁的读取
+            time.sleep(0.1)  # 添加短暂延时，避免过于频繁的读取
 
     def stop_receiving(self):
         self.running = False  # 停止接收线程
