@@ -23,6 +23,7 @@ class Cameracontrol:
         self.prev_centers = []#圆环中心
         self.center_x =315#机械臂中心x坐标
         self.center_y =181#机械臂中心y坐标
+        self.last_theta = 0
         if cam_mode == 0:
             try:
 
@@ -52,26 +53,16 @@ class Cameracontrol:
             #     raise ValueError("没有找到可以打开的摄像头设备")
             
         elif(cam_mode ==1):
-        #     from picamera2 import Picamera2
-        # #打开二维码摄像头
-        #     self.Csi_cam = Picamera2()
-            
-        #     camera_config = self.Csi_cam.create_preview_configuration(
-        #        main={"size": (1640,1232)},
-        #        buffer_count=4)
-        #     self.Csi_cam.configure(camera_config)
-            self.Csi_cam = cv2.VideoCapture(0,cv2.CAP_V4L2) 
-            if not self.Csi_cam.isOpened():
+
+            self.cap = cv2.VideoCapture(0,cv2.CAP_V4L2) 
+            if not self.cap.isOpened():
                 raise ValueError("camera not open")
-            self.Csi_cam.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc('M', 'J', 'P', 'G')) 
-            self.Csi_cam.set(cv2.CAP_PROP_FRAME_WIDTH, 1280)
-            self.Csi_cam.set(cv2.CAP_PROP_FRAME_HEIGHT, 640) 
+            self.cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc('M', 'J', 'P', 'G')) 
+            self.cap.set(cv2.CAP_PROP_FRAME_WIDTH, 1280)
+            self.cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 720) 
             
-        self.last_theta = 0
-        # self.current_x = None
-        # self.current_y = None
-        # self.still_flag = None
-        # self.current_color_id = None
+
+
     
     
     
@@ -261,28 +252,17 @@ class Cameracontrol:
         返回:
             str: 识别到的二维码字符串数据，如果未识别到则返回None。
         """   
-        # self.Csi_cam.start()
         print("识别二维码----")
         while True:
-        #     image_array = self.Csi_cam.capture_array()
-        #     image_array = self.Csi_cam.capture_array()
-        #     image_array = self.Csi_cam.capture_array()
-
-        #     if len(image_array.shape) != 3:
-        #         print("CSI摄像头开启失败")
-        #         time.sleep(0.01)
-        #         continue    
-        #     frame = cv2.cvtColor(image_array, cv2.COLOR_RGB2BGR)
-            ret,frame = self.Csi_cam.read()
+            ret,frame = self.cap.read()
             alpha = 1.2  # 调整对比度
             beta = 10    # 调整亮度
-            frame = cv2.convertScaleAbs(frame, alpha=alpha, beta=beta)
+            light_frame = cv2.convertScaleAbs(frame, alpha=alpha, beta=beta)
             # 使用pyzbar库解码图像中的条码信息    
-            # ret, frame = self.cap.read()
             if not ret or frame is None:
                 print("Failed to grab frame")
                 return None, None, None, 0 
-            gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+            gray = cv2.cvtColor(light_frame, cv2.COLOR_BGR2GRAY)
             blurred = cv2.GaussianBlur(gray, (5, 5), 0)
             thresh = cv2.adaptiveThreshold(blurred, 255, 
             cv2.ADAPTIVE_THRESH_GAUSSIAN_C, 
@@ -292,15 +272,16 @@ class Cameracontrol:
                 decoded_objects = decode(gray)
             if not decoded_objects:
                 decoded_objects = decode(thresh)
+            if decoded_objects:
+                decoded_objects = decode(light_frame)
             # 遍历解码得到的条码对象            
             for obj in decoded_objects:
                 data = obj.data.decode('utf-8')
-                # self.Csi_cam.stop()
                 self.close_windows()
                 # 如果成功解码到条码，则返回识别到的字符串数据
                 return data
             # 查看扫码时的实时画面
-            cv2.imshow('Camera Feed', frame)
+            cv2.imshow('getting_Qr', frame)
             if cv2.waitKey(1) & 0xFF == ord('q'):
                 break
 
@@ -735,8 +716,13 @@ class Cameracontrol:
         min_y_color = None
         min_y_coord = None
         min_y_value = float('inf')
-        cv2.imshow("closest", frame)
-        cv2.waitKey(1)
+        if(frame is not None):
+            # 在图像上标注stillflag状态
+            flag_text = f"StillFlag: {still_flag}"
+            cv2.putText(frame, flag_text, (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 
+                       1, (0, 255, 0), 2)  # 绿色文字
+            cv2.imshow("closest", frame)
+            cv2.waitKey(1)
         if found_flag:
             for color, coords in color_coords_dict.items():
                 if isinstance(coords, list):  # 处理 get_every_color_center 返回的列表
@@ -971,7 +957,7 @@ class Cameracontrol:
                 closest_coord = coord
         return 1,closest_coord
 
-    def get_color_ring_center(self, color_id, duration=0.5, MIN_AREA=15000, MAX_AREA=39000, r_min=70, r_max=100, smooth_factor=0.4):
+    def get_plate_color_ring_center(self, color_id, duration=0.5, still_threshold=2, MIN_AREA=15000, MAX_AREA=39000, r_min=70, r_max=100, smooth_factor=0.4):
         """
         获取指定颜色的圆环中心坐标
         这个版本可以判断是否静止，适用于靶子在转盘上
@@ -995,25 +981,28 @@ class Cameracontrol:
             3: "blue"
         }
         
-        # 获取指定颜色的色块坐标
-        target_coords, found_flag, _ = self.get_color_center(color_id, duration, 1, MIN_AREA, MAX_AREA)
+        color_id, target_coords, found_flag, still_flag = self.get_closer_to_car_center(duration, still_threshold, MIN_AREA, MAX_AREA,"single")
         
         if not found_flag:
             print(f"未检测到颜色ID为{color_id}的色块")
-            return None, 0
+            return None, 0, still_flag
+        if not still_flag:
+            print("物料在动，无法精调")
+            return None, 0, still_flag
         
+
         # 获取当前帧
         ret, frame = self.cap.read()
         if not ret or frame is None:
-            print("Failed to grab frame")
-            return None, 0
+                print("Failed to grab frame")
+                return None, 0, still_flag
         
         # 检测圆环
         ring_coords = self.get_ring_center(frame, r_min, r_max, smooth_factor)
         
         if not ring_coords:
             print("未检测到圆环")
-            return None, 0
+            return None, 0, still_flag
         
         # 判断圆环中心是否在色块范围内
         color_ring_centers = []
@@ -1051,9 +1040,9 @@ class Cameracontrol:
             cv2.waitKey(1)
             
             # 返回第一个检测到的圆环中心
-            return color_ring_centers[0], 1
+            return color_ring_centers[0], 1, still_flag
         
-        return None, 0
+        return None, 0, still_flag
     def get_precise_color_ring_center(self, color_id, MIN_AREA=15000, MAX_AREA=39000, r_min=70, r_max=100, smooth_factor=0.4):
         """
         获取指定颜色的精确圆环中心坐标

@@ -17,6 +17,7 @@ HEIGHT_5=5850 #物料储存后抬升高度(折叠时高度)
 HEIGHT_6=5230 #抓取储存的物料高度
 HEIGHT_7=5680  #识别圆环高度
 HEIGHT_8=2300 #夹住物料精调高度
+HEIGHT_9=4140 #转盘圆环精调高度
 #夹爪-----PWM舵机3---------------------------
 LINE_OPEN=86#180du da kai
 OPEN=56 #夹爪打开
@@ -226,10 +227,56 @@ class Servocontrol:
         self.FilterServo(2,HEIGHT_8,3400,0)
         
 
-    def detect_LOW_to_ground(self):
+    def put_from_LOW_to_ground(self):
         self.FilterServo(2,HEIGHT_1,3400,0)
         time.sleep(0.2)
         self.PWMServo(16,LINE_OPEN)
+
+#决赛
+    def detect_plate_ring_LOW(self):
+        self.FilterServo(2,HEIGHT_5,3400,0)
+        time.sleep(0.4)
+        self.FilterServo(1,ANLGE_STORE,2700,200)
+        self.PWMServo(16,HALF)
+        time.sleep(0.6)
+        self.FilterServo(2,HEIGHT_6,3400,0)
+        time.sleep(0.3)
+        self.PWMServo(16,HOLD)
+        time.sleep(0.2)
+        self.FilterServo(2,HEIGHT_5,3400,0)
+        time.sleep(0.3)
+        self.FilterServo(1,ANGLE_CENTER,3000,200)
+        time.sleep(0.35)
+        self.FilterServo(2,HEIGHT_3+200,3400,0)
+
+    def from_plate_ring_LOW_to_plate(self):
+        self.FilterServo(2,HEIGHT_3,3400,0)
+        time.sleep(0.2)
+        self.PWMServo(16,LINE_OPEN)
+        time.sleep(0.3)
+        self.FilterServo(2,HEIGHT_3,3400,0)
+
+    def put_from_store_to_plate(self):
+        self.FilterServo(2,HEIGHT_5,3400,0)
+        time.sleep(0.5)
+        self.FilterServo(1,ANLGE_STORE,2700,200)
+        self.PWMServo(16,HALF)
+        time.sleep(0.6)
+        self.FilterServo(2,HEIGHT_6,3400,0)
+        time.sleep(0.3)
+        self.PWMServo(16,HOLD)
+        time.sleep(0.2)
+        self.FilterServo(2,HEIGHT_5,3400,0)
+        time.sleep(0.3)
+        self.FilterServo(1,ANGLE_CENTER,3000,200)
+        time.sleep(0.35)
+        self.FilterServo(2,HEIGHT_3+200,3400,0)
+        time.sleep(0.6)
+        self.FilterServo(2,HEIGHT_3,3400,0)
+        time.sleep(0.2)
+        self.PWMServo(16,LINE_OPEN)
+        time.sleep(0.4)
+        self.FilterServo(2,HEIGHT_3,3400,0)
 
     def grab_from_ground_to_store(self):
         self.PWMServo(16,HOLD)
@@ -243,6 +290,9 @@ class Servocontrol:
         self.PWMServo(16,HALF)
         self.FilterServo(2,HEIGHT_5,3400,0)
         time.sleep(0.3)
+
+    def from_ring_HIGH_to_ring_LOW(self):
+        self.FilterServo(2,HEIGHT_8,3400,0)
 
     def from_store_to_ground(self):
         self.FilterServo(1,ANGLE_CENTER,3400,200)
@@ -300,7 +350,6 @@ class Servocontrol:
         self.FilterServo(1,ANGLE_CENTER,2400,200)
         time.sleep(0.5)
         self.FilterServo(2,HEIGHT_3,3400,0)
-
 
 
 
