@@ -31024,3 +31024,1292 @@ In file included from ./Core/APP/task.h:3,
   721 |     float delta_position_y = 0 ;
       |           ^~~~~~~~~~~~~~~~
 
+[2025-03-23 14:19:52]	[info] incremental build: 21 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\bsp.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\dma.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\freertos.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\gpio.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_it.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\usart.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS_V2\cmsis_os2.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\croutine.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\event_groups.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\GCC\ARM_CM4F\port.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\MemMang\heap_4.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\queue.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\stream_buffer.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\tasks.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\timers.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+
+[2025-03-23 14:20:12]	[done]
+	build successfully !
+
+[2025-03-23 14:42:35]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2025-03-23 14:42:41]	[done]
+	build successfully !
+
+[2025-03-23 15:38:13]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-23 15:38:16]	[done]
+	build successfully !
+
+[2025-03-23 15:39:12]	[done]
+	build successfully !
+
+[2025-03-23 15:44:11]	[done]
+	build successfully !
+
+[2025-03-23 15:57:26]	[info] incremental build: 21 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\bsp.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\dma.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\freertos.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\gpio.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_it.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\usart.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS_V2\cmsis_os2.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\croutine.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\event_groups.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\GCC\ARM_CM4F\port.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\MemMang\heap_4.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\queue.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\stream_buffer.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\tasks.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\timers.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+
+[2025-03-23 15:57:35]	[done]
+	build successfully !
+
+[2025-03-24 13:59:59]	[info] incremental build: 21 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\bsp.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\dma.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\freertos.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\gpio.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_it.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\usart.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS_V2\cmsis_os2.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\croutine.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\event_groups.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\GCC\ARM_CM4F\port.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\MemMang\heap_4.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\queue.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\stream_buffer.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\tasks.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\timers.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+
+[2025-03-24 14:01:00]	[done]
+	build successfully !
+
+[2025-03-24 14:07:07]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.c': source file has been changed.
+
+[2025-03-24 14:07:12]	[done]
+	build successfully !
+
+[2025-03-24 14:09:01]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.c': source file has been changed.
+
+[2025-03-24 14:09:06]	[done]
+	build successfully !
+
+[2025-03-24 14:11:00]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.c': source file has been changed.
+
+[2025-03-24 14:11:05]	[done]
+	build successfully !
+
+[2025-03-24 14:11:29]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-24 14:11:33]	[done]
+	build successfully !
+
+[2025-03-24 14:13:42]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-24 14:13:49]	[done]
+	build successfully !
+
+[2025-03-24 14:14:54]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-24 14:15:00]	[done]
+	build successfully !
+
+[2025-03-24 14:15:37]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2025-03-24 14:15:44]	[done]
+	build successfully !
+
+[2025-03-24 14:20:39]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-24 14:20:47]	[done]
+	build successfully !
+
+[2025-03-24 14:20:58]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-24 14:21:03]	link failed !, exit code: 1
+   at unify_builder.Program.Main(String[] args_)
+---
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-closer.o): in function `_close_r':
+closer.c:(.text._close_r+0xc): warning: _close is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-lseekr.o): in function `_lseek_r':
+lseekr.c:(.text._lseek_r+0x10): warning: _lseek is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-readr.o): in function `_read_r':
+readr.c:(.text._read_r+0x10): warning: _read is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-writer.o): in function `_write_r':
+writer.c:(.text._write_r+0x10): warning: _write is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: warning: ./build/Debug/bujin.elf has a LOAD segment with RWX permissions
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/Core/Src/main.o: in function `main':
+c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/Src/main.c:444:(.text.main+0x96): undefined reference to `Precise_to_Stop'
+Memory region         Used Size  Region Size  %age Used
+             RAM:        4000 B       128 KB      3.05%
+          CCMRAM:          0 GB        64 KB      0.00%
+           FLASH:       36932 B       512 KB      7.04%
+collect2.exe: error: ld returned 1 exit status
+
+
+[2025-03-24 14:21:36]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-24 14:21:39]	link failed !, exit code: 1
+   at unify_builder.Program.Main(String[] args_)
+---
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-closer.o): in function `_close_r':
+closer.c:(.text._close_r+0xc): warning: _close is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-lseekr.o): in function `_lseek_r':
+lseekr.c:(.text._lseek_r+0x10): warning: _lseek is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-readr.o): in function `_read_r':
+readr.c:(.text._read_r+0x10): warning: _read is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/softfp\libc_nano.a(libc_a-writer.o): in function `_write_r':
+writer.c:(.text._write_r+0x10): warning: _write is not implemented and will always fail
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: warning: ./build/Debug/bujin.elf has a LOAD segment with RWX permissions
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld.exe: ./build/Debug/.obj/Core/Src/main.o: in function `main':
+c:\Users\liyiqun\Desktop\logistics-handling\bujin/./Core/Src/main.c:444:(.text.main+0x96): undefined reference to `Precise_to_Stop'
+Memory region         Used Size  Region Size  %age Used
+             RAM:        4000 B       128 KB      3.05%
+          CCMRAM:          0 GB        64 KB      0.00%
+           FLASH:       36932 B       512 KB      7.04%
+collect2.exe: error: ld returned 1 exit status
+
+
+[2025-03-24 14:21:56]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-24 14:22:04]	[done]
+	build successfully !
+
+[2025-03-24 14:38:03]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.c': source file has been changed.
+
+[2025-03-24 14:38:08]	[done]
+	build successfully !
+
+[2025-03-24 14:39:17]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-24 14:39:22]	[done]
+	build successfully !
+
+[2025-03-24 14:39:46]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-24 14:39:51]	[done]
+	build successfully !
+
+[2025-03-24 14:40:40]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-24 14:40:47]	[done]
+	build successfully !
+
+[2025-03-24 14:41:13]	[done]
+	build successfully !
+
+[2025-03-24 14:42:24]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-24 14:42:29]	[done]
+	build successfully !
+
+[2025-03-24 14:44:37]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-24 14:44:41]	[done]
+	build successfully !
+
+[2025-03-24 14:48:19]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-24 14:48:30]	[done]
+	build successfully !
+
+[2025-03-24 14:48:57]	[done]
+	build successfully !
+
+[2025-03-24 14:49:52]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-24 14:49:57]	[done]
+	build successfully !
+
+[2025-03-24 14:50:30]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-24 14:50:34]	[done]
+	build successfully !
+
+[2025-03-24 14:51:31]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-24 14:51:38]	[done]
+	build successfully !
+
+[2025-03-24 14:51:50]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-24 14:51:56]	[done]
+	build successfully !
+
+[2025-03-24 14:52:26]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-24 14:52:30]	[done]
+	build successfully !
+
+[2025-03-24 14:53:25]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2025-03-24 14:53:30]	[done]
+	build successfully !
+
+[2025-03-24 14:54:58]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-24 14:55:02]	[done]
+	build successfully !
+
+[2025-03-24 15:08:39]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-24 15:08:51]	[done]
+	build successfully !
+
+[2025-03-24 15:11:57]	[done]
+	build successfully !
+
+[2025-03-24 15:19:31]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-24 15:19:33]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -IMiddlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -IDrivers/STM32F4xx_HAL_Driver/Src -IMiddlewares/Third_Party/FreeRTOS/Source -IMiddlewares/Third_Party/FreeRTOS/Source/portable/MemMang -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/Src/main.o -MMD ./Core/Src/main.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/Src/main.c:104:19: error: conflicting type qualifiers for 'last_receive_raspi_time'
+  104 | volatile uint32_t last_receive_raspi_time = 0; // 上一次接收树莓派数据的时间
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~
+In file included from Core/APP/app.h:7,
+                 from Core/Inc/main.h:36,
+                 from ./Core/Src/main.c:20:
+Core/APP/task.h:58:17: note: previous declaration of 'last_receive_raspi_time' with type 'uint32_t' {aka 'long unsigned int'}
+   58 | extern uint32_t last_receive_raspi_time;
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~
+./Core/Src/main.c: In function 'main':
+./Core/Src/main.c:178:3: warning: implicit declaration of function 'memset' [-Wimplicit-function-declaration]
+  178 |   memset(rxcmd5_dma, 0, RXCMD5_DMA_SIZE);
+      |   ^~~~~~
+./Core/Src/main.c:32:1: note: include '<string.h>' or provide a declaration of 'memset'
+   31 | #include "Emm_V5.h"
+  +++ |+#include <string.h>
+   32 | /* USER CODE END Includes */
+./Core/Src/main.c:178:3: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  178 |   memset(rxcmd5_dma, 0, RXCMD5_DMA_SIZE);
+      |   ^~~~~~
+./Core/Src/main.c:178:3: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/Src/main.c:191:12: warning: unused variable 'test_time' [-Wunused-variable]
+  191 |   uint32_t test_time = HAL_GetTick();
+      |            ^~~~~~~~~
+./Core/Src/main.c: In function 'HAL_UART_RxCpltCallback':
+./Core/Src/main.c:557:5: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  557 |     memset(rxcmd1_dma, 0, RXCMD1_DMA_SIZE);
+      |     ^~~~~~
+./Core/Src/main.c:557:5: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/Src/main.c:598:28: warning: excess elements in array initializer
+  598 |     uint8_t txcmd_33[0] = {0};
+      |                            ^
+./Core/Src/main.c:598:28: note: (near initialization for 'txcmd_33')
+./Core/Src/main.c:612:5: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  612 |     memset(rxcmd5_dma, 0, RXCMD5_DMA_SIZE);
+      |     ^~~~~~
+./Core/Src/main.c:612:5: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/Src/main.c:598:13: warning: unused variable 'txcmd_33' [-Wunused-variable]
+  598 |     uint8_t txcmd_33[0] = {0};
+      |             ^~~~~~~~
+./Core/Src/main.c:738:20: warning: unused variable 'ref_order2_recieved_original' [-Wunused-variable]
+  738 |           uint16_t ref_order2_recieved_original = ref_order2_recieved;
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./Core/Src/main.c:737:20: warning: unused variable 'ref_order1_recieved_original' [-Wunused-variable]
+  737 |           uint16_t ref_order1_recieved_original = ref_order1_recieved;
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./Core/Src/main.c:758:11: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  758 |           memset(rxcmd2, 0, sizeof(rxcmd2));
+      |           ^~~~~~
+./Core/Src/main.c:758:11: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/Src/main.c:782:11: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  782 |           memset(rxcmd2, 0, sizeof(rxcmd2));
+      |           ^~~~~~
+./Core/Src/main.c:782:11: note: include '<string.h>' or provide a declaration of 'memset'
+
+[2025-03-24 15:20:17]	[info] incremental build: 21 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\bsp.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\dma.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\freertos.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\gpio.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_it.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\usart.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS_V2\cmsis_os2.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\croutine.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\event_groups.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\GCC\ARM_CM4F\port.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\MemMang\heap_4.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\queue.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\stream_buffer.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\tasks.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\timers.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+
+[2025-03-24 15:20:22]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\dma.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -IMiddlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -IDrivers/STM32F4xx_HAL_Driver/Src -IMiddlewares/Third_Party/FreeRTOS/Source -IMiddlewares/Third_Party/FreeRTOS/Source/portable/MemMang -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/Src/dma.o -MMD ./Core/Src/dma.c
+   at unify_builder.Program.compileByMulThread(Int32 thrNum, CmdInfo[] cmds_, List`1 errLogs)
+   at unify_builder.Program.Main(String[] args_)
+---
+In file included from ./Core/APP/car.c:1:
+./Core/APP/car.h:104:26: error: conflicting type qualifiers for 'last_receive_raspi_time'
+  104 | extern volatile uint32_t last_receive_raspi_time;
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~
+In file included from Core/APP/app.h:7,
+                 from Core/Inc/main.h:36,
+                 from Core/Inc/usart.h:29,
+                 from Core/BSP/Emm_V5.h:7,
+                 from Core/BSP/bsp.h:5,
+                 from ./Core/APP/car.h:3:
+Core/APP/task.h:58:17: note: previous declaration of 'last_receive_raspi_time' with type 'uint32_t' {aka 'long unsigned int'}
+   58 | extern uint32_t last_receive_raspi_time;
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~
+./Core/APP/car.c: In function 'initializePIDController':
+./Core/APP/car.c:67:9: warning: implicit declaration of function 'memset' [-Wimplicit-function-declaration]
+   67 |         memset(outer_PID_f->deriv_buf, 0, sizeof(outer_PID_f->deriv_buf));
+      |         ^~~~~~
+./Core/APP/car.c:2:1: note: include '<string.h>' or provide a declaration of 'memset'
+    1 | #include "car.h"
+  +++ |+#include <string.h>
+    2 | ////////car_move_tp的宏定义
+./Core/APP/car.c:67:9: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+   67 |         memset(outer_PID_f->deriv_buf, 0, sizeof(outer_PID_f->deriv_buf));
+      |         ^~~~~~
+./Core/APP/car.c:67:9: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/APP/car.c:88:9: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+   88 |         memset(outer_PID_Y_f->deriv_buf, 0, sizeof(outer_PID_Y_f->deriv_buf));
+      |         ^~~~~~
+./Core/APP/car.c:88:9: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/APP/car.c:109:9: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  109 |         memset(outer_PID_Z_f->deriv_buf, 0, sizeof(outer_PID_Z_f->deriv_buf));
+      |         ^~~~~~
+./Core/APP/car.c:109:9: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/APP/car.c:130:9: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  130 |         memset(outer_PID_omega_f->deriv_buf, 0, sizeof(outer_PID_omega_f->deriv_buf));
+      |         ^~~~~~
+./Core/APP/car.c:130:9: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/APP/car.c:153:9: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  153 |         memset(inner_PID_X->deriv_buf, 0, sizeof(inner_PID_X->deriv_buf));
+      |         ^~~~~~
+./Core/APP/car.c:153:9: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/APP/car.c:174:9: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  174 |         memset(inner_PID_Y->deriv_buf, 0, sizeof(inner_PID_Y->deriv_buf));
+      |         ^~~~~~
+./Core/APP/car.c:174:9: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/APP/car.c:197:9: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  197 |         memset(inner_PID_X_Col->deriv_buf, 0, sizeof(inner_PID_X_Col->deriv_buf));
+      |         ^~~~~~
+./Core/APP/car.c:197:9: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/APP/car.c:218:9: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  218 |         memset(inner_PID_Y_Col->deriv_buf, 0, sizeof(inner_PID_Y_Col->deriv_buf));
+      |         ^~~~~~
+./Core/APP/car.c:218:9: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/APP/car.c: In function 'PIDController_reset':
+./Core/APP/car.c:233:9: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  233 |         memset(self->deriv_buf, 0, sizeof(self->deriv_buf));
+      |         ^~~~~~
+./Core/APP/car.c:233:9: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/APP/car.c: In function 'PID_calc':
+./Core/APP/car.c:566:5: warning: implicit declaration of function 'memmove' [-Wimplicit-function-declaration]
+  566 |     memmove(&PID->deriv_buf[1], PID->deriv_buf, 3 * sizeof(float));
+      |     ^~~~~~~
+./Core/APP/car.c:566:5: note: include '<string.h>' or provide a declaration of 'memmove'
+./Core/APP/car.c:566:5: warning: incompatible implicit declaration of built-in function 'memmove' [-Wbuiltin-declaration-mismatch]
+./Core/APP/car.c:566:5: note: include '<string.h>' or provide a declaration of 'memmove'
+./Core/APP/car.c: In function 'PID_calc_Y':
+./Core/APP/car.c:722:5: warning: incompatible implicit declaration of built-in function 'memmove' [-Wbuiltin-declaration-mismatch]
+  722 |     memmove(&PID->deriv_buf[1], PID->deriv_buf, 3 * sizeof(float));
+      |     ^~~~~~~
+./Core/APP/car.c:722:5: note: include '<string.h>' or provide a declaration of 'memmove'
+./Core/APP/car.c: In function 'PID_calc_z':
+./Core/APP/car.c:915:5: warning: incompatible implicit declaration of built-in function 'memmove' [-Wbuiltin-declaration-mismatch]
+  915 |     memmove(&PID->deriv_buf[1], PID->deriv_buf, 3 * sizeof(float));
+      |     ^~~~~~~
+./Core/APP/car.c:915:5: note: include '<string.h>' or provide a declaration of 'memmove'
+./Core/APP/car.c:827:11: warning: variable 'active_ki' set but not used [-Wunused-but-set-variable]
+  827 |     float active_ki = PID->ki;
+      |           ^~~~~~~~~
+./Core/APP/car.c: In function 'PID_calc_micro':
+./Core/APP/car.c:952:5: warning: incompatible implicit declaration of built-in function 'memmove' [-Wbuiltin-declaration-mismatch]
+  952 |     memmove(&PID->deriv_buf[1], PID->deriv_buf, 3 * sizeof(float));
+      |     ^~~~~~~
+./Core/APP/car.c:952:5: note: include '<string.h>' or provide a declaration of 'memmove'
+./Core/APP/car.c:946:11: warning: unused variable 'abs_error' [-Wunused-variable]
+  946 |     float abs_error = fabsf(error);
+      |           ^~~~~~~~~
+./Core/APP/car.c: In function 'PID_calc_Y_micro':
+./Core/APP/car.c:1029:5: warning: incompatible implicit declaration of built-in function 'memmove' [-Wbuiltin-declaration-mismatch]
+ 1029 |     memmove(&PID->deriv_buf[1], PID->deriv_buf, 3 * sizeof(float));
+      |     ^~~~~~~
+./Core/APP/car.c:1029:5: note: include '<string.h>' or provide a declaration of 'memmove'
+./Core/APP/car.c:1023:11: warning: unused variable 'abs_error' [-Wunused-variable]
+ 1023 |     float abs_error = fabsf(error);
+      |           ^~~~~~~~~
+./Core/APP/car.c: In function 'PID_calc_z_micro':
+./Core/APP/car.c:1133:5: warning: incompatible implicit declaration of built-in function 'memmove' [-Wbuiltin-declaration-mismatch]
+ 1133 |     memmove(&PID->deriv_buf[1], PID->deriv_buf, 3 * sizeof(float));
+      |     ^~~~~~~
+./Core/APP/car.c:1133:5: note: include '<string.h>' or provide a declaration of 'memmove'
+./Core/APP/car.c:1102:11: warning: unused variable 'raw_deriv' [-Wunused-variable]
+ 1102 |     float raw_deriv = (error - PID->prev_error) / dt;
+      |           ^~~~~~~~~
+./Core/APP/car.c: In function 'Move_To_Position_Z':
+./Core/APP/car.c:1155:18: warning: variable 'last_omega' set but not used [-Wunused-but-set-variable]
+ 1155 |     static float last_omega = 0;
+      |                  ^~~~~~~~~~
+./Core/APP/car.c: In function 'Car_Ring':
+./Core/APP/car.c:1668:11: warning: variable 'angle' set but not used [-Wunused-but-set-variable]
+ 1668 |     float angle = (omega - target_omega) * PI / 180.0f;
+      |           ^~~~~
+./Core/APP/car.c:1630:14: warning: unused variable 'start_time' [-Wunused-variable]
+ 1630 |     uint32_t start_time = HAL_GetTick();
+      |              ^~~~~~~~~~
+./Core/APP/car.c:1623:14: warning: unused variable 'timeout' [-Wunused-variable]
+ 1623 |     uint32_t timeout = TIMEOUT; // 假如有外部的输入，那就用外部的
+      |              ^~~~~~~
+./Core/APP/car.c: In function 'CarMoveTo':
+./Core/APP/car.c:2081:23: warning: unused variable 'dynamic_factor' [-Wunused-variable]
+ 2081 |                 float dynamic_factor = 1.0f - 0.6f * (fabs(lossY) / fabs(targetY)); // 动态因子
+      |                       ^~~~~~~~~~~~~~
+./Core/APP/car.c:2109:15: warning: unused variable 'angle_rad' [-Wunused-variable]
+ 2109 |         float angle_rad = omega * PI / 180.0f; // 转换为弧度用于三角函数计算
+      |               ^~~~~~~~~
+./Core/APP/car.c:1996:15: warning: unused variable 'txBuffer' [-Wunused-variable]
+ 1996 |         float txBuffer[6] = {
+      |               ^~~~~~~~
+./Core/APP/car.c:1981:11: warning: unused variable 'stop' [-Wunused-variable]
+ 1981 |     float stop = 0.0f;
+      |           ^~~~
+./Core/APP/car.c: In function 'Move_To_Blog':
+./Core/APP/car.c:2349:11: warning: unused variable 'target_y' [-Wunused-variable]
+ 2349 |     float target_y = raspi_date->ref_y * ky; // 左右距离
+      |           ^~~~~~~~
+./Core/APP/car.c:2348:11: warning: unused variable 'target_x' [-Wunused-variable]
+ 2348 |     float target_x = raspi_date->ref_x * kx; // 前后距离
+      |           ^~~~~~~~
+./Core/APP/car.c: In function 'Move_To_Position_Z':
+./Core/APP/car.c:1189:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1189 | }
+      | ^
+./Core/APP/car.c: In function 'Move_To_Position_X':
+./Core/APP/car.c:1262:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1262 | }
+      | ^
+./Core/APP/car.c: In function 'Move_To_Position_Y':
+./Core/APP/car.c:1331:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1331 | }
+      | ^
+In file included from ./Core/APP/app.h:7,
+                 from ./Core/APP/app.c:1:
+./Core/APP/task.h:58:17: error: conflicting type qualifiers for 'last_receive_raspi_time'
+   58 | extern uint32_t last_receive_raspi_time;
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~
+In file included from ./Core/APP/task.h:3:
+./Core/APP/car.h:104:26: note: previous declaration of 'last_receive_raspi_time' with type 'uint32_t' {aka 'volatile long unsigned int'}
+  104 | extern volatile uint32_t last_receive_raspi_time;
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~
+./Core/APP/app.c: In function 'app_init':
+./Core/APP/app.c:10:5: warning: implicit declaration of function 'initializePIDController' [-Wimplicit-function-declaration]
+   10 |     initializePIDController();
+      |     ^~~~~~~~~~~~~~~~~~~~~~~
+./Core/APP/app.c:11:5: warning: implicit declaration of function 'initializeCar' [-Wimplicit-function-declaration]
+   11 |     initializeCar();
+      |     ^~~~~~~~~~~~~
+In file included from ./Core/APP/task.c:1:
+./Core/APP/task.h:58:17: error: conflicting type qualifiers for 'last_receive_raspi_time'
+   58 | extern uint32_t last_receive_raspi_time;
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~
+In file included from ./Core/APP/task.h:3:
+./Core/APP/car.h:104:26: note: previous declaration of 'last_receive_raspi_time' with type 'uint32_t' {aka 'volatile long unsigned int'}
+  104 | extern volatile uint32_t last_receive_raspi_time;
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~
+./Core/APP/task.c: In function 'Coulor_feedback':
+./Core/APP/task.c:6:16: warning: unused variable 'color_now' [-Wunused-variable]
+    6 |     enum Color color_now = color;
+      |                ^~~~~~~~~
+./Core/APP/task.c: In function 'Send_and_Wait_for_Cmd':
+./Core/APP/task.c:45:14: warning: unused variable 'start_time' [-Wunused-variable]
+   45 |     uint32_t start_time = HAL_GetTick();
+      |              ^~~~~~~~~~
+In file included from Core/APP/app.h:7,
+                 from Core/Inc/main.h:36,
+                 from Core/Inc/usart.h:29,
+                 from ./Core/BSP/Emm_V5.h:7,
+                 from ./Core/BSP/Emm_V5.c:1:
+Core/APP/task.h:58:17: error: conflicting type qualifiers for 'last_receive_raspi_time'
+   58 | extern uint32_t last_receive_raspi_time;
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~
+In file included from Core/APP/task.h:3:
+Core/APP/car.h:104:26: note: previous declaration of 'last_receive_raspi_time' with type 'uint32_t' {aka 'volatile long unsigned int'}
+  104 | extern volatile uint32_t last_receive_raspi_time;
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~
+In file included from Core/APP/app.h:7,
+                 from Core/Inc/main.h:36,
+                 from Core/Inc/usart.h:29,
+                 from ./Core/BSP/Emm_V5.h:7,
+                 from ./Core/BSP/bsp.h:5,
+                 from ./Core/BSP/bsp.c:1:
+Core/APP/task.h:58:17: error: conflicting type qualifiers for 'last_receive_raspi_time'
+   58 | extern uint32_t last_receive_raspi_time;
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~
+In file included from Core/APP/task.h:3:
+Core/APP/car.h:104:26: note: previous declaration of 'last_receive_raspi_time' with type 'uint32_t' {aka 'volatile long unsigned int'}
+  104 | extern volatile uint32_t last_receive_raspi_time;
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~
+./Core/BSP/bsp.c: In function 'SendMultiFloat2Vofa':
+./Core/BSP/bsp.c:16:9: warning: implicit declaration of function 'memcpy' [-Wimplicit-function-declaration]
+   16 |         memcpy(buffer + 4 * i, &values[i], 4);
+      |         ^~~~~~
+./Core/BSP/bsp.c:2:1: note: include '<string.h>' or provide a declaration of 'memcpy'
+    1 | #include "bsp.h"
+  +++ |+#include <string.h>
+    2 | 
+./Core/BSP/bsp.c:16:9: warning: incompatible implicit declaration of built-in function 'memcpy' [-Wbuiltin-declaration-mismatch]
+   16 |         memcpy(buffer + 4 * i, &values[i], 4);
+      |         ^~~~~~
+./Core/BSP/bsp.c:16:9: note: include '<string.h>' or provide a declaration of 'memcpy'
+In file included from Core/APP/app.h:7,
+                 from Core/Inc/main.h:36,
+                 from Core/Inc/dma.h:29,
+                 from ./Core/Src/dma.c:22:
+Core/APP/task.h:58:17: error: conflicting type qualifiers for 'last_receive_raspi_time'
+   58 | extern uint32_t last_receive_raspi_time;
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~
+In file included from Core/APP/task.h:3:
+Core/APP/car.h:104:26: note: previous declaration of 'last_receive_raspi_time' with type 'uint32_t' {aka 'volatile long unsigned int'}
+  104 | extern volatile uint32_t last_receive_raspi_time;
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~
+
+[2025-03-24 15:20:39]	[info] incremental build: 21 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\bsp.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\dma.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\freertos.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\gpio.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_it.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\usart.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS_V2\cmsis_os2.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\croutine.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\event_groups.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\GCC\ARM_CM4F\port.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\MemMang\heap_4.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\queue.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\stream_buffer.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\tasks.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\timers.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.h' has been changed.
+
+[2025-03-24 15:20:57]	[done]
+	build successfully !
+
+[2025-03-24 15:32:55]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-24 15:33:04]	[done]
+	build successfully !
+
+[2025-03-24 15:43:46]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-24 15:43:53]	[done]
+	build successfully !
+
+[2025-03-24 15:51:29]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.c': source file has been changed.
+
+[2025-03-24 15:51:34]	[done]
+	build successfully !
+
+[2025-03-24 16:03:53]	[done]
+	build successfully !
+
+[2025-03-24 16:08:44]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.c': source file has been changed.
+
+[2025-03-24 16:08:47]	[done]
+	build successfully !
+
+[2025-03-24 16:17:08]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-24 16:17:11]	[done]
+	build successfully !
+
+[2025-03-24 16:17:44]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-24 16:17:47]	[done]
+	build successfully !
+
+[2025-03-24 16:19:38]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-24 16:19:41]	[done]
+	build successfully !
+
+[2025-03-24 16:24:12]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.c': source file has been changed.
+
+[2025-03-24 16:24:14]	[done]
+	build successfully !
+
+[2025-03-24 16:42:05]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.c': source file has been changed.
+
+[2025-03-24 16:42:08]	[done]
+	build successfully !
+
+[2025-03-24 16:45:09]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.c': source file has been changed.
+
+[2025-03-24 16:45:12]	[done]
+	build successfully !
+
+[2025-03-24 17:06:13]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-24 17:06:16]	[done]
+	build successfully !
+
+[2025-03-24 17:13:55]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-24 17:13:57]	[done]
+	build successfully !
+
+[2025-03-24 17:15:45]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-24 17:15:48]	[done]
+	build successfully !
+
+[2025-03-24 17:16:20]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-24 17:16:22]	[done]
+	build successfully !
+
+[2025-03-24 17:17:08]	[done]
+	build successfully !
+
+[2025-03-24 17:19:00]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-24 17:19:03]	[done]
+	build successfully !
+
+[2025-03-24 17:20:36]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-24 17:20:37]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -IMiddlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -IDrivers/STM32F4xx_HAL_Driver/Src -IMiddlewares/Third_Party/FreeRTOS/Source -IMiddlewares/Third_Party/FreeRTOS/Source/portable/MemMang -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/APP/car.o -MMD ./Core/APP/car.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/APP/car.c: In function 'initializePIDController':
+./Core/APP/car.c:67:9: warning: implicit declaration of function 'memset' [-Wimplicit-function-declaration]
+   67 |         memset(outer_PID_f->deriv_buf, 0, sizeof(outer_PID_f->deriv_buf));
+      |         ^~~~~~
+./Core/APP/car.c:2:1: note: include '<string.h>' or provide a declaration of 'memset'
+    1 | #include "car.h"
+  +++ |+#include <string.h>
+    2 | ////////car_move_tp的宏定义
+./Core/APP/car.c:67:9: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+   67 |         memset(outer_PID_f->deriv_buf, 0, sizeof(outer_PID_f->deriv_buf));
+      |         ^~~~~~
+./Core/APP/car.c:67:9: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/APP/car.c:88:9: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+   88 |         memset(outer_PID_Y_f->deriv_buf, 0, sizeof(outer_PID_Y_f->deriv_buf));
+      |         ^~~~~~
+./Core/APP/car.c:88:9: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/APP/car.c:109:9: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  109 |         memset(outer_PID_Z_f->deriv_buf, 0, sizeof(outer_PID_Z_f->deriv_buf));
+      |         ^~~~~~
+./Core/APP/car.c:109:9: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/APP/car.c:130:9: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  130 |         memset(outer_PID_omega_f->deriv_buf, 0, sizeof(outer_PID_omega_f->deriv_buf));
+      |         ^~~~~~
+./Core/APP/car.c:130:9: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/APP/car.c:153:9: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  153 |         memset(inner_PID_X->deriv_buf, 0, sizeof(inner_PID_X->deriv_buf));
+      |         ^~~~~~
+./Core/APP/car.c:153:9: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/APP/car.c:174:9: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  174 |         memset(inner_PID_Y->deriv_buf, 0, sizeof(inner_PID_Y->deriv_buf));
+      |         ^~~~~~
+./Core/APP/car.c:174:9: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/APP/car.c:197:9: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  197 |         memset(inner_PID_X_Col->deriv_buf, 0, sizeof(inner_PID_X_Col->deriv_buf));
+      |         ^~~~~~
+./Core/APP/car.c:197:9: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/APP/car.c:218:9: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  218 |         memset(inner_PID_Y_Col->deriv_buf, 0, sizeof(inner_PID_Y_Col->deriv_buf));
+      |         ^~~~~~
+./Core/APP/car.c:218:9: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/APP/car.c: In function 'PIDController_reset':
+./Core/APP/car.c:233:9: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  233 |         memset(self->deriv_buf, 0, sizeof(self->deriv_buf));
+      |         ^~~~~~
+./Core/APP/car.c:233:9: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/APP/car.c: In function 'PID_calc':
+./Core/APP/car.c:566:5: warning: implicit declaration of function 'memmove' [-Wimplicit-function-declaration]
+  566 |     memmove(&PID->deriv_buf[1], PID->deriv_buf, 3 * sizeof(float));
+      |     ^~~~~~~
+./Core/APP/car.c:566:5: note: include '<string.h>' or provide a declaration of 'memmove'
+./Core/APP/car.c:566:5: warning: incompatible implicit declaration of built-in function 'memmove' [-Wbuiltin-declaration-mismatch]
+./Core/APP/car.c:566:5: note: include '<string.h>' or provide a declaration of 'memmove'
+./Core/APP/car.c: In function 'PID_calc_Y':
+./Core/APP/car.c:722:5: warning: incompatible implicit declaration of built-in function 'memmove' [-Wbuiltin-declaration-mismatch]
+  722 |     memmove(&PID->deriv_buf[1], PID->deriv_buf, 3 * sizeof(float));
+      |     ^~~~~~~
+./Core/APP/car.c:722:5: note: include '<string.h>' or provide a declaration of 'memmove'
+./Core/APP/car.c: In function 'PID_calc_z':
+./Core/APP/car.c:915:5: warning: incompatible implicit declaration of built-in function 'memmove' [-Wbuiltin-declaration-mismatch]
+  915 |     memmove(&PID->deriv_buf[1], PID->deriv_buf, 3 * sizeof(float));
+      |     ^~~~~~~
+./Core/APP/car.c:915:5: note: include '<string.h>' or provide a declaration of 'memmove'
+./Core/APP/car.c:827:11: warning: variable 'active_ki' set but not used [-Wunused-but-set-variable]
+  827 |     float active_ki = PID->ki;
+      |           ^~~~~~~~~
+./Core/APP/car.c: In function 'PID_calc_micro':
+./Core/APP/car.c:952:5: warning: incompatible implicit declaration of built-in function 'memmove' [-Wbuiltin-declaration-mismatch]
+  952 |     memmove(&PID->deriv_buf[1], PID->deriv_buf, 3 * sizeof(float));
+      |     ^~~~~~~
+./Core/APP/car.c:952:5: note: include '<string.h>' or provide a declaration of 'memmove'
+./Core/APP/car.c:946:11: warning: unused variable 'abs_error' [-Wunused-variable]
+  946 |     float abs_error = fabsf(error);
+      |           ^~~~~~~~~
+./Core/APP/car.c: In function 'PID_calc_Y_micro':
+./Core/APP/car.c:1029:5: warning: incompatible implicit declaration of built-in function 'memmove' [-Wbuiltin-declaration-mismatch]
+ 1029 |     memmove(&PID->deriv_buf[1], PID->deriv_buf, 3 * sizeof(float));
+      |     ^~~~~~~
+./Core/APP/car.c:1029:5: note: include '<string.h>' or provide a declaration of 'memmove'
+./Core/APP/car.c:1023:11: warning: unused variable 'abs_error' [-Wunused-variable]
+ 1023 |     float abs_error = fabsf(error);
+      |           ^~~~~~~~~
+./Core/APP/car.c: In function 'PID_calc_z_micro':
+./Core/APP/car.c:1133:5: warning: incompatible implicit declaration of built-in function 'memmove' [-Wbuiltin-declaration-mismatch]
+ 1133 |     memmove(&PID->deriv_buf[1], PID->deriv_buf, 3 * sizeof(float));
+      |     ^~~~~~~
+./Core/APP/car.c:1133:5: note: include '<string.h>' or provide a declaration of 'memmove'
+./Core/APP/car.c:1102:11: warning: unused variable 'raw_deriv' [-Wunused-variable]
+ 1102 |     float raw_deriv = (error - PID->prev_error) / dt;
+      |           ^~~~~~~~~
+./Core/APP/car.c: In function 'Move_To_Position_Z':
+./Core/APP/car.c:1155:18: warning: variable 'last_omega' set but not used [-Wunused-but-set-variable]
+ 1155 |     static float last_omega = 0;
+      |                  ^~~~~~~~~~
+./Core/APP/car.c: In function 'Car_Blog':
+./Core/APP/car.c:1556:36: error: 'as' undeclared (first use in this function); did you mean 'abs'?
+ 1556 |     float target_position_x = 0.0f;as
+      |                                    ^~
+      |                                    abs
+./Core/APP/car.c:1556:36: note: each undeclared identifier is reported only once for each function it appears in
+./Core/APP/car.c:1556:38: error: expected ';' before 'float'
+ 1556 |     float target_position_x = 0.0f;as
+      |                                      ^
+      |                                      ;
+ 1557 |     float target_position_y = 0.0f;
+      |     ~~~~~                             
+./Core/APP/car.c:1598:9: error: 'target_position_y' undeclared (first use in this function); did you mean 'target_position_x'?
+ 1598 |         target_position_y = target_position_y_relative;
+      |         ^~~~~~~~~~~~~~~~~
+      |         target_position_x
+./Core/APP/car.c: In function 'Car_Ring':
+./Core/APP/car.c:1678:11: warning: unused variable 'last_ref_y' [-Wunused-variable]
+ 1678 |     float last_ref_y = 0 ;
+      |           ^~~~~~~~~~
+./Core/APP/car.c:1677:11: warning: unused variable 'last_ref_x' [-Wunused-variable]
+ 1677 |     float last_ref_x = 0 ;
+      |           ^~~~~~~~~~
+./Core/APP/car.c:1675:11: warning: variable 'angle' set but not used [-Wunused-but-set-variable]
+ 1675 |     float angle = (omega - target_omega) * PI / 180.0f;
+      |           ^~~~~
+./Core/APP/car.c:1636:14: warning: unused variable 'running_time' [-Wunused-variable]
+ 1636 |     uint32_t running_time = 0;
+      |              ^~~~~~~~~~~~
+./Core/APP/car.c:1630:14: warning: unused variable 'timeout' [-Wunused-variable]
+ 1630 |     uint32_t timeout = TIMEOUT; // 假如有外部的输入，那就用外部的
+      |              ^~~~~~~
+./Core/APP/car.c: In function 'CarMoveTo':
+./Core/APP/car.c:2095:23: warning: unused variable 'dynamic_factor' [-Wunused-variable]
+ 2095 |                 float dynamic_factor = 1.0f - 0.6f * (fabs(lossY) / fabs(targetY)); // 动态因子
+      |                       ^~~~~~~~~~~~~~
+./Core/APP/car.c:2123:15: warning: unused variable 'angle_rad' [-Wunused-variable]
+ 2123 |         float angle_rad = omega * PI / 180.0f; // 转换为弧度用于三角函数计算
+      |               ^~~~~~~~~
+./Core/APP/car.c:2010:15: warning: unused variable 'txBuffer' [-Wunused-variable]
+ 2010 |         float txBuffer[6] = {
+      |               ^~~~~~~~
+./Core/APP/car.c:1995:11: warning: unused variable 'stop' [-Wunused-variable]
+ 1995 |     float stop = 0.0f;
+      |           ^~~~
+./Core/APP/car.c: In function 'Move_To_Blog':
+./Core/APP/car.c:2363:11: warning: unused variable 'target_y' [-Wunused-variable]
+ 2363 |     float target_y = raspi_date->ref_y * ky; // 左右距离
+      |           ^~~~~~~~
+./Core/APP/car.c:2362:11: warning: unused variable 'target_x' [-Wunused-variable]
+ 2362 |     float target_x = raspi_date->ref_x * kx; // 前后距离
+      |           ^~~~~~~~
+./Core/APP/car.c: In function 'Move_To_Position_Z':
+./Core/APP/car.c:1189:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1189 | }
+      | ^
+./Core/APP/car.c: In function 'Move_To_Position_X':
+./Core/APP/car.c:1262:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1262 | }
+      | ^
+./Core/APP/car.c: In function 'Move_To_Position_Y':
+./Core/APP/car.c:1331:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1331 | }
+      | ^
+
+[2025-03-24 17:21:15]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-24 17:21:19]	[done]
+	build successfully !
+
+[2025-03-24 17:44:07]	[info] incremental build: 3 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-24 17:44:11]	[done]
+	build successfully !
+
+[2025-03-24 17:50:57]	[done]
+	build successfully !
+
+[2025-03-24 17:53:41]	[done]
+	build successfully !
+
+[2025-03-24 17:56:28]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-24 17:56:29]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -IMiddlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -IDrivers/STM32F4xx_HAL_Driver/Src -IMiddlewares/Third_Party/FreeRTOS/Source -IMiddlewares/Third_Party/FreeRTOS/Source/portable/MemMang -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/Src/main.o -MMD ./Core/Src/main.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/Src/main.c:106:22: error: conflicting type qualifiers for 'last_receive_raspi_time'
+  106 | atomic_uint_fast32_t last_receive_raspi_time = 0;  // 原子变量，中断中更新
+      |                      ^~~~~~~~~~~~~~~~~~~~~~~
+In file included from Core/APP/app.h:7,
+                 from Core/Inc/main.h:36,
+                 from ./Core/Src/main.c:20:
+Core/APP/task.h:58:26: note: previous declaration of 'last_receive_raspi_time' with type 'uint32_t' {aka 'volatile long unsigned int'}
+   58 | extern volatile uint32_t last_receive_raspi_time;
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~
+./Core/Src/main.c: In function 'main':
+./Core/Src/main.c:182:3: warning: implicit declaration of function 'memset' [-Wimplicit-function-declaration]
+  182 |   memset(rxcmd5_dma, 0, RXCMD5_DMA_SIZE);
+      |   ^~~~~~
+./Core/Src/main.c:33:1: note: include '<string.h>' or provide a declaration of 'memset'
+   32 | #include "stdatomic.h"
+  +++ |+#include <string.h>
+   33 | /* USER CODE END Includes */
+./Core/Src/main.c:182:3: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  182 |   memset(rxcmd5_dma, 0, RXCMD5_DMA_SIZE);
+      |   ^~~~~~
+./Core/Src/main.c:182:3: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/Src/main.c:195:12: warning: unused variable 'test_time' [-Wunused-variable]
+  195 |   uint32_t test_time = HAL_GetTick();
+      |            ^~~~~~~~~
+./Core/Src/main.c: In function 'HAL_UART_RxCpltCallback':
+./Core/Src/main.c:571:5: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  571 |     memset(rxcmd1_dma, 0, RXCMD1_DMA_SIZE);
+      |     ^~~~~~
+./Core/Src/main.c:571:5: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/Src/main.c:612:28: warning: excess elements in array initializer
+  612 |     uint8_t txcmd_33[0] = {0};
+      |                            ^
+./Core/Src/main.c:612:28: note: (near initialization for 'txcmd_33')
+./Core/Src/main.c:626:5: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  626 |     memset(rxcmd5_dma, 0, RXCMD5_DMA_SIZE);
+      |     ^~~~~~
+./Core/Src/main.c:626:5: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/Src/main.c:612:13: warning: unused variable 'txcmd_33' [-Wunused-variable]
+  612 |     uint8_t txcmd_33[0] = {0};
+      |             ^~~~~~~~
+./Core/Src/main.c:752:20: warning: unused variable 'ref_order2_recieved_original' [-Wunused-variable]
+  752 |           uint16_t ref_order2_recieved_original = ref_order2_recieved;
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./Core/Src/main.c:751:20: warning: unused variable 'ref_order1_recieved_original' [-Wunused-variable]
+  751 |           uint16_t ref_order1_recieved_original = ref_order1_recieved;
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./Core/Src/main.c:772:11: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  772 |           memset(rxcmd2, 0, sizeof(rxcmd2));
+      |           ^~~~~~
+./Core/Src/main.c:772:11: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/Src/main.c:796:11: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  796 |           memset(rxcmd2, 0, sizeof(rxcmd2));
+      |           ^~~~~~
+./Core/Src/main.c:796:11: note: include '<string.h>' or provide a declaration of 'memset'
+
+[2025-03-24 18:22:53]	[info] incremental build: 3 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-24 18:23:00]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -IMiddlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -IDrivers/STM32F4xx_HAL_Driver/Src -IMiddlewares/Third_Party/FreeRTOS/Source -IMiddlewares/Third_Party/FreeRTOS/Source/portable/MemMang -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/Src/main.o -MMD ./Core/Src/main.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/Src/main.c:106:22: error: conflicting type qualifiers for 'last_receive_raspi_time'
+  106 | atomic_uint_fast32_t last_receive_raspi_time = 0;  // 原子变量，中断中更新
+      |                      ^~~~~~~~~~~~~~~~~~~~~~~
+In file included from Core/APP/app.h:7,
+                 from Core/Inc/main.h:36,
+                 from ./Core/Src/main.c:20:
+Core/APP/task.h:58:26: note: previous declaration of 'last_receive_raspi_time' with type 'uint32_t' {aka 'volatile long unsigned int'}
+   58 | extern volatile uint32_t last_receive_raspi_time;
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~
+./Core/Src/main.c: In function 'main':
+./Core/Src/main.c:182:3: warning: implicit declaration of function 'memset' [-Wimplicit-function-declaration]
+  182 |   memset(rxcmd5_dma, 0, RXCMD5_DMA_SIZE);
+      |   ^~~~~~
+./Core/Src/main.c:33:1: note: include '<string.h>' or provide a declaration of 'memset'
+   32 | #include "stdatomic.h"
+  +++ |+#include <string.h>
+   33 | /* USER CODE END Includes */
+./Core/Src/main.c:182:3: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  182 |   memset(rxcmd5_dma, 0, RXCMD5_DMA_SIZE);
+      |   ^~~~~~
+./Core/Src/main.c:182:3: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/Src/main.c:195:12: warning: unused variable 'test_time' [-Wunused-variable]
+  195 |   uint32_t test_time = HAL_GetTick();
+      |            ^~~~~~~~~
+./Core/Src/main.c: In function 'HAL_UART_RxCpltCallback':
+./Core/Src/main.c:571:5: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  571 |     memset(rxcmd1_dma, 0, RXCMD1_DMA_SIZE);
+      |     ^~~~~~
+./Core/Src/main.c:571:5: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/Src/main.c:612:28: warning: excess elements in array initializer
+  612 |     uint8_t txcmd_33[0] = {0};
+      |                            ^
+./Core/Src/main.c:612:28: note: (near initialization for 'txcmd_33')
+./Core/Src/main.c:626:5: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  626 |     memset(rxcmd5_dma, 0, RXCMD5_DMA_SIZE);
+      |     ^~~~~~
+./Core/Src/main.c:626:5: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/Src/main.c:612:13: warning: unused variable 'txcmd_33' [-Wunused-variable]
+  612 |     uint8_t txcmd_33[0] = {0};
+      |             ^~~~~~~~
+./Core/Src/main.c:752:20: warning: unused variable 'ref_order2_recieved_original' [-Wunused-variable]
+  752 |           uint16_t ref_order2_recieved_original = ref_order2_recieved;
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./Core/Src/main.c:751:20: warning: unused variable 'ref_order1_recieved_original' [-Wunused-variable]
+  751 |           uint16_t ref_order1_recieved_original = ref_order1_recieved;
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./Core/Src/main.c:772:11: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  772 |           memset(rxcmd2, 0, sizeof(rxcmd2));
+      |           ^~~~~~
+./Core/Src/main.c:772:11: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/Src/main.c:800:11: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  800 |           memset(rxcmd2, 0, sizeof(rxcmd2));
+      |           ^~~~~~
+./Core/Src/main.c:800:11: note: include '<string.h>' or provide a declaration of 'memset'
+
+[2025-03-24 18:23:26]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-24 18:23:28]	compilation failed at : "c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c", exit code: 1
+command: 
+  "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\13.2 Rel1\bin\arm-none-eabi-gcc.exe" -c -xc -mthumb -std=c11 -ICore/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F4xx/Include -IDrivers/CMSIS/Include -ICore/BSP -ICore/APP -ICore/Src -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -IMiddlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -IDrivers/STM32F4xx_HAL_Driver/Src -IMiddlewares/Third_Party/FreeRTOS/Source -IMiddlewares/Third_Party/FreeRTOS/Source/portable/MemMang -DUSE_HAL_DRIVER -DSTM32F407xx -mfloat-abi=softfp -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -Og -Wall -g --specs=nosys.specs --specs=nano.specs -ffunction-sections -fdata-sections -o ./build/Debug/.obj/Core/Src/main.o -MMD ./Core/Src/main.c
+   at unify_builder.Program.Main(String[] args_)
+---
+./Core/Src/main.c:106:10: error: conflicting type qualifiers for 'last_receive_raspi_time'
+  106 | uint32_t last_receive_raspi_time = 0;  // 原子变量，中断中更新
+      |          ^~~~~~~~~~~~~~~~~~~~~~~
+In file included from Core/APP/app.h:7,
+                 from Core/Inc/main.h:36,
+                 from ./Core/Src/main.c:20:
+Core/APP/task.h:58:26: note: previous declaration of 'last_receive_raspi_time' with type 'uint32_t' {aka 'volatile long unsigned int'}
+   58 | extern volatile uint32_t last_receive_raspi_time;
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~
+./Core/Src/main.c: In function 'main':
+./Core/Src/main.c:182:3: warning: implicit declaration of function 'memset' [-Wimplicit-function-declaration]
+  182 |   memset(rxcmd5_dma, 0, RXCMD5_DMA_SIZE);
+      |   ^~~~~~
+./Core/Src/main.c:33:1: note: include '<string.h>' or provide a declaration of 'memset'
+   32 | #include "stdatomic.h"
+  +++ |+#include <string.h>
+   33 | /* USER CODE END Includes */
+./Core/Src/main.c:182:3: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  182 |   memset(rxcmd5_dma, 0, RXCMD5_DMA_SIZE);
+      |   ^~~~~~
+./Core/Src/main.c:182:3: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/Src/main.c:195:12: warning: unused variable 'test_time' [-Wunused-variable]
+  195 |   uint32_t test_time = HAL_GetTick();
+      |            ^~~~~~~~~
+./Core/Src/main.c: In function 'HAL_UART_RxCpltCallback':
+./Core/Src/main.c:571:5: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  571 |     memset(rxcmd1_dma, 0, RXCMD1_DMA_SIZE);
+      |     ^~~~~~
+./Core/Src/main.c:571:5: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/Src/main.c:612:28: warning: excess elements in array initializer
+  612 |     uint8_t txcmd_33[0] = {0};
+      |                            ^
+./Core/Src/main.c:612:28: note: (near initialization for 'txcmd_33')
+./Core/Src/main.c:626:5: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  626 |     memset(rxcmd5_dma, 0, RXCMD5_DMA_SIZE);
+      |     ^~~~~~
+./Core/Src/main.c:626:5: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/Src/main.c:612:13: warning: unused variable 'txcmd_33' [-Wunused-variable]
+  612 |     uint8_t txcmd_33[0] = {0};
+      |             ^~~~~~~~
+./Core/Src/main.c:752:20: warning: unused variable 'ref_order2_recieved_original' [-Wunused-variable]
+  752 |           uint16_t ref_order2_recieved_original = ref_order2_recieved;
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./Core/Src/main.c:751:20: warning: unused variable 'ref_order1_recieved_original' [-Wunused-variable]
+  751 |           uint16_t ref_order1_recieved_original = ref_order1_recieved;
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./Core/Src/main.c:772:11: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  772 |           memset(rxcmd2, 0, sizeof(rxcmd2));
+      |           ^~~~~~
+./Core/Src/main.c:772:11: note: include '<string.h>' or provide a declaration of 'memset'
+./Core/Src/main.c:800:11: warning: incompatible implicit declaration of built-in function 'memset' [-Wbuiltin-declaration-mismatch]
+  800 |           memset(rxcmd2, 0, sizeof(rxcmd2));
+      |           ^~~~~~
+./Core/Src/main.c:800:11: note: include '<string.h>' or provide a declaration of 'memset'
+
+[2025-03-24 18:24:18]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-24 18:24:25]	[done]
+	build successfully !
+
+[2025-03-24 18:31:01]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-24 18:31:06]	[done]
+	build successfully !
+
+[2025-03-24 21:24:43]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+
+[2025-03-24 21:24:45]	[done]
+	build successfully !
+
+[2025-03-24 22:05:44]	[info] incremental build: 21 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\task.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\Emm_V5.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\BSP\bsp.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\dma.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\freertos.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\gpio.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_hal_msp.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\stm32f4xx_it.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\usart.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS_V2\cmsis_os2.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\croutine.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\event_groups.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\GCC\ARM_CM4F\port.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\portable\MemMang\heap_4.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\queue.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\stream_buffer.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\tasks.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Middlewares\Third_Party\FreeRTOS\Source\timers.c': dependence 'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\car.h' has been changed.
+
+[2025-03-24 22:06:27]	[done]
+	build successfully !
+

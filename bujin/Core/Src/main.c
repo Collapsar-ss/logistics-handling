@@ -29,6 +29,7 @@
 #include "bsp.h"
 #include "app.h"
 #include "Emm_V5.h"
+#include "stdatomic.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -101,6 +102,10 @@ float omega = 0;                      // 陀螺仪反馈的角度
 float current_angle_speed = 0;        // 陀螺仪反馈的角速度
 uint32_t last_receive_hwt_time = 0;   // 上一次接收陀螺仪数据的时间
 uint32_t last_reveive_motor_time = 0; // 上一次接收电机数据的时间
+
+volatile uint32_t last_receive_raspi_time = 0;  // 原子变量，中断中更新
+uint32_t running_time = 0;                          // 有效运行时间
+
 
 
 /* USER CODE END PV */
@@ -402,11 +407,11 @@ int main(void)
 
 
    //////////测试精确调整代码
-   HAL_Delay(100);
+   //HAL_Delay(100);
 
 
 
-// Car_Ring(6000);
+//Car_Ring(60000);
 // HAL_Delay(1000);
 
 // uint8_t txbuffer[2] = {0};
@@ -420,26 +425,50 @@ int main(void)
 //       HAL_Delay(100);
 //     }
 
-Stop_or_Precise_to_Plate(1);
+// Stop_or_Precise_to_Plate(1);
 
-Plate_to_Rough(1);
+// Plate_to_Rough(1);
 
-Rough_to_Precise(1);
+// Rough_to_Precise(1);
 
-Stop_or_Precise_to_Plate(2);
+// Stop_or_Precise_to_Plate(2);
 
-Plate_to_Rough(2);
-
-Rough_to_Precise(2);
+// Plate_to_Rough(2);
 
 
 
+Stop_to_Rough(1);
+
+Rough_to_Plate(1);
+
+Plate_to_Precise(1);
+
+Precise_to_Plate(1);
 
 
-  
 
+// Delta_Position_XY delta_position = Coulor_feedback(RED);
+
+
+// Move_To_Position_XYZ(delta_position.delta_position_x, delta_position.delta_position_y, 180, 1000);
+
+
+//Send_and_Wait_for_Cmd(0,0,1,1);
     
 
+// Car_Ring(5000);
+
+// Send_and_Wait_for_Cmd(1,1,2,2);
+
+// Turn_To(270, 1.0, 2500);
+
+
+// Send_and_Wait_for_Cmd(1,2,1,1);
+    
+
+// Car_Blog(5000,0);
+
+// Send_and_Wait_for_Cmd(1,1,2,2);
 
 
 
@@ -756,6 +785,12 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
           raspi_date->ref_z = raspi_date->ref_z - 26946; // 这个修正逻辑可能也是不正确的，取决于你的具体需求。
           raspi_date->taskID = rxcmd2[7];
           raspi_date->taskstate = rxcmd2[8];
+
+          last_receive_raspi_time = HAL_GetTick();
+
+          // ////用于计算超出时间的逻辑
+          // atomic_store(&last_receive_raspi_time, HAL_GetTick());
+
         }
         else
         {

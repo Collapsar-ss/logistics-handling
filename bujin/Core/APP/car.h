@@ -21,6 +21,12 @@ enum Car_Face
   Back = 2 ,
   Right = 3
 };
+
+typedef enum {
+    STATE_NORMAL,    // 正常接收数据状态
+    STATE_TIMEOUT    // 超时状态
+} CommsState;
+////在movexyz函数中，用于检测信号超时的函数
 // PID控制器
 typedef struct {
     float kp;               // 比例系数
@@ -101,6 +107,7 @@ extern PIDController *inner_PID_Y ;
 extern Car_Status * car ;
 extern uint32_t last_reveive_motor_time;
 extern uint32_t last_receive_hwt_time;
+extern volatile uint32_t last_receive_raspi_time;
 
 //**********************************函数声明*******************************************//
 void omega_zero();

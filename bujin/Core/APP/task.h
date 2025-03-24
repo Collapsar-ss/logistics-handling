@@ -55,6 +55,7 @@ enum
 }; 
 
 extern Raspi_Date *raspi_date;
+extern volatile uint32_t last_receive_raspi_time;
 
  Delta_Position_XY Coulor_feedback(enum Color color);
 
@@ -65,6 +66,13 @@ void Send_and_Wait_for_Cmd(uint8_t task_id_send, uint8_t task_state_send, uint8_
 /// @brief 1为从启停区    2为精确从精确调整到板子
 /// @param stop_or_precise /////////////
 //////这个仅仅包含跑图的逻辑，其实就是把位置移动的东西进行了封装
+//////一个套用原来的函数进行颜色之间的位移的函数
+void Move_to_Color(enum Color color , float delta_x, float delta_y, uint32_t TIMEOUT);
+
+
+
+/// @brief 初赛实际会被调用和执行的函数
+/// @param Rounds 
 void Stop_or_Precise_to_Plate(uint8_t Rounds);
 
 void Plate_to_Rough(uint8_t Rounds);
@@ -72,6 +80,22 @@ void Plate_to_Rough(uint8_t Rounds);
 void Rough_to_Precise(uint8_t Rounds);
 
 
+//////////////////决赛执行的函数
 
+void Stop_to_Rough(uint8_t Rounds);
+
+void Rough_to_Plate(uint8_t Rounds);
+
+void Plate_to_Precise(uint8_t Rounds);
+
+void Precise_to_Plate(uint8_t Rounds);
+
+void Precise_to_Stop(uint8_t Rounds);
+
+///决赛测试跑图和校准的函数
+
+void test_function(void);
+
+void test_heart(void);
 
 #endif

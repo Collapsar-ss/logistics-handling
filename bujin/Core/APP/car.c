@@ -1,4 +1,6 @@
 #include "car.h"
+#include <stdatomic.h>
+#include <math.h>
 ////////car_move_tp的宏定义
 // 定义指数非线性控制所需常量
 #define PI 3.14159265358979323846f
@@ -57,7 +59,7 @@ void initializePIDController(void)
     {
         outer_PID_f->kp = 12.0f / 10.345f;         // 原值: 0.4f  50
         outer_PID_f->ki = 1.2f / 10.345f;          // 原值: 0.0f
-        outer_PID_f->kd = 1.2f * 4.0f / 10.345f;          // 原值: 0.2f
+        outer_PID_f->kd = 1.2f * 4.0f / 10.345f;   // 原值: 0.2f
         outer_PID_f->dt = 0.05f;                   // dt 不需要调整
         outer_PID_f->integral = 0.0f;              // 积分项初始值
         outer_PID_f->prev_error = 0.0f;            // 上一次误差初始值
@@ -78,7 +80,7 @@ void initializePIDController(void)
     {
         outer_PID_Y_f->kp = 18.0f / 10.345f;         // 原值: 0.4f    75
         outer_PID_Y_f->ki = 1.8f / 10.345f;          // 原值: 0.0f
-        outer_PID_Y_f->kd = 1.8f * 4.0f / 10.345f;          // 原值: 0.2f
+        outer_PID_Y_f->kd = 1.8f * 4.0f / 10.345f;   // 原值: 0.2f
         outer_PID_Y_f->dt = 0.05f;                   // dt 不需要调整
         outer_PID_Y_f->integral = 0.0f;              // 积分项初始值
         outer_PID_Y_f->prev_error = 0.0f;            // 上一次误差初始值
@@ -97,7 +99,7 @@ void initializePIDController(void)
     outer_PID_Z_f = (PIDController *)malloc(sizeof(PIDController));
     if (outer_PID_Z_f != NULL)
     {
-        outer_PID_Z_f->kp = 40.0f / 10.345f;       // 原值: 0.0038f
+        outer_PID_Z_f->kp = 40.0f / 10.345f;         // 原值: 0.0038f
         outer_PID_Z_f->ki = 4.0f / 10.345f;          // 原值: 0.0f
         outer_PID_Z_f->kd = 12.0f / 10.345f;         // 原值: 0.02f
         outer_PID_Z_f->dt = 0.05f;                   // dt 不需要调整
@@ -345,6 +347,7 @@ void From_Motor_to_Car_Status(void)
     {
         car->car_face = Right;
     }
+
     car->current_Vel1 = motor1_status->current_speed;
     car->current_Vel2 = motor2_status->current_speed;
     car->current_Vel3 = motor3_status->current_speed;
@@ -952,18 +955,14 @@ float PID_calc_micro(float error_position, PIDController *PID)
     memmove(&PID->deriv_buf[1], PID->deriv_buf, 3 * sizeof(float));
     PID->deriv_buf[0] = filtered_deriv;
 
-    
-
     //===== 输出合成（使用已声明的comp_term） =====//
-    float output = (PID->kp ) * error + (PID->kd ) * filtered_deriv ;
-
-    
+    float output = (PID->kp) * error + (PID->kd) * filtered_deriv;
 
     ////之后积分项目进行更新的时候，需要把后面的积分项目清除
 
     //===== 条件积分模块 =====//
-    if(fabs(error) < 2.0f)                     // 直接按照积分模块去那啥咯
-    {                                            // 仅在误差<目标值的5%时激活
+    if (fabs(error) < 2.0f)                         // 直接按照积分模块去那啥咯
+    {                                               // 仅在误差<目标值的5%时激活
         PID->integral += error * PID->dt * PID->ki; // Ki=0.3
 
         // 积分限幅（限制在最大输出的10%）
@@ -978,7 +977,7 @@ float PID_calc_micro(float error_position, PIDController *PID)
 
     PID->integral += error * PID->dt * PID->ki;
 
-    if(  error * PID->prev_error < 0.0f )
+    if (error * PID->prev_error < 0.0f)
     {
         PID->integral = 0.0f; // 快速释放历史积分
     }
@@ -1033,18 +1032,14 @@ float PID_calc_Y_micro(float error_position, PIDController *PID)
     memmove(&PID->deriv_buf[1], PID->deriv_buf, 3 * sizeof(float));
     PID->deriv_buf[0] = filtered_deriv;
 
-  
-
     //===== 输出合成（使用已声明的comp_term） =====//
-    float output = (PID->kp ) * error + (PID->kd ) * filtered_deriv ; // 此处可正常访问
-
-    
+    float output = (PID->kp) * error + (PID->kd) * filtered_deriv; // 此处可正常访问
 
     // 之后积分项目进行更新的时候，需要别的那啥
 
     //===== 条件积分模块 =====//
-    if (fabsf(error) < 2.5f)                     // 直接按照积分模块去那啥咯
-    {                                            // 仅在误差<目标值的5%时激活
+    if (fabsf(error) < 2.5f) // 直接按照积分模块去那啥咯
+    {                        // 仅在误差<目标值的5%时激活
         PID->integral += error * PID->dt * PID->ki;
 
         // 积分限幅（限制在最大输出的10%）
@@ -1060,8 +1055,7 @@ float PID_calc_Y_micro(float error_position, PIDController *PID)
 
     PID->integral = fmaxf(fminf(PID->integral, PID->max_output), -PID->max_output);
 
-
-    if(  error * PID->prev_error < 0.0f )
+    if (error * PID->prev_error < 0.0f)
     {
         PID->integral = 0.0f; // 快速释放历史积分
     }
@@ -1075,8 +1069,6 @@ float PID_calc_Y_micro(float error_position, PIDController *PID)
     // output = 0.6f * output + 0.4f * PID->last_output; // 调整惯性系数
 
     PID->last_output = output;
-
-    
 
     PID->prev_error = error;
     return output;
@@ -1108,8 +1100,6 @@ float PID_calc_z_micro(float target_position, float init_omega, PIDController *P
 
     // 自己加上的
 
-
-
     /******************** 图像特征优化区 ▼▼▼ ​********************/
     // ▲ V段优化：抑制初始速度衰减
     float raw_deriv = (error - PID->prev_error) / dt;
@@ -1118,8 +1108,8 @@ float PID_calc_z_micro(float target_position, float init_omega, PIDController *P
     float filtered_deriv = 0.032f * ((error - PID->prev_error) / dt) + 0.198f * PID->deriv_buf[0] + 0.468f * PID->deriv_buf[1] + 0.198f * PID->deriv_buf[2] + 0.032f * PID->deriv_buf[3];
     filtered_deriv = 0.65f * decay_factor * (0.68f * filtered_deriv + 0.32f * PID->prev_filtered);
 
-    if (fabsf(error) < 2.5f)                     // 直接按照积分模块去那啥咯
-    {                                            // 仅在误差<目标值的5%时激活
+    if (fabsf(error) < 2.5f) // 直接按照积分模块去那啥咯
+    {                        // 仅在误差<目标值的5%时激活
         PID->integral += error * PID->dt * PID->ki;
 
         // 积分限幅（限制在最大输出的10%）
@@ -1130,12 +1120,12 @@ float PID_calc_z_micro(float target_position, float init_omega, PIDController *P
     {
         PID->integral *= 0.5f; // 快速释放历史积分
     }
-   
+
     //  ==== 积分项更新 ====
     PID->integral += PID->ki * error * dt;
     PID->integral = fmaxf(fminf(PID->integral, PID->max_output), -PID->max_output);
 
-    if(  error * PID->prev_error < 0.0f )
+    if (error * PID->prev_error < 0.0f)
     {
         PID->integral = 0.0f; // 快速释放历史积分
     }
@@ -1517,10 +1507,8 @@ void Turn_To(float target_omega, float angle_error_limit, uint32_t TIMEOUT)
 {
     Reset_Car_Status();
     float init_omega = omega;
-   
-    Move_TransfromZ(target_omega - init_omega);
-       
 
+    Move_TransfromZ(target_omega - init_omega);
 
     static uint8_t stability_counter = 0;
     uint8_t stability_counter_threshold = 5;
@@ -1565,6 +1553,7 @@ void Car_Blog(uint32_t TIMEOUT, int8_t height)
     // 这个前面给的是相对的
     // 还有就是在精确的对准的时候，会有两个角度和高度
     // 所以会需要对应不同的k的数值
+    Update_Car_Status(5);
     float target_position_x = 0.0f;
     float target_position_y = 0.0f;
     float target_omega = 0.0f;
@@ -1579,7 +1568,7 @@ void Car_Blog(uint32_t TIMEOUT, int8_t height)
     float pixel_y = raspi_date->ref_y; ////0.1228f
     float pixel_to_x = 0.4f;
     float pixel_to_y = 0.4f; // 取物块时候的参数
-    ///这个比例实际上是受到x方向是否有位移影响的，假设x方向有那啥，就会动的少一些，否则会多一些
+    /// 这个比例实际上是受到x方向是否有位移影响的，假设x方向有那啥，就会动的少一些，否则会多一些
     float target_position_x_relative = 0.0f;
     float target_position_y_relative = 0.0f;
     if (height == 0)
@@ -1590,7 +1579,7 @@ void Car_Blog(uint32_t TIMEOUT, int8_t height)
         target_position_y_relative = (pixel_y - raspi_date->vision_current_position_y[0]) * pixel_to_y;
     }
     else if (height == 1)
-    {///////////////粗调高度
+    { ///////////////粗调高度
         pixel_to_x = 0.83f;
         pixel_to_y = 0.81f; // 抓取抬升高度
         ////这个y的比例实际上测出来，0.79是最精确的，但是最终因为还需要有x方向的移动，所以需要稍微调大一些
@@ -1600,7 +1589,9 @@ void Car_Blog(uint32_t TIMEOUT, int8_t height)
 
     /// 换算到绝对坐标系并且交给movexyz函数执行
     /// 但是有一个问题，就是误差范围限制，可能需要作为参数输入
-    switch ( car->car_face)
+
+    /////还有一个可能的逻辑问题，就是假设是那一个角度
+    switch (car->car_face)
     {
     case Forward:
         target_omega = 0.0f;
@@ -1632,7 +1623,7 @@ void Car_Blog(uint32_t TIMEOUT, int8_t height)
     Move_To_Position_XYZ(target_position_x, target_position_y, target_omega, TIMEOUT);
 }
 
-void Car_Ring( uint32_t TIMEOUT)
+void Car_Ring(uint32_t TIMEOUT)
 {
     int16_t K = 1;              // 一个用于速度调整的参数
     uint32_t timeout = TIMEOUT; // 假如有外部的输入，那就用外部的
@@ -1641,15 +1632,21 @@ void Car_Ring( uint32_t TIMEOUT)
     static uint8_t stability_counter = 0;
     // stability_counter = 0;   //每次进入之前重置也是可以的
     uint8_t stability_counter_threshold = 5;
+
+    uint32_t running_time = 0;
     uint32_t start_time = HAL_GetTick();
+    uint32_t last_receive_time = 0;
+    volatile CommsState comms_state = STATE_NORMAL; // 初始状态为正常
+    uint32_t last_valid_time = 0;
+    uint32_t current_time = HAL_GetTick();
+    uint32_t last_receive = last_receive_raspi_time; // 读取最新时间戳
 
     float pixel_x = raspi_date->ref_x;
     float pixel_y = raspi_date->ref_y; ////0.1228f
 
-    float target_position_x_relative = (pixel_x - raspi_date->vision_current_position_x[2]) ;
-    float target_position_y_relative = (pixel_y - raspi_date->vision_current_position_y[2]) ;
+    float target_position_x_relative = (pixel_x - raspi_date->vision_current_position_x[2]);
+    float target_position_y_relative = (pixel_y - raspi_date->vision_current_position_y[2]);
 
-    
     float target_omega = 0.0f;
 
     // Z轴角度控制
@@ -1680,9 +1677,7 @@ void Car_Ring( uint32_t TIMEOUT)
         target_omega = 0.0f;
         break;
     }
-    float angle = (omega-target_omega) * PI / 180.0f;
-
-    
+    float angle = (omega - target_omega) * PI / 180.0f;
 
     Reset_Car_Status();
 
@@ -1692,124 +1687,138 @@ void Car_Ring( uint32_t TIMEOUT)
 
     while (1)
     {
-        while (1)
-        {
-            if (fabs(raspi_date->ref_x) > 1.0f && fabs(raspi_date->ref_y) > 1.0f)
-            {
-                break;
-            }
-        }
-        pixel_x = raspi_date->ref_x;
-        pixel_y = raspi_date->ref_y; ////0.1228f
 
-        target_position_x_relative = (pixel_x - raspi_date->vision_current_position_x[2]) ;
-        target_position_y_relative = (pixel_y - raspi_date->vision_current_position_y[2]) ;
+        current_time = HAL_GetTick();
+        last_receive = last_receive_raspi_time; // 读取最新时间戳
+
+        // ========================= [状态机处理超时] =========================
+        switch (comms_state)
+        {
+        case STATE_NORMAL:
+            if (current_time - last_receive > 300)
+            {
+                comms_state = STATE_TIMEOUT;
+                Car_Stop(1);
+                last_valid_time = 0; // 停止累计
+            }
+            else
+            {
+                // 基于数据接收时间戳累计（而非主循环时间）
+                if (last_valid_time != 0)
+                {
+                    running_time += (current_time - last_receive); // 重点修改
+                }
+                last_valid_time = last_receive; // 重点修改
+            }
+            break;
+
+        case STATE_TIMEOUT:
+            if (current_time - last_receive < 300)
+            {
+                comms_state = STATE_NORMAL;
+                last_valid_time = last_receive; // 从数据恢复时刻开始累计
+            }
+            break;
+        }
 
         
 
-        if (fabs(target_position_x_relative) < 0.8f && fabs(target_position_y_relative) < 0.8f && fabs(target_omega - omega) < 2.0f)
+        /////超时退出
+
+        if (running_time > TIMEOUT)
         {
-            // 使用静态计数器记录连续满足条件的次数
-            stability_counter++;
-
-            // 当连续满足精度要求的次数达到阈值后，才认为真正到达目标位置
-            if (stability_counter >= stability_counter_threshold) // 假设连续10次检测都满足条件
-            {
-
-                Car_Stop(0);
-                break;
-            }
-        }
-        else
-        {
-            // 一旦不满足条件，立即重置计数器
-            stability_counter = 0;
-        }
-
-        if (HAL_GetTick() - start_time >= TIMEOUT)
-        {
-
             Car_Stop(0);
             break;
         }
 
-        angle = (omega-target_omega) * PI / 180.0f;
+        // ========================= [非阻塞数据有效性检测] =========================
+        if (fabs(raspi_date->ref_x) < 0.1f || fabs(raspi_date->ref_y) < 0.1f)
+        {
+            continue; // 跳过无效数据
+        }
 
-        
+        /////只有在正常数据情况下才执行代码
 
-        
+        if (comms_state == STATE_NORMAL)
+        {
 
-        /// 需要注意，这里输入的应该是error，所以应该在那个输入的时候，就进行那啥
+            pixel_x = raspi_date->ref_x;
+            pixel_y = raspi_date->ref_y; ////0.1228f
 
-        Vx = PID_calc_micro(target_position_x_relative, outer_PID_f);
+            target_position_x_relative = (pixel_x - raspi_date->vision_current_position_x[2]);
+            target_position_y_relative = (pixel_y - raspi_date->vision_current_position_y[2]);
 
-        // int16_t ref_Y = (int16_t)(packet_2->ref_y);
-        //  Vy = (int16_t)(outer_PID_Y((float)ref_Y));
-        // 这里暂时修改一下，要用omega的参数来实现校准
+            if (fabs(target_position_x_relative) < 0.8f && fabs(target_position_y_relative) < 0.8f && fabs(target_omega - omega) < 2.0f)
+            {
+                // 使用静态计数器记录连续满足条件的次数
+                stability_counter++;
 
-        Vy = PID_calc_Y_micro(target_position_y_relative, outer_PID_Y_f);
+                // 当连续满足精度要求的次数达到阈值后，才认为真正到达目标位置
+                if (stability_counter >= stability_counter_threshold) // 假设连续10次检测都满足条件
+                {
 
-        /// 这个角度是负数的需要时刻铭记
-        W = PID_calc_z_micro(target_omega, init_omega, outer_PID_Z_f);
+                    Car_Stop(0);
+                    break;
+                }
+            }
+            else
+            {
+                // 一旦不满足条件，立即重置计数器
+                stability_counter = 0;
+            }
 
-        // 麦轮运动学解算
-        float Car_H = 1.67f;
-        float Car_W = 2.38f;
-        float Vel1 = (K * (-W * (Car_H / 2 + Car_W / 2))) + K * Vx - K * Vy;
-        float Vel2 = (K * (+W * (Car_H / 2 + Car_W / 2))) + K * Vx + K * Vy;
-        float Vel3 = (K * (-W * (Car_H / 2 + Car_W / 2))) + K * Vx + K * Vy;
-        float Vel4 = (K * (+W * (Car_H / 2 + Car_W / 2))) + K * Vx - K * Vy;
+            angle = (omega - target_omega) * PI / 180.0f;
 
-        uint8_t acc = 10;
-        bool snF = 1;
-        uint32_t delay_ms = 5;
+            /// 需要注意，这里输入的应该是error，所以应该在那个输入的时候，就进行那啥
 
-        Emm_V5_Send_Four_Vel_Control(Vel1, Vel2, Vel3, Vel4, acc, snF, delay_ms);
+            Vx = PID_calc_micro(target_position_x_relative, outer_PID_f);
 
-        /// 以下是调试用代码
+            // int16_t ref_Y = (int16_t)(packet_2->ref_y);
+            //  Vy = (int16_t)(outer_PID_Y((float)ref_Y));
+            // 这里暂时修改一下，要用omega的参数来实现校准
 
-        float txBuffer_35_x[10] = {0};
-        // 计算出来的位移差值
-        txBuffer_35_x[0] = target_position_x_relative;
+            Vy = PID_calc_Y_micro(target_position_y_relative, outer_PID_Y_f);
 
-        txBuffer_35_x[1] = target_position_y_relative;
-        // 角度差值
-        txBuffer_35_x[2] = target_omega - omega;
+            /// 这个角度是负数的需要时刻铭记
+            W = PID_calc_z_micro(target_omega, init_omega, outer_PID_Z_f);
 
-        txBuffer_35_x[3] = W;
+            // 麦轮运动学解算
+            float Car_H = 1.67f;
+            float Car_W = 2.38f;
+            float Vel1 = (K * (-W * (Car_H / 2 + Car_W / 2))) + K * Vx - K * Vy;
+            float Vel2 = (K * (+W * (Car_H / 2 + Car_W / 2))) + K * Vx + K * Vy;
+            float Vel3 = (K * (-W * (Car_H / 2 + Car_W / 2))) + K * Vx + K * Vy;
+            float Vel4 = (K * (+W * (Car_H / 2 + Car_W / 2))) + K * Vx - K * Vy;
 
-        txBuffer_35_x[4] = Vx;
+            uint8_t acc = 10;
+            bool snF = 1;
+            uint32_t delay_ms = 5;
 
-        txBuffer_35_x[5] = Vy;
-        txBuffer_35_x[6] = raspi_date->ref_x;
-        txBuffer_35_x[7] = raspi_date->ref_y;
+            Emm_V5_Send_Four_Vel_Control(Vel1, Vel2, Vel3, Vel4, acc, snF, delay_ms);
 
-        txBuffer_35_x[8] = raspi_date->vision_current_position_x[2] ;
-        txBuffer_35_x[9] = raspi_date->vision_current_position_y[2] ;
+            /// 以下是调试用代码
 
-       
-        // txBuffer_35_x[10] = car->target_map_Vy;
-        // txBuffer_35_x[11] = car->current_car_Vy;
+            float txBuffer_35_x[10] = {0};
+            // 计算出来的位移差值
+            txBuffer_35_x[0] = target_position_x_relative;
 
-        // txBuffer_35_x[12] = car->delta_car_position_x;
-        // txBuffer_35_x[13] = car->delta_car_position_y;
+            txBuffer_35_x[1] = target_position_y_relative;
+            // 角度差值
+            txBuffer_35_x[2] = target_omega - omega;
 
-        // txBuffer_35_x[14] = car->current_Vel1;
-        // txBuffer_35_x[15] = car->current_Vel2;
-        // txBuffer_35_x[16] = car->current_Vel3;
-        // txBuffer_35_x[17] = car->current_Vel4;
+            txBuffer_35_x[3] = W;
 
-        // txBuffer_35_x[18] = motor1_status->distance_traveled;
-        // txBuffer_35_x[19] = motor2_status->distance_traveled;
-        // txBuffer_35_x[20] = motor3_status->distance_traveled;
-        // txBuffer_35_x[21] = motor4_status->distance_traveled;
-        // txBuffer_35_x[22] = motor1_status->real_angle;
+            txBuffer_35_x[4] = Vx;
 
-        // txBuffer_35_x[23] = inner_PID_X->dt;
-        // txBuffer_35_x[24] = car->target_car_Vx;
-        // txBuffer_35_x[25] = car->target_car_Vy;
+            txBuffer_35_x[5] = Vy;
+            txBuffer_35_x[6] = raspi_date->ref_x;
+            txBuffer_35_x[7] = raspi_date->ref_y;
 
-        SendMultiFloat2Vofa(txBuffer_35_x, 10);
+            txBuffer_35_x[8] = raspi_date->vision_current_position_x[2];
+            txBuffer_35_x[9] = raspi_date->vision_current_position_y[2];
+
+            SendMultiFloat2Vofa(txBuffer_35_x, 10);
+        }
     }
 
     stability_counter = 0;
@@ -2124,7 +2133,7 @@ void CarMoveTo(float x, float y, float angle, uint32_t TIMEOUT)
         Publish_motor_speed();
 
         // 控制周期
-         HAL_Delay(50);
+        HAL_Delay(50);
     }
     // 用于检测到位的计数需要清零
     stability_counter = 0;
