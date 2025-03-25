@@ -32313,3 +32313,28 @@ These source files will be recompiled
 [2025-03-24 22:06:27]	[done]
 	build successfully !
 
+[2025-03-25 21:23:56]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\Src\main.c': source file has been changed.
+
+[2025-03-25 21:24:04]	[done]
+	build successfully !
+
+[2025-03-25 21:30:01]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2025-03-25 21:30:49]	[done]
+	build successfully !
+
+[2025-03-25 21:39:03]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\liyiqun\Desktop\logistics-handling\bujin\Core\APP\app.c': source file has been changed.
+
+[2025-03-25 21:39:09]	[done]
+	build successfully !
+

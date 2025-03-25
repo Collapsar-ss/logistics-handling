@@ -425,25 +425,26 @@ int main(void)
 //       HAL_Delay(100);
 //     }
 
-// Stop_or_Precise_to_Plate(1);
+Stop_or_Precise_to_Plate(1);
 
-// Plate_to_Rough(1);
+Plate_to_Rough(1);
 
-// Rough_to_Precise(1);
+Rough_to_Precise(1);
 
-// Stop_or_Precise_to_Plate(2);
+Stop_or_Precise_to_Plate(2);
 
-// Plate_to_Rough(2);
+Plate_to_Rough(2);
 
 
 
-Stop_to_Rough(1);
 
-Rough_to_Plate(1);
+// Stop_to_Rough(1);
 
-Plate_to_Precise(1);
+// Rough_to_Plate(1);
 
-Precise_to_Plate(1);
+// Plate_to_Precise(1);
+
+// Precise_to_Plate(1);
 
 
 
