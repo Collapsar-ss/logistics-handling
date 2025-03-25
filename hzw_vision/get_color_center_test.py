@@ -13,7 +13,7 @@ def test_get_color_center():
         
         while True:
             # 测试 get_color_center 功能
-            result = camera.get_color_center(2, duration=0.06,MIN_AREA=13000,MAX_AREA=24000)#39000-65000
+            result = camera.get_color_center(1, duration=0.06,MIN_AREA=10000,MAX_AREA=69000)#39000-65000
             
             # 打印返回结果
             print(f"结果: {result}")

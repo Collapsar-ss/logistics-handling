@@ -16,7 +16,7 @@ def main():
 
     # 创建摄像头对象
     try:
-        cap = cv2.VideoCapture(2,cv2.CAP_V4L2) 
+        cap = cv2.VideoCapture(0,cv2.CAP_V4L2) 
         if not cap.isOpened():
             raise ValueError("camera not open")
         cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc('M', 'J', 'P', 'G')) 
