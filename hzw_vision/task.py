@@ -1,25 +1,17 @@
 from Uart import Uart
 from Cameracontrol import Cameracontrol
 from Servocontrol import Servocontrol
+from TaskReceiver import TaskReceiver
 import time
 
 
-#初始化通信与机械臂
-order = None
-# color_id = None
-stm_serial = Uart('/dev/ttyAMA0',115200)
-screen_serial = Uart('/dev/ttyAMA2',9600)
-servocontrol = Servocontrol()
-Qr_cam = Cameracontrol(1)
-color_cam = Cameracontrol(0)
-#开启接收线程
-stm_serial.start_receive_stm32()
-global color_id
+
 #获取二维码
 def get_order():
     global color_id
     servocontrol.initialize_arm()
-    order = Qr_cam.get_Qr()
+    order = Qr_cam.get_Qr()#字符串
+    print(f"当前任务: {order}")
     # order="123+321"
     #发送二维码到屏幕
     screen_serial.send_order2screen(order)
@@ -29,6 +21,25 @@ def get_order():
     digits = [int(char) for char in order if char.isdigit()]
     color_id = [digits[i:i + 3] for i in range(0, len(digits), 3)]
 
+#wifi接收任务
+def wifi_receive():
+    global color_id
+    wifi_receiver.start()
+    
+    try:
+        while True:
+            order = wifi_receiver.get_latest_task()
+            if order:
+                digits = [int(char) for char in order if char.isdigit()]
+                color_id = [digits[i:i + 3] for i in range(0, len(digits), 3)]
+                print(f"当前任务: {order}")
+                wifi_receiver.stop()
+                break
+            time.sleep(1)
+    except KeyboardInterrupt:
+        print("程序被用户中断")
+    finally:
+        wifi_receiver.stop()
 #移动到转盘    
 def move_to_turn_plate(round):
     global color_id
@@ -225,6 +236,7 @@ def task_over():
     global color_id
     servocontrol.task_over()
 
+
 def move_to_zancun(round):
     global color_id
     servocontrol.turn_storage(color_id[round-1][0])
@@ -316,21 +328,44 @@ def move_to_plate(round):
                 break
     servocontrol.initialize_arm()
 
-#初赛
-# get_order()
-# move_to_turn_plate(1)
-# move_to_rough(1)
-# move_to_fine(1)
-# move_to_turn_plate(2)
-# move_to_rough(2)
-# move_to_fine(2)
-# task_over()
 
-#决赛
-#需要测量转盘抓取高度的色环面积和半径
+#***********************初始化***********************
+#初始化通信与机械臂
+order = None
+#初始化stm32串口
+stm_serial = Uart('/dev/ttyAMA0',115200)
+#初始化屏幕串口
+screen_serial = Uart('/dev/ttyAMA2',9600)
+#初始化机械臂
+servocontrol = Servocontrol()
+#初始化二维码摄像头
+Qr_cam = Cameracontrol(1)
+#初始化色块摄像头
+color_cam = Cameracontrol(0)
+#开启stm32接收线程
+stm_serial.start_receive_stm32()
+global color_id
+#初始化wifi接收
+# wifi_receiver = TaskReceiver()
+
+
+
+#***********************初赛***********************
+
 get_order()
-move_to_zancun(1)
-move_to_plate(1)
-move_to_zancun(2)
-move_to_plate(2)
+move_to_turn_plate(1)
+move_to_rough(1)
+move_to_fine(1)
+move_to_turn_plate(2)
+move_to_rough(2)
+move_to_fine(2)
 task_over()
+
+#***********************模拟决赛***********************
+#需要测量转盘抓取高度的色环面积和半径
+# get_order()
+# move_to_zancun(1)
+# move_to_plate(1)
+# move_to_zancun(2)
+# move_to_plate(2)
+# task_over()
