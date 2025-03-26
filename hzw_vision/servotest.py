@@ -14,7 +14,7 @@ servo = Servocontrol()
 # servo.FilterServo(2,2048,3400,200) 
 
 # time.sleep(0.1)
-servo.turn_storage(1)
+# servo.turn_storage(1)
 # servo.FilterServo(2,5260,3400,0)
 # time.sleep(1)
 # servo.task_over()

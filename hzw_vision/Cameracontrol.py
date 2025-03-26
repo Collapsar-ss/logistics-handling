@@ -981,7 +981,12 @@ class Cameracontrol:
             3: "blue"
         }
         
-        color_id, target_coords, found_flag, still_flag = self.get_closer_to_car_center(duration, still_threshold, MIN_AREA, MAX_AREA,"single")
+        detected_color_id, target_coords, found_flag, still_flag = self.get_closer_to_car_center(duration, still_threshold, MIN_AREA, MAX_AREA,"single")
+        
+        # 检查检测到的颜色是否与目标颜色一致
+        if found_flag and detected_color_id != color_id:
+            print(f"检测到颜色ID为{detected_color_id}的色块，但目标颜色ID为{color_id}")
+            return None, 0, still_flag
         
         if not found_flag:
             print(f"未检测到颜色ID为{color_id}的色块")
@@ -990,7 +995,10 @@ class Cameracontrol:
             print("物料在动，无法精调")
             return None, 0, still_flag
         
-
+        if target_coords is None or len(target_coords) < 2:
+            print("目标坐标无效")
+            return None, 0, still_flag
+        
         # 获取当前帧
         ret, frame = self.cap.read()
         if not ret or frame is None:

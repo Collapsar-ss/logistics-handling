@@ -87,15 +87,27 @@ def map_run_test():
                 stm_serial.send_cmd(coord[0],coord[1],0,1,1)
                 break
 
+#精调测试，给底盘测试机械中心
 def precise_test():
     global color_id
-    servocontrol.detect_ring_HIGH_from_store()
+    servocontrol.detect_ring_LOW_from_store()
     while(True):
         ring_coord,found_flag = color_cam.get_precise_color_ring_center(1,7500,60000,72,110)
         if(found_flag):
-            if(stm_serial.taskid==1 and stm_serial.state==0):
-                stm_serial.send_cmd(ring_coord[0],ring_coord[1],0,1,1)
-                break
+            stm_serial.send_cmd(ring_coord[0],ring_coord[1],0,1,1)#0.
+            print(1)
+        if stm_serial.taskid == 1 and stm_serial.state == 1:
+            servocontrol.put_from_LOW_to_ground()
+
+#粗调测试，给底盘调整blog函数
+def rough_test():
+    global color_id
+    servocontrol.detect_ring_HIGH_from_store()
+    while(True):
+        ring_coord,found_flag = color_cam.get_precise_color_ring_center(1,3000,35000,40,70)
+        if(found_flag):
+            stm_serial.send_cmd(ring_coord[0],ring_coord[1],0,1,1)#0.
+
 
 #***********************初始化***********************
 #初始化通信与机械臂
@@ -118,7 +130,11 @@ global color_id
 
 
 
-
 #************************test**********
+
+#跑图
 # map_run_test()
-precise_test()
+#精调测试
+# precise_test()
+#粗调测试
+rough_test()

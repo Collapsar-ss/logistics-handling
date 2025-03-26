@@ -138,17 +138,17 @@ class TaskReceiver:
         print("任务接收服务器已停止")
 
 # 使用示例
-if __name__ == "__main__":
-    receiver = TaskReceiver()
-    receiver.start()
+# if __name__ == "__main__":
+#     receiver = TaskReceiver()
+#     receiver.start()
     
-    try:
-        while True:
-            task = receiver.get_latest_task()
-            if task:
-                print(f"当前任务: {task}")
-            time.sleep(1)
-    except KeyboardInterrupt:
-        print("程序被用户中断")
-    finally:
-        receiver.stop()
+#     try:
+#         while True:
+#             task = receiver.get_latest_task()
+#             if task:
+#                 print(f"当前任务: {task}")
+#             time.sleep(1)
+#     except KeyboardInterrupt:
+#         print("程序被用户中断")
+#     finally:
+#         receiver.stop()
