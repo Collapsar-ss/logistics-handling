@@ -329,7 +329,6 @@ def move_to_plate(round):
                 break
     servocontrol.initialize_arm()
 
-<<<<<<< HEAD
 
 #***********************初始化***********************
 #初始化通信与机械臂
@@ -365,20 +364,6 @@ task_over()
 
 #***********************模拟决赛***********************
 #需要测量转盘抓取高度的色环面积和半径
-=======
-#初赛
-get_order()
-move_to_turn_plate(1)
-move_to_rough(1)
-move_to_fine(1)
-move_to_turn_plate(2)
-move_to_rough(2)
-move_to_fine(2)
-task_over()
-
-#决赛
-# #需要测量转盘抓取高度的色环面积和半径
->>>>>>> 69ed7ba837c7bbad84bd9ace6249f85c21b822c5
 # get_order()
 # move_to_zancun(1)
 # move_to_plate(1)
