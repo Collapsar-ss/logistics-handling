@@ -361,6 +361,8 @@ class Servocontrol:
         time.sleep(0.8)
         self.FilterServo(1,ANLGE_STORE,3400,200)
         self.PWMServo(16,HALF)  
+        self.PWMServo(16,HALF)  
+
 
 
 

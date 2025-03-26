@@ -43,7 +43,7 @@ def move_to_turn_plate(round):
     for target_color_id in color_id[round-1]:
         first_flag+=1
         while(True):
-            current_color_id, coord, _, still_flag= color_cam.get_closer_to_car_center(0.1,2,7500,24000)  
+            current_color_id, coord, _, still_flag= color_cam.get_closer_to_car_center(0.1,2,11500,24000)  
             if(still_flag==1):
                 if(stm_serial.taskid==1 and stm_serial.state==0):
                     if(send_flag==0):
