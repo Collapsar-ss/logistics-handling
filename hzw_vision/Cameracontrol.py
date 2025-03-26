@@ -27,7 +27,7 @@ class Cameracontrol:
         if cam_mode == 0:
             try:
 
-                self.cap = cv2.VideoCapture(2,cv2.CAP_V4L2) #V4l2树莓派
+                self.cap = cv2.VideoCapture(0,cv2.CAP_V4L2) #V4l2树莓派
                 if not self.cap.isOpened():
                     raise ValueError("camera not open")
                 self.cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc('M', 'J', 'P', 'G')) 
@@ -54,12 +54,12 @@ class Cameracontrol:
             
         elif(cam_mode ==1):
 
-            self.cap = cv2.VideoCapture(0,cv2.CAP_V4L2) 
+            self.cap = cv2.VideoCapture(2,cv2.CAP_V4L2) 
             if not self.cap.isOpened():
                 raise ValueError("camera not open")
             self.cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc('M', 'J', 'P', 'G')) 
-            self.cap.set(cv2.CAP_PROP_FRAME_WIDTH, 1280)
-            self.cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 720) 
+            self.cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
+            self.cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480) 
             
 
 
@@ -719,7 +719,7 @@ class Cameracontrol:
         if(frame is not None):
             # 在图像上标注stillflag状态
             flag_text = f"StillFlag: {still_flag}"
-            cv2.putText(frame, flag_text, (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 
+            cv2.putText(frame, flag_text, (500, 30), cv2.FONT_HERSHEY_SIMPLEX, 
                        1, (0, 255, 0), 2)  # 绿色文字
             cv2.imshow("closest", frame)
             cv2.waitKey(1)
@@ -972,7 +972,7 @@ class Cameracontrol:
         smooth_factor (float): 时间滤波的平滑因子
         
         返回:
-        圆环的中心坐标(x,y,r)、found_flag（是否检测到圆环）
+        圆环的中心坐标(x,y,r)、found_flag（是否检测到圆环）,still_flag
         """
         # 颜色映射
         color_mapping = {

@@ -95,7 +95,7 @@ class Uart:
             packed_state = struct.pack('>B', state)
             cmd_to_send = identifier + packed_x + packed_y + packed_z + packed_taskid + packed_state + end_identifier       
             
-            print("cmd_to_send:", cmd_to_send.hex())
+            # print("cmd_to_send:", cmd_to_send.hex())
             self.uart.write(cmd_to_send)
             
             # 等待一段时间，看是否收到错误响应
