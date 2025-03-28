@@ -159,7 +159,7 @@ def move_to_fine(round):
     servocontrol.detect_ring_HIGH_from_store()
 #第一次粗定位
     while(True):
-        ring_coord,found_flag = color_cam.get_precise_color_ring_center(color_id[round-1][0],4000,35000,45,70)
+        ring_coord,found_flag = color_cam.get_precise_color_ring_center(color_id[round-1][0],4000,45000,45,70)
         if(found_flag):
             if(stm_serial.taskid==3 and stm_serial.state==0):
                 stm_serial.send_cmd(ring_coord[0],ring_coord[1],0,3,1)
@@ -250,7 +250,7 @@ def move_to_zancun(round):
 
     #粗到第一个圆环
     while(True):
-        ring_coord,found_flag = color_cam.get_precise_color_ring_center(color_id[round-1][0],3000,35000,40,70)
+        ring_coord,found_flag = color_cam.get_precise_color_ring_center(color_id[round-1][0],3000,45000,40,70)
         if(found_flag):
             if(stm_serial.taskid==1 and stm_serial.state==0):
                 stm_serial.send_cmd(ring_coord[0],ring_coord[1],0,1,1)

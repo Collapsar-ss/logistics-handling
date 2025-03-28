@@ -8,7 +8,7 @@ from Uart import Uart
 servo = Servocontrol()
 # servo.calibrate_center_position(2)
 # servo.PWMServo(16,29)
-# servo.FilterServo(2,2180,3400,0)
+servo.FilterServo(2,2180,3400,0)
 # time.sleep(0.4)
 # servo.PWMServo(9, 0)
 # servo.FilterServo(2,2500,3400,200) 
