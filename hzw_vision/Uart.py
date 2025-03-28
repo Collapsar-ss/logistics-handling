@@ -259,7 +259,7 @@ class Uart:
                     self.state = get_from_stm[1]
                 # print('Received:', self.taskid, self.state)
 
-            time.sleep(0.1)  # 添加短暂延时，避免过于频繁的读取
+            time.sleep(0.08)  # 添加短暂延时，避免过于频繁的读取
 
     def stop_receiving(self):
         self.running = False  # 停止接收线程

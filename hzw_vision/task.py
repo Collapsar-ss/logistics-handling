@@ -10,6 +10,7 @@ import time
 def get_order():
     global color_id
     servocontrol.initialize_arm()
+    servocontrol.turn_storage(1)
     order = Qr_cam.get_Qr()#字符串
     print(f"当前任务: {order}")
     # order="123+321"
@@ -149,6 +150,7 @@ def move_to_rough(round):
     stm_serial.wait_for_signal(2, 18)
     servocontrol.grab_from_ground_to_store()
     stm_serial.send_cmd(0,0,0,2,19)
+    servocontrol.FilterServo(1,3300,2700,200   )
     servocontrol.turn_storage(color_id[round-1][0])
 
 def move_to_fine(round):
@@ -157,7 +159,7 @@ def move_to_fine(round):
     servocontrol.detect_ring_HIGH_from_store()
 #第一次粗定位
     while(True):
-        ring_coord,found_flag = color_cam.get_precise_color_ring_center(color_id[round-1][0],5000,35000,45,70)
+        ring_coord,found_flag = color_cam.get_precise_color_ring_center(color_id[round-1][0],4000,35000,45,70)
         if(found_flag):
             if(stm_serial.taskid==3 and stm_serial.state==0):
                 stm_serial.send_cmd(ring_coord[0],ring_coord[1],0,3,1)

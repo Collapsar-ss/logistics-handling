@@ -21,8 +21,8 @@ class Cameracontrol:
         self.prev_frame_time = 0
         self.curr_frame_time = 0
         self.prev_centers = []#圆环中心
-        self.center_x =315#机械臂中心x坐标
-        self.center_y =181#机械臂中心y坐标
+        self.center_x =312#机械臂中心x坐标
+        self.center_y =176#机械臂中心y坐标
         self.last_theta = 0
         if cam_mode == 0:
             try:
@@ -719,7 +719,7 @@ class Cameracontrol:
         if(frame is not None):
             # 在图像上标注stillflag状态
             flag_text = f"StillFlag: {still_flag}"
-            cv2.putText(frame, flag_text, (500, 30), cv2.FONT_HERSHEY_SIMPLEX, 
+            cv2.putText(frame, flag_text, (400, 30), cv2.FONT_HERSHEY_SIMPLEX, 
                        1, (0, 255, 0), 2)  # 绿色文字
             cv2.imshow("closest", frame)
             cv2.waitKey(1)
@@ -986,11 +986,11 @@ class Cameracontrol:
         # 检查检测到的颜色是否与目标颜色一致
         if found_flag and detected_color_id != color_id:
             print(f"检测到颜色ID为{detected_color_id}的色块，但目标颜色ID为{color_id}")
-            return None, 0, still_flag
+            # return None, 0, still_flag
         
         if not found_flag:
             print(f"未检测到颜色ID为{color_id}的色块")
-            return None, 0, still_flag
+            # return None, 0, still_flag
         if not still_flag:
             print("物料在动，无法精调")
             return None, 0, still_flag
@@ -1048,7 +1048,8 @@ class Cameracontrol:
             cv2.waitKey(1)
             
             # 返回第一个检测到的圆环中心
-            return color_ring_centers[0], 1, still_flag
+            if (color_ring_centers is not None):
+                return color_ring_centers[0], 1, still_flag
         
         return None, 0, still_flag
     def get_precise_color_ring_center(self, color_id, MIN_AREA=15000, MAX_AREA=39000, r_min=70, r_max=100, smooth_factor=0.4):

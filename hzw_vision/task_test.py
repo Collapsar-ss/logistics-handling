@@ -10,8 +10,8 @@ import time
 def get_order():
     global color_id
     servocontrol.initialize_arm()
-    # order = Qr_cam.get_Qr()#字符串
-    order="123+321"
+    order = Qr_cam.get_Qr()#字符串
+    # order="123+321"
     # print(f"当前任务: {order}")
     #发送二维码到屏幕
     screen_serial.send_order2screen(order)
@@ -45,7 +45,7 @@ def wifi_receive():
 def map_run_test():
     global color_id
     get_order()
-    time.sleep(3)
+    # time.sleep(3)
     servocontrol.detect_plate()
     #一次转盘blog
     while(True):
@@ -91,24 +91,33 @@ def map_run_test():
 def precise_test():
     global color_id
     servocontrol.detect_ring_LOW_from_store()
+    # servocontrol.detect_ring_LOW_from_ground()
+    # servocontrol.PWMServo(16,86)
+    # servocontrol.detect_plate_ring_LOW()
     while(True):
         ring_coord,found_flag = color_cam.get_precise_color_ring_center(1,7500,60000,72,110)
         if(found_flag):
             stm_serial.send_cmd(ring_coord[0],ring_coord[1],0,1,1)#0.
-            print(1)
-        if stm_serial.taskid == 1 and stm_serial.state == 1:
-            servocontrol.put_from_LOW_to_ground()
+        # #     print(1)
+        # if stm_serial.taskid == 1 and stm_serial.state == 1:
+        #     servocontrol.put_from_LOW_to_ground()
 
 #粗调测试，给底盘调整blog函数
 def rough_test():
     global color_id
     servocontrol.detect_ring_HIGH_from_store()
     while(True):
-        ring_coord,found_flag = color_cam.get_precise_color_ring_center(1,3000,35000,40,70)
+        ring_coord,found_flag = color_cam.get_precise_color_ring_center(3,3000,35000,40,70)
         if(found_flag):
             stm_serial.send_cmd(ring_coord[0],ring_coord[1],0,1,1)#0.
 
-
+def plate_ring_test():
+    global color_id
+    # servocontrol.detect_plate_ring_LOW()
+    while(True):
+        ring_coord,found_flag,still_flag=color_cam.get_plate_color_ring_center(3,0.15,3,7500,60000,72,110)
+        if(still_flag and ring_coord is not None):
+            stm_serial.send_cmd(ring_coord[0]/640,ring_coord[1]/480,0,1,1)
 #***********************初始化***********************
 #初始化通信与机械臂
 order = None
@@ -119,7 +128,7 @@ screen_serial = Uart('/dev/ttyAMA2',9600)
 #初始化机械臂
 servocontrol = Servocontrol()
 #初始化二维码摄像头
-# Qr_cam = Cameracontrol(1)
+Qr_cam = Cameracontrol(1)
 #初始化色块摄像头
 color_cam = Cameracontrol(0)
 #开启stm32接收线程
@@ -137,4 +146,5 @@ global color_id
 #精调测试
 # precise_test()
 #粗调测试
-rough_test()
+# rough_test()
+plate_ring_test()

@@ -1,7 +1,7 @@
 import cv2
 import numpy as np
 import time
-from hzw_vision.Cameracontrol import Cameracontrol
+from Cameracontrol import Cameracontrol
 
 def test_get_closer_to_car_center_interactive():
     """
@@ -9,7 +9,7 @@ def test_get_closer_to_car_center_interactive():
     """
     try:
         # Initialize camera control object (using color camera mode)
-        camera = Cameracontrol(0,cv2.CAP_V4L2)
+        camera = Cameracontrol(0)
         print("Camera initialized successfully")
         
         # Color mapping dictionary for display
@@ -93,8 +93,8 @@ def test_get_closer_to_car_center_interactive():
                 # Reset to default values
                 duration = 0.5
                 still_threshold = 2
-                min_area = 15000
-                max_area = 39000
+                min_area = 5000
+                max_area = 55000
                 mode = "single"
                 
                 # Update trackbars
