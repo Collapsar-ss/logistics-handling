@@ -22,6 +22,20 @@ enum Car_Face
   Right = 3
 };
 
+enum Height
+{
+  Hight_Plate = 0 ,
+  Hight_Rough = 1 ,
+  Hight_Accurate = 2 ,
+  Hight_Running_Plate = 3 ,
+
+  Hight_Plate_Final = 4 ,
+  Hight_Rough_Final = 5 ,
+  Hight_Accurate_Final = 6 ,
+  Hight_Running_Plate_Final = 7
+  
+};
+
 typedef enum {
     STATE_NORMAL,    // 正常接收数据状态
     STATE_TIMEOUT    // 超时状态
@@ -116,26 +130,37 @@ float PID_calc_Y(float error_position , PIDController * PID);
 float PID_calc_z(float target_position, float init_omega, PIDController *PID);
 void PIDController_reset(PIDController* self);
 //位置模式
-void Move_TransfromX(int32_t X);
-void Move_TransfromY(int32_t Y);
-void Move_TransfromZ(int32_t Z);
-void Move_TransfromXY(int32_t XY);//刚开始的向左前，不过改版之后需要向左后
-//视觉闭环
-void Move_To_Blog(void);
-void Move_To_Ring(void);
+void Move_TransfromX(float X);
+void Move_TransfromY(float Y);
+void Move_TransfromZ(float Z);
+void Move_TransfromXY(float XY);//刚开始的向左前，不过改版之后需要向左后
+
 //速度-位置闭环
 uint8_t Move_To_Position_Z(float target_omega , uint32_t TIMEOUT);
 uint8_t Move_To_Position_Y(float target_position_y, uint32_t TIMEOUT);
 uint8_t Move_To_Position_X(float target_position_x, uint32_t TIMEOUT);
 
 void Move_To_Position_XYZ(float target_position_x, float target_position_y, float target_omega, uint32_t TIMEOUT);
+
+void Move_To_Position_XYZ_Color(float target_position_x, float target_position_y, float target_omega, uint32_t TIMEOUT);
+
 void Turn_To(float target_omega , float angle_error_limit , uint32_t TIMEOUT);
 ///这个height取物块和码垛时候的参数，分别设置为0和1
 void Car_Blog(uint32_t TIMEOUT , int8_t height);
 
 void Car_Ring( uint32_t TIMEOUT );
 
+void Car_Ring_Timeout( uint32_t TIMEOUT );
 
+void Car_Blog_Test(uint32_t TIMEOUT, enum Height height);
+
+void Car_Ring_Timeout_Test( uint32_t TIMEOUT , enum Height height );
+
+void Car_Ring_Test(uint32_t TIMEOUT);
+
+void Car_Ring_Fast(uint32_t TIMEOUT);
+
+void Car_Ring_Timeout_Fast( uint32_t TIMEOUT , enum Height height );
 
 
 
