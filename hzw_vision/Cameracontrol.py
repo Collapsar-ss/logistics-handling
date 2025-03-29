@@ -1248,3 +1248,111 @@ class Cameracontrol:
         return color_ring_centers[0], found_flag 
         
         
+
+    def get_closer_to_car_color_ring(self, duration=0.5, still_threshold=2, MIN_AREA=15000, MAX_AREA=39000, r_min=70, r_max=100, smooth_factor=0.4):
+        """
+        获取离车最近（屏幕上方）的色块颜色及其圆环中心坐标
+        
+        参数:
+        duration (float): 采集图像帧的持续时间，默认值为0.5秒
+        still_threshold (int): 判断物块静止的阈值，默认值为2
+        MIN_AREA (int): 色块面积的最小值，默认值为15000
+        MAX_AREA (int): 色块面积的最大值，默认值为39000
+        r_min (int): 圆环内径的最小半径
+        r_max (int): 圆环外径的最大半径
+        smooth_factor (float): 时间滤波的平滑因子
+        
+        返回:
+        color_id (int): 颜色ID（1=红色，2=绿色，3=蓝色），未检测到则为None
+        ring_center (tuple): 圆环中心坐标(x,y,r)，未检测到则为None
+        found_flag (bool): 是否检测到色块
+        still_flag (bool): 色块是否静止
+        """
+        # 获取离车最近的色块颜色和坐标
+        color_id, target_coords, found_flag, still_flag = self.get_closer_to_car_center(
+            duration=duration, 
+            still_threshold=still_threshold, 
+            MIN_AREA=MIN_AREA, 
+            MAX_AREA=MAX_AREA,
+            Mode="single"
+        )
+        
+        # 如果没有检测到色块或色块不静止，直接返回
+        if not found_flag:
+            print("未检测到色块")
+            return None, None, found_flag, still_flag
+        
+        if not still_flag:
+            print("物料在动，无法精确定位圆环")
+            return color_id, None, found_flag, still_flag
+        
+        if target_coords is None or len(target_coords) < 2:
+            print("目标坐标无效")
+            return color_id, None, found_flag, still_flag
+        
+        # 获取当前帧
+        ret, frame = self.cap.read()
+        if not ret or frame is None:
+            print("无法获取图像帧")
+            return color_id, None, found_flag, still_flag
+        
+        # 检测圆环
+        ring_coords = self.get_ring_center(frame, r_min, r_max, smooth_factor)
+        
+        if not ring_coords:
+            print("未检测到圆环")
+            return color_id, None, found_flag, still_flag
+        
+        # 判断圆环中心是否在色块范围内
+        color_ring_centers = []
+        for ring_coord in ring_coords:
+            ring_x, ring_y, ring_r = ring_coord
+            
+            # 计算圆环中心与色块中心的距离
+            color_x = target_coords[0]
+            color_y = target_coords[1]
+            distance = np.sqrt((ring_x - color_x*640)**2 + (ring_y - color_y*480)**2)
+            
+            # 如果距离小于一定阈值，认为圆环中心在色块范围内
+            if distance < ring_r * 1.5:  # 使用圆环半径的1.5倍作为阈值
+                color_ring_centers.append((ring_x, ring_y, ring_r))
+                break
+        
+        # 显示结果
+        if color_ring_centers:
+            # 在图像上标记检测到的圆环
+            for x, y, r in color_ring_centers:
+                cv2.circle(frame, (int(x), int(y)), int(r), (0, 255, 0), 1)
+                
+                # 绘制十字线
+                cross_length = 5
+                cross_thickness = 1
+                cross_color = (0, 255, 0)
+                
+                # 水平线
+                cv2.line(frame, (int(x) - cross_length, int(y)), 
+                        (int(x) + cross_length, int(y)), 
+                        cross_color, cross_thickness) 
+                
+                # 垂直线
+                cv2.line(frame, (int(x), int(y) - cross_length), 
+                        (int(x), int(y) + cross_length), 
+                        cross_color, cross_thickness)
+                
+                # 显示颜色ID
+                cv2.putText(frame, f"Color: {color_id}", (30, 30), 
+                        cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 0), 2)
+                
+                # 显示静止状态
+                still_text = "Still: Yes" if still_flag else "Still: No"
+                cv2.putText(frame, still_text, (400, 60), 
+                        cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 0), 2)
+            
+            cv2.imshow("Closest Color Ring", frame)
+            cv2.waitKey(1)
+            
+            # 返回第一个检测到的圆环中心
+            return color_id, color_ring_centers[0], found_flag, still_flag
+        
+        # 如果没有找到匹配的圆环，返回颜色ID但圆环中心为None
+        return color_id, None, found_flag, still_flag

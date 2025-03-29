@@ -239,8 +239,9 @@ class Servocontrol:
 
     def detect_plate_ring_LOW(self):
         self.FilterServo(2,HEIGHT_5,3400,0)
-        time.sleep(0.4)
+        time.sleep(0.01)
         self.FilterServo(1,ANLGE_STORE,2700,200)
+        time.sleep(0.01)
         self.PWMServo(16,HALF)
         time.sleep(0.6)
         self.FilterServo(2,HEIGHT_6,3400,0)
@@ -257,11 +258,21 @@ class Servocontrol:
         self.FilterServo(2,HEIGHT_3,3400,0)
         time.sleep(0.27)
         self.PWMServo(16,LINE_OPEN)
+        time.sleep(0.41)
+        self.FilterServo(2,HEIGHT_7,3400,0)
+        time.sleep(0.01)
+    def from_HIGH_to_plate_LOW(self):
+        self.FilterServo(2,HEIGHT_3+200,3400,0)
+    def from_plate_LOW_to_HIGH(self):
+   
+        self.FilterServo(2,HEIGHT_7,3400,0)
 
+        
     def put_from_store_to_plate(self):
         self.FilterServo(2,HEIGHT_5,3400,0)
-        time.sleep(0.4)
+        time.sleep(0.01)
         self.FilterServo(1,ANLGE_STORE,2700,200)
+        time.sleep(0.01)
         self.PWMServo(16,HALF)
         time.sleep(0.6)
         self.FilterServo(2,HEIGHT_6,3400,0)
@@ -275,7 +286,15 @@ class Servocontrol:
         self.FilterServo(2,HEIGHT_3,3400,0)
         time.sleep(0.7)
         self.PWMServo(16,LINE_OPEN)
-
+        time.sleep(0.42)
+        self.FilterServo(2,HEIGHT_7,3400,0)
+    def put_from_HIGH_to_plate(self):
+        self.FilterServo(2,HEIGHT_5,3400,0)
+        time.sleep(0.01)
+        self.FilterServo(1,ANLGE_STORE,2700,200)
+        self.PWMServo(16,HALF)
+        time.sleep(0.6)
+        
 
     def grab_from_ground_to_store(self):
         self.PWMServo(16,HOLD)
@@ -289,7 +308,7 @@ class Servocontrol:
         self.PWMServo(16,HALF)
         self.FilterServo(2,HEIGHT_5,3400,0)
         time.sleep(0.3)
-
+    
     def from_ring_HIGH_to_ring_LOW(self):
         self.FilterServo(2,HEIGHT_8,3400,0)
 
@@ -299,6 +318,10 @@ class Servocontrol:
         self.PWMServo(16,LINE_OPEN)
         # time.sleep(0.3)
         self.FilterServo(2,HEIGHT_1,3400,0)
+
+    def from_ring_HIGH_to_ground(self):
+        self.FilterServo(2,HEIGHT_1,3400,0)
+        time.sleep(0.6)
 
     def  grab_from_plate(self):
         self.cnt1+=1
