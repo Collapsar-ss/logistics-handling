@@ -90,16 +90,28 @@ def map_run_test():
 #精调测试，给底盘测试机械中心
 def precise_test():
     global color_id
-    servocontrol.detect_ring_LOW_from_store()
+    servocontrol.detect_ring_HIGH_from_store()
     # servocontrol.PWMServo(16,86)
     while(True):
-        ring_coord,found_flag = color_cam.get_precise_color_ring_center(1,7500,60000,72,110)
+        ring_coord,found_flag = color_cam.get_precise_color_ring_center(1,1800,7000,20,50)
         if(found_flag):
             stm_serial.send_cmd(ring_coord[0],ring_coord[1],0,1,1)#0.
         # #     print(1)
         # if stm_serial.taskid == 1 and stm_serial.state == 1:
         #     servocontrol.put_from_LOW_to_ground()
-
+def detect_precise_test():
+    global color_id
+    servocontrol.initialize_arm()
+    time.sleep
+    servocontrol.detect_ring_LOW_from_store()
+    # servocontrol.PWMServo(16,86)
+    while(True):
+        ring_coord,found_flag = color_cam.get_precise_color_ring_center(1,7500,60000,72,110)
+        if(found_flag):
+            stm_serial.send_cmd(ring_coord[0],ring_coord[1],0,1,1)#
+        # #     print(1)
+        # if stm_serial.taskid == 1 and stm_serial.state == 1:
+        #     servocontrol.put_from_LOW_to_ground()
 #粗调测试，给底盘调整blog函数
 def rough_test():
     global color_id
@@ -129,7 +141,7 @@ def map_test_with_blog():
     servocontrol.detect_ring_HIGH_from_store()
     #暂存区blog
     while(True):
-        ring_coord,found_flag = color_cam.get_precise_color_ring_center(color_id[0][0],1800,8000,30,60)
+        ring_coord,found_flag = color_cam.get_precise_color_ring_center(color_id[0][0],1800,8000,20,50)
         # ring_coord,found_flag,still_flag= color_cam.get_color_center(color_id[round-1][0],0.06,1,4000,4500)
 
         if(found_flag):
@@ -279,7 +291,7 @@ def plate_baodi_test():
         elif(current_color_id!=first_color and flag==0):
             cnt=1
             flag=1
-        if(cnt==1):
+        if(cnt==1):#红色
             if(stillflag==1 and current_color_id==1): 
                 servocontrol.detect_plate_ring_LOW()
                 stm_serial.send_cmd(coord[0],coord[1],0,3,1)
@@ -290,7 +302,7 @@ def plate_baodi_test():
     servocontrol.from_plate_ring_LOW_to_plate()
     num=2
     while(True):#*********************************需要改转盘颜色面积*****************************
-        now_color,coord,found_flag,still_flag = color_cam.get_closer_to_car_center(0.2,2,11500,69000)
+        now_color,coord,found_flag,still_flag = color_cam.get_closer_to_car_center(0.1,2,5800,55000)
         #放第二个物料
         if(now_color==2 and still_flag==1 and num==2):
             servocontrol.put_from_store_to_plate()
@@ -339,5 +351,5 @@ global color_id
 # map_test_with_blog()
 # plate_test()
 # plate_baodi_test()
-rough_test()
-# precise_test()
+# rough_test()
+precise_test()

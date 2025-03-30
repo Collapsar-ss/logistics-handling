@@ -480,7 +480,53 @@ class Cameracontrol:
         self.prev_frame_time = self.curr_frame_time
         cv2.putText(frame, f"FPS: {int(fps)}", (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 2)
         return average_coords_dict, frame, found_flag, still_flag
-    
+    def get_color_blocks_sorted_by_x(self, duration=0.5, still_threshold=2, MIN_AREA=16000, MAX_AREA=38000):
+        """
+        获取视野中的颜色块并按照x坐标（左右顺序）排序
+        
+        参数:
+        duration (float): 采集图像帧的持续时间
+        still_threshold (int): 判断物块静止的阈值
+        MIN_AREA (int): 色块面积的最小值
+        MAX_AREA (int): 色块面积的最大值
+        
+        返回:
+        sorted_colors (list): 按照从左到右顺序排列的颜色ID列表 [1=红, 2=绿, 3=蓝]
+        found_flag (int): 是否检测到色块
+        still_flag (int): 色块是否静止
+        """
+        color_coords_dict, frame, found_flag, still_flag = self.get_center(duration, still_threshold, MIN_AREA, MAX_AREA)
+        
+        if not found_flag or not color_coords_dict:
+            return [], found_flag, still_flag
+        
+        # 创建颜色ID与坐标的映射
+        color_id_mapping = {
+            "red": 1,
+            "green": 2,
+            "blue": 3
+        }
+        
+        # 创建包含颜色ID和x坐标的列表
+        color_positions = []
+        for color_name, coords in color_coords_dict.items():
+            if coords:  # 确保有坐标
+                color_id = color_id_mapping[color_name]
+                x_coord = coords[0]  # x坐标是元组的第一个元素
+                color_positions.append((color_id, x_coord))
+        
+        # 按x坐标排序（从左到右）
+        sorted_colors = [color_id for color_id, _ in sorted(color_positions, key=lambda item: item[1])]
+        
+        # 在图像上显示排序结果
+        if frame is not None:
+            sorted_text = f"排序: {sorted_colors}"
+            cv2.putText(frame, sorted_text, (10, 60), cv2.FONT_HERSHEY_SIMPLEX, 
+                    0.7, (255, 255, 0), 2)
+            cv2.imshow("Sorted Colors", frame)
+            cv2.waitKey(1)
+        
+        return sorted_colors, found_flag, still_flag
 
 
     def get_every_color_center(self, duration=0.5, still_threshold=2, MIN_AREA=15000, MAX_AREA=39000, distance_threshold=0.1):
