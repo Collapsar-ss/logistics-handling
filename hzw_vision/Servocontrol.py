@@ -4,19 +4,19 @@ import time
 
 #旋转轴-----Filter舵机1---------------------------- 
 ANGLE_CENTER=2048#正对前方(即首先在中间位置进行中文校准)
-ANLGE_STORE=3551#正对储物盘
+ANLGE_STORE=3581#正对储物盘
 ANGLE_HALF=2839
 #升降----Filter舵机2----从最低到最高对应2048-5900----------
 HEIGHT_MIN=2048
 HEIGHT_MAX=6100
-HEIGHT_1=2200 #物料放地面高度
+HEIGHT_1=2148 #物料放地面高度
 HEIGHT_2=3730 #码垛高度
-HEIGHT_3=3940 #物料盘抓取高度(detect)
+HEIGHT_3=3860 #物料盘抓取高度(detect)
 HEIGHT_4=5050#物料后抬升高度
 HEIGHT_5=5300 #物料储存后抬升高度
-HEIGHT_6=4650 #抓取储存的物料高度
+HEIGHT_6=4450 #抓取储存的物料高度
 HEIGHT_7=5780  #blog识别圆环高度#5650
-HEIGHT_8=2400 #夹住物料精调高度
+HEIGHT_8=2348 #夹住物料精调高度
 HEIGHT_9=4140 #转盘圆环精调高度
 #夹爪-----PWM舵机3---------------------------
 LINE_OPEN=86#180du da kai
@@ -24,9 +24,9 @@ OPEN=56 #夹爪打开
 HALF=51 #夹爪半张开
 HOLD=29 #夹爪闭合
 #储物盘-----PWM舵机9--------------------
-STORE_1=13#红色盘
-STORE_2=88 #绿色盘
-STORE_3=163 #蓝色盘
+STORE_1=3#红色盘
+STORE_2=79 #绿色盘
+STORE_3=152 #蓝色盘
 
 class Servocontrol:
     def __init__(self):

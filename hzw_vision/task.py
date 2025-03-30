@@ -251,7 +251,7 @@ def move_to_zancun(round):
     #粗到第一个物料
     while(True):
         #*********************************需要改*****************************
-        ring_coord,found_flag = color_cam.get_precise_color_ring_center(color_id[round-1][0],3000,45000,40,70)
+        ring_coord,found_flag = color_cam.get_precise_color_ring_center(color_id[round-1][0],1800,7000,25,50)
         # ring_coord,found_flag,still_flag= color_cam.get_color_center(color_id[round-1][0],0.06,1,4000,4500)
 
         if(found_flag):
@@ -378,7 +378,7 @@ def move_to_plate(round):
     flag=0
     while(True):
         #*********************************需要改转盘颜色面积和环半径*****************************
-        color, ring_coord, _, still_flag= color_cam.get_closer_to_car_color_ring(0.1,2,11500,65000,45,70)
+        color, ring_coord, _, still_flag= color_cam.get_closer_to_car_color_ring(0.1,2,5800,55000,35,56)
         if(still_flag==1):
             flag=1  
         if(color!=first_color and ring_coord is not None and flag==1):

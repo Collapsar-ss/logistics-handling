@@ -106,7 +106,7 @@ def rough_test():
     servocontrol.detect_ring_HIGH_from_store()
     while(True):
         #物料
-        ring_coord,found_flag = color_cam.get_precise_color_ring_center(3,3000,35000,40,70)
+        ring_coord,found_flag = color_cam.get_precise_color_ring_center(1,1800,8000,30,60)
         #转盘
         # ring_coord,found_flag = color_cam.get_precise_color_ring_center(1,7500,60000,72,110)
         if(found_flag):
@@ -129,7 +129,7 @@ def map_test_with_blog():
     servocontrol.detect_ring_HIGH_from_store()
     #暂存区blog
     while(True):
-        ring_coord,found_flag = color_cam.get_precise_color_ring_center(color_id[0][0],3000,45000,40,70)
+        ring_coord,found_flag = color_cam.get_precise_color_ring_center(color_id[0][0],1800,8000,30,60)
         # ring_coord,found_flag,still_flag= color_cam.get_color_center(color_id[round-1][0],0.06,1,4000,4500)
 
         if(found_flag):
@@ -143,7 +143,7 @@ def map_test_with_blog():
     #精加工blog
     servocontrol.detect_ring_HIGH_from_store()
     while(True):
-        ring_coord,found_flag = color_cam.get_precise_color_ring_center(color_id[0][0],3000,35000,40,70)
+        ring_coord,found_flag = color_cam.get_precise_color_ring_center(color_id[0][0],3000,35000,45,70)
         if(found_flag):
             if(stm_serial.taskid==2 and stm_serial.state==0):
                 stm_serial.send_cmd(ring_coord[0],ring_coord[1],0,2,1)
@@ -154,7 +154,7 @@ def map_test_with_blog():
     #转盘blog
     servocontrol.detect_ring_HIGH_from_store()
     while(True):
-        current_color_id, coord, _, still_flag= color_cam.get_closer_to_car_center(0.1,2,11500,24000)  
+        current_color_id, coord, _, still_flag= color_cam.get_closer_to_car_center(0.1,2,5800,55000)  
         if(still_flag==1):
             if(stm_serial.taskid==3 and stm_serial.state==0):
                 stm_serial.send_cmd(coord[0],coord[1],0,3,1)
@@ -166,7 +166,7 @@ def map_test_with_blog():
     servocontrol.detect_ring_HIGH_from_store()
     #二次暂存区blog
     while(True):
-        ring_coord,found_flag = color_cam.get_precise_color_ring_center(color_id[0][0],3000,45000,40,70)
+        ring_coord,found_flag = color_cam.get_precise_color_ring_center(color_id[0][0],1800,8000,35,50)
         # ring_coord,found_flag,still_flag= color_cam.get_color_center(color_id[round-1][0],0.06,1,4000,4500)
 
         if(found_flag):
@@ -191,7 +191,7 @@ def map_test_with_blog():
     #二次转盘blog
     servocontrol.detect_ring_HIGH_from_store()
     while(True):
-        current_color_id, coord, _, still_flag= color_cam.get_closer_to_car_center(0.1,2,11500,24000)  
+        current_color_id, coord, _, still_flag= color_cam.get_closer_to_car_center(0.1,2,5800,55000)  
         if(still_flag==1):
             if(stm_serial.taskid==3 and stm_serial.state==0):
                 stm_serial.send_cmd(coord[0],coord[1],0,3,1)
@@ -207,7 +207,7 @@ def plate_test():
     first_color = None
     while(True):
         #*********************************需要改转盘颜色面积*****************************
-        current_color_id, coord, _, stillflag= color_cam.get_closer_to_car_center(0.1,2,11500,69000)
+        current_color_id, coord, _, stillflag= color_cam.get_closer_to_car_center(0.1,2,5800,55000)
         if(stillflag==1): 
             if(stm_serial.taskid==3 and stm_serial.state==0):
                 stm_serial.send_cmd(coord[0],coord[1],0,3,1)
@@ -221,7 +221,8 @@ def plate_test():
     flag=0
     while(True):
         #*********************************需要改转盘颜色面积和环半径*****************************
-        color, ring_coord, _, still_flag= color_cam.get_closer_to_car_color_ring(0.1,2,11500,65000,45,70)
+
+        color, ring_coord, _, still_flag= color_cam.get_closer_to_car_color_ring(0.1,2,5500,55000,35,56)
         if(still_flag==1):
             flag=1
         if(color!=first_color and ring_coord is not None and flag==1):
@@ -269,7 +270,7 @@ def plate_baodi_test():
     cnt=0
     while(True):
         #*********************************需要改转盘颜色面积*****************************
-        current_color_id, coord, _, stillflag= color_cam.get_closer_to_car_center(0.1,2,11500,69000)
+        current_color_id, coord, _, stillflag= color_cam.get_closer_to_car_center(0.1,2,5800,55000)
         if(stillflag==1 and first_color==None): 
             first_color=current_color_id
 
@@ -338,5 +339,5 @@ global color_id
 # map_test_with_blog()
 # plate_test()
 # plate_baodi_test()
-# rough_test()
+rough_test()
 # precise_test()

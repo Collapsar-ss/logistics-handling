@@ -11,19 +11,20 @@ servo = Servocontrol()
 # servo.detect_ring_LOW_from_store()
 #servo.initialize_arm()
 # servo.PWMServo(16,86)
-# servo.PWMServo(16,29)
-# servo.turn_storage(1)
+servo.PWMServo(16,29)
+# servo.turn_storage(3)
 #地面抓取物料高度
-# servo.FilterServo(2,2200,3400,0)
+# servo.FilterServo(2,2048,3400,0)
 
 #抓取物料后抬升高度
-# servo.FilterServo(2,5050,3400,0)
+servo.FilterServo(2,3860,3400,0)
+
 
 #旋转轴位置确定
-#servo.FilterServo(1,3551,2400,100)
+# servo.FilterServo(1,2048,2400,100)
 
 #抓取储物区物料高度
-# servo.FilterServo(2,4650,3400,0)
+# servo.FilterServo(2,3950,3400,0)
 
 #储存物料后抬升高度
 # servo.FilterServo(2,5300,3400,0)
