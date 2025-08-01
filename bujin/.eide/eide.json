@@ -96,9 +96,17 @@
           "Drivers/STM32F4xx_HAL_Driver/Inc/Legacy",
           "Drivers/CMSIS/Device/ST/STM32F4xx/Include",
           "Drivers/CMSIS/Include",
-          "Middlewares"
+          "Core/BSP",
+          "Core/APP",
+          "Core/Src",
+          "Middlewares/Third_Party/FreeRTOS/Source/include",
+          "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2",
+          "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F"
         ],
-        "libList": [],
+        "libList": [
+          "Core",
+          "Core/BSP"
+        ],
         "defineList": [
           "USE_HAL_DRIVER",
           "STM32F407xx"

@@ -1,147 +1,22 @@
 #ifndef _APP_H
 #define _APP_H
-#include "bsp.h"
-// #include "board.h"
-// #include "delay.h"
-// #include "Emm_V5.h"
-// #include "fifo.h"
 #include "stdio.h" //重定向，然后覆写，给到串口
 #include "math.h"
 #include "stdlib.h"
 #include "stdint.h"
-//写下对于信号帧的描述，反正就是按照
-//要不我就直接把那些东西全部写完，就在结构体
-//
-//这些就
-//其实主要是在APP中写东西，所以printf在这个里面也是用的最多的
-//重定向
+#include "task.h"
+
+//**********************************结构体声明*******************************************//
+
+
+//**********************************全局变量声明*******************************************//
 
 
 
-
-extern uint8_t txcmd_2[16];
-extern uint8_t txcmd5[44];
-extern float omega;
-extern volatile bool new_data_available;
-extern uint8_t rxcmd5_dma[44];
-extern uint8_t rxcmd5_app[44];
+//**********************************函数声明*******************************************//
+void app_init(void);
 
 
-enum Color
-{
-  RED = 1,
-  GREEN = 2,
-  BLUE = 3,  
-}; 
-typedef enum {
-    TASK_IDLE = 0,
-    TASK_1,
-    TASK_2,
-    TASK_3,
-    TASK_4,
-    TASK_5,
-    TASK_6,
-    TASK_7,
-    TASK_8,
-    TASK_9,
-    TASK_10,
-    TASK_11,
-    TASK_12,
-    TASK_13,
-    TASK_MAX
-} TaskState;
-enum 
-{
-  task_unfinished = 0,
-  task_finished = 1,
-}; 
-
-
-typedef struct
-{
-  uint8_t Identifier; //(0x01)
-  uint16_t order1_recieved;    // 自己解析。应该是123/321
-  
-  uint16_t order2_recieved;
-  
-  uint8_t Terminator; //(0xFF)
-} Packet1;
-typedef struct
-{
-  uint8_t Identifier; //(0x02)
-  int16_t ref_x;     // -500到500//后面要改pid参数，因为尺度不太一样
-  int16_t ref_y;     // -500到500
-  int32_t ref_z;      // （本来传过来的应该是uint16_t 转换之后我自己留一个int32_t）（-26946，36108）
-  uint8_t taskID;     // 还在哪个任务·
-  uint8_t taskstate;  //
-  uint8_t order1[3];//有道理欸，解析完成后，就直接放在packet2里面
-  uint8_t order2[3];
-  uint8_t Terminator; //(0xFF)
-} Packet2;
-
-typedef enum {
-    STOP = 0,
-    ACCEL,
-    RUN,
-    DECEL
-} TrapezoidalState;
-
-
-
-
-
-void Move_TransfromX(int32_t X);
-void Move_TransfromY(int32_t Y);
-void Move_TransfromY_Slow(int32_t Y);
-void Move_TransfromZ(int32_t Z);
-void Move_TransformZ_Micro(Packet2* packet);//用于角度纠偏的函数
-void Move_TransformX_Micro(Packet2* packet);//加入要把三个合并在一起的话，把输出合成就好。但是角度和位置应该pid要不同
-void Move_TransformY_Micro(Packet2* packet);//
-//void Move_TransformXYZ_Micro(Packet2* packet);//拼接在一起罢了
-//一个角度的参数，要转到的全局的目标位置
-uint8_t Move_TransformXYZ_Micro(Packet2* packet , uint32_t TIMEOUT ,float ref_omega);
-void Move_TransformZ_Micro_Self(void);//一个试试速度环的空函数
-void Move_TransfromXY(int32_t XY);//刚开始的向左前，不过改版之后需要向左后
-//这里最好再写一个，因为函数自己需要返回值，所以到了位置就返回1（到位）
-//uint8_t 0x01 uint16_t order1 uint16_t order2  uint8_t 0xFF
-//uint8_t 0x02 uint16_t ref_x  uint16_t ref_y uint16_t ref_z uint8_t taskID uint8_t taskstate  uint8_t 0xFF
-//
-//
-//
-//
-//
-int32_t Coulor_feedback(enum Color color);
-
-
-void task_1(void);
-//这个才是真正的task2，接受到一个位置，然后通过位置模式移动到目标位置
-void task_2_real(Packet2 *packet_2 );
-//这个是真正的微调函数，别的之后都调用他
-void task_2(Packet2 *packet_2);
-void task_3( Packet2 *packet_2);
-//这里传入的是全局变量的指针，当然能够这么去修改，这样就可以自己手动修改全局变量id，然后自己启动
-void task_4( Packet2 *packet_2  );
-void task_5( Packet2 *packet_2 );
-//后面的函数就可以是前面的重复部分了，
-void task_6(Packet2 *packet_2);
-void task_7(void);
-void task_8(Packet2 *packet_2);
-void task_9(Packet2 *packet_2);
-void task_10( Packet2 * packet_2  );
-void task_11( Packet2 *packet_2) ;
-void task_12( Packet2 *packet_2 );
-void task_13(Packet2 *packet_2);
-void task_sum(   Packet2 *packet_2  );
-
-//通过全局变量接收到的数据算角度
-void omega_calc(void );
-void omega_zero();
-void Move_To_Position(float target_x, float target_y, float target_omega ,float acceleration_deceleration, float max_speed, float dt);
-
-//然后参考别人的代码，实现速度模式控制位移，（角度纠偏）
-//角度的旋转
-//角度的精确调整（把精确调整都去掉//或者说直接让上位机发送默认的角度（不去修改他了））
-//可以在精确调整的同时用新的omega进行调整
 
 
 #endif

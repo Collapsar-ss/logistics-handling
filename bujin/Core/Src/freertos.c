@@ -31,14 +31,15 @@
 
 /* Private typedef -----------------------------------------------------------*/
 /* USER CODE BEGIN PTD */
+#define RXCMD5_DMA_SIZE 44
 
 /* USER CODE END PTD */
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
-extern  packet2;
-extern  uint8_t rxcmd5_app[44];
-extern  uint8_t rxcmd5_dma[44];
+extern  Raspi_Date* raspi_date;
+extern  uint8_t rxcmd5_app[33];
+extern  uint8_t rxcmd5_dma[33];
 /* USER CODE END PD */
 
 /* Private macro -------------------------------------------------------------*/
@@ -153,7 +154,7 @@ void StartDefaultTask(void *argument)
   /* Infinite loop */
   for(;;)
   {
-    osDelay(1);
+    osDelay(1000);
   }
   /* USER CODE END StartDefaultTask */
 }
@@ -168,11 +169,12 @@ void StartDefaultTask(void *argument)
 void StartTask02(void *argument)
 {
   /* USER CODE BEGIN StartTask02 */
+  
   /* Infinite loop */
   for(;;)
   {//这里打算是创建一个全局变量，通过imu实时改变那个全局变量来，通过uart5来接受数据，然后巴拉巴拉
-    omega_calc();
-    osDelay(1);
+   //角度的解算放在回调函数里面了，说实话我觉得线程和回调其实是比较矛盾的，但是用了就保证不出问题得了
+    osDelay(1000);
   }
   /* USER CODE END StartTask02 */
 }
@@ -190,8 +192,16 @@ void StartTask03(void *argument)
   /* Infinite loop */
   for(;;)
   {
-    task_sum(packet2);
-    osDelay(1);
+    //task_sum(raspi_date);
+
+    //Move_To_Position_Z(90, 100, 100, 0.05 ,100000);
+
+    //Move_To_Position(3000, 0, 0 , 100 , 300, 0.05, 300000);
+
+    Move_TransfromX(100);
+
+    //osDelay(10);
+    osDelay(1000);
   }
   /* USER CODE END StartTask03 */
 }
@@ -206,6 +216,7 @@ void StartTask03(void *argument)
 void StartTask04(void *argument)
 {
   /* USER CODE BEGIN StartTask04 */
+  
   /* Infinite loop */
   for(;;)
   {
@@ -216,7 +227,7 @@ void StartTask04(void *argument)
     {
       txcmd_3[i] = i;
     }
-    HAL_UART_Transmit(&huart3,  rxcmd5_app , 22, 100);
+    //HAL_UART_Transmit(&huart3, rxcmd5_app , 22 , 100);
     osDelay(100);
   }
   /* USER CODE END StartTask04 */

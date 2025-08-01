@@ -3,7 +3,7 @@
     "target": "Debug",
     "toolchain": "GCC",
     "toolchainLocation": "C:\\Program Files (x86)\\Arm GNU Toolchain arm-none-eabi\\13.2 Rel1",
-    "toolchainCfgFile": "c:\\Users\\liyiqun\\.vscode\\extensions\\cl.eide-3.20.1\\res\\data\\models\\win32/arm.gcc.model.json",
+    "toolchainCfgFile": "c:\\Users\\liyiqun\\.cursor\\extensions\\cl.eide-3.21.1\\res\\data\\models\\win32/arm.gcc.model.json",
     "buildMode": "fast|multhread",
     "showRepathOnLog": true,
     "threadNum": 12,
@@ -16,24 +16,28 @@
         "Drivers/STM32F4xx_HAL_Driver/Inc/Legacy",
         "Drivers/CMSIS/Device/ST/STM32F4xx/Include",
         "Drivers/CMSIS/Include",
-        "Middlewares",
-        "Core/Src",
         "Core/BSP",
         "Core/APP",
+        "Core/Src",
+        "Middlewares/Third_Party/FreeRTOS/Source/include",
+        "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2",
+        "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F",
         "Drivers/STM32F4xx_HAL_Driver/Src",
         "Middlewares/Third_Party/FreeRTOS/Source",
-        "Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang",
-        "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F",
-        "Middlewares/Third_Party/FreeRTOS/Source/include",
-        "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2"
+        "Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang"
     ],
-    "libDirs": [],
+    "libDirs": [
+        "Core",
+        "Core/BSP"
+    ],
     "defines": [
         "USE_HAL_DRIVER",
         "STM32F407xx"
     ],
     "sourceList": [
         "Core/APP/app.c",
+        "Core/APP/car.c",
+        "Core/APP/task.c",
         "Core/BSP/Emm_V5.c",
         "Core/BSP/bsp.c",
         "Core/BSP/delay.c",
@@ -76,7 +80,6 @@
         "startup_stm32f407xx copy.s"
     ],
     "sourceParams": {},
-    "sourceParamsMtime": 1730211618922.8748,
     "options": {
         "version": 5,
         "beforeBuildTasks": [],
@@ -133,24 +136,10 @@
         "SYS_PathSep": ";",
         "SYS_PathSeparator": ";",
         "SYS_EOL": "\r\n",
-        "EIDE_BUILDER_DIR": "c:\\Users\\liyiqun\\.vscode\\extensions\\cl.eide-3.20.1\\res\\tools\\win32\\unify_builder",
+        "EIDE_BUILDER_DIR": "c:\\Users\\liyiqun\\.cursor\\extensions\\cl.eide-3.21.1\\res\\tools\\win32\\unify_builder",
         "EIDE_BINARIES_VER": "12.0.1",
         "EIDE_MSYS": "C:\\Users\\liyiqun\\.eide\\bin\\builder\\msys\\bin",
-        "EIDE_TOOL_GCC_ARM": "C:\\Program Files (x86)\\Arm GNU Toolchain arm-none-eabi\\13.2 Rel1\\bin",
-        "EIDE_TOOL_JLINK": "C:\\Users\\liyiqun\\.eide\\tools\\jlink",
-        "EIDE_TOOL_OPENOCD": "C:\\Users\\liyiqun\\.eide\\tools\\openocd_7a1adfbec_mingw32\\bin",
-        "EIDE_TOOL_OPENOCD_7A1ADFBEC_MINGW32": "C:\\Users\\liyiqun\\.eide\\tools\\openocd_7a1adfbec_mingw32\\bin",
-        "EIDE_TOOL_ST_CUBE_PROGRAMER": "C:\\Users\\liyiqun\\.eide\\tools\\st_cube_programer\\bin",
         "ToolchainRoot": "C:\\Program Files (x86)\\Arm GNU Toolchain arm-none-eabi\\13.2 Rel1"
     },
-    "sysPaths": [],
-    "sha": {
-        "c/cpp-defines": "6fb1138e1eb34669ca45eb53f4ff62b9",
-        "beforeBuildTasks": "d751713988987e9331980363e24189ce",
-        "afterBuildTasks": "d751713988987e9331980363e24189ce",
-        "global": "195cf06e5e5fdeaf185421dc9c5836b0",
-        "c/cpp-compiler": "292b10e2fef533def4cb15297b4e0391",
-        "asm-compiler": "dd2e48fddd09233278cb37447cf1e693",
-        "linker": "10eb3b17bb6f9761f7c6a82bed15530e"
-    }
+    "sysPaths": []
 }
